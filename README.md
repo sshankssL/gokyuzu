@@ -1,6 +1,6 @@
 # Yedi Gök
 
-Yedi bakış açısıyla gökyüzü haritası: doğum haritası, günlük–haftalık–aylık–yıllık yorumlar ve tarot falı. Tek sayfalık bir web uygulaması: bütün hesaplar cihazında yapılır, girdiğin bilgiler hiçbir yere gönderilmez. Bir kez açtıktan sonra internetsiz de çalışır.
+Yedi bakış açısıyla gökyüzü haritası: doğum haritası, günlük–haftalık–aylık–yıllık yorumlar, tarot falı ve **Gökyüzü Raporum** (haritan, önümüzdeki 3 yıl, sayılar ve Doğu'nun gözüyle; PDF olarak kaydedilebilir). Tek sayfalık bir web uygulaması: bütün hesaplar cihazında yapılır, girdiğin bilgiler hiçbir yere gönderilmez. Bir kez açtıktan sonra internetsiz de çalışır.
 
 **Telefona kurmak (Android, Chrome):** adresi aç → sağ üstteki ⋮ menü → **Ana ekrana ekle** ya da **Uygulamayı yükle**.
 
