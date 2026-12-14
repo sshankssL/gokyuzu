@@ -426,6 +426,12 @@ body.rpdoc .rtabs{position:sticky;top:0;z-index:5}
  .rp .card,.rp .num,.rp .note,.rp .yband .yh,.rp .kd div,.rp .sig li{break-inside:avoid}
  .rp .scroll{overflow:visible}.rp .conv{min-width:0}
  @page{margin:14mm}}
+/* V0.6.5 uyum */
+.rp .uyh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin:10px 0 18px}
+.rp .uyh .big{font-size:84px;color:var(--coral)}
+.rp .ubars{max-width:640px}.rp .ubars .row{grid-template-columns:9.5em minmax(0,1fr) 3em}
+.ruy{margin:-4px 0 12px}
+@media(max-width:600px){.rp .uyh{grid-template-columns:minmax(0,1fr);gap:4px}.rp .uyh .big{font-size:64px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#120e19">
@@ -440,7 +446,7 @@ body.rpdoc .rtabs{position:sticky;top:0;z-index:5}
 <body>
 <div class="wrap">
 <h1>Yedi Gök</h1>
-<p class="sub"><span class="ver">V0.6.1</span>Gökyüzü haritası: doğum haritası, günlük ve yıllık yorumlar, tarot falı. Bütün hesaplar bu tarayıcıda yapılır, girdiğin bilgiler hiçbir yere gönderilmez.</p>
+<p class="sub"><span class="ver">V0.6.5</span>Gökyüzü haritası: doğum haritası, günlük ve yıllık yorumlar, tarot falı. Bütün hesaplar bu tarayıcıda yapılır, girdiğin bilgiler hiçbir yere gönderilmez.</p>
 
 <nav class="modes" aria-label="Bölüm"><button type="button" data-m="gok" aria-pressed="true">☉︎ Gökyüzü Haritası</button><button type="button" data-m="tarot" aria-pressed="false">✦ Fal · Tarot</button><button type="button" data-m="rapor" aria-pressed="false">☷ Gökyüzü Raporum</button></nav>
 <div id="m-tarot" hidden>
@@ -468,6 +474,7 @@ body.rpdoc .rtabs{position:sticky;top:0;z-index:5}
 <div id="m-rapor" hidden>
  <div class="panel rsel" id="rsel"><h2>Gökyüzü Raporum</h2><p class="pick" id="rintro"></p><div class="rwho" id="rwho"></div>
   <div class="rchk" id="rchk"></div>
+  <div class="ruy" id="ruy" hidden><div class="row2"><div><label for="rpart">Kiminle?</label><select id="rpart"></select></div><div><label for="rrel">İlişki</label><select id="rrel"><option value="ask">Sevgili</option><option value="arkadas">Arkadaş</option><option value="aile">Aile</option><option value="is">İş ortağı</option></select></div></div></div>
   <div class="row2"><div><label for="ry0">Hangi yıldan başlasın?</label><select id="ry0"></select></div></div>
   <div class="btns"><button class="btn main" type="button" id="rmake">Raporumu oluştur</button></div><div class="okmsg" id="rmsg" role="status"></div></div>
  <div class="rbar" id="rbar" hidden><button class="btn main" type="button" id="rpdf">PDF olarak kaydet</button><button class="btn" type="button" id="rfile">Dosya olarak paylaş</button><button class="lnk" type="button" id="rback">← Bölüm seçimine dön</button></div>
@@ -2099,11 +2106,12 @@ if(typeof module!=="undefined")module.exports=Tarot;
 </script>
 <script>/* Gökyüzü Raporum (V0.6) — Türkçe metinler. V0.8'de rapor_en.js ve rapor_ru.js aynı anahtarlarla eklenecek. */
 var RAPOR_TR=(function(){
-const SECS={harita:"Harita",yillar:"Önümüzdeki 3 yıl",sayilar:"Sayılar",dogu:"Doğu'nun gözüyle"};
+const SECS={harita:"Harita",yillar:"Önümüzdeki 3 yıl",sayilar:"Sayılar",dogu:"Doğu'nun gözüyle",uyum:"Uyum"};
 const SECD={harita:"Doğum haritası, haritanın beş imzası ve katman katman karakter",
  yillar:"Yıl yıl aşk, iş, para ve sağlık; tarihli olaylar ve takvime işaretlenecek günler",
- sayilar:"Hayat döngüsü, kişisel yıllar ve çekirdek sayılar",
- dogu:"Dört sistemin buluştuğu yıllar, BaZi, Vedik harita ve Dokuz Yıldız"};
+ sayilar:"Hayat döngüsü, kişisel yıllar, çekirdek sayılar ve Kader Matrisi",
+ dogu:"Dört sistemin buluştuğu yıllar, BaZi, Vedik harita ve Dokuz Yıldız",
+ uyum:"Başka bir profille uyumunuz: yedi sistemin ortak puanı, Batı sinastri, Vedik 36 puan, Çin, Dokuz Yıldız ve numeroloji"};
 const PK={"Güneş":"kimlik ve irade","Ay":"duygular ve ihtiyaçlar","Merkür":"zihin ve iletişim","Venüs":"sevgi, zevk ve değerler","Mars":"enerji ve cesaret","Jüpiter":"büyüme ve iyimserlik","Satürn":"sorumluluk ve sınırlar","Uranüs":"özgürlük ve ani değişim","Neptün":"hayal gücü ve sezgi","Plüton":"güç ve dönüşüm","Kuzey Düğüm":"gelişim yönü","Yükselen":"dış görünüş ve ilk izlenim","MC":"kariyer ve toplumdaki yerin"};
 const AK={"kavuşum":"iç içe geçiyor: biri devreye girince öteki de girer","üçgen":"kolayca akıyor: haritanın doğal yeteneklerinden biri","altmışlık":"birbirine kapı açıyor: biraz çaba gösterince açılan bir fırsat","kare":"sürtüşüyor: gerilim yaratır ama seni büyüten bir motordur","karşıt":"karşı karşıya duruyor: iki uç arasında denge kurmayı öğretir"};
 const CORN=[["yükselene","dış görünüş, beden ve hayata yaklaşımın"],null,null,["IC'ye","ev, aile ve kökler"],null,null,["alçalana","ilişkiler ve ortaklıklar"],null,null,["MC'ye","kariyer ve toplumdaki yerin"]];
@@ -2164,7 +2172,44 @@ const UI={make:"Raporumu oluştur",making:"Hesaplanıyor…",pdf:"PDF olarak kay
  noTime:"Doğum saati bilinmediği için yükselen, evler ve çark gösterilmiyor; ev geçişleri ve Güneş dönüşü hesaplanmadı.",
  foot:"Astroloji ve numeroloji sembolik sistemlerdir, bilimsel olarak doğrulanmış öngörü yöntemleri değildir. Bu rapor keyifli bir okuma ve kendini düşünmek için bir ayna.",
  calc:"Hesap: Astronomy Engine (Swiss Ephemeris ile karşılaştırılarak doğrulandı), tropikal zodyak, gerçek Ay düğümü. Vedik bölümde Lahiri ayanamsa."};
-return {title:"Gökyüzü Raporum",TGN,PTOP,SECS,SECD,PK,AK,CORN,HL,CARD,CARDK,LV,YW,DO,HTOP,RTOP,LTOP,TGTOP,SSP,NOTE,PIN,CHL,KAR,NUMH,ELX,SEASON,CONV,UI};
+/* ---- V0.6.5 uyum ---- */
+const UY={REL:{ask:"Sevgili",arkadas:"Arkadaş",aile:"Aile",is:"İş ortağı"},
+ SYS:{bati:"Batı sinastri",vedik:"Vedik 36 puan",cin:"Çin BaZi",japon:"Dokuz Yıldız",num:"Numeroloji",el:"Elementler"},
+ W:{ask:{bati:.35,vedik:.25,cin:.15,japon:.1,num:.1,el:.05},arkadas:{bati:.4,vedik:.05,cin:.15,japon:.1,num:.15,el:.15},aile:{bati:.35,vedik:.1,cin:.2,japon:.15,num:.1,el:.1},is:{bati:.4,vedik:.05,cin:.2,japon:.1,num:.15,el:.1}},
+ V:[["Zorlayıcı ama öğretici bir bağ","Çok farklı ritimleriniz var; sabır ve açık konuşma bu bağı taşır."],["Emek isteyen bir uyum","Farklılıklarınız belirgin; ortak bir dil kurdukça yakınlaşırsınız."],["Dengeli bir uyum","Kolay ve zor yanlar dengede; ilişkinin yönünü sizin seçimleriniz belirler."],["Güçlü bir uyum","Birbirinizi kolay anlıyor ve tamamlıyorsunuz."],["Çok güçlü bir uyum","Sistemlerin çoğu aynı şeyi söylüyor: birbirinize iyi geliyorsunuz."]],
+ PAIR:{"Güneş|Ay":["Biri ışık, öbürü yuva: klasik uyum imzalarından biri. Birbirinizi doğal olarak tamamlarsınız.","Karakter ile duygular kolayca anlaşıyor; birlikteyken rahat ve evde hissedersiniz.","Ne istediğinizle neye ihtiyaç duyduğunuz zaman zaman çatışır; bu gerilim ilişkiyi canlı da tutar."],
+  "Venüs|Mars":["Güçlü bir çekim: tutku ve romantizm aynı noktada buluşuyor.","Çekim kolay ve doğal akıyor; yakınlık zahmetsiz.","Kıvılcım bol ama sürtüşme de var; tutku kavgaya dönmeden konuşmayı öğrenin."],
+  "Ay|Ay":["Duygusal ritminiz aynı; birbirinizi söylemeden anlarsınız.","Duygusal ihtiyaçlarınız uyumlu; birlikte rahatlarsınız.","Duygusal tepkileriniz farklı; birinin ihtiyacı öbürüne fazla gelebilir."],
+  "Venüs|Venüs":["Zevkleriniz ve sevgi diliniz çok benzer.","Neyi güzel bulduğunuz konusunda kolayca anlaşırsınız.","Sevgiyi farklı biçimlerde gösteriyorsunuz; birbirinizin dilini öğrenmek gerekir."],
+  "Merkür|Merkür":["Aynı dili konuşuyorsunuz; fikirleriniz birbirini besler.","Konuşmak ve plan yapmak birlikte kolay.","Düşünme tarzlarınız farklı; yanlış anlaşılmaya karşı netlik iyi gelir."],
+  "Güneş|Güneş":["Benzer karakterler: aynı yöne bakıyorsunuz.","Birbirinizin özünü takdir edersiniz.","İki güçlü irade: 'kim yönetecek' sorusunu baştan konuşun."],
+  "Ay|Venüs":["Şefkat ve sevgi aynı noktada: birbirinizi şımartırsınız.","Sevgi ve şefkat kolay akıyor.","Sevgi beklentileriniz farklı; küçük jestlerle köprü kurun."],
+  "Güneş|Venüs":["Hayranlık ve sevgi: birbirinizin en güzel yanını görürsünüz.","Birbirinize iyi gelir, birlikte keyif alırsınız.","Beğeni ile beklenti arasında küçük kırgınlıklar olabilir."],
+  "Mars|Mars":["Aynı tempoda hareket ediyorsunuz; birlikte iş bitirirsiniz.","Enerjileriniz birbirini destekliyor.","İki ateşli enerji: rekabet ve tartışmaya dikkat."],
+  "Ay|Mars":["Koruyucu ve canlandırıcı bir bağ; duygular hızlı yükselir.","Biri harekete geçirir, öbürü sahiplenir.","Duygular ve öfke hızla tetiklenebilir; sakin kalmayı öğrenin."],
+  "Güneş|Mars":["Birbirinizi harekete geçirirsiniz; birlikte cesur olursunuz.","Enerji ve irade uyumlu.","İrade çatışması olabilir; rekabet yerine ortak hedef seçin."],
+  "Merkür|Ay":["Duygularınızı konuşarak paylaşırsınız.","Birbirinizi dinlemek kolay.","Söylenen ile hissedilen arasında yanlış anlaşılmalar olabilir."],
+  "Satürn":["Bağlılık ve sorumluluk: ciddi ve kalıcı bir bağ, zaman zaman ağır gelebilir.","Güven ve kalıcılık veren bir bağ; zamanla güçlenir.","Biri öbürünü kısıtlıyor gibi hissedebilir; beklentileri açıkça konuşun."],
+  "Jüpiter":["Cömertlik ve büyüme: birbirinize şans getirirsiniz.","Birbirinizi destekler, cesaretlendirirsiniz.","Aşırı beklenti ve abartıya dikkat; yine de iyi niyet baskın."]},
+ PPOS:{"Güneş":"Güneş'i","Ay":"Ay'ı","Merkür":"Merkür'ü","Venüs":"Venüs'ü","Mars":"Mars'ı","Jüpiter":"Jüpiter'i","Satürn":"Satürn'ü","Yükselen":"yükseleni","MC":"MC'si"},
+ EL:["ateş","toprak","hava","su"],ELC:{same:"aynı element: birbirinizi kolay anlarsınız",good:"birbirini besleyen elementler",mid:"farklı ama tamamlayıcı elementler",hard:"zıt elementler: farklı ritim, sabır ister"},
+ KOOTA:["Varna (uyum düzeyi)","Vashya (çekim)","Tara (talih)","Yoni (yakınlık)","Graha Maitri (zihinsel uyum)","Gana (mizaç)","Bhakoot (aile ve refah)","Nadi (sağlık ve soy)"],
+ GUNA:[[18,"Vedik gelenekte zayıf eşleşme sayılır; birlikte çalışılması gereken konular var."],[24,"Kabul edilebilir bir eşleşme."],[30,"İyi bir eşleşme."],[37,"Çok iyi bir eşleşme."]],
+ DOSHA:{nadi:"Nadi doşası: aynı nadi. Vedik gelenekte sağlık ve soy açısından dikkat edilen bir nokta sayılır.",bhakoot:"Bhakoot doşası: Ay burçlarının birbirine uzaklığı (2/12, 5/9 ya da 6/8). Gelenekte maddi ve ailevi konularda uyum emeği ister."},
+ CIN:{combine:"Gizli dost (六合): doğal yakınlık ve anlaşma.",harmony:"Üçlü uyum (三合): aynı takımdan, birlikte güçlü.",clash:"Çatışma (冲): farklı ritimler, sürtüşmeye açık; emek ister.",harm:"Gizli sürtüşme (害): küçük kırgınlıklar birikebilir.",same:"Aynı hayvan: benzer tavırlar, tanıdık bir enerji.",none:"Nötr: ne özel bir çekim ne de çatışma."},
+ DM:{stemc:"Gök karakterleriniz birleşiyor (合): BaZi'de en güçlü uyum imzalarından biri.",same:"Aynı element: birbirinizi kolay anlarsınız, ama ikiniz de aynı şeyi isteyebilirsiniz.",gen:(a,b)=>`Besleme ilişkisi, ${a} → ${b}: biri verir, öbürü büyür.`,ctrl:(a,b)=>`Kontrol ilişkisi, ${a} → ${b}: biri yönlendirir, öbürü sınırlanmış hissedebilir.`},
+ AK:{"kavuşum":"iç içe geçiyor: biri devreye girince öteki de girer","üçgen":"kolayca akıyor: birbirinizi zahmetsizce anlarsınız","altmışlık":"birbirine kapı açıyor: biraz çabayla güzel işler çıkarırsınız","kare":"sürtüşüyor: gerilim yaratır ama sizi büyütür","karşıt":"karşı karşıya duruyor: denge kurmayı öğretir"},
+ KIG:{same:"Aynı elementten yıldızlar: rahat ve tanıdık bir uyum.",gen:"Yıldızlarınızdan biri öbürünü besliyor: destekleyici bir bağ.",ctrl:"Yıldızlarınızdan biri öbürünü baskılıyor: emek isteyen bir bağ."},
+ NUM:{same:"Aynı yaşam yolu: hayata benzer gözle bakıyorsunuz.",group:"Aynı aileden sayılar: ritimleriniz uyumlu.",diff:"Farklı ritimler: birbirinizi tamamlayabilirsiniz ama sabır ister."},
+ DO:{ask:"Güçlü yanlarınızı bilinçli kullanın, zor açıları kavga konusu değil konuşma konusu yapın. Ortak bir ritüel (haftalık buluşma, birlikte yürüyüş) bağı en çok güçlendiren şey.",
+  arkadas:"Ortak ilgi alanları ve düzenli haber almak bu dostluğu taşır. Zor açılarda kırılmadan açık konuşmak yeter.",
+  aile:"Aile bağında sabır ve karşılıklı saygı belirleyici. Farklı ritimleri kabul etmek, değiştirmeye çalışmaktan daha çok yakınlaştırır.",
+  is:"Rolleri ve beklentileri baştan yazılı netleştirin. Uyumlu alanlarda birlikte, zorlu alanlarda ayrı sorumluluk almak verimi artırır."}};
+/* ---- V0.6.5 Kader Matrisi (temel noktalar) ---- */
+const MX={title:"Kader Matrisi",intro:"Kader Matrisi, Rusya ve Doğu Avrupa'da çok sevilen, doğum tarihini 22 büyük arkana üzerinden okuyan bir sistemdir (Natalya Ladini'nin yöntemi). Burada matrisin temel noktaları gösteriliyor.",
+ P:{a:["Kişilik","Gün: insanların seni ilk gördüğü hâl"],b:["Yetenek","Ay: içindeki kaynak ve ifade biçimin"],c:["Maddi dünya","Yıl: para, iş ve dünyevi hedefler"],d:["Karmik görev","Bu hayatta çalışman gereken ders"],e:["Merkez","Konfor alanın ve özün; matrisin kalbi"],sky:["Gök hattı","Ruhsal amaç: içsel gelişim"],earth:["Yer hattı","Dünyevi amaç: maddi ve sosyal gelişim"],pur:["Kişisel amaç","Yaklaşık 40 yaşına kadar öğrenilecek ana tema"]},
+ U:"İlişkinin merkez enerjisi (iki merkezin toplamı)"};
+return {title:"Gökyüzü Raporum",UY,MX,TGN,PTOP,SECS,SECD,PK,AK,CORN,HL,CARD,CARDK,LV,YW,DO,HTOP,RTOP,LTOP,TGTOP,SSP,NOTE,PIN,CHL,KAR,NUMH,ELX,SEASON,CONV,UI};
 })();
 if(typeof module!=="undefined")module.exports=RAPOR_TR;
 </script>
@@ -2308,7 +2353,79 @@ function secSayilar(c){
   if(N.hp.length)items.push([N.hp.join(" · "),RT.NUMH.hp,`Adında en sık geçen sayı${N.hp.length>1?"lar":""}: ${N.hp.map(n=>nt(n,0)).join(", ")} tutkusu.`]);
   items.push([N.kl.length?N.kl.join(" · "):"—",RT.NUMH.kl,N.kl.length?`Adında bu değerlerde harf yok. Bu hayatta öğrenilecekler: ${N.kl.map(n=>RT.KAR[n]).join("; ")}.`:"Adında 1'den 9'a her değerde harf var: karmik ders sayısı yok."])}
  h+=`<h2>Çekirdek sayılar</h2><div class="nums">${items.map(([b,t,p])=>`<div class="num"><div class="big">${b}</div><div class="t">${t}</div><p>${p}</p></div>`).join("")}</div>`;
- return h}
+ return h+matrixHTML(c)}
+/* Kader Matrisi: 22 arkana; 22 = Deli (0) */
+const r22=n=>{while(n>22)n=String(n).split("").reduce((a,b)=>a+ +b,0);return n};
+function matrix(by,bm,bd){const a=r22(bd),b=r22(bm),cc=r22(dsum(by)),d=r22(a+b+cc),e=r22(a+b+cc+d),sky=r22(b+d),earth=r22(a+cc);return {a,b,c:cc,d,e,sky,earth,pur:r22(sky+earth)}}
+const arc=n=>TA.card(n===22?0:n);
+/* Kader Matrisi Marsilya sırasını kullanır: 8 Adalet, 11 Güç (Rider–Waite destesinde tersi) */
+const arcM=n=>arc(n===8?11:n===11?8:n);
+function matrixHTML(c){const M=matrix(c.by,c.bm,c.bd),Q=RT.MX.P,K=["a","b","c","d","e","sky","earth","pur"];
+ const pt=(x,y,k,big)=>`<g><circle cx="${x}" cy="${y}" r="${big?34:26}" style="fill:var(--panel);stroke:var(--${big?"coral":"lilac"});stroke-width:2"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font:700 ${big?30:24}px 'Cormorant Garamond',serif;fill:var(--ink)">${M[k]}</text></g>`;
+ const svg=`<svg viewBox="0 0 320 320" role="img" aria-label="Kader Matrisi"><rect x="60" y="60" width="200" height="200" transform="rotate(45 160 160)" style="fill:none;stroke:var(--line);stroke-width:1.5"/><rect x="60" y="60" width="200" height="200" style="fill:none;stroke:var(--line);stroke-width:1.5"/><line x1="20" y1="160" x2="300" y2="160" style="stroke:var(--line)"/><line x1="160" y1="20" x2="160" y2="300" style="stroke:var(--line)"/>${pt(28,160,"a")}${pt(160,28,"b")}${pt(292,160,"c")}${pt(160,292,"d")}${pt(160,160,"e",1)}</svg>`;
+ return `<h2>${RT.MX.title}: merkezin ${M.e}, ${arcM(M.e).name}</h2><p class="mute lead2">${RT.MX.intro}</p><div class="two"><div class="rwheel" style="max-width:340px">${svg}<p class="cap">Sol gün, üst ay, sağ yıl, alt karmik görev, ortada merkez.</p></div>
+ <div class="nums">${K.map(k=>{const ca=arcM(M[k]);return `<div class="num"><div class="big">${M[k]}</div><div class="t">${Q[k][0]} · ${ca.name}</div><p>${Q[k][1]}. ${cap(ca.d[0])}.</p></div>`}).join("")}</div></div>`}
+
+/* ================= UYUM ================= */
+const NADI=i=>[0,1,2,2,1,0][i%6],GANA=i=>[0,4,6,7,12,14,16,21,26].includes(i)?0:[1,3,5,10,11,19,20,24,25].includes(i)?1:2;
+const YONI=[0,1,2,3,3,4,5,2,5,6,6,7,8,9,8,9,10,10,4,11,12,11,13,0,13,7,1],YONIX=[[0,8],[1,13],[2,11],[3,12],[4,10],[5,6],[7,9]];
+const FR={"Güneş":[["Ay","Mars","Jüpiter"],["Venüs","Satürn"]],"Ay":[["Güneş","Merkür"],[]],"Mars":[["Güneş","Ay","Jüpiter"],["Merkür"]],"Merkür":[["Güneş","Venüs"],["Ay"]],"Jüpiter":[["Güneş","Ay","Mars"],["Merkür","Venüs"]],"Venüs":[["Merkür","Satürn"],["Güneş","Ay"]],"Satürn":[["Merkür","Venüs"],["Güneş","Ay","Mars"]]};
+const frel=(x,y)=>FR[x][0].includes(y)?2:FR[x][1].includes(y)?0:1;
+const VARNA=s=>[3,2,1,4,3,2,1,4,3,2,1,4][s],VASHYA=(s,deg)=>s===8?(deg<15?1:0):s===9?(deg<15?0:2):[0,0,1,2,3,1,1,4,1,0,1,2][s];
+function guna(cA,cB){const iA=cA.nk.i,iB=cB.nk.i,sA=cA.sidMoonSign,sB=cB.sidMoonSign,dA=cA.moonSid%30,dB=cB.moonSid%30,K=[];
+ const sx=cA.sex&&cB.sex&&cA.sex!==cB.sex,g=sx?(cA.sex==="E"?[sA,sB]:[sB,sA]):null;
+ K.push(sx?(VARNA(g[0])>=VARNA(g[1])?1:0):(VARNA(sA)===VARNA(sB)?1:.5));
+ const va=VASHYA(sA,dA),vb=VASHYA(sB,dB);K.push(va===vb?2:((va===3&&vb===1)||(va===1&&vb===3))?0:1);
+ const tr=(x,y)=>{const t=((y-x+27)%27+1)%9;return [3,5,7].includes(t)?0:1.5};K.push(tr(iA,iB)+tr(iB,iA));
+ const ya=YONI[iA],yb=YONI[iB];K.push(ya===yb?4:YONIX.some(([p,q])=>(p===ya&&q===yb)||(p===yb&&q===ya))?0:2);
+ const la=X.RULER[sA],lb=X.RULER[sB],r1=frel(la,lb),r2=frel(lb,la),sm=[r1,r2].sort().join("");K.push(la===lb?5:{"22":5,"12":4,"11":3,"02":1,"01":.5,"00":0}[sm]);
+ const ga=GANA(iA),gb=GANA(iB);K.push(ga===gb?6:[ga,gb].sort().join("")==="01"?5:[ga,gb].sort().join("")==="02"?1:0);
+ const d=((sB-sA+12)%12)+1,bad=[2,12,5,9,6,8].includes(d);K.push(bad?0:7);
+ const nd=NADI(iA)===NADI(iB);K.push(nd?0:8);
+ return {K,tot:K.reduce((a,b)=>a+b,0),nadi:nd,bhakoot:bad}}
+const UW={ask:{"Venüs|Mars":3,"Güneş|Ay":3,"Ay|Ay":2,"Ay|Venüs":2,"Güneş|Venüs":2,"Venüs|Venüs":1.5,"Merkür|Merkür":1,"Güneş|Güneş":1,"Mars|Mars":1,"Ay|Mars":1.5,"Güneş|Mars":1.2,"Merkür|Ay":1,"Satürn":1.5,"Jüpiter":1.5,"Yükselen":1.5},
+ arkadas:{"Merkür|Merkür":2,"Güneş|Güneş":1.5,"Jüpiter":2,"Ay|Ay":1.5,"Venüs|Venüs":1.5,"Güneş|Ay":1.5,"Mars|Mars":1,"Satürn":1,"Merkür|Ay":1,"Yükselen":1},
+ aile:{"Ay|Ay":2.5,"Güneş|Ay":2,"Satürn":2,"Jüpiter":1.5,"Merkür|Merkür":1,"Ay|Venüs":1.5,"Güneş|Güneş":1,"Ay|Mars":1,"Yükselen":1},
+ is:{"Merkür|Merkür":2.5,"Satürn":2,"Jüpiter":2,"Güneş|Güneş":1.5,"Mars|Mars":1.5,"Güneş|Mars":1.2,"MC":1.5,"Yükselen":1}};
+const SPN=["Güneş","Ay","Merkür","Venüs","Mars","Jüpiter","Satürn"],ORB={0:7,60:4,90:6,120:6,180:7},TYP={0:"kavuşum",60:"altmışlık",90:"kare",120:"üçgen",180:"karşıt"};
+const pkey=(a,b)=>{if(a==="MC"||b==="MC")return "MC";if(a==="Yükselen"||b==="Yükselen")return "Yükselen";if((a==="Satürn")!==(b==="Satürn"))return "Satürn";if((a==="Jüpiter")!==(b==="Jüpiter"))return "Jüpiter";return [a,b].sort((x,y)=>SPN.indexOf(x)-SPN.indexOf(y)).join("|")};
+function synastry(cA,cB,rel){const L=c=>[...SPN.map(n=>({n,l:plN(c,n).lon})),...(c.has?[{n:"Yükselen",l:c.ch.asc},{n:"MC",l:c.ch.mc}]:[])],A=L(cA),B=L(cB),W=UW[rel],out=[];let S=0;
+ for(const a of A)for(const b of B){if((a.n==="Yükselen"||a.n==="MC")&&(b.n==="Yükselen"||b.n==="MC"))continue;const d=Math.abs(mod(a.l-b.l+180,360)-180);
+  for(const ang of [0,60,90,120,180]){const o=Math.abs(d-ang);if(o>ORB[ang])continue;const k=pkey(a.n,b.n),w=W[k]||.5,t=TYP[ang],hard=ang===90||ang===180;
+   let sg=hard?-.7:ang===0?.9:1;if(rel==="ask"&&k==="Venüs|Mars"&&hard)sg=.1;if(k==="Satürn")sg=ang===0?(rel==="ask"||rel==="aile"?.2:.4):hard?-.9:.8;
+   const of=1-o/(ORB[ang]+1);S+=w*sg*of;out.push({a:a.n,b:b.n,t,o,k,w:w*of,sg,i:ang===0?0:hard?2:1})}}
+ return {score:Math.round(50+50*Math.tanh(S/5)),list:out.sort((x,y)=>y.w-x.w)}}
+const elOf=l=>sgn(l)%4,ELM=(x,y)=>x===y?1:(x+y===2&&x!==y&&(x===0||x===2))||(x+y===4&&(x===1||x===3))?.85:((x===0&&y===1)||(x===1&&y===0)||(x===2&&y===3)||(x===3&&y===2))?.55:.35;
+function secUyum(cA,cB,rel,nA,nB){
+ const U=RT.UY,gA=gen(nA),gB=gen(nB),pos=n=>U.PPOS[n]||n;
+ const sy=synastry(cA,cB,rel),gu=guna(cA,cB);
+ const els=[["Güneş",cA.sunT,cB.sunT],["Ay",cA.moonT,cB.moonT],...(cA.has&&cB.has?[["Yükselen",cA.ch.asc,cB.ch.asc]]:[])].map(([n,x,y])=>({n,x:elOf(x),y:elOf(y),v:ELM(elOf(x),elOf(y))}));
+ const elS=Math.round(avg(els.map(e=>e.v))*100);
+ const yr=X.rel(cA.yearB,cB.yearB),dr=X.rel(cA.dayB,cB.dayB),pickR=r=>["combine","harmony","clash","harm","same"].find(k=>r.includes(k))||"none",yk=pickR(yr),dk=pickR(dr);
+ const eA=Math.floor(cA.dm/2),eB=Math.floor(cB.dm/2),stc=Math.abs(cA.dm-cB.dm)===5;let dmT,dmV;
+ if(stc){dmT=U.DM.stemc;dmV=15}else if(eA===eB){dmT=U.DM.same;dmV=3}else if((eA+1)%5===eB){dmT=U.DM.gen(`${nA} (${X.EL[eA]})`,`${nB} (${X.EL[eB]})`);dmV=8}else if((eB+1)%5===eA){dmT=U.DM.gen(`${nB} (${X.EL[eB]})`,`${nA} (${X.EL[eA]})`);dmV=8}
+ else if((eA+2)%5===eB){dmT=U.DM.ctrl(`${nA} (${X.EL[eA]})`,`${nB} (${X.EL[eB]})`);dmV=-8}else{dmT=U.DM.ctrl(`${nB} (${X.EL[eB]})`,`${nA} (${X.EL[eA]})`);dmV=-8}
+ const RV={combine:[15,12],harmony:[12,8],same:[5,2],clash:[-20,-15],harm:[-10,-8],none:[0,0]},cinS=Math.max(5,Math.min(98,55+RV[yk][0]+RV[dk][1]+dmV));
+ const kr=X.kRel(cB.honmei,cA.honmei),kk=kr==="same"?"same":kr==="gen"||kr==="drain"?"gen":"ctrl",jpS={same:75,gen:85,ctrl:40}[kk];
+ const lpA=X.lifePath(cA.by,cA.bm,cA.bd),lpB=X.lifePath(cB.by,cB.bm,cB.bd),G=[[1,5,7],[2,4,8],[3,6,9]],nk=r1(lpA)===r1(lpB)?"same":G.some(g=>g.includes(r1(lpA))&&g.includes(r1(lpB)))?"group":"diff",numS={same:88,group:80,diff:55}[nk];
+ const vedS=Math.round(gu.tot/36*100),SC={bati:sy.score,vedik:vedS,cin:cinS,japon:jpS,num:numS,el:elS},WT=U.W[rel],tot=Math.round(Object.keys(SC).reduce((a,k)=>a+SC[k]*WT[k],0)),lv=tot>=80?4:tot>=68?3:tot>=55?2:tot>=42?1:0;
+ const top=sy.list.slice(0,7),good=sy.list.filter(x=>x.sg>0).slice(0,3),hard=sy.list.filter(x=>x.sg<0).slice(0,3);
+ const ptxt=x=>{const P=U.PAIR[x.k];return P?P[x.i]:`${cap(RT.PK[x.a])} ile ${RT.PK[x.b]} ${U.AK[x.t]}.`};
+ const relN=r22(arc(TA.birthCards(cA.by,cA.bm,cA.bd)[0]).num+arc(TA.birthCards(cB.by,cB.bm,cB.bd)[0]).num),rc=arc(relN),mA=matrix(cA.by,cA.bm,cA.bd),mB=matrix(cB.by,cB.bm,cB.bd),me=r22(mA.e+mB.e),rn=X.red(r1(lpA)+r1(lpB));
+ let h=`<div class="uyh"><div class="big">%${tot}</div><div><div class="k">${esc(nA)} ve ${esc(nB)} · ${U.REL[rel]}</div><h2 style="margin:4px 0 6px">${U.V[lv][0]}</h2><p class="mute">${U.V[lv][1]}</p></div></div>
+ <div class="ubars">${Object.keys(SC).map(k=>`<div class="row"><span>${U.SYS[k]}</span><div class="bar"><i style="width:${SC[k]}%;background:var(--${SC[k]>=68?"ok":SC[k]>=50?"lilac":"coral"})"></i></div><span>%${SC[k]}</span></div>`).join("")}</div>
+ <p class="small mute">Toplam puan, ilişki türüne göre ağırlıklandırılmış ortalamadır (${U.REL[rel].toLocaleLowerCase("tr")} için Batı sinastri %${Math.round(WT.bati*100)}, Vedik %${Math.round(WT.vedik*100)}).</p>
+ <div class="cards" style="margin-top:20px">${card("Güçlü yanlarınız","Kolay akan bağlar",`<ul class="dl">${good.map(x=>`<li><b>${gA} ${pos(x.a)} – ${gB} ${pos(x.b)} ${x.t}:</b> ${ptxt(x)}</li>`).join("")||"<li>Belirgin bir kolay bağ yok; uyum emekle kurulur.</li>"}</ul>`)}
+ ${card("Dikkat edilecekler","Emek isteyen bağlar",`<ul class="dl">${hard.map(x=>`<li><b>${gA} ${pos(x.a)} – ${gB} ${pos(x.b)} ${x.t}:</b> ${ptxt(x)}</li>`).join("")||"<li>Belirgin bir zor açı yok.</li>"}</ul>`,`<p class="do"><b>Ne yapmalı:</b> ${U.DO[rel]}</p>`)}</div>
+ <h2>Batı sinastri</h2><p class="mute lead2">İki haritanın gezegenleri arasındaki açılar. En güçlü yedi bağ:</p><div class="scroll"><table class="stack"><thead><tr><th>Bağ</th><th>Açı</th><th>Okuma</th></tr></thead><tbody>${top.map(x=>`<tr><td>${gA} ${pos(x.a)} – ${gB} ${pos(x.b)}</td><td>${x.t} (${n1(x.o)}°)</td><td>${ptxt(x)}</td></tr>`).join("")}</tbody></table></div>
+ <p style="margin-top:12px"><b>Elementler:</b> ${els.map(e=>`${e.n}: ${U.EL[e.x]} – ${U.EL[e.y]} (${e.v===1?U.ELC.same:e.v>=.85?U.ELC.good:e.v>=.55?U.ELC.mid:U.ELC.hard})`).join("; ")}.</p>
+ <h2>Vedik uyum: ${gu.tot.toString().replace(".",",")} / 36</h2><div class="two" style="margin-top:0"><div class="scroll"><table><thead><tr><th>Koota</th><th class="n">Puan</th></tr></thead><tbody>${U.KOOTA.map((n,i)=>`<tr><td>${n}</td><td class="n">${String(gu.K[i]).replace(".",",")} / ${[1,2,3,4,5,6,7,8][i]}</td></tr>`).join("")}</tbody></table></div>
+ <div><p>${esc(nA)}: Ay ${cA.nk.name} nakshatrasında, ${SIGNS[cA.sidMoonSign]} (Vedik). ${esc(nB)}: Ay ${cB.nk.name} nakshatrasında, ${SIGNS[cB.sidMoonSign]}.</p><p><b>${U.GUNA.find(g=>gu.tot<g[0])[1]}</b> Vedik gelenekte 18 ve üzeri kabul edilebilir, 24 ve üzeri iyi sayılır.</p>${gu.nadi?`<p class="note">${U.DOSHA.nadi}</p>`:""}${gu.bhakoot?`<p class="note">${U.DOSHA.bhakoot}</p>`:""}<p class="small mute">Ashtakoota (Guna Milan) evlilik uyumu için geliştirilmiştir; arkadaşlık ve iş ilişkilerinde daha az ağırlık taşır. Yoni ve Vashya puanları basitleştirilmiş tablolarla hesaplanır.</p></div></div>
+ <div class="cards" style="margin-top:22px">${card("Çin BaZi",`${X.ANI[cA.yearB]} ve ${X.ANI[cB.yearB]}`,`<p><b>Yıl hayvanları:</b> ${U.CIN[yk]}</p><p><b>Eş sarayları (gün dalları: ${X.ANI[cA.dayB]} ve ${X.ANI[cB.dayB]}):</b> ${U.CIN[dk]}</p><p><b>Gün efendileri (${X.ST[cA.dm]} ve ${X.ST[cB.dm]}):</b> ${dmT}</p>`)}
+ ${card("Dokuz Yıldız",`${X.KN[cA.honmei]} ve ${X.KN[cB.honmei]}`,`<p>${U.KIG[kk]}</p>`)}
+ ${card("Numeroloji",`Yaşam yolları ${lpA} ve ${lpB}`,`<p>${U.NUM[nk]} İlişkinin sayısı ${rn}: ${NUM[rn]?NUM[rn][4]:""}</p>`)}
+ ${card("İlişkinin kartı",`${rc.roman} · ${rc.name}`,`<p>İki doğum kartının toplamı. ${esc(rc.d[rel==="ask"?4:rel==="is"?5:2])}</p><p><b>${RT.MX.U}:</b> ${me} · ${arcM(me).name}: ${arcM(me).d[0]}.</p>`)}</div>`;
+ return {h,tot}}
 
 /* ================= DOĞU ================= */
 function eastScore(c,p,y){return avg(I.months(c,p,y).map(m=>m.g))}
@@ -2375,17 +2492,17 @@ function kigaku(c,Y){const rows=[0,1,2,3,4,5,6].map(i=>{const y=Y+i,p=X.palace(c
  <p><b>Ana yıldızın ${X.KS[c.honmei]}, ${X.KN[c.honmei]}:</b> ${KT[c.honmei]}</p><p><b>Ay yıldızın ${X.KS[c.getsumei]}, ${X.KN[c.getsumei]}:</b> iç karakterin. ${KT[c.getsumei]}</p></div>
  <div class="scroll"><table><thead><tr><th>Yıl</th><th>Saray</th><th>Yılın havası</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></div>`}
 function tarot(c,Y){const bc=TA.birthCards(c.by,c.bm,c.bd).map(i=>TA.card(i)),ys=[0,1,2,3,4].map(i=>{const y=Y+i,k=TA.card(TA.birthCards(y,c.bm,c.bd)[0]);return `<div${i===0?' class="cur"':""}><b>${k.roman}</b>${y}<br>${k.name}</div>`});
- return `<div class="two" style="margin-top:34px"><div><h2>Tarot kartın: ${bc[0].name}</h2><p>Doğum kartın ${bc.map(k=>`${k.roman} · ${k.name}`).join(", ")}. Doğum tarihindeki bütün rakamların toplamından çıkar ve hayat boyu seninle kalır. ${bc[0].d?esc(String(bc[0].d).split(".")[0])+".":""}</p></div>
+ return `<div class="two" style="margin-top:34px"><div><h2>Tarot kartın: ${bc[0].name}</h2><p>Doğum kartın ${bc.map(k=>`${k.roman} · ${k.name}`).join(", ")}. Doğum tarihindeki bütün rakamların toplamından çıkar ve hayat boyu seninle kalır. ${Array.isArray(bc[0].d)?esc(bc[0].d[2]):""}</p></div>
  <div><h3>Yılların kartları</h3><div class="tarot">${ys.join("")}</div><p class="mute small" style="margin-top:8px">Yıl kartı = doğum ayı + günü + o yıl. Her doğum gününde yenisine geçilir.</p></div></div>`}
 
 /* ================= RAPOR ================= */
 function build(p,o={}){
  const c=R.context(p),secs=(o.secs&&o.secs.length?o.secs:["harita","yillar","sayilar","dogu"]),now=new Date(),y0=o.y0||(now.getMonth()>=9?now.getFullYear()+1:now.getFullYear());
- const F={harita:()=>secHarita(c,o),yillar:()=>secYillar(c,y0),sayilar:()=>secSayilar(c),dogu:()=>secDogu(c)};
- const parts=secs.filter(k=>F[k]).map(k=>[k,F[k]()]),nm=(p.ad||"").trim(),full=esc((p.ad+" "+(p.soyad||"")).trim());
+ const F={harita:()=>secHarita(c,o),yillar:()=>secYillar(c,y0),sayilar:()=>secSayilar(c),dogu:()=>secDogu(c),uyum:()=>o.partner?secUyum(c,R.context(o.partner),o.rel||"ask",(p.ad||"").trim(),(o.partner.ad||"").trim()).h:null};
+ const parts=secs.filter(k=>F[k]).map(k=>[k,F[k]()]).filter(x=>x[1]),nm=(p.ad||"").trim(),full=esc((p.ad+" "+(p.soyad||"")).trim());
  const [yy,mm,dd]=p.date.split("-").map(Number);
  const meta=`${full} · ${dd} ${MON[mm-1]} ${yy}${p.noTime?" · saat bilinmiyor":` · ${esc(p.time)}`} · ${esc(p.place||"")}`;
- const title=`${gen(nm||"Senin")} gökyüzü`;
+ const title=parts.length===1&&parts[0][0]==="uyum"?`${nm} ve ${(o.partner.ad||"").trim()}: ${RT.UY.REL[o.rel||"ask"].toLocaleLowerCase("tr")} uyumu`:`${gen(nm||"Senin")} gökyüzü`;
  const html=`<div class="rp"><header class="rph"><div class="rk">${RT.title}</div><h1>${esc(title)}</h1><p class="meta">${meta} · ${now.toLocaleDateString("tr-TR")} tarihinde hazırlandı</p></header>
  <nav class="rtabs" aria-label="Rapor bölümleri">${parts.map(([k],i)=>`<button type="button" data-rv="${k}" aria-pressed="${i===0}">${RT.SECS[k]}</button>`).join("")}</nav>
  ${parts.map(([k,h],i)=>`<section class="rv" data-rv="${k}"${i?" hidden":""}><h2 class="rvt">${RT.SECS[k]}</h2>${h}</section>`).join("")}
@@ -2394,7 +2511,7 @@ function build(p,o={}){
 /* rapor dosyası: tek başına açılan HTML (yazı tipleri ve stil içinde, internetsiz) */
 function doc(r,css,fonts){return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(r.title)}</title><style>${fonts||""}</style><style>${css}</style></head><body class="rpdoc">${r.html}
 <script>document.querySelector(".rtabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;document.querySelectorAll(".rtabs button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});document.querySelectorAll(".rv").forEach(function(s){s.hidden=s.dataset.rv!==b.dataset.rv});window.scrollTo(0,0)});<\/script></body></html>`}
-return {build,doc,_:{signatures,yearEvents,yearScores,nameNums,gen}};
+return {build,doc,_:{signatures,yearEvents,yearScores,nameNums,gen,matrix,guna,synastry,secUyum}};
 })(Engine,East,Reading,LANG_TR,RAPOR_TR,Tarot);
 if(typeof module!=="undefined")module.exports=Report;
 </script>
@@ -2678,18 +2795,23 @@ $("thclr").addEventListener("click",()=>{if(!thArm){thArm=1;$("thclr").textConte
 /* ---- Gökyüzü Raporum (V0.6): seçilebilir bölümlerle uzun kişisel rapor; hepsi bu cihazda hesaplanır ---- */
 const RPT=RAPOR_TR;let rLast=null,rProf=null;
 (()=>{$("rintro").textContent=RPT.UI.intro;
- $("rchk").innerHTML=Object.keys(RPT.SECS).map(k=>`<label><input type="checkbox" value="${k}" checked><b>${RPT.SECS[k]}</b><span>${RPT.SECD[k]}</span></label>`).join("");
+ $("rchk").innerHTML=Object.keys(RPT.SECS).map(k=>`<label><input type="checkbox" value="${k}"${k==="uyum"?"":" checked"}><b>${RPT.SECS[k]}</b><span id="rsd_${k}">${RPT.SECD[k]}</span></label>`).join("");
+ $("rchk").addEventListener("change",()=>{$("ruy").hidden=!$("rchk").querySelector('[value=uyum]').checked});
  const y=new Date().getFullYear(),d=new Date().getMonth()>=9?y+1:y;$("ry0").innerHTML=[y,y+1].map(v=>`<option value="${v}"${v===d?" selected":""}>${v}–${v+2}</option>`).join("")})();
 const rKey=p=>[p.id,p.date,p.time,p.lat,p.lon,p.ad,p.soyad,p.sex].join("|");
 function rClose(){rLast=null;$("rout").innerHTML="";$("rbar").hidden=true;$("rsel").hidden=false;$("rbmsg").textContent=""}
 function rWho(){const p=active&&Profiles.get(db,active);if(rLast&&(!p||rProf!==rKey(p)))rClose();
  if(!p){$("rwho").innerHTML=`<p class="note">${RPT.UI.need}</p>`;$("rmake").disabled=true;return}
+ const others=db.list.filter(q=>q.id!==p.id),uc=$("rchk").querySelector('[value=uyum]'),keep=$("rpart").value;
+ $("rpart").innerHTML=others.map(q=>`<option value="${esc(q.id)}">${esc(q.ad)}${q.soyad?" "+esc(q.soyad):""}</option>`).join("");if(others.some(q=>q.id===keep))$("rpart").value=keep;
+ uc.disabled=!others.length;if(!others.length){uc.checked=false;$("ruy").hidden=true}$("rsd_uyum").textContent=others.length?RPT.SECD.uyum:"Uyum için önce ikinci bir profil ekle (Profil → Yeni kişi ya da QR kodla).";
  const [y,m,d]=p.date.split("-").map(Number);$("rwho").innerHTML=`<b>${esc(p.ad)}${p.soyad?" "+esc(p.soyad):""}</b> · ${d} ${Reading.MON[m-1]} ${y}${p.noTime?" · saat bilinmiyor":" · "+esc(p.time)} · ${esc(p.place||"")}`;$("rmake").disabled=false}
 const rWheel=c=>`<svg viewBox="0 0 600 600" role="img" aria-label="Doğum haritası çarkı">${wheelSVG({chart:c.ch,aspects:Engine.aspects(c.ch.planets),noTime:!c.has},600)}</svg>`;
 $("rmake").addEventListener("click",()=>{const p=active&&Profiles.get(db,active);if(!p)return;const secs=[...$("rchk").querySelectorAll("input:checked")].map(i=>i.value);
  if(!secs.length){msg("En az bir bölüm seç.","rmsg");return}
  $("rmake").disabled=true;$("rmsg").textContent=RPT.UI.making;
- setTimeout(()=>{try{rLast=Report.build(p,{secs,y0:+$("ry0").value,wheel:rWheel});rProf=rKey(p);$("rout").innerHTML=rLast.html;$("rsel").hidden=true;$("rbar").hidden=false;$("rmsg").textContent="";window.scrollTo(0,Math.max(0,$("m-rapor").getBoundingClientRect().top+scrollY-70))}
+ const partner=secs.includes("uyum")?Profiles.get(db,$("rpart").value):null;if(secs.includes("uyum")&&!partner){$("rmake").disabled=false;$("rmsg").textContent="Uyum için kiminle olduğunu seç.";return}
+ setTimeout(()=>{try{rLast=Report.build(p,{secs,y0:+$("ry0").value,wheel:rWheel,partner,rel:$("rrel").value});rProf=rKey(p);$("rout").innerHTML=rLast.html;$("rsel").hidden=true;$("rbar").hidden=false;$("rmsg").textContent="";window.scrollTo(0,Math.max(0,$("m-rapor").getBoundingClientRect().top+scrollY-70))}
   catch(x){$("rmsg").textContent="Rapor hazırlanamadı: "+x.message}finally{$("rmake").disabled=false}},40)});
 $("rout").addEventListener("click",e=>{const b=e.target.closest(".rtabs button");if(!b)return;$("rout").querySelectorAll(".rtabs button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("rout").querySelectorAll(".rv").forEach(x=>x.hidden=x.dataset.rv!==b.dataset.rv);const t=$("rout").querySelector(".rtabs");if(t.getBoundingClientRect().top<0)window.scrollTo(0,t.getBoundingClientRect().top+scrollY-70)});
 $("rback").addEventListener("click",rClose);
