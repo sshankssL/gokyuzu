@@ -225,6 +225,50 @@ html{scroll-behavior:smooth}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
 @media(hover:hover){.totop:hover{border-color:var(--lilac)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+/* V0.4.1 telefon düzeni (html.m yalnızca telefonda eklenir) */
+html.m .wrap{padding:0 14px calc(88px + env(safe-area-inset-bottom))}
+html.m .wrap>h1,html.m .wrap>.sub,html.m .modes,html.m #tnav,html.m #m-gok,html.m #m-tarot,html.m #f>.step{display:none!important}
+.mbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:4px;min-height:58px;margin:0 -14px 12px;padding:0 8px;padding-top:env(safe-area-inset-top);background:rgba(16,12,22,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.mbar button{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:none;color:var(--ink);font:400 24px Literata,serif;cursor:pointer}
+.mbar button:active{background:rgba(255,255,255,.08)}
+.mbar h1{flex:1;font-size:24px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbar .stp{flex:none;color:var(--mute);font-size:14px;padding:0 8px}
+html.m[data-mode=tarot] .mbar{background:rgba(24,12,18,.86)}
+.mtabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);background:rgba(16,12,22,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.mtabs.kb{display:none}
+.mtabs button{min-height:62px;border:0;background:none;color:var(--mute);font:600 12.5px Literata,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mtabs i{font-style:normal;font-family:var(--sym);font-size:21px;line-height:1;transition:transform .15s}
+.mtabs button[aria-current=page]{color:var(--ink)}.mtabs button[aria-current=page] i{color:var(--coral);transform:scale(1.12)}
+.mtabs button:active i{transform:scale(.9)}
+html.m .ms{display:none}
+html.m .ms.on{display:block;animation:msin .26s cubic-bezier(.2,.7,.3,1) both}
+html.m .ms.on.back{animation-name:msback}
+@keyframes msin{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes msback{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+html.m .ms>.panel{margin-bottom:12px}
+.mnext{width:100%;min-height:54px;margin-top:4px;font-size:17px}
+.mneed p{margin:0 0 4px}
+.mcrumbs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.mcrumbs button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--well);color:var(--ink);font:15px Literata,serif;cursor:pointer}
+.mcrumbs button::after{content:" ✎";color:var(--mute);font-size:12px}
+.mdate{color:var(--mute);font-size:15px;margin:0 2px 10px}
+.mbrief{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.mbrief .brief{margin:0}.mbrief .more{display:block;margin:8px 4px 16px;color:var(--lilac);font-size:15.5px}
+.mwelcome h2{margin-bottom:6px}.mwelcome p{margin:0 0 4px;color:var(--mute)}
+.mtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 12px}
+.mtiles button{min-height:104px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:15px Literata,serif;text-align:left;cursor:pointer;transition:transform .12s,border-color .18s}
+.mtiles button:active{transform:scale(.97);border-color:var(--lilac)}
+.mtiles i{display:block;margin-bottom:6px;font-style:normal;font-family:var(--sym);font-size:23px;color:var(--coral);line-height:1}
+.mtiles b{display:block;font-size:16.5px}.mtiles span{display:block;margin-top:3px;color:var(--mute);font-size:13.5px;line-height:1.35}
+html.m #quickp{margin-bottom:12px}
+.msum .mpn{font:700 26px "Cormorant Garamond",serif;line-height:1.1}.msum .mpd{margin-top:4px;color:var(--mute);font-size:15px}
+#f.mcol .mfields,#f.mcol #ornek{display:none}
+html.m footer{margin-top:22px;font-size:13px;color:var(--mute)}
+html.m .totop{bottom:calc(78px + env(safe-area-inset-bottom))}
+html.m #out{margin-top:0!important}
+.mscreens{overflow-x:clip}
+html.m,html.m body{overflow-x:hidden}
+
 </style>
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <style>
@@ -246,7 +290,7 @@ body::after{opacity:.25}html[data-mode=tarot] body::after{opacity:.12}
 <body>
 <div class="wrap">
 <h1>Gökyüzü Haritası</h1>
-<p class="sub"><span class="ver">V0.4</span>Doğum haritası, günlük ve yıllık yorumlar, tarot falı. Bütün hesaplar bu tarayıcıda yapılır, girdiğin bilgiler hiçbir yere gönderilmez.</p>
+<p class="sub"><span class="ver">V0.4.1</span>Doğum haritası, günlük ve yıllık yorumlar, tarot falı. Bütün hesaplar bu tarayıcıda yapılır, girdiğin bilgiler hiçbir yere gönderilmez.</p>
 
 <nav class="modes" aria-label="Bölüm"><button type="button" data-m="gok" aria-pressed="true">☉︎ Gökyüzü Haritası</button><button type="button" data-m="tarot" aria-pressed="false">✦ Fal · Tarot</button></nav>
 <div id="m-tarot" hidden>
@@ -298,7 +342,7 @@ body::after{opacity:.25}html[data-mode=tarot] body::after{opacity:.12}
   <div class="btns" style="margin-top:8px"><button class="btn" type="button" id="ornek">Örnek: Deniz</button><button class="btn warn" type="button" id="sil" hidden>Profili sil</button></div>
   <div class="okmsg" id="msg" role="status"></div>
   <div class="err" id="err" role="alert"></div>
-  <details id="yedek"><summary>Profil yedekleme</summary><p class="pick">Profiller yalnızca bu tarayıcıda saklanır. Başka bir bilgisayara ya da telefona taşımak için dosyaya aktar, orada içe aktar.</p>
+  <details id="yedek"><summary>Profil yedekleme</summary><p class="pick">Profiller ve fal geçmişi yalnızca bu tarayıcıda saklanır. Başka bir bilgisayara ya da telefona taşımak için dosyaya aktar, orada içe aktar.</p>
    <div class="btns" style="margin-top:8px"><button class="btn" type="button" id="disa">Dışa aktar</button><button class="btn" type="button" id="iceb">İçe aktar</button><input type="file" id="ice" accept=".json,application/json" hidden></div><div class="pick" id="yedekmsg" role="status"></div></details>
   
  </form>
@@ -1888,10 +1932,11 @@ $("qadd").addEventListener("click",()=>{if(!active)return;const q={k:kind,o:kind
  if(p.quick.some(x=>Profiles.sameQ(x,q))){msg("Bu kısayol zaten var.","qmsg");return}if(p.quick.length>=12){msg("En fazla 12 kısayol eklenebilir.","qmsg");return}
  Profiles.addQuick(db,active,q);persist();renderQuick();msg(`Eklendi: ${Profiles.label(q,LT)}`,"qmsg")});
 /* yedekleme */
-$("disa").addEventListener("click",()=>{if(!db.list.length){msg("Henüz kayıtlı profil yok.","yedekmsg");return}const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([Profiles.exportJSON(db)],{type:"application/json"}));a.download=`gokyuzu_profiller_${iso(new Date())}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);msg(`${db.list.length} profil dosyaya aktarıldı (İndirilenler klasörü).`,"yedekmsg")});
+$("disa").addEventListener("click",()=>{if(!db.list.length){msg("Henüz kayıtlı profil yok.","yedekmsg");return}const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([(()=>{const o=JSON.parse(Profiles.exportJSON(db));o.tarot=histLoad();return JSON.stringify(o,null,2)})()],{type:"application/json"}));a.download=`gokyuzu_profiller_${iso(new Date())}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);msg(`${db.list.length} profil dosyaya aktarıldı (İndirilenler klasörü).`,"yedekmsg")});
 $("iceb").addEventListener("click",()=>$("ice").click());
-$("ice").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const r=Profiles.importJSON(db,await f.text());if(r.error){msg(r.error,"yedekmsg");return}
- persist();if(!active&&db.active)selectProfile(db.active,true);else renderProfs();msg(`${r.added} profil eklendi, ${r.updated} güncellendi${r.skipped?`, ${r.skipped} atlandı`:""}.`,"yedekmsg")});
+$("ice").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const txt=await f.text(),r=Profiles.importJSON(db,txt);if(r.error){msg(r.error,"yedekmsg");return}
+ let tf=0;try{const o=JSON.parse(txt);if(Array.isArray(o.tarot)){const l=histLoad(),seen=new Set(l.map(x=>x.t));for(const x of o.tarot)if(x&&Number.isFinite(x.t)&&Array.isArray(x.picks)&&x.spread&&!seen.has(x.t)){l.push(x);seen.add(x.t);tf++}l.sort((a,b)=>b.t-a.t);histSave(l)}}catch(x){}
+ persist();if(!active&&db.active)selectProfile(db.active,true);else renderProfs();msg(`${r.added} profil eklendi, ${r.updated} güncellendi${r.skipped?`, ${r.skipped} atlandı`:""}${tf?`, ${tf} fal eklendi`:""}.`,"yedekmsg")});
 renderProfs();if(db.active)selectProfile(db.active,true);
 
 /* ---- mod geçişi ve tarot (V0.3.5.1) ---- */
@@ -1966,6 +2011,126 @@ $("thl").addEventListener("click",e=>{const o=e.target.closest("[data-k]"),d=e.t
  if(d){l.splice(+d.dataset.del,1);histSave(l);tHist();return}if(o){const r=l[+o.dataset.k];if(!r)return;$("thout").innerHTML=Tarot.read({...r,open:true});$("thout").scrollIntoView({behavior:"smooth",block:"start"})}});
 $("thclr").addEventListener("click",()=>{if(!thArm){thArm=1;$("thclr").textContent="Silmek için tekrar bas";setTimeout(()=>{thArm=0;$("thclr").textContent="Tümünü sil"},4000);return}thArm=0;$("thclr").textContent="Tümünü sil";histSave([]);$("thout").innerHTML="";tHist()});
 try{if(ST.getItem(MODEK)==="tarot")setMode("tarot")}catch(x){}
+
+/* ---- V0.4.1 telefon düzeni: ekran ekran ilerleyen uygulama, alt sekmeler, geri tuşu ----
+   Yalnızca telefonda (dokunmatik ve dar ekran) çalışır; bilgisayar görünümü aynı kalır.
+   Mevcut öğeler (seçim düğmeleri, yorum alanı, tarot destesi, profil formu) yerinden alınıp ekranlara dağıtılır,
+   davranışları değişmez; bu katman yalnızca hangi ekranın görüneceğine karar verir. */
+const MOBIL=(()=>{try{return matchMedia("(pointer:coarse) and (max-width:1000px)").matches||innerWidth<700}catch(x){return innerWidth<700}})();
+if(MOBIL){
+ document.documentElement.classList.add("m");
+ const mk=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e};
+ const wrap=document.querySelector(".wrap");
+ const bar=mk("header","mbar",`<button type="button" id="mback" aria-label="Geri">←</button><h1 id="mtitle"></h1><span class="stp" id="mstp"></span>`);
+ const main=mk("main","mscreens");
+ const tabs=mk("nav","mtabs",`<button type="button" data-tab="ana"><i>⌂</i>Ana sayfa</button><button type="button" data-tab="yorum"><i>☉︎</i>Yorum</button><button type="button" data-tab="tarot"><i>✦</i>Tarot</button><button type="button" data-tab="profil"><i>◉</i>Profil</button>`);
+ tabs.setAttribute("aria-label","Bölümler");
+ wrap.prepend(bar);wrap.appendChild(main);document.body.appendChild(tabs);
+ const T={ana:"Gökyüzü Haritası",zaman:"Ne zaman?",aci:"Hangi açıdan?",konu:"Hangi konu?",yorum:"Yorum",tmenu:"Fal · Tarot",tsoru:"Sorun ne?",tacilim:"Açılım",tkonu:"Konu",tdeste:"Kartlarını seç",tfal:"Falın",tsenin:"Senin kartların",tsozluk:"Kart sözlüğü",tgecmis:"Geçmiş fallar",profil:"Profil"};
+ const TAB={ana:"ana",zaman:"yorum",aci:"yorum",konu:"yorum",yorum:"yorum",tmenu:"tarot",tsoru:"tarot",tacilim:"tarot",tkonu:"tarot",tdeste:"tarot",tfal:"tarot",tsenin:"tarot",tsozluk:"tarot",tgecmis:"tarot",profil:"profil"};
+ const ROOT={ana:"ana",yorum:"zaman",tarot:"tmenu",profil:"profil"},last={...ROOT};
+ const STP={zaman:"1 / 3",aci:"2 / 3",konu:"3 / 3",tsoru:"1 / 3",tacilim:"2 / 3",tkonu:"3 / 3"};
+ const S={};for(const k of Object.keys(T)){const s=mk("section","ms");s.dataset.s=k;main.appendChild(s);S[k]=s}
+ const box=(k,...nodes)=>{const p=mk("div","panel");nodes.forEach(n=>n&&p.appendChild(n));S[k].appendChild(p);return p};
+ const nextBtn=(k,label,to)=>{const b=mk("button","btn main mnext",label);b.type="button";b.dataset.mgo=to;S[k].appendChild(b);return b};
+ const tiles=(list)=>`<div class="mtiles">${list.map(([ic,b,s,a])=>`<button type="button" ${a}><i>${ic}</i><b>${b}</b><span>${s}</span></button>`).join("")}</div>`;
+
+ /* yorum: zaman → açı → konu → yorum */
+ const need=mk("div","panel mneed",`<p>Yorumlar için önce doğum bilgilerin gerekiyor.</p><div class="btns"><button class="btn main" type="button" data-mgo="profil">Profilini oluştur</button><button class="btn" type="button" data-mact="ornek">Örnekle dene</button></div>`);
+ S.zaman.appendChild(need);
+ box("zaman",$("kinds"),document.querySelector(".dateRow"));nextBtn("zaman","İleri →","aci");
+ box("aci",$("persps"));nextBtn("aci","İleri →","konu");
+ box("konu",$("topics"));nextBtn("konu","Yorumu göster →","yorum");
+ const crumbs=mk("div","mcrumbs");S.yorum.appendChild(crumbs);S.yorum.appendChild($("out"));
+ const selp=document.querySelector(".selp");if(selp)selp.hidden=true;
+
+ /* ana sayfa */
+ const home=mk("div","mhome"),qp=$("quickp");S.ana.appendChild(home);
+
+ /* tarot: menü → soru → açılım → konu → deste → fal */
+ S.tmenu.insertAdjacentHTML("beforeend",tiles([["✦","Fal bak","Soru, açılım ve kartlarını seç",'data-mgo="tsoru"'],["☀︎","Günün kartı","Gün boyu aynı kalır",'data-mact="daily"'],["☉︎","Senin kartların","Doğum ve burç kartların",'data-mgo="tsenin"'],["❖","Kart sözlüğü","78 kartın anlamı",'data-mgo="tsozluk"'],["↺","Geçmiş fallar","Baktığın fallar",'data-mgo="tgecmis"']]));
+ box("tsoru",$("tq"),$("tqs").closest("details"));nextBtn("tsoru","İleri →","tacilim");
+ box("tacilim",$("tcat"),$("tsp"));nextBtn("tacilim","İleri →","tkonu");
+ box("tkonu",$("ttop"),$("trev").closest("label"),$("tshuf").closest(".btns"));
+ S.tdeste.appendChild($("tdeckp"));S.tfal.appendChild($("tout"));
+ S.tsenin.appendChild($("tv-senin"));S.tsozluk.appendChild($("tv-sozluk"));S.tgecmis.appendChild($("tv-gecmis"));
+
+ /* profil: özet kartı + form; kayıtlı profilde form katlanır */
+ const f=$("f"),sum=mk("div","panel msum");S.profil.appendChild(sum);S.profil.appendChild(f);
+ const ft=document.querySelector("footer");if(ft)S.profil.appendChild(ft);
+ const fw=mk("div","mfields"),r0=f.querySelector(".row2");f.insertBefore(fw,r0);
+ for(let n=fw.nextSibling;n;){const nx=n.nextSibling,isBtns=n.classList&&n.classList.contains("btns");fw.appendChild(n);if(isBtns)break;n=nx}
+ let editing=false;
+ function renderSum(){const p=active&&Profiles.get(db,active);f.classList.toggle("mcol",!!p&&!editing);
+  if(p&&!editing){const [y,m,d]=p.date.split("-").map(Number);
+   sum.innerHTML=`<div class="mpn">${esc(p.ad)}${p.soyad?" "+esc(p.soyad):""}</div><div class="mpd">${d} ${Reading.MON[m-1]} ${y}${p.noTime?" · saat bilinmiyor":" · "+esc(p.time)} · ${esc(p.place||"")}</div><div class="btns"><button class="btn" type="button" data-mact="edit">Bilgileri düzenle</button></div>`}
+  else if(p)sum.innerHTML=`<div class="mpd"><b>${esc(p.ad)}</b> için bilgileri düzenliyorsun. Bitince <b>Değişiklikleri kaydet</b>'e bas.</div><div class="btns"><button class="btn" type="button" data-mact="noedit">Vazgeç</button></div>`;
+  else sum.innerHTML=`<div class="mpn">Yeni kişi</div><div class="mpd">Doğum bilgilerini gir ve <b>Profil olarak kaydet</b>'e bas; uygulama her açılışta senin yorumunla başlar.</div>`}
+
+ /* ana sayfa içeriği */
+ function renderHome(){const p=active&&Profiles.get(db,active);
+  const tl=tiles([["☉︎","Yeni yorum","Dönem, bakış açısı ve konu seç",'data-mgo="zaman"'],["☀︎","Günün kartı","Bugün için tek kart",'data-mact="daily"'],["✦","Fal bak","Sorunu sor, kartlarını seç",'data-mgo="tsoru"'],["◉","Profil","Kişiler ve yedekleme",'data-mgo="profil"']]);
+  if(!p||!ctx){home.innerHTML=`<div class="panel mwelcome"><h2>Hoş geldin</h2><p>Doğum bilgilerini bir kez gir; uygulama her açılışta senin günlük yorumunla başlasın. Bütün hesaplar bu telefonda yapılır, bilgilerin hiçbir yere gönderilmez.</p><div class="btns"><button class="btn main" type="button" data-mgo="profil">Profilini oluştur</button><button class="btn" type="button" data-mact="ornek">Örnekle dene</button></div></div>`+tl;home.appendChild(qp);return}
+  const t=new Date();let b="";try{const h=Reading.render(ctx,"gun","hepsi",[t.getFullYear(),t.getMonth()+1,t.getDate()],"genel"),mm=h.match(/<div class="brief">[\s\S]*?<\/div>/);b=mm?mm[0]:""}catch(x){}
+  home.innerHTML=`<div class="mdate">${t.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"})}</div><button type="button" class="mbrief" data-mact="today">${b}<span class="more">Bugünün bütün yorumu →</span></button>`;
+  home.appendChild(qp);home.insertAdjacentHTML("beforeend",tl)}
+ function renderCrumbs(){const kb=$("kinds").querySelector('[aria-pressed="true"]'),pb=$("persps").querySelector('[aria-pressed="true"] b'),tb=$("topics").querySelector('[aria-pressed="true"]');
+  crumbs.innerHTML=[[kb?kb.textContent:"",'zaman'],[pb?pb.textContent:"",'aci'],[tb?tb.textContent:"",'konu']].map(([l,g])=>`<button type="button" data-mgo="${g}">${esc(l)}</button>`).join("")}
+
+ /* ekran değiştirme ve geri tuşu */
+ let cur=null,depth=0;const pos={};
+ function enter(s){
+  if(s==="ana")renderHome();
+  if(s==="zaman")need.hidden=!!ctx;
+  if(s==="yorum"){if($("out").querySelector(".empty"))show(false);renderCrumbs()}
+  if(s==="profil")renderSum();
+  if(s==="tsenin")_sv("senin");if(s==="tsozluk")_sv("sozluk");if(s==="tgecmis")_sv("gecmis");
+  if(s==="tdeste"&&!$("tdeckp").hidden)requestAnimationFrame(()=>tLayout(false))}
+ function view(s,dir){if(cur){pos[cur]=scrollY;S[cur].classList.remove("on","back")}cur=s;last[TAB[s]]=s;
+  S[s].classList.add("on");S[s].classList.toggle("back",dir==="back");
+  const p=active&&Profiles.get(db,active);$("mtitle").textContent=s==="ana"&&p?`Merhaba, ${p.ad}`:T[s];$("mstp").textContent=STP[s]||"";
+  $("mback").style.visibility=s==="ana"?"hidden":"visible";
+  tabs.querySelectorAll("button").forEach(b=>{if(b.dataset.tab===TAB[s])b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  const md=TAB[s]==="tarot"?"tarot":"gok";if(document.documentElement.dataset.mode!==md)setMode(md);
+  enter(s);window.scrollTo(0,dir==="back"&&pos[s]!=null?pos[s]:0)}
+ function go(s,o={}){if(s==="yorum"&&!ctx)s="zaman";if(!S[s]||(s===cur&&!o.force))return;view(s,o.dir);if(o.replace)history.replaceState({ms:s},"");else{history.pushState({ms:s},"");depth++}}
+ window.addEventListener("popstate",e=>{const s=e.state&&e.state.ms;if(s&&S[s]){depth=Math.max(0,depth-1);view(s,"back")}});
+ $("mback").addEventListener("click",()=>{if(depth>0)history.back();else go("ana",{dir:"back",replace:true})});
+ tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const t=b.dataset.tab;go(TAB[cur]===t?ROOT[t]:last[t])});
+ /* klavye açıkken alt sekmeler gizlenir */
+ document.addEventListener("focusin",e=>{if(e.target.matches("input,textarea,select"))tabs.classList.add("kb")});
+ document.addEventListener("focusout",()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches("input,textarea,select"))tabs.classList.remove("kb")},60));
+
+ /* ekranlar arası düğmeler */
+ main.addEventListener("click",e=>{const g=e.target.closest("[data-mgo]");if(g){go(g.dataset.mgo);return}
+  const a=e.target.closest("[data-mact]");if(!a)return;const act=a.dataset.mact;
+  if(act==="ornek")$("ornek").click();
+  else if(act==="today"){applyQ({k:"gun",o:0,p:"hepsi",t:"genel"});go("yorum")}
+  else if(act==="daily"){tSet("gunun",null);$("tshuf").click()}
+  else if(act==="edit"){editing=true;renderSum()}
+  else if(act==="noedit"){editing=false;const p=active&&Profiles.get(db,active);if(p)fillForm(p);$("err").textContent="";renderSum()}});
+
+ /* mevcut düğmelere eklenen geçişler (asıl işi önce kendi kodları yapar) */
+ const later=fn=>setTimeout(fn,140);
+ $("kinds").addEventListener("click",e=>{if(e.target.closest("button")&&ctx)later(()=>go("aci"))});
+ $("persps").addEventListener("click",e=>{if(e.target.closest("button")&&ctx)later(()=>go("konu"))});
+ $("topics").addEventListener("click",e=>{if(e.target.closest("button")&&ctx)later(()=>go("yorum"))});
+ $("quick").addEventListener("click",e=>{if(e.target.closest("button")&&!qEdit&&active)go("yorum")});
+ $("tsp").addEventListener("click",e=>{if(e.target.closest("button"))later(()=>go("tkonu"))});
+ $("tqs").addEventListener("click",e=>{if(e.target.closest("button"))later(()=>go("tkonu"))});
+ $("tshuf").parentNode.addEventListener("click",e=>{if(e.target.closest("#tshuf"))go(Tarot.SPREADS[tSpread].daily?"tfal":"tdeste")},true);
+ $("tout").addEventListener("click",e=>{if(e.target.closest("#tnew"))go("tsoru")});
+ const _ts=tShow;tShow=function(){_ts();go("tfal")};
+ const _sv=tSetView;tSetView=function(v){_sv(v);const to={senin:"tsenin",sozluk:"tsozluk",gecmis:"tgecmis"}[v];if(to&&TAB[cur]==="tarot")go(to)};
+ let wasNew=false;f.addEventListener("click",e=>{if(e.target.closest("#kaydet"))wasNew=!active},true);
+ $("kaydet").addEventListener("click",()=>{if($("err").textContent)return;editing=false;renderSum();if(wasNew)go("ana")});
+ f.addEventListener("submit",()=>setTimeout(()=>{if(!$("err").textContent&&ctx)go("yorum")},0));
+ $("profs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.id){editing=false;renderSum();go("ana")}else{editing=true;renderSum()}});
+ const _rp=renderProfs;renderProfs=function(){_rp();if(!active)editing=true;renderSum();if(cur==="ana")renderHome()};
+
+ /* açılış */
+ editing=!active;renderSum();history.replaceState({ms:"ana"},"");view("ana")
+}
 
 
 }
