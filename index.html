@@ -308,7 +308,7 @@ body::after{opacity:.25}html[data-mode=tarot] body::after{opacity:.12}
 <body>
 <div class="wrap">
 <h1>Gökyüzü Haritası</h1>
-<p class="sub"><span class="ver">V0.4.4</span>Doğum haritası, günlük ve yıllık yorumlar, tarot falı. Bütün hesaplar bu tarayıcıda yapılır, girdiğin bilgiler hiçbir yere gönderilmez.</p>
+<p class="sub"><span class="ver">V0.4.5</span>Doğum haritası, günlük ve yıllık yorumlar, tarot falı. Bütün hesaplar bu tarayıcıda yapılır, girdiğin bilgiler hiçbir yere gönderilmez.</p>
 
 <nav class="modes" aria-label="Bölüm"><button type="button" data-m="gok" aria-pressed="true">☉︎ Gökyüzü Haritası</button><button type="button" data-m="tarot" aria-pressed="false">✦ Fal · Tarot</button></nav>
 <div id="m-tarot" hidden>
@@ -1009,11 +1009,15 @@ const TAISUI={same:"Kendi burç yılın (本命年): değişim ve sınav yılı;
 const YRELT={same:"Yılın dalı gün dalınla aynı: eski konular yeniden gündeme gelir.",clash:"Yılın dalı gün dalınla çatışıyor: ev, ilişki ya da yaşam düzeninde değişim yılı.",harm:"Yılın dalı gün dalınla gizli sürtüşmede: yakın ilişkilerde küçük kırgınlıklar.",combine:"Yılın dalı gün dalınla gizli dost: yakın ilişkilerde uyum ve destek.",harmony:"Yılın dalı gün dalınla üçlü uyumda: işler akışında ilerler."};
 const ECL={"Güneş":"yeni bir başlangıç kapısı açılıyor","Ay":"bir kapanış, sonuç ya da duygusal doruk"};
 const ETYPE={total:"tam",annular:"halkalı",partial:"parçalı",penumbral:"yarı gölge",hybrid:"karma"};
+const BRIEF_ABL={ay:"Ay burcu yorumundan",yuk:"yükselen burç yorumundan",bati:"Batı astrolojisinden",vedik:"Vedik astrolojiden",cin:"Çin astrolojisinden",japon:"Japon Dokuz Yıldız sisteminden",num:"numerolojiden"};
 const BRIEF={title:"Kısaca",
- mood:{gun:["Bugün biraz yorucu ve temkin isteyen bir gün.","Bugün dengeli ve olağan bir gün.","Bugün genel olarak destekli ve akışı iyi bir gün."],hafta:["Bu hafta temkinli ilerlemen gereken bir hafta.","Bu hafta dengeli ve olağan bir hafta.","Bu hafta genel olarak destekli bir hafta."],ay:["Bu ay sabır ve temkin isteyen bir ay.","Bu ay dengeli ve olağan bir ay.","Bu ay genel olarak destekli bir ay."],yil:["Bu yıl emek ve sabır isteyen bir yıl.","Bu yıl dengeli, iniş çıkışları olağan bir yıl.","Bu yıl genel olarak destekli bir yıl."]},
- best:(t,n,f)=>`En güçlü alanın ${t} (${n}/5)${f?`; öne çıkan etken: ${f}`:""}.`,worst:(t,n,f)=>`${t} tarafında daha temkinli ol (${n}/5)${f?`; etken: ${f}`:""}.`,calm:"Belirgin bir zorlayıcı başlık görünmüyor; olağan akışında ilerleyebilirsin.",mild:(t,n)=>`${t} tarafı ortada (${n}/5): küçük dalgalanmalar olabilir ama ciddi bir zorluk görünmüyor.`,
- when:{gun:"Bugün",hafta:"Bu hafta",ay:"Bu ay",yil:"Bu yıl"},use:(w,x)=>`${w} enerjini en iyi ${x} için kullanırsın.`,
- bestAct:{ask:"sevdiklerine zaman ayırmak, duygularını açmak ve buluşma planlamak",is:"önemli bir işi bitirmek, teklif vermek ve görünür olmak",para:"bütçeni gözden geçirmek, tahsilat yapmak ve iyi pazarlık etmek",sag:"hareket etmek, iyi uyumak ve bedenine özen göstermek"},
+ mood:{gun:["Bugün biraz yorucu ve temkin isteyen bir gün.","Bugün dengeli ve olağan bir gün.","Bugün genel olarak destekli ve akışı iyi bir gün."],hafta:["Bu hafta temkinli ve sabırlı ilerlemen gerekiyor.","Bu hafta dengeli ve olağan geçiyor.","Bu hafta genel olarak destekli geçiyor."],ay:["Bu ay sabır ve temkin istiyor.","Bu ay dengeli ve olağan geçiyor.","Bu ay genel olarak destekli geçiyor."],yil:["Bu yıl emek ve sabır istiyor.","Bu yıl dengeli geçiyor; iniş çıkışlar olağan ölçüde.","Bu yıl genel olarak destekli geçiyor."]},
+ best:t=>`En çok desteklenen konu ${t}.`,why:f=>`Başlıca sebep: ${f}.`,whyP:k=>`En güçlü işaret ${BRIEF_ABL[k]} geliyor.`,
+ worst:t=>`${t} konusunda daha temkinli olmakta fayda var.`,whyN:f=>`Bunun sebebi: ${f}.`,whyNP:k=>`Bu uyarı en çok ${BRIEF_ABL[k]} geliyor.`,
+ calm:{gun:"Zorlayıcı bir konu görünmüyor; günü kendi temponda geçirebilirsin.",hafta:"Zorlayıcı bir konu görünmüyor; haftayı kendi temponda geçirebilirsin.",ay:"Zorlayıcı bir konu görünmüyor; ayı kendi temponda geçirebilirsin.",yil:"Zorlayıcı bir konu görünmüyor; yılı kendi temponda geçirebilirsin."},
+ mild:t=>`${t} tarafında küçük dalgalanmalar olabilir ama ciddi bir zorluk görünmüyor.`,
+ use:x=>`Enerjini ${x} yönelt.`,
+ bestAct:{ask:"sevdiklerine zaman ayırmaya, duygularını açmaya ve buluşma planlamaya",is:"önemli bir işi bitirmeye, teklif vermeye ve görünür olmaya",para:"bütçeni gözden geçirmeye, tahsilatlara ve iyi pazarlığa",sag:"hareket etmeye, iyi uyumaya ve bedenine özen göstermeye"},
  worstAct:{ask:"Alınganlığı ve küçük kırgınlıkları büyütmemek yeterli.",is:"Büyük kararları ve imzaları aceleye getirme.",para:"Dürtüsel harcamalardan ve borç vermekten uzak dur.",sag:"Kendini yorma, dinlenmeyi erteleme."},
  flat:"Hiçbir alan belirgin biçimde öne çıkmıyor; rutinini sürdürmek ve küçük adımlarla ilerlemek en doğrusu.",
  days:(b,w)=>`En destekli gün ${b}${w?`, en temkinli gün ${w}`:""}.`,months:(b,w)=>`En destekli aylar ${b}${w?`; daha temkinli aylar ${w}`:""}.`};
@@ -1029,7 +1033,7 @@ const UI={kinds:{gun:"Günlük",hafta:"Haftalık",ay:"Aylık",yil:"Yıllık",dog
  yukNote:"Yükselen burç bakışında evler burç burç sayılır: yükselen burcun 1. ev, sonraki burç 2. ev. Gazetelerdeki klasik burç yorumlarının yöntemi budur."};
 
 return {MON,WD,SIGNS,LOC,DAT,ABL,DOM,MH,MHS,PH,PHT,QN,PL,SIGNT,TARAT,TARATR,CHANDRA,VARA,GOCH,DTH,NAKT,TGT,RELT,STAR,DMT,ANIT,KT,PALT,KRT,NUM,PERS,aspSentence,
- TOP,TOPS,TLVL,SAGNOT,HT,R_,NUMY,TAISUI,YRELT,ECL,ETYPE,UI,PNAT,PTOP,DSTX,VARAX,LOVEX,GOCHX,SUM,NUMT,BRIEF};
+ TOP,TOPS,TLVL,SAGNOT,HT,R_,NUMY,TAISUI,YRELT,ECL,ETYPE,UI,PNAT,PTOP,DSTX,VARAX,LOVEX,GOCHX,SUM,NUMT,BRIEF,BRIEF_ABL};
 })();
 if(typeof module!=="undefined")module.exports=LANG_TR;
 </script>
@@ -1042,7 +1046,7 @@ const cap=s=>s.charAt(0).toLocaleUpperCase("tr")+s.slice(1);
 const first=s=>{const m=s.match(/^(.*?[^\d\s])\.\s/);return m?m[1]+".":s};
 
 /* ---------------- metinler (lang_tr.js) ve ağırlıklar ---------------- */
-const {MON,WD,SIGNS,LOC,DAT,ABL,DOM,MH,MHS,PH,PHT,QN,PL,SIGNT,TARAT,TARATR,CHANDRA,VARA,GOCH,DTH,NAKT,TGT,RELT,STAR,DMT,ANIT,KT,PALT,KRT,NUM,PERS,aspSentence,TOP,TOPS,TLVL,SAGNOT,HT,R_,NUMY,TAISUI,YRELT,ECL,ETYPE,UI,PNAT,PTOP,DSTX,VARAX,LOVEX,GOCHX,SUM,NUMT,BRIEF}=L;
+const {MON,WD,SIGNS,LOC,DAT,ABL,DOM,MH,MHS,PH,PHT,QN,PL,SIGNT,TARAT,TARATR,CHANDRA,VARA,GOCH,DTH,NAKT,TGT,RELT,STAR,DMT,ANIT,KT,PALT,KRT,NUM,PERS,aspSentence,TOP,TOPS,TLVL,SAGNOT,HT,R_,NUMY,TAISUI,YRELT,ECL,ETYPE,UI,PNAT,PTOP,DSTX,VARAX,LOVEX,GOCHX,SUM,NUMT,BRIEF,BRIEF_ABL}=L;
 const numX=(n,base)=>(k)=>`${base} ${NUMT[n]?NUMT[n][k]:""}`.trim();
 const ASP=[[0,"kavuşum"],[60,"altmışlık"],[-60,"altmışlık"],[90,"kare"],[-90,"kare"],[120,"üçgen"],[-120,"üçgen"],[180,"karşıt"]];
 const aspTone=(tr,type)=>type==="kavuşum"?(PLT[tr]||0):(type==="üçgen"||type==="altmışlık")?0.5:-0.5;
@@ -1210,9 +1214,13 @@ function agg(items,fmt){const o={},n=items.length;for(const t of TK){const m=new
 const sent=(x,n)=>{if(!x)return "";const out=[];let st=0;for(let i=0;i<x.length&&out.length<n;i++){const ch=x[i];if((ch==="."||ch==="!"||ch==="?")&&(i+1===x.length||x[i+1]===" ")&&!/[0-9]/.test(x[i-1]||"")){out.push(x.slice(st,i+1).trim());st=i+1}}if(out.length<n&&st<x.length&&x.slice(st).trim())out.push(x.slice(st).trim());return out.join(" ")};
 function tpGrid(tp,extra){return `<div class="tps">${TK.map(k=>`<div class="tpc"><div class="tph"><b>${TOPS[k]}</b>${dots(tp[k].s)}</div><p>${TLVL[k][lvl(tp[k].s)]}</p>${tp[k].r.length?`<small>${tp[k].r[0][0]>0?"▲":"▼"} <b>${tp[k].r[0][1]}</b>${tp[k].r[0][2]?": "+sent(tp[k].r[0][2],2):""}</small>`:""}${extra&&extra[k]?`<small>${extra[k]}</small>`:""}</div>`).join("")}</div><p class="note">Sağlık başlığı enerji ve dinlenme ritmini anlatır; tıbbi öngörü değildir.</p>`}
 function brief(tp,score,scope,extra){const B=BRIEF,ks=TK.slice().sort((a,b)=>tp[b].s-tp[a].s),bt=ks[0],wt=ks[3],lb=lvl(tp[bt].s),lw=lvl(tp[wt].s),a=[B.mood[scope][score<=-0.25?0:score>=0.25?2:1]];
- const fac=x=>{if(!x||!x[1])return"";const f=String(x[1]).split(/[:;]/)[0].trim();return Object.values(PERS).includes(f)?f+" bakış açısı":f},pr=tp[bt].r.find(x=>x[0]>0),nr=tp[wt].r.find(x=>x[0]<0),fp=fac(pr);let fn=fac(nr);if(fn===fp)fn="";
- if(lb<=1&&lw>=1||tp[bt].s-tp[wt].s<0.12)a.push(B.flat);else{a.push(B.best(TOPS[bt].toLocaleLowerCase("tr"),lb+1,fp));a.push(B.use(B.when[scope],B.bestAct[bt]))}
- if(wt!==bt&&lw<=1)a.push(B.worst(TOPS[wt],lw+1,fn),B.worstAct[wt]);else if(wt!==bt&&tp[wt].s<-0.1)a.push(B.mild(TOPS[wt],lw+1));else a.push(B.calm);
+ /* etken: bakış açısı adıysa ("hepsi" modunda) ayrılma hâliyle cümle kurulur, değilse kısa etiket "Başlıca sebep:" ile verilir */
+ const pk=f=>Object.keys(PERS).find(k=>PERS[k]===f),fac=x=>{if(!x||!x[1])return null;const f=String(x[1]).split(/[:;·]/)[0].trim();if(!f)return null;const k=pk(f);return k&&BRIEF_ABL[k]?{p:k}:{t:f}};
+ const pr=tp[bt].r.find(x=>x[0]>0),nr=tp[wt].r.find(x=>x[0]<0),fp=fac(pr);let fn=fac(nr);if(fn&&fp&&(fn.p||fn.t)===(fp.p||fp.t))fn=null;
+ if(lb<=1&&lw>=1||tp[bt].s-tp[wt].s<0.12)a.push(B.flat);
+ else{a.push(B.best(TOPS[bt].toLocaleLowerCase("tr")));if(fp)a.push(fp.p?B.whyP(fp.p):B.why(fp.t));a.push(B.use(B.bestAct[bt]))}
+ if(wt!==bt&&lw<=1){a.push(B.worst(TOPS[wt]));if(fn)a.push(fn.p?B.whyNP(fn.p):B.whyN(fn.t));a.push(B.worstAct[wt])}
+ else if(wt!==bt&&tp[wt].s<-0.1)a.push(B.mild(TOPS[wt]));else a.push(B.calm[scope]);
  if(extra)a.push(extra);return `<div class="brief"><b>${B.title}</b><p>${a.join(" ")}</p></div>`}
 function why(r,n=6){const top=r.slice(0,n);return top.length?`<ul class="ev rs">${top.map(([w,t,x])=>`<li class="${w>0?"up":"dn"}"><b>${t}</b>${x?`<span class="x">${x}</span>`:""}</li>`).join("")}</ul>`:`<p>Bu dönemde bu konuyu belirgin biçimde etkileyen bir hareket yok; olağan bir seyir.</p>`}
 function summ(topic,tp,days){const pos=tp.r.find(x=>x[0]>0),neg=tp.r.find(x=>x[0]<0),a=[];
