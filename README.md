@@ -1,1 +1,21 @@
-# gokyuzu
+# Gökyüzü Haritası
+
+Doğum haritası, günlük–haftalık–aylık–yıllık yorumlar ve tarot falı. Tek sayfalık bir web uygulaması: bütün hesaplar cihazında yapılır, girdiğin bilgiler hiçbir yere gönderilmez. Bir kez açtıktan sonra internetsiz de çalışır.
+
+**Telefona kurmak (Android, Chrome):** adresi aç → sağ üstteki ⋮ menü → **Ana ekrana ekle** ya da **Uygulamayı yükle**.
+
+## Dosyalar
+
+- `index.html` — uygulamanın kendisi (tek dosya)
+- `manifest.webmanifest`, `icons/` — telefona kurulum bilgisi ve simgeler
+- `sw.js` — internetsiz çalışma için önbellek
+
+## Kaynaklar ve lisanslar
+
+- Hesap motoru: [Astronomy Engine](https://github.com/cosinekitty/astronomy), MIT lisansı (Don Cross)
+- Şehir verisi: GeoNames, CC BY 4.0
+- Tarot görselleri: Rider–Waite–Smith destesi, 1909, çizim Pamela Colman Smith (kamu malı; tarama Steve P., steve-p.org)
+- Yazı tipleri: Cormorant Garamond, Literata, Noto Sans Symbols 1–2; SIL Open Font License
+- Arka planlar, kart arka yüzü ve simge: yapay zekâ ile üretildi
+
+Astroloji, numeroloji ve tarot sembolik sistemlerdir; yorumlar eğlence ve kendini düşünmek içindir.
