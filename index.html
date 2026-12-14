@@ -297,6 +297,7 @@ html[data-mode=tarot] body::before{background:linear-gradient(rgba(16,8,12,.15),
 body::after{opacity:.25}html[data-mode=tarot] body::after{opacity:.12}
 </style>
 
+<style>#out details.old{margin:4px 0 16px}#out details.old summary{color:var(--mute);font-size:14.5px;cursor:pointer;padding:6px 0}#out details.old p{color:var(--mute)}</style>
 <style id="rpcss">/* Gökyüzü Raporum V0.6 — uygulamada ve tek başına açılan rapor dosyasında aynı stil */
 .rp{--fire:#ff7b5c;--earth:#a9c46f;--air:#b4a7f5;--water:#56c6cc;--ok:#8fd19e;font-size:17px;line-height:1.62}
 .rp h1,.rp h2,.rp h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
@@ -439,7 +440,7 @@ body.rpdoc .rtabs{position:sticky;top:0;z-index:5}
 <body>
 <div class="wrap">
 <h1>Yedi Gök</h1>
-<p class="sub"><span class="ver">V0.6</span>Gökyüzü haritası: doğum haritası, günlük ve yıllık yorumlar, tarot falı. Bütün hesaplar bu tarayıcıda yapılır, girdiğin bilgiler hiçbir yere gönderilmez.</p>
+<p class="sub"><span class="ver">V0.6.1</span>Gökyüzü haritası: doğum haritası, günlük ve yıllık yorumlar, tarot falı. Bütün hesaplar bu tarayıcıda yapılır, girdiğin bilgiler hiçbir yere gönderilmez.</p>
 
 <nav class="modes" aria-label="Bölüm"><button type="button" data-m="gok" aria-pressed="true">☉︎ Gökyüzü Haritası</button><button type="button" data-m="tarot" aria-pressed="false">✦ Fal · Tarot</button><button type="button" data-m="rapor" aria-pressed="false">☷ Gökyüzü Raporum</button></nav>
 <div id="m-tarot" hidden>
@@ -1183,6 +1184,113 @@ return {MON,WD,SIGNS,LOC,DAT,ABL,DOM,MH,MHS,PH,PHT,QN,PL,SIGNT,TARAT,TARATR,CHAN
 })();
 if(typeof module!=="undefined")module.exports=LANG_TR;
 </script>
+<script>/* Yedi Gök V0.6.1 — günlük yorum çeşitleri. Döngüyle tekrar eden metinlerin (Ay'ın evi, Ay evresi, tara, kişisel gün,
+   Dokuz Yıldız, BaZi gün karakteri, haftanın günü, konu özetleri, Kısaca) ikinci ve üçüncü söylenişleri.
+   Ana metin lang_tr.js'te; burada her biri için iki seçenek daha var. V0.8'de cesit_en.js ve cesit_ru.js aynı anahtarlarla eklenecek. */
+var CESIT_TR=(function(){
+const MH=[
+ ["Duyguların bugün açık ve doğrudan. Kendinle ilgilenmek, görünüşünü tazelemek ya da küçük bir başlangıç yapmak kolay; insanlar enerjini hemen fark eder.","Bugün sahne biraz sende. Ne istediğini söylemek ve ilk adımı atmak her zamankinden kolay; yalnızca sabırsızlığa kapılma."],
+ ["Bugün güven duygun cebinle ve konforunla bağlantılı. Bir harcamayı ertelemek, bir faturayı kapatmak ya da sevdiğin bir şeyle kendini ödüllendirmek iyi gelir.","Değerlerini ve kaynaklarını düşünme günü. Neye para ve zaman harcadığına bakmak, küçük bir düzen kurmak içini rahatlatır."],
+ ["Telefon, mesaj ve kısa yollar günü. Bekleyen bir cevabı vermek, birini aramak ya da kısa bir gezinti yapmak zihnini açar.","Merakın yüksek, dilin çözülmüş. Öğrenmek, not almak ve yakın çevrenle sohbet etmek için iyi; yalnızca bir işten öbürüne atlamamaya dikkat."],
+ ["Kökler ve yuva ön planda. Evde küçük bir düzenleme yapmak, aileni aramak ya da kendini güvende hissettiğin bir yerde dinlenmek iyi gelir.","Bugün dışarıdan çok içeriye bakmak istiyorsun. Duygularını dinlemek ve evde sakin bir akşam planlamak enerjini toplar."],
+ ["Hayattan zevk alma günü. Sevdiğin biriyle vakit geçirmek, bir hobiye dalmak ya da sadece eğlenmek için iyi bir enerji var.","Yaratıcılığın ve oyun isteğin yüksek. Kalbinin sesine biraz daha kulak ver; küçük bir sürpriz ya da flört günü renklendirir."],
+ ["Bugün düzen ve verim günü. Küçük işleri bitirmek, masanı toparlamak ve bedenine iyi bakmak sana kontrol hissi verir.","Faydalı olmak isteğin yüksek. Bir listeyi kısaltmak, sağlıklı bir öğün ve kısa bir yürüyüş günü dengeler."],
+ ["Bugün ilişkiler aynası önünde. Bir konuşma, bir anlaşma ya da bir buluşma günün merkezine yerleşebilir; ortak bir yol bulmak kolay.","Karşındaki insan bugün sana kendini gösteriyor. Uzlaşmak, birlikte karar vermek ve nazik olmak kazandırır."],
+ ["Yüzeyin altına bakma günü. Duygular yoğun, sezgiler keskin; ortak para ve güven konularında temkinli ol, büyük risk alma.","Bugün içinden geçenler derin. Kendini fazla açmadan dinlemek ve dinlenmek iyi gelir; zor bir konu varsa sakin bir zamanı bekle."],
+ ["Bugün büyük resme bakma isteğin var. Bir şey öğrenmek, bir yolculuk planlamak ya da farklı bir bakış açısını dinlemek ilham verir.","Rutin sana dar geliyor. Okumak, araştırmak ya da uzaktaki biriyle konuşmak zihnine hava katar."],
+ ["Bugün emeğin görünür. İşinle, hedeflerinle ve itibarınla ilgili adımlar için iyi bir gün; ciddi ve hazırlıklı olman fark edilir.","Hedeflerine bir adım yaklaşma günü. Bir üstle konuşmak, bir dosyayı tamamlamak ya da sorumluluk almak sana puan kazandırır."],
+ ["Bugün çevren sana iyi geliyor. Arkadaşlarla buluşmak, ortak bir işe katılmak ya da geleceğe dair bir hayal kurmak için güzel bir gün.","Ekip ruhu ve umut öne çıkıyor. Birine destek olmak ya da bir topluluğun parçası olmak sana da enerji verir."],
+ ["Bugün geri çekilmek serbest. Az konuşmak, erken yatmak ve yarım kalan küçük işleri sessizce bitirmek en doğrusu.","Kapanış ve dinlenme günü. Zihnini boşaltmak, rüyalarına ve sezgilerine kulak vermek; yarına hafiflemiş başlamanı sağlar."]];
+const PHT=[
+ ["Yeni bir niyet için sessiz bir başlangıç; küçük bir tohum ek.","Henüz görünmeyen bir şeyi düşünme ve planlama zamanı."],
+ ["Yeni başladığın şeye düzenli küçük adımlar ekle.","Güç toplanıyor; cesaretini kaybetme, devam et."],
+ ["Engeller seni sınar; bir karar vermek ilerletir.","Harekete geçme anı; ertelediğin adımı at."],
+ ["Sonuca yaklaşırken ayrıntıları düzelt.","Sabırla son rötuşları yap; acele etme."],
+ ["Duygular doruğunda; neyin olgunlaştığını gör.","Bir şeyin sonucu görünür olur; teşekkür et ve kutla."],
+ ["Öğrendiklerini paylaşma ve şükretme zamanı.","Elinde olanı başkalarıyla bölüşmek iyi gelir."],
+ ["Artık işine yaramayanı bırakma zamanı.","Gözden geçir, ayıkla, sadeleştir."],
+ ["Yavaşla; yeni döngü öncesi dinlen ve topla.","Kapanış zamanı; az yap, iyi dinlen."]];
+const TARAT=[
+ ["Doğum yıldızının günü: duyguların hassas, bedenin uyarılara açık. Kendine iyi bak, önemli işleri sakin bir tempoyla yürüt.","Vedik takvimde içe dönüş günü. Yoğun duygular normal; büyük adımlar yerine dinlenmeyi ve sadeliği seç."],
+ ["Bolluk yıldızı: para, alışveriş ve yeni işler için destekli. Bir tahsilatı yapmak ya da küçük bir yatırımı değerlendirmek için iyi.","Kazanç ve bereket günü. Emeğinin karşılığını istemek, bir teklif vermek ya da alışveriş yapmak için uygun."],
+ ["Engel yıldızı: işler takılabilir. Önemli imza, yolculuk ve kararları ertele; aksilik olursa zorlamadan bırak.","Vedik gelenekte aksilik günü. Planı sade tut, yedek bir yol hazırla ve büyük işleri ertesi güne bırak."],
+ ["Huzur yıldızı: toparlanma ve bakım günü. Dinlenmek, evi düzenlemek ve kendine iyi gelecek bir şey yapmak için uygun.","İyileşme ve güven günü. Bedenini ve zihnini dinlendir; sağlıkla ilgili küçük işleri halletmek için iyi."],
+ ["Direnç yıldızı: insanlar inatçı olabilir. Tartışmaya girme, işlerini sessizce yürüt.","Sürtüşmeye açık bir gün. Haklı olsan da üstüne gitme; sakin kalmak ve kendi işine odaklanmak kazandırır."],
+ ["Başarı yıldızı: hedefe yönelik işler sonuç verir. Bir işi bitirmek ya da önemli bir başlangıç yapmak için güçlü bir gün.","Emeğin karşılık bulduğu bir gün. Önemli bir görüşmeyi ya da teslimi bugüne koyabilirsin."],
+ ["Ağır yıldız: enerji düşük, kayıp riski yüksek. Yeni iş başlatma, risk alma; kendini koru ve iyilik yap.","Vedik takvimde temkin günü. Sakin kal, yorucu işlerden uzak dur ve günü küçük iyiliklerle geçir."],
+ ["Dost yıldızı: yardım ve iyi ilişkiler. Bir buluşma, işbirliği ya da barışma için uygun.","İnsanlar bugün sana sıcak. Destek istemek ya da birine el uzatmak için güzel bir gün."],
+ ["En dost yıldız: uyum ve şans. Önemli bir adım, teklif ya da rica için en iyi günlerden biri.","Vedik takvimde hayırlı gün. Büyük bir işi başlatmak ya da önemli bir şey istemek için değerlendir."]];
+const NUM1={1:["Kendi yolunu aç; bir fikri hayata geçirmek için ilk adımı at.","Bugün liderlik sende; bekleme, başlat."],
+ 2:["Birlikte hareket et; işbirliği tek başına çabalamaktan daha çok kazandırır.","Sakin ve diplomatik ol; dinlemek bugün en güçlü hamlen."],
+ 3:["Kendini ifade et; bir sohbet, bir yazı ya da yaratıcı bir iş günü canlandırır.","Neşe ve paylaşım günü; insanlarla bağ kur."],
+ 4:["Temel at, düzen kur; küçük ama sağlam işler bugün değerli.","Planına sadık kal; disiplin bugün rahatlık getirir."],
+ 5:["Değişime açık ol; yeni bir şey denemek enerjini tazeler.","Hareket ve özgürlük günü; rutini biraz kır ama dengeyi koru."],
+ 6:["Sevdiklerinle ilgilen; bir iyilik ya da ev için küçük bir dokunuş huzur verir.","Sorumluluk ve şefkat günü; birine destek ol."],
+ 7:["İçine dön, araştır, düşün; cevaplar sessizlikte.","Yalnız kalmak bugün iyi gelir; acele etme, derinleş."],
+ 8:["Güçlü dur; iş ve para kararlarını netleştir.","Sonuç alma günü; pazarlık et, hakkını iste."],
+ 9:["Kapanış günü; bitmesi gerekeni bitir, yer aç.","Bırak ve affet; yeni bir sayfa için alan temizle."],
+ 11:["Sezgin bugün güçlü; içinden gelen sese kulak ver.","İlham günü; bir fikri not et, sonra büyüt."],
+ 22:["Uzun vadeli bir plan için sağlam bir adım at.","Büyük bir hedefin temelini bugün kur."],
+ 33:["Bildiğini paylaş; birine yol göstermek sana da iyi gelir.","Şefkatle öğret; bugün verdiğin geri döner."]};
+const KRT={gen:["Günün yıldızı seni destekliyor: işler akar, kapılar kolay açılır. Önemli bir adımı bugüne koyabilirsin.","Destek günü: yardım beklemediğin yerden gelir. Bir ricada bulunmak ya da başlatmak için uygun."],
+ same:["Günün yıldızı seninle aynı dili konuşuyor: rahat ve tanıdık bir gün. Kendi temponda ilerle.","Uyumlu bir gün: zorlamadan, kendin gibi davrandığında işler yerine oturur."],
+ drain:["Bugün veren taraftasın: yardım etmek ve emek vermek öne çıkar. Kendi enerjini de korumayı unutma.","Hizmet ve emek günü: başkalarına destek olurken sınırlarını bil, yorulursan dinlen."],
+ ctrlByMe:["Bugün kontrol sende: işleri yönlendirebilirsin ama çok çaba ister. Gücünü ölçülü kullan.","Etki alanın geniş ama yorucu bir gün. Önceliklerini seç, her şeyi tek başına üstlenme."],
+ ctrlMe:["Günün yıldızı seni zorluyor: geri adım atmak bugün akıllıca. Büyük işleri ertele.","Baskı hissettiğin bir gün. Temkinli ol, tartışmaya girme ve kendini yorma."]};
+const TGT=[["Bugün kendi ayaklarının üzerinde dur; bağımsız kararlar ve akranlarla dayanışma iyi gelir.","Kendine güven günü; ama inat ve rekabeti büyütme."],
+ ["Paylaşım ve rekabet günü; para ve haklar konusunda dikkatli ol, borç verme.","Sosyal enerji yüksek ama cüzdanını koru; ortak işlerde netlik iste."],
+ ["Keyif ve üretme günü; yemek, hobi ve kendini rahat ifade etmek iyi gelir.","Yaratıcılığın akıyor; içinden geldiği gibi davranmak bugün şans getirir."],
+ ["Fikirlerin parlak ama sözlerin keskin; otoriteyle tartışmaktan kaçın.","Yenilik günü; kuralları zorlamadan farklı bir yol dene."],
+ ["Fırsat ve hareket günü; beklenmedik kazanç ve bağlantılara açık ol.","Ticaret ve sosyal bağlantılar için uygun; hızlı gelen hızlı gidebilir."],
+ ["Düzenli emek ve bütçe günü; sabırlı olan kazanır.","Emeğinin karşılığını alma günü; planlı ve sağlam adımlar at."],
+ ["Baskı ve meydan okuma günü; cesur ol ama aşırı yüklenme.","Zor bir durumla yüzleşmek gerekebilir; sınırlarını bil, çatışmayı büyütme."],
+ ["Düzen ve itibar günü; resmî işler ve sorumluluklar için iyi.","Kurallara uygun ve dürüst davranmak bugün saygınlık kazandırır."],
+ ["Sezgi ve içe dönüş günü; araştırma ve yalnız çalışma için uygun.","İç sesini dinle; kalabalıktan biraz uzak durmak iyi gelir."],
+ ["Destek ve öğrenme günü; akıl danışmak ve dinlenmek için iyi.","Yardım istemekten çekinme; bugün destek kolay gelir."]];
+const VARA=[["Güneş günü: görünürlük, liderlik ve resmî işler için iyi.","Güneş günü: kendine güven ve sorumluluk öne çıkar."],
+ ["Ay günü: duygular, aile ve ev öne çıkar.","Ay günü: dinlenme ve yakın ilişkiler için uygun."],
+ ["Mars günü: cesaret, spor ve iş bitirme; acele etme.","Mars günü: enerji yüksek; tartışmaya değil işe harca."],
+ ["Merkür günü: yazışma, alışveriş ve öğrenme için iyi.","Merkür günü: iletişim ve küçük işler akar."],
+ ["Jüpiter günü: öğrenmek, danışmak ve iyilik yapmak için uygun.","Jüpiter günü: hayırlı işler ve büyüme için iyi."],
+ ["Venüs günü: aşk, güzellik ve keyif öne çıkar.","Venüs günü: sanat, buluşma ve kendini şımartmak için uygun."],
+ ["Satürn günü: disiplin, ağır işler ve sabır günü.","Satürn günü: sorumluluklarını bitir, acele etme."]];
+/* günlük konu özetleri: [konu][seviye 0–4] → ek söylenişler (ana metin TLVL'de) */
+const TLD={
+ ask:[["Aşkta hava gergin; alınganlık kolay oluşur. Önemli konuşmaları ertele, sıcak bir jest yeter.","Duygular kırılgan bugün. Tartışmayı büyütme; sabır ve nezaket ilişkiyi korur."],
+  ["Aşkta hassas bir gün; beklentileri düşük tutmak iyi gelir. Dinlemek, konuşmaktan daha çok kazandırır.","İletişimde küçük pürüzler olabilir. Yanlış anlaşılmayı hemen düzelt, gerisini zamana bırak.","Kalbin biraz yorgun olabilir. Kendine ve karşındakine yumuşak davran.","Aşkta temkinli bir hava var. Büyük adımlar yerine küçük ilgilerle bağı besle."],
+  ["Aşkta sakin bir gün; olağan akış devam ediyor. Birlikte küçük bir keyif planlamak yeterli.","İlişkide dengeli bir hava var. Günlük paylaşımlar bağı güçlendirir.","Aşk cephesi sakin. Sevdiğin kişiye ayıracağın küçük bir an günü güzelleştirir.","Duygusal olarak dengeli bir gün. Ne büyük bir dalga ne bir engel; içten bir mesaj yeter."],
+  ["Aşkta sıcak bir hava var; yakınlık kurmak kolay. Bir buluşma ya da güzel bir söz için iyi gün.","Duyguların karşılık buluyor. Sevgini göstermekten çekinme.","Çekiciliğin artıyor; sosyal ortamlarda fark edilirsin. Bir davete evet de.","İlişkiye tatlı bir enerji geliyor. Küçük bir sürpriz uzun süre hatırlanır."],
+  ["Aşk için parlak bir gün: ilk adım, itiraf ya da önemli bir konuşma için en uygun an.","Çekiciliğin doruğunda. Fırsatı ertelemeden değerlendir."]],
+ is:[["İşte zorlu bir gün; gecikme ve sürtüşmeye hazırlıklı ol. Kritik kararları ertele.","İş ortamı gergin. Eldekini korumaya odaklan, yeni hamleleri sonraya bırak."],
+  ["İşte temkinli ilerle; ayrıntıları iki kez kontrol et.","Yazışmalarda net ol, söz vermeden önce düşün.","İş temposu biraz ağır. Rutini sürdür, büyük kararları destekli güne bırak.","Küçük aksilikler olabilir. Planına yedek bir adım ekle."],
+  ["İşte olağan bir tempo var; rutin işleri bitirmek için uygun.","Dengeli bir iş günü. Listeni sadeleştir, bir işi tamamen bitir.","İş cephesinde sakin bir gün. Bekleyen bir dosyayı kapatmak iyi gelir.","Büyük bir dalga yok; düzenli çalışma bugün yeterli."],
+  ["İşte verimli bir gün; bir sunum, teklif ya da önemli bir iş için iyi.","Emeğin fark ediliyor. Görünür ol, fikrini söyle.","İş akışı hızlı. Bir adım öne çıkmak için iyi bir fırsat var.","İş görüşmeleri ve anlaşmalar için destekli bir gün."],
+  ["İşte çok destekli bir gün: yeni bir başlangıç, teklif ya da sunum için en uygun zaman.","Kariyerde parlak bir gün. Cesur bir adım at."]],
+ para:[["Parada temkin günü; dürtüsel harcamadan ve borç vermekten kaçın.","Kasa hassas. Büyük alımları ertele, nakdini koru."],
+  ["Parada dikkatli ol; küçük harcamalar birikebilir.","Bütçeni gözden geçir, gereksiz bir aboneliği kapat.","Para konusunda sabırlı ol; acele kararlar pahalıya patlayabilir.","Bugün harcamak yerine biriktirmek daha akıllıca."],
+  ["Parada dengeli bir gün; gelir-gider düzenini kontrol etmek için uygun.","Para cephesi sakin. Küçük bir birikim bile iyi gelir.","Olağan bir para günü. Faturaları ve tahsilatları gözden geçir.","Büyük bir fırsat ya da tehlike yok; düzenini koru."],
+  ["Parada destekli bir gün; tahsilat ve pazarlık için iyi.","Kazanç kapıları aralık. Bir teklif ya da iş bağlantısı değer kazandırabilir.","Para konularında şans yanında. Hakkını istemekten çekinme.","Alışveriş ve anlaşmalar için uygun bir gün."],
+  ["Para için çok destekli bir gün: önemli bir anlaşma ya da kazanç fırsatı için en uygun zaman.","Bereket günü. Fırsatı değerlendir ama ölçüyü koru."]],
+ sag:[["Enerjin düşük; dinlenmeyi ertelemek bugün pahalıya patlar. Erken yat.","Yorgunluk hissedebilirsin. Temponu yavaşlat, bol su iç."],
+  ["Enerjin biraz düşük; yoğun programı sadeleştir.","Bedenin dinlenmek istiyor. Kısa bir mola ve erken uyku iyi gelir.","Gerginlik bedene yansıyabilir. Derin nefes ve kısa bir yürüyüş dengeler.","Kendini zorlama; bugün az ama düzenli hareket yeterli."],
+  ["Enerjin olağan seviyede; mevcut düzenini sürdürmek yeterli.","Dengeli bir gün. Uyku ve öğün düzenine dikkat etmek yeter.","Bedenin sakin. Kısa bir yürüyüş ruhunu da tazeler.","Olağan bir enerji günü. Su içmeyi ve mola vermeyi unutma."],
+  ["Enerjin yüksek; spor ve hareket için iyi bir gün.","Canlılığın yerinde. Yeni bir sağlıklı alışkanlığa başlamak için uygun.","Bedenin hareket istiyor. Dışarı çık, biraz yürü.","Güçlü bir enerji günü; ama aşırıya kaçmadan."],
+  ["Enerjin doruğunda: yeni bir spor ya da alışkanlık için en uygun gün.","Canlı ve güçlüsün. Bu enerjiyi bedenine iyi gelecek bir şeye harca."]]};
+const BRIEF={mood:[["Bugün biraz ağır ve dikkat isteyen bir gün.","Bugün yavaş gitmek ve kendini korumak iyi olur."],["Bugün sakin ve dengeli bir gün.","Bugün olağan akışında, sürprizsiz bir gün."],["Bugün akışı iyi ve destekli bir gün.","Bugün işler kolay akıyor; değerlendir."]],
+ best:[t=>`Bugün en çok ${t} tarafı destekleniyor.`,t=>`Günün en güçlü alanı ${t}.`],
+ use:[x=>`Bugün zamanını ${x} ayır.`,x=>`Önceliği ${x} ver.`],
+ bestAct:{ask:["sevdiğin biriyle vakit geçirmeye ve içini açmaya","bir buluşmaya ya da güzel bir söze"],is:["bekleyen bir işi bitirmeye ve fikrini söylemeye","bir teklife, sunuma ya da görünür olmaya"],para:["tahsilatlara ve bütçe düzenine","iyi bir pazarlığa ve küçük bir birikime"],sag:["harekete, suya ve iyi bir uykuya","bedenine iyi gelecek küçük alışkanlıklara"]},
+ worst:[t=>`${t} tarafında bugün biraz daha dikkatli ol.`,t=>`${t} konusunda temkinli olmak iyi olur.`],
+ worstAct:{ask:["Küçük kırgınlıkları büyütmeden geç.","Sözlerini yumuşak seç."],is:["İmzaları ve büyük kararları aceleye getirme.","Ayrıntıları iki kez kontrol et."],para:["Dürtüsel harcamadan uzak dur.","Borç vermeyi ve büyük alımı ertele."],sag:["Dinlenmeyi erteleme.","Kendini fazla yorma, erken yat."]},
+ why:[f=>`Sebebi şu: ${f}.`,f=>`Arkasındaki işaret: ${f}.`],
+ mild:[t=>`${t} tarafında hafif iniş çıkışlar olabilir; endişelenecek bir şey yok.`,t=>`${t} konusunda küçük pürüzler çıkabilir, büyük bir sorun görünmüyor.`],
+ calm:["Zorlayıcı bir konu yok; günü kendi ritminde yaşayabilirsin.","Bugün seni zorlayan belirgin bir alan görünmüyor."],
+ flat:["Hiçbir alan öne çıkmıyor; küçük adımlarla rutinini sürdürmek yeterli.","Bugün sakin bir denge var; olağan işlerini yapmak en doğrusu."]};
+const UI={old:n=>`Dünden süren etkiler (${n})`,bgNew:"Bugün değişen",bgAll:"Gezegenlerin yerleri"};
+return {MH,PHT,TARAT,NUM1,KRT,TGT,VARA,TLD,BRIEF,UI};
+})();
+if(typeof module!=="undefined")module.exports=CESIT_TR;
+</script>
 <script>/* Yorum motoru V0.3 — dönem + bakış açısı + konu -> okunabilir yorum (HTML) */
 var Reading=(function(E,X,L){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1194,6 +1302,12 @@ const first=s=>{const m=s.match(/^(.*?[^\d\s])\.\s/);return m?m[1]+".":s};
 /* ---------------- metinler (lang_tr.js) ve ağırlıklar ---------------- */
 const {MON,WD,SIGNS,LOC,DAT,ABL,DOM,MH,MHS,PH,PHT,QN,PL,SIGNT,TARAT,TARATR,CHANDRA,VARA,GOCH,DTH,NAKT,TGT,RELT,STAR,DMT,ANIT,KT,PALT,KRT,NUM,PERS,aspSentence,TOP,TOPS,TLVL,SAGNOT,HT,R_,NUMY,TAISUI,YRELT,ECL,ETYPE,UI,PNAT,PTOP,DSTX,VARAX,LOVEX,GOCHX,SUM,NUMT,BRIEF,BRIEF_ABL}=L;
 const numX=(n,base)=>(k)=>`${base} ${NUMT[n]?NUMT[n][k]:""}`.trim();
+/* V0.6.1 çeşitler (cesit_tr.js): döngüyle tekrar eden günlük metinlerin farklı söylenişleri */
+const CV=typeof CESIT_TR!=="undefined"?CESIT_TR:(typeof require!=="undefined"?(()=>{try{return require("./cesit_tr.js")}catch(x){return null}})():null);
+const dayN=(y,m,d)=>Math.floor(Date.UTC(y,m-1,d)/864e5);
+const vv=(base,alts,k)=>{if(!alts||!alts.length)return base;const n=alts.length+1,i=((k%n)+n)%n;return i?alts[i-1]:base};
+const vf=(base,alts,k)=>{const a=[base,...(alts||[])],n=a.length;return a[((k%n)+n)%n]};
+const splitS=t=>String(t).split(/(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9"“])/).map(x=>x.trim()).filter(Boolean);
 const ASP=[[0,"kavuşum"],[60,"altmışlık"],[-60,"altmışlık"],[90,"kare"],[-90,"kare"],[120,"üçgen"],[-120,"üçgen"],[180,"karşıt"]];
 const aspTone=(tr,type)=>type==="kavuşum"?(PLT[tr]||0):(type==="üçgen"||type==="altmışlık")?0.5:-0.5;
 const LET={A:1,B:2,C:3,Ç:3,D:4,E:5,F:6,G:7,Ğ:7,H:8,I:9,İ:9,J:1,K:2,L:3,M:4,N:5,O:6,Ö:6,P:7,Q:8,R:9,S:1,Ş:1,T:2,U:3,Ü:3,V:4,W:5,X:6,Y:7,Z:8},VOW="AEIİOÖUÜ";
@@ -1300,43 +1414,47 @@ function day(c,y,m,d){
  const key=y*1e4+m*100+d;if(c._d.has(key))return c._d.get(key);
  const noon=new Date(y,m-1,d,12),R={date:noon};
  /* Ay burcu ve yükselen burç: aynı Ay, farklı başlangıç burcu */
- const ml=E.lon("Ay",noon),ms=sgn(ml),ph=Math.floor(mod(E.phase(noon)+22.5,360)/45)%8,ing=moonIngress(y,m,d);
- const sunSys=(fn,base,lbl)=>{const mh=fn(c,ml);const b=[MH[mh-1],`${PH[ph]}: ${PHT[ph]}`];
+ const ml=E.lon("Ay",noon),ms=sgn(ml),ph=Math.floor(mod(E.phase(noon)+22.5,360)/45)%8,ing=moonIngress(y,m,d),dn=dayN(y,m,d);
+ const back=[1,2,3].map(j=>new Date(y,m-1,d-j,12)),mlB=back.slice(0,2).map(t=>E.lon("Ay",t)),phB=back.map(t=>Math.floor(mod(E.phase(t)+22.5,360)/45)%8);
+ const run=(arr,v)=>{let k=0;for(const x of arr){if(x!==v)break;k++}return k};
+ const mhT=(h,fn)=>CV?vv(MH[h-1],CV.MH[h-1],run(mlB.map(l=>fn(c,l)),h)+Math.floor(dn/27)):MH[h-1];
+ const phT=CV?vv(PHT[ph],CV.PHT[ph],run(phB,ph)+Math.floor(dn/29)):PHT[ph];
+ const sunSys=(fn,base,lbl)=>{const mh=fn(c,ml);const b=[mhT(mh,fn),`${PH[ph]}: ${phT}`];
   if(ing){const h2=mod(ing.to-base,12)+1;b.push(`Ay saat ${ft(ing.date)}'de ${DAT[ing.to]} geçiyor; günün ikinci yarısında ${h2}. ev (${MHS[h2-1]}) teması öne çıkar.`)}
   if(mh===1)b.push(lbl==="Ay burcuna"?"Ay kendi burcundan geçiyor: duygusal yenilenme günü, iç sesini dinle.":"Ay burcundan geçiyor: kendine dönme ve yenilenme günü.");
-  const T=TA();add(T,HW["Ay"][mh-1],R_.moonH(mh),1,MH[mh-1]);bgHouses(T,c,fn,noon,0.35);
+  const T=TA();add(T,HW["Ay"][mh-1],R_.moonH(mh),1,mhT(mh,fn));bgHouses(T,c,fn,noon,0.35);
   return {score:MHT[mh-1],head:`Ay ${LOC[ms]}, ${lbl} göre ${mh}. evde: ${MHS[mh-1]}`,body:b,mh,tp:fin(T)}};
  R.ay=sunSys(fromMoon,c.moonSign,"Ay burcuna");
  R.yuk=sunSys(fromAsc,c.ascSign,yukLbl(c));
  /* Batı */
  const bh=batiHouse(c,ml),ev=aspectEvents(c,new Date(y,m-1,d-1,12),new Date(y,m-1,d+1,12),["Güneş","Merkür","Venüs","Mars"],3);
  const evD=ev.filter(e=>Math.abs(e.date-noon)<=0.75*DAY);let bs=MHT[bh-1]*0.6;evD.forEach(e=>bs+=aspTone(e.tr,e.type)*0.6);
- const bb=[`Ay bugün doğum haritanın ${bh}. evinden geçiyor (${DOM[bh-1]}). ${MH[bh-1]}`];evD.forEach(e=>bb.push(`${fd(e.date)}: ${aspSentence(e.tr,e.nat,e.type)}`));
+ const bb=[`Ay bugün doğum haritanın ${bh}. evinden geçiyor (${DOM[bh-1]}). ${mhT(bh,batiHouse)}`];evD.forEach(e=>bb.push(`${fd(e.date)}: ${aspSentence(e.tr,e.nat,e.type)}`));
  const sl=slowActive(c,noon,1);if(sl.length)bb.push("Arka planda: "+sl.slice(0,2).map(s=>`${s.tr} natal ${PL[s.nat].np||s.nat} ${s.type==="kavuşum"?"kavuşumda":s.type+" açıda"}`).join(", ")+".");
- const TB=TA();add(TB,HW["Ay"][bh-1],R_.moonH(bh),0.8,`${MH[bh-1]} Ay doğum haritanın ${bh}. evinden geçiyor (${DOM[bh-1]}).`);evD.forEach(e=>add(TB,aspW(e.tr,e.nat),R_.asp(e.tr,e.nat,e.type),aspTone(e.tr,e.type)*1.2,aspX(e.tr,e.nat,e.type)));bgHouses(TB,c,batiHouse,noon,0.35);
+ const TB=TA();add(TB,HW["Ay"][bh-1],R_.moonH(bh),0.8,`${mhT(bh,batiHouse)} Ay doğum haritanın ${bh}. evinden geçiyor (${DOM[bh-1]}).`);evD.forEach(e=>add(TB,aspW(e.tr,e.nat),R_.asp(e.tr,e.nat,e.type),aspTone(e.tr,e.type)*1.2,aspX(e.tr,e.nat,e.type)));bgHouses(TB,c,batiHouse,noon,0.35);
  R.bati={score:clamp(bs),head:evD.length?`${evD[0].tr} natal ${PL[evD[0].nat].np} ${evD[0].type==="kavuşum"?"kavuşumda":evD[0].type+" açıda"}`:`Ay ${bh}. evinde: ${MHS[bh-1]}`,body:bb,tp:fin(TB)};
  /* Vedik */
  const sm=X.sid(ml,noon),nk=X.nak(sm),ta=X.tara(c.nk.i,nk.i),vh=mod(Math.floor(sm/30)-c.sidMoonSign,12)+1,chandra=vh===8,da=X.dashaAt(c.dashas,noon);
- const vb=[`Ay bugün ${nk.name} nakshatrasında; senin doğum yıldızına göre ${ta+1}. tara, ${X.TARA[ta]} (${TARATR[ta]}). ${TARAT[ta]}`];if(chandra)vb.push(CHANDRA);vb.push(`Günün gezegeni: ${VARA[noon.getDay()]}`);
+ const vb=[`Ay bugün ${nk.name} nakshatrasında; senin doğum yıldızına göre ${ta+1}. tara, ${X.TARA[ta]} (${TARATR[ta]}). ${CV?vv(TARAT[ta],CV.TARAT[ta],Math.floor(dn/9)):TARAT[ta]}`];if(chandra)vb.push(CHANDRA);vb.push(`Günün gezegeni: ${CV?vv(VARA[noon.getDay()],CV.VARA[noon.getDay()],Math.floor(dn/7)):VARA[noon.getDay()]}`);
  if(da)vb.push(`Dönem: ${da.maha.lord} ana dönemi, ${da.antar.lord} alt dönemi, ${da.prat.lord} kısa dönemi (${fd(da.prat.start)} – ${fd(da.prat.end)}).`);
- const TV=TA();add(TV,TARATOP[ta],R_.tara(ta,X.TARA[ta]),1,`${TARAT[ta]} Ay bugün ${nk.name} nakshatrasında; doğum yıldızından sayınca ${ta+1}. tara.`);if(chandra)add(TV,CHTOP,R_.chandra,1,CHANDRA);add(TV,VARATOP[noon.getDay()],R_.vara(noon.getDay()),0.5,VARAX[noon.getDay()]);vedBg(TV,c,noon,0.25);
+ const TV=TA();add(TV,TARATOP[ta],R_.tara(ta,X.TARA[ta]),1,`${CV?vv(TARAT[ta],CV.TARAT[ta],Math.floor(dn/9)):TARAT[ta]} Ay bugün ${nk.name} nakshatrasında; doğum yıldızından sayınca ${ta+1}. tara.`);if(chandra)add(TV,CHTOP,R_.chandra,1,CHANDRA);add(TV,VARATOP[noon.getDay()],R_.vara(noon.getDay()),0.5,VARAX[noon.getDay()]);vedBg(TV,c,noon,0.25);
  R.vedik={score:TARAV[ta]+(chandra?-0.8:0)*1,head:`${X.TARA[ta]} tara (${TARATR[ta]})${chandra?" · Chandrashtama":""}`,body:vb,ta,chandra,tp:fin(TV)};
  /* Çin */
- const dp=X.P(X.dayIdx(y,m,d)),tg=X.tenGod(c.dm,dp.s);let cs=TGV[tg];const cb=[`Günün sütunu ${X.ST[dp.s]}${X.BR[dp.b]} (${X.STN[dp.s]} ${X.ANI[dp.b]}). Gök karakteri senin için ${X.TG[tg]} (${X.TGZ[tg]}): ${TGT[tg]}`];
- const TC=TA();add(TC,TGTOP[tg],R_.tg(X.TG[tg],X.TGZ[tg]),1,`${TGT[tg]} Günün sütunu ${X.ST[dp.s]}${X.BR[dp.b]}; gök karakteri senin için ${X.TG[tg]}.`);love(TC,c,tg,1);
+ const dp=X.P(X.dayIdx(y,m,d)),tg=X.tenGod(c.dm,dp.s);let cs=TGV[tg];const cb=[`Günün sütunu ${X.ST[dp.s]}${X.BR[dp.b]} (${X.STN[dp.s]} ${X.ANI[dp.b]}). Gök karakteri senin için ${X.TG[tg]} (${X.TGZ[tg]}): ${CV?vv(TGT[tg],CV.TGT[tg],Math.floor(dn/10)):TGT[tg]}`];
+ const TC=TA();add(TC,TGTOP[tg],R_.tg(X.TG[tg],X.TGZ[tg]),1,`${CV?vv(TGT[tg],CV.TGT[tg],Math.floor(dn/10)):TGT[tg]} Günün sütunu ${X.ST[dp.s]}${X.BR[dp.b]}; gök karakteri senin için ${X.TG[tg]}.`);love(TC,c,tg,1);
  const flags=[];[[c.dayB,0],[c.yearB,1]].forEach(([nb,i])=>X.rel(dp.b,nb).forEach(r=>{cb.push(`${X.ANI[dp.b]} ${RELT[r][i].charAt(0).toLocaleLowerCase("tr")+RELT[r][i].slice(1)}`);cs+=RELV[r][i];flags.push(r+(i?"Y":""));add(TC,RELTOP[r],R_.rel(r,i),i?0.5:1,`${RELT[r][i]} Günün hayvanı ${X.ANI[dp.b]}.`)}));
  const st=[];if(dp.b===X.PEACH(c.dayB)||dp.b===X.PEACH(c.yearB))st.push("peach");if(X.NOBLE[c.dm].includes(dp.b))st.push("noble");if(dp.b===X.HORSE(c.dayB)||dp.b===X.HORSE(c.yearB))st.push("horse");if(dp.b===X.ACAD[c.dm])st.push("acad");
- st.forEach(k=>{cb.push(`${STAR[k][0]} günü: ${STAR[k][1]}`);cs+=STARV[k];add(TC,STARTOP[k],R_.star(k),1,`${STAR[k][0]} günü: ${STAR[k][1]} Çin geleneğinde bu özel yıldız, günün hayvanı senin doğum hayvanlarınla eşleştiğinde devreye girer.`)});
+ st.forEach(k=>{cb.push(`${STAR[k][0]} günü: ${STAR[k][1]}`);cs+=STARV[k];add(TC,STARTOP[k],R_.star(k),1,`${STAR[k][0]} günü: ${STAR[k][1]}`)});
  const cmp=X.monthP(noon),ctg=X.tenGod(c.dm,cmp.s);add(TC,TGTOP[ctg],R_.tg(X.TG[ctg],X.TGZ[ctg])+` (${X.ANI[cmp.b]} ayı)`,0.3,`Ayın genel havası: ${TGT[ctg]}`);
  R.cin={score:clamp(cs),head:`${X.ST[dp.s]}${X.BR[dp.b]} ${X.ANI[dp.b]} günü: ${X.TG[tg]}${flags.includes("clash")?" · çatışma":""}`,body:cb,flags,st,tg,tp:fin(TC)};
  /* Japon */
  const ds=X.dayStar(y,m,d),kr=X.kRel(ds,c.honmei),mc=X.monthStar(noon),mp=X.palace(c.honmei,mc);
- const TJ=TA();add(TJ,KRTOP[kr],R_.kr(kr),1,`${KRT[kr][1]} Günün yıldızı ${X.KN[ds]}, senin yıldızın ${X.KN[c.honmei]}.`);add(TJ,DSTOP[ds],R_.ds(X.KN[ds]),0.5,DSTX[ds]);add(TJ,PALTOP[mp],R_.pal(X.PAL[mp],0),0.3,`Bu ayın havası: ${PALT[mp]}`);
- R.japon={score:KRV[kr],head:`Günün yıldızı ${X.KS[ds]}: ${KRT[kr][0]}`,body:[`Günün yıldızı ${X.KS[ds]} (${X.KN[ds]}), senin yıldızın ${X.KS[c.honmei]}. ${KRT[kr][1]}`,`Bu ayın havası: ${PALT[mp]}`],kr,tp:fin(TJ)};
+ const TJ=TA();add(TJ,KRTOP[kr],R_.kr(kr),1,`${CV?vv(KRT[kr][1],CV.KRT[kr],Math.floor(dn/9)):KRT[kr][1]} Günün yıldızı ${X.KN[ds]}, senin yıldızın ${X.KN[c.honmei]}.`);add(TJ,DSTOP[ds],R_.ds(X.KN[ds]),0.5,DSTX[ds]);add(TJ,PALTOP[mp],R_.pal(X.PAL[mp],0),0.3,`Bu ayın havası: ${PALT[mp]}`);
+ R.japon={score:KRV[kr],head:`Günün yıldızı ${X.KS[ds]}: ${KRT[kr][0]}`,body:[`Günün yıldızı ${X.KS[ds]} (${X.KN[ds]}), senin yıldızın ${X.KS[c.honmei]}. ${CV?vv(KRT[kr][1],CV.KRT[kr],Math.floor(dn/9)):KRT[kr][1]}`,`Bu ayın havası: ${PALT[mp]}`],kr,tp:fin(TJ)};
  /* Numeroloji */
  const py=X.pYear(c.bm,c.bd,y),pm=X.pMonth(py,m),pd=X.pDay(pm,d);
- const TN=TA();add(TN,NTOP[pd],R_.num("gün",pd),1,numX(pd,NUM[pd][1]));add(TN,NTOP[pm],R_.num("ay",pm),0.4,numX(pm,NUM[pm][2]));add(TN,NTOP[py],R_.num("yıl",py),0.2,numX(py,NUMY[py]||NUM[py][3]));
- R.num={score:NUMV[pd]||0,head:`Kişisel gün ${pd}: ${NUM[pd][0]}`,body:[`Kişisel günün ${pd}. ${NUM[pd][1]}`,`Kişisel ay ${pm} (${NUM[pm][0]}), kişisel yıl ${py} (${NUM[py][0]}).`],pd,tp:fin(TN)};
+ const TN=TA();add(TN,NTOP[pd],R_.num("gün",pd),1,numX(pd,CV?vv(NUM[pd][1],CV.NUM1[pd],Math.floor(dn/9)):NUM[pd][1]));add(TN,NTOP[pm],R_.num("ay",pm),0.4,numX(pm,NUM[pm][2]));add(TN,NTOP[py],R_.num("yıl",py),0.2,numX(py,NUMY[py]||NUM[py][3]));
+ R.num={score:NUMV[pd]||0,head:`Kişisel gün ${pd}: ${NUM[pd][0]}`,body:[`Kişisel günün ${pd}. ${CV?vv(NUM[pd][1],CV.NUM1[pd],Math.floor(dn/9)):NUM[pd][1]}`,`Kişisel ay ${pm} (${NUM[pm][0]}), kişisel yıl ${py} (${NUM[py][0]}).`],pd,tp:fin(TN)};
  R.hepsi={score:ORD.reduce((a,k)=>a+R[k].score,0)/ORD.length,tp:merge(ORD.map(k=>[PERS[k],R[k].tp]))};
  c._d.set(key,R);return R;
 }
@@ -1358,15 +1476,17 @@ function mlist(ms){const a=[...new Set(ms)].sort((x,y)=>x-y),g=[];a.forEach(m=>{
 function agg(items,fmt){const o={},n=items.length;for(const t of TK){const m=new Map();items.forEach(it=>it.tp[t].r.forEach(([w,txt,x])=>{const e=m.get(txt)||{w:0,k:[],x};e.w+=w/n;e.k.push(it.key);m.set(txt,e)}));
  const r=[...m.entries()].map(([txt,e])=>[e.w,e.k.length<n?`${txt} · ${fmt(e.k)}`:txt,e.x]).sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]));o[t]={s:avg(items.map(it=>it.tp[t].s)),r}}return o}
 const sent=(x,n)=>{if(!x)return "";const out=[];let st=0;for(let i=0;i<x.length&&out.length<n;i++){const ch=x[i];if((ch==="."||ch==="!"||ch==="?")&&(i+1===x.length||x[i+1]===" ")&&!/[0-9]/.test(x[i-1]||"")){out.push(x.slice(st,i+1).trim());st=i+1}}if(out.length<n&&st<x.length&&x.slice(st).trim())out.push(x.slice(st).trim());return out.join(" ")};
-function tpGrid(tp,extra){return `<div class="tps">${TK.map(k=>`<div class="tpc"><div class="tph"><b>${TOPS[k]}</b>${dots(tp[k].s)}</div><p>${TLVL[k][lvl(tp[k].s)]}</p>${tp[k].r.length?`<small>${tp[k].r[0][0]>0?"▲":"▼"} <b>${tp[k].r[0][1]}</b>${tp[k].r[0][2]?": "+sent(tp[k].r[0][2],2):""}</small>`:""}${extra&&extra[k]?`<small>${extra[k]}</small>`:""}</div>`).join("")}</div><p class="note">Sağlık başlığı enerji ve dinlenme ritmini anlatır; tıbbi öngörü değildir.</p>`}
-function brief(tp,score,scope,extra){const B=BRIEF,ks=TK.slice().sort((a,b)=>tp[b].s-tp[a].s),bt=ks[0],wt=ks[3],lb=lvl(tp[bt].s),lw=lvl(tp[wt].s),a=[B.mood[scope][score<=-0.25?0:score>=0.25?2:1]];
+function tpGrid(tp,extra,o){const seen=new Set(),same=k=>{const l=tp[k].r.length&&tp[k].r[0][1];if(o&&seen.has(l))return true;seen.add(l);return o&&o.prev&&o.prev[k].r.length&&tp[k].r.length&&o.prev[k].r[0][1]===l};
+ return `<div class="tps">${TK.map((k,i)=>{const l=lvl(tp[k].s),tx=o&&CV?vv(TLVL[k][l],CV.TLD[k][l],o.dn+i*2):TLVL[k][l];return `<div class="tpc"><div class="tph"><b>${TOPS[k]}</b>${dots(tp[k].s)}</div><p>${tx}</p>${tp[k].r.length?`<small>${tp[k].r[0][0]>0?"▲":"▼"} <b>${tp[k].r[0][1]}</b>${tp[k].r[0][2]&&!same(k)?": "+sent(tp[k].r[0][2],2):""}</small>`:""}${extra&&extra[k]?`<small>${extra[k]}</small>`:""}</div>`}).join("")}</div>${o?"":`<p class="note">Sağlık başlığı enerji ve dinlenme ritmini anlatır; tıbbi öngörü değildir.</p>`}`}
+function brief(tp,score,scope,extra,seed){const B=BRIEF,ks=TK.slice().sort((a,b)=>tp[b].s-tp[a].s),bt=ks[0],wt=ks[3],lb=lvl(tp[bt].s),lw=lvl(tp[wt].s),mi=score<=-0.25?0:score>=0.25?2:1,V=seed!=null&&CV?CV.BRIEF:null,z=seed||0;
+ const a=[V?vv(B.mood[scope][mi],V.mood[mi],z):B.mood[scope][mi]];
  /* etken: bakış açısı adıysa ("hepsi" modunda) ayrılma hâliyle cümle kurulur, değilse kısa etiket "Başlıca sebep:" ile verilir */
  const pk=f=>Object.keys(PERS).find(k=>PERS[k]===f),fac=x=>{if(!x||!x[1])return null;const f=String(x[1]).split(/[:;·]/)[0].trim();if(!f)return null;const k=pk(f);return k&&BRIEF_ABL[k]?{p:k}:{t:f}};
  const pr=tp[bt].r.find(x=>x[0]>0),nr=tp[wt].r.find(x=>x[0]<0),fp=fac(pr);let fn=fac(nr);if(fn&&fp&&(fn.p||fn.t)===(fp.p||fp.t))fn=null;
- if(lb<=1&&lw>=1||tp[bt].s-tp[wt].s<0.12)a.push(B.flat);
- else{a.push(B.best(TOPS[bt].toLocaleLowerCase("tr")));if(fp)a.push(fp.p?B.whyP(fp.p):B.why(fp.t));a.push(B.use(B.bestAct[bt]))}
- if(wt!==bt&&lw<=1){a.push(B.worst(TOPS[wt]));if(fn)a.push(fn.p?B.whyNP(fn.p):B.whyN(fn.t));a.push(B.worstAct[wt])}
- else if(wt!==bt&&tp[wt].s<-0.1)a.push(B.mild(TOPS[wt]));else a.push(B.calm[scope]);
+ if(lb<=1&&lw>=1||tp[bt].s-tp[wt].s<0.12)a.push(V?vv(B.flat,V.flat,z):B.flat);
+ else{a.push((V?vf(B.best,V.best,z+1):B.best)(TOPS[bt].toLocaleLowerCase("tr")));if(fp)a.push(fp.p?B.whyP(fp.p):(V?vf(B.why,V.why,z):B.why)(fp.t));a.push((V?vf(B.use,V.use,z+2):B.use)(V?vv(B.bestAct[bt],V.bestAct[bt],Math.floor(z/3)):B.bestAct[bt]))}
+ if(wt!==bt&&lw<=1){a.push((V?vf(B.worst,V.worst,z):B.worst)(TOPS[wt]));if(fn)a.push(fn.p?B.whyNP(fn.p):B.whyN(fn.t));a.push(V?vv(B.worstAct[wt],V.worstAct[wt],z+1):B.worstAct[wt])}
+ else if(wt!==bt&&tp[wt].s<-0.1)a.push((V?vf(B.mild,V.mild,z+1):B.mild)(TOPS[wt]));else a.push(V?vv(B.calm[scope],V.calm,z):B.calm[scope]);
  if(extra)a.push(extra);return `<div class="brief"><b>${B.title}</b><p>${a.join(" ")}</p></div>`}
 function why(r,n=6){const top=r.slice(0,n);return top.length?`<ul class="ev rs">${top.map(([w,t,x])=>`<li class="${w>0?"up":"dn"}"><b>${t}</b>${x?`<span class="x">${x}</span>`:""}</li>`).join("")}</ul>`:`<p>Bu dönemde bu konuyu belirgin biçimde etkileyen bir hareket yok; olağan bir seyir.</p>`}
 function summ(topic,tp,days){const pos=tp.r.find(x=>x[0]>0),neg=tp.r.find(x=>x[0]<0),a=[];
@@ -1377,15 +1497,20 @@ const tBest=(items,k,n)=>[...items].sort((a,b)=>b.tp[k].s-a.tp[k].s).slice(0,n).
 
 /* ---------------- dönem yorumları ---------------- */
 function daily(c,sel,persp){
- const R=day(c,...sel),dt=R.date;
+ const R=day(c,...sel),dt=R.date,dn=dayN(...sel),pv=new Date(sel[0],sel[1]-1,sel[2]-1),R0=day(c,pv.getFullYear(),pv.getMonth()+1,pv.getDate());
  if(persp==="hepsi"){const nx=[1,2,3].map(i=>{const t=new Date(sel[0],sel[1]-1,sel[2]+i);return day(c,t.getFullYear(),t.getMonth()+1,t.getDate())});
-  return head("Günlük","hepsi",fdw(dt),R.hepsi.score,"Günün genel havası")+brief(R.hepsi.tp,R.hepsi.score,"gun")+ORD.map(k=>`<div class="pr"><div class="prh"><b>${PERS[k]}</b> ${dots(R[k].score)}</div><p><b>${R[k].head}.</b> ${first(R[k].body[0])}</p></div>`).join("")
-  +sec(UI.topics,tpGrid(R.hepsi.tp))
+  return head("Günlük","hepsi",fdw(dt),R.hepsi.score,"Günün genel havası")+brief(R.hepsi.tp,R.hepsi.score,"gun",null,dn)+ORD.map(k=>`<div class="pr"><div class="prh"><b>${PERS[k]}</b> ${dots(R[k].score)}</div><p><b>${R[k].head}.</b> ${first(R[k].body[0])}</p></div>`).join("")
+  +sec(UI.topics,tpGrid(R.hepsi.tp,null,{dn,prev:R0.hepsi.tp}))
   +sec("Sonraki günler",nx.map(r=>{const top=ORD.reduce((a,k)=>Math.abs(r[k].score)>Math.abs(r[a].score)?k:a,"ay");return `<div class="dr"><div class="dd"><b>${fd(r.date)}</b><span>${WD[r.date.getDay()]}</span></div><div>${dots(r.hepsi.score)} <b>En güçlü sinyal, ${PERS[top]}:</b> ${r[top].head}</div></div>`}).join(""))}
- const x=R[persp];let h=head("Günlük",persp,fdw(dt),x.score,"Günün havası")+brief(x.tp,x.score,"gun")+(persp==="yuk"&&!c.has?`<p class="note">${UI.noTimeYuk(SIGNS[c.ascSign])}</p>`:"")+`<p class="lead">${x.head}.</p>`+P(x.body);
- h+=sec(UI.topics,tpGrid(x.tp));
- if(persp==="ay"||persp==="yuk"){const fn=HF[persp],lb=persp==="ay"?"Ay burcuna":yukLbl(c);h+=sec("Günün arka planı",list(["Güneş","Merkür","Venüs","Mars"].map(p=>{const hh=fn(c,E.lon(p,dt));return `${p} ${LOC[sgn(E.lon(p,dt))]}, ${lb} göre ${hh}. evde (${DOM[hh-1]}): ${PL[p].pv}`})))}
- if(persp==="bati"){h+=sec("Günün arka planı",list(["Güneş","Merkür","Venüs","Mars"].map(p=>{const hh=batiHouse(c,E.lon(p,dt));return `${p} ${LOC[sgn(E.lon(p,dt))]}, ${hh}. evinde (${DOM[hh-1]}): ${PL[p].pv}`})))}
+ const x=R[persp],x0=R0[persp],prev=new Set(x0.body.flatMap(splitS)),fresh=[],old=[];
+ x.body.forEach(b=>{const ss=splitS(b),nf=ss.filter(t=>!prev.has(t)),of=ss.filter(t=>prev.has(t));if(nf.length)fresh.push(nf.join(" "));old.push(...of)});
+ let h=head("Günlük",persp,fdw(dt),x.score,"Günün havası")+brief(x.tp,x.score,"gun",null,dn)+(persp==="yuk"&&!c.has?`<p class="note">${UI.noTimeYuk(SIGNS[c.ascSign])}</p>`:"")+`<p class="lead">${x.head}.</p>`+P(fresh)
+  +(old.length&&CV?`<details class="old"><summary>${CV.UI.old(old.length)}</summary>${P(old)}</details>`:old.length?P(old):"");
+ h+=sec(UI.topics,tpGrid(x.tp,null,{dn,prev:x0.tp}));
+ const fnB=persp==="ay"||persp==="yuk"?HF[persp]:persp==="bati"?batiHouse:null;
+ if(fnB){const lb=persp==="ay"?"Ay burcuna":persp==="yuk"?yukLbl(c):"",pv2=new Date(sel[0],sel[1]-1,sel[2]-2,12),rows=[],chg=[];
+  ["Güneş","Merkür","Venüs","Mars"].forEach(p=>{const l=E.lon(p,dt),hh=fnB(c,l),h2=fnB(c,E.lon(p,pv2));rows.push(`${p} ${LOC[sgn(l)]}, ${hh}. ev`);if(hh!==h2)chg.push(`${p} ${persp==="bati"?"":lb+" göre "}${hh}. eve geçti (${DOM[hh-1]}): ${PL[p].pv}`)});
+  h+=sec("Günün arka planı",(chg.length?list(chg):"")+`<p class="note">${CV?CV.UI.bgAll+": ":""}${rows.join(" · ")}</p>`)}
  const nx=[1,2,3].map(i=>{const t=new Date(sel[0],sel[1]-1,sel[2]+i);return day(c,t.getFullYear(),t.getMonth()+1,t.getDate())});
  h+=sec("Sonraki günler",nx.map(r=>`<div class="dr"><div class="dd"><b>${fd(r.date)}</b><span>${WD[r.date.getDay()]}</span></div><div>${dots(r[persp].score)} <b>${r[persp].head}</b></div></div>`).join(""));
  return h;
