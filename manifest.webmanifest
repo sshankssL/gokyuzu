@@ -1,7 +1,7 @@
 {
-  "name": "Gökyüzü Haritası",
-  "short_name": "Gökyüzü",
-  "description": "Doğum haritası, günlük ve yıllık yorumlar, tarot falı. Bütün hesaplar cihazında yapılır.",
+  "name": "Yedi Gök",
+  "short_name": "Yedi Gök",
+  "description": "Yedi bakış açısıyla gökyüzü haritası: doğum haritası, günlük ve yıllık yorumlar, tarot falı. Bütün hesaplar cihazında yapılır.",
   "lang": "tr",
   "id": "./",
   "start_url": "./",
