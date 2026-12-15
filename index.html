@@ -559,6 +559,39 @@ details.tst p{margin-top:8px}
 .gtut{margin-top:12px}
 @media(max-width:600px){.tsec{padding:14px 14px}.tkh{grid-template-columns:34px minmax(0,1fr)}.tkh .tcd{grid-column:1/-1;justify-self:start}.tlist li{grid-template-columns:26px minmax(0,1fr)}.tlist small{grid-column:2}}
 </style>
+<style id="kutcss">/* Kütüphane V0.7.3 */
+.kut{font-size:17px;line-height:1.6;max-width:900px;margin:0 auto}
+.kut h2{font-size:clamp(30px,4vw,40px);margin:4px 0 8px}
+.kut h3{font-size:24px;margin:0 0 4px}
+.kut p{margin:0 0 10px}
+.kut .tsm,.ktef .tsm{font-size:14.5px;color:var(--mute)}
+.kmine{margin:4px 0 10px}
+.kitem{border-top:1px solid rgba(255,255,255,.07);padding:4px 0}
+.kitem:first-of-type{margin-top:8px}
+.kitem summary{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:baseline;cursor:pointer;list-style:none;padding:8px 0}
+.kitem summary::-webkit-details-marker{display:none}
+.kic{font-family:var(--sym);font-size:22px;color:#f3d27a;text-align:center;line-height:1}
+.kst b{display:block;font:700 19px "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.kk{display:block;font-size:15px;color:var(--mute);line-height:1.45}
+.kok{font-size:13px;color:var(--ok);white-space:nowrap}
+.kread .kst b{color:var(--mute)}
+.kitem[open] .kst b{color:var(--lilac)}
+.kbody{padding:4px 2px 12px 44px;max-width:68ch}
+.kpoem{background:var(--well);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:6px 0 12px}
+.kpoem p{margin:0 0 12px}.kpoem p:last-child{margin:0}
+.kpoem i{color:var(--mute)}
+.kmz{margin:0 0 10px;padding-left:22px}
+.kmz li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.kgok{margin:10px 0 0;padding:10px 12px;border-left:3px solid #f3d27a;background:color-mix(in srgb,#f3d27a 7%,transparent);border-radius:0 10px 10px 0;font-size:15.5px;line-height:1.5}
+.kgok b{display:block;color:#f3d27a;font-size:14px;letter-spacing:.03em;margin-bottom:2px}
+.kgok p{margin:0 0 4px}
+.ktef{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--well)}
+.kth{font-size:14px;color:var(--lilac);letter-spacing:.04em;margin-bottom:4px}
+.ktd{font:italic 600 21px "Cormorant Garamond",Georgia,serif;color:var(--ink);margin:0 0 4px}
+.kta{margin:0 0 6px}
+.ktef p{margin:0 0 6px}
+@media(max-width:600px){.kbody{padding-left:0}.kitem summary{grid-template-columns:28px minmax(0,1fr)}.kok{grid-column:2}}
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#120e19">
 <meta name="mobile-web-app-capable" content="yes">
@@ -572,9 +605,9 @@ details.tst p{margin-top:8px}
 <body>
 <div class="wrap">
 <h1>Yedi Gök</h1>
-<p class="sub"><span class="ver">V0.7.2</span>Gökyüzü haritası: doğum haritası, günlük ve yıllık yorumlar, tarot falı. Bütün hesaplar bu tarayıcıda yapılır, girdiğin bilgiler hiçbir yere gönderilmez.</p>
+<p class="sub"><span class="ver">V0.7.3</span>Gökyüzü haritası: doğum haritası, günlük ve yıllık yorumlar, tarot falı. Adını eski gökbilimin yedi kat göğünden alır. Bütün hesaplar bu tarayıcıda yapılır, girdiğin bilgiler hiçbir yere gönderilmez.</p>
 
-<nav class="modes" aria-label="Bölüm"><button type="button" data-m="gok" aria-pressed="true">☉︎ Gökyüzü Haritası</button><button type="button" data-m="gun" aria-pressed="false">☼︎ Günün Çarkı</button><button type="button" data-m="tut" aria-pressed="false">◐︎ Tutulmalar</button><button type="button" data-m="tarot" aria-pressed="false">✦ Fal · Tarot</button><button type="button" data-m="rapor" aria-pressed="false">☷ Gökyüzü Raporum</button></nav>
+<nav class="modes" aria-label="Bölüm"><button type="button" data-m="gok" aria-pressed="true">☉︎ Gökyüzü Haritası</button><button type="button" data-m="gun" aria-pressed="false">☼︎ Günün Çarkı</button><button type="button" data-m="tut" aria-pressed="false">◐︎ Tutulmalar</button><button type="button" data-m="kut" aria-pressed="false">§ Kütüphane</button><button type="button" data-m="tarot" aria-pressed="false">✦ Fal · Tarot</button><button type="button" data-m="rapor" aria-pressed="false">☷ Gökyüzü Raporum</button></nav>
 <div id="m-tarot" hidden>
  <div class="chips tnav" id="tnav"><button type="button" class="chip" data-v="fal" aria-pressed="true">Fal bak</button><button type="button" class="chip" data-v="senin" aria-pressed="false">Senin kartların</button><button type="button" class="chip" data-v="sozluk" aria-pressed="false">Kart sözlüğü</button><button type="button" class="chip" data-v="gecmis" aria-pressed="false">Geçmiş fallar</button><button type="button" class="chip" data-v="album" aria-pressed="false">Kart albümü</button></div>
  <div id="tv-fal"><div class="grid">
@@ -613,6 +646,7 @@ details.tst p{margin-top:8px}
  <label class="chk"><input type="checkbox" id="skn" checked> <span id="sknl">Adımı yaz</span></label><div class="skv" id="skv"></div>
  <div class="btns"><button class="btn main" type="button" id="sks">Paylaş</button><button class="btn" type="button" id="skd">Resmi kaydet</button></div><p class="pick" id="skh"></p><div class="okmsg" id="skmsg" role="status"></div></div></div>
 <div id="m-tut" hidden><div id="tutout"></div></div>
+<div id="m-kut" hidden><div id="kutout"></div></div>
 <div id="m-gun" hidden><div class="panel" id="gneed" hidden><h2>Günün Çarkı</h2><p>Şanslı saatler, günün rengi ve "bugün ne için uygun?" senin doğum bilgilerinle kişiselleşir. Önce Gökyüzü Haritası bölümünde bilgilerini gir ya da örnekle dene.</p><div class="btns"><button class="btn main" type="button" data-gneed="gok">Bilgilerimi gir</button><button class="btn" type="button" data-gneed="ornek">Örnekle dene</button></div></div><div id="gout"></div></div>
 <div id="m-gok"><div class="grid">
  <form class="panel" id="f" autocomplete="off">
@@ -668,7 +702,7 @@ details.tst p{margin-top:8px}
  <section id="out" style="margin-top:20px"><div class="empty">Soldan kişi bilgilerini gir ve <b>Yorumu oku</b>'ya bas. Denemek için <b>Örnek: Deniz</b> düğmesini kullanabilirsin. Bir kez okuduktan sonra dönem ya da bakış açısı değiştirdiğinde yorum hemen güncellenir.</div></section></div>
 </div></div>
 
-<footer>Astroloji ve numeroloji sembolik sistemlerdir; bu yorumlar eğlence ve kendini düşünmek içindir. Sağlık başlığı tıbbi öngörü değildir. Hesap motoru: Astronomy Engine (MIT lisansı, Don Cross). Şehir verisi: GeoNames (CC BY 4.0). Dünya haritası: Natural Earth (kamu malı). Ay menzilleri: Marifetname (1757), metinler yeniden yazıldı. Tropikal zodyak, Placidus evler (kutup dairesinde Porphyry), gerçek Ay düğümü. Saat dilimi ve yaz saati geçmişi tarayıcının saat dilimi veritabanından alınır. Tarot görselleri: Rider–Waite–Smith destesi, 1909, çizim Pamela Colman Smith (kamu malı; tarama Steve P., steve-p.org). Arka planlar, kart arka yüzü ve simge: yapay zekâ ile üretildi.</footer>
+<footer>Astroloji ve numeroloji sembolik sistemlerdir; bu yorumlar eğlence ve kendini düşünmek içindir. Sağlık başlığı tıbbi öngörü değildir. Hesap motoru: Astronomy Engine (MIT lisansı, Don Cross). Şehir verisi: GeoNames (CC BY 4.0). Dünya haritası: Natural Earth (kamu malı). Ay menzilleri, yedi kat gök ve Tefviz-name: Erzurumlu İbrahim Hakkı, Marifetname (1757, kamu malı); açıklamalar yeniden yazıldı. Burç hikâyeleri: Aratos, Eratosthenes ve Hyginus'un aktardığı eski anlatılardan yeniden yazıldı. Tropikal zodyak, Placidus evler (kutup dairesinde Porphyry), gerçek Ay düğümü. Saat dilimi ve yaz saati geçmişi tarayıcının saat dilimi veritabanından alınır. Tarot görselleri: Rider–Waite–Smith destesi, 1909, çizim Pamela Colman Smith (kamu malı; tarama Steve P., steve-p.org). Arka planlar, kart arka yüzü ve simge: yapay zekâ ile üretildi.</footer>
 </div>
 
 <script>/*
@@ -2167,13 +2201,244 @@ T.MZ={
 return T})();
 if(typeof module!=="undefined")module.exports=TUT_TR;
 </script>
+<script>/* Yedi Gök — Kütüphane metinleri (V0.7.3), Türkçe.
+   Burç hikâyeleri eski Yunan ve Roma kaynaklarındaki (Aratos, Eratosthenes'e atfedilen Katasterismoi, Hyginus'un Astronomica'sı) anlatılardan yeniden yazıldı.
+   Marifetname (Erzurumlu İbrahim Hakkı, 1757) ve Tefviz-name kamu malıdır; açıklamalar yeniden yazıldı, şiirin dizeleri kaynaklarda birbirini tutan bentlerden alındı.
+   Tutulma masalları burada tekrar yazılmaz: Kütüphane onları tutulma_tr.js'den (TUT_TR.STORIES) okur; Ay menzilleri de TUT_TR.MZ'den gelir. */
+var KUT_TR=(function(){const K={};
+K.UI={
+ title:"Kütüphane",
+ tile:"Burçların hikâyeleri, gökyüzü masalları ve Marifetname'den yazılar",
+ intro:"Yıldızlara bakıp hikâye anlatmak, insanın en eski işlerinden biri. Burada burçların ardındaki eski hikâyeleri, tutulma masallarını ve Erzurumlu İbrahim Hakkı'nın Marifetname'sinden seçilmiş yazıları bulursun. Bir başlığa dokun, yazının tamamı açılsın.",
+ shelf:{burc:"Burçların hikâyeleri",masal:"Gökyüzü masalları",marif:"Marifetname"},
+ shelfSub:{burc:"On iki burcun gökyüzüne nasıl yerleştiğini anlatan eski hikâyeler",masal:"Dünyanın dört bir yanında tutulmalar nasıl anlatılmış",marif:"1757'de yazılmış bir kitaptan gök katları, bir teselli şiiri ve Ay'ın konakları"},
+ read:"okundu",
+ mine:s=>`Senin burcun: ${s} · hikâyesini oku`,
+ count:(n,t)=>`${t} yazıdan ${n} tanesini okudun.`,
+ close:"Kapat",
+ gokHead:"Yedi kat gök",
+ gokMore:"Adımızın hikâyesi Kütüphane'de",
+ tefvizHead:"Tefviz-name'den bir dize",
+ tefvizSrc:"Erzurumlu İbrahim Hakkı, Marifetname (1757)",
+ tefvizMore:"Şiirin tamamı Kütüphane'de",
+ menzilCols:{suits:"Uygun",wait:"Beklesin"},
+ nameLine:"Adını eski gökbilimin yedi kat göğünden alır."
+};
+
+/* ---- 12 burcun hikâyesi ---- */
+K.BURC=[
+{id:"k_koc",t:"Koç: altın postlu koç",k:"Bulutların annesi Nephele, iki çocuğunu kurtarmak için gökten altın postlu bir koç gönderir.",m:[
+"Eski Yunan'da, Boiotia'da Athamas adında bir kral yaşardı. İlk eşi Nephele'den iki çocuğu olmuştu: Phriksos adında bir oğlan, Helle adında bir kız. Nephele'nin adı \"bulut\" demekti ve anlatıya göre o da bir bulut perisiydi.",
+"Athamas sonra İno ile evlendi. Üvey anne, çocukları kendi yolundan çekmek için bir düzen kurdu: ekilecek tohumları gizlice kavurttu, tarlalarda hiçbir şey bitmedi. Kıtlık gelince kral, ne yapması gerektiğini sormak için kâhinlere adam gönderdi. İno elçileri kandırdı ve kente, bereketin ancak Phriksos'un kurban edilmesiyle döneceğini söyletti.",
+"Tam o sırada gökten altın postlu bir koç indi. Onu Nephele göndermişti. Koç iki çocuğu sırtına aldı ve havalanıp doğuya doğru uçmaya başladı. Denizlerin ve dağların üstünden geçtiler.",
+"Asya ile Avrupa'yı ayıran dar suyun üstündeyken Helle aşağı baktı, başı döndü ve kardeşinin elinden kayıp suya düştü. O boğazın eski adı Hellespontos, yani \"Helle'nin denizi\"dir. Biz ona bugün Çanakkale Boğazı diyoruz.",
+"Phriksos yoluna yalnız devam etti ve Karadeniz'in doğu kıyısındaki Kolkhis ülkesine vardı. Orada kral Aietes onu misafir etti. Phriksos koçu Zeus'a adadı, altın postu da kutsal bir korunun ağacına astı. Bu post, yıllar sonra İason ile Argonotların uzun yolculuğunun peşine düştüğü altın post olacaktı.",
+"Koç ise gökyüzüne yerleştirildi. Eski bir anlatı, Koç takımyıldızının neden bu kadar sönük olduğunu da açıklar: koç, parlayan postunu yeryüzünde bırakıp göğe öyle çıkmıştı.",
+"Koç'un en parlak yıldızının adı Hamal'dır. Bu ad Arapçadan gelir ve koç anlamına gelir; Osmanlıca metinlerde burcun adı da Hamel'dir. Burç takviminde yıl, Güneş'in Koç'a girdiği bahar eşitliğiyle başlar. Gece ile gündüzün eşitlendiği bu gün, Nevruz'a da denk gelir.",
+"Kış akşamları başını kaldırıp baktığında Koç'u kolayca seçemeyebilirsin. Belki de en güzel hâli budur: ışığını başkasına bırakıp gitmiş bir hayvanın sessiz izi.",
+"Koç'ta doğduysan, burcunun hikâyesi ışığını paylaşabilmenin de bir cesaret olduğunu anlatır."]},
+{id:"k_boga",t:"Boğa: Europa'yı taşıyan beyaz boğa",k:"Zeus bembeyaz, uysal bir boğaya dönüşür ve Fenikeli prenses Europa'yı denizin öbür yakasına, Girit'e taşır.",m:[
+"Fenike kıyısında, kral Agenor'un sarayında Europa adında bir prenses yaşardı. Bir sabah arkadaşlarıyla deniz kenarındaki çayıra inmiş, çiçek topluyorlardı.",
+"Kralın sürüleri de o çayırda otluyordu. Aralarında daha önce hiç görülmemiş bir boğa vardı: kar gibi beyaz, boynuzları ay hilali gibi ince, gözleri sakin. Kızların yanına yavaşça yaklaştı ve otların arasına diz çöktü.",
+"Bu boğa aslında Zeus'tu. Europa önce çekindi, sonra hayvanın başını okşadı, boynuzlarına çiçek taktı. Boğa öyle uysaldı ki genç kız sonunda sırtına oturdu.",
+"O anda boğa ayağa kalktı, kıyıya yürüdü ve denize girdi. Europa bir eliyle boynuzlardan birine tutundu. Boğa dalgaların üstünde yüzerek açık denize çıktı ve kıyı gözden kayboldu.",
+"Yolculuk Girit'te bitti. Europa orada yeni bir hayat kurdu ve adanın ünlü kralı Minos'un annesi oldu. Kardeşleri de onu aramak için yollara düşmüştü; içlerinden Kadmos, uzun aramanın sonunda Yunanistan'da Thebai kentini kurdu. Eski yazarların bir kısmına göre, uzandığı yerlerin, yani Avrupa'nın adı da ondan gelir.",
+"Zeus o günü unutmasın diye boğanın biçimini gökyüzüne koydu. Eski çizimlerde Boğa'nın yalnızca başı ve ön ayakları görünür.",
+"Boğa'nın omzunda gökyüzünün en tanıdık yıldız kümelerinden biri durur: Ülker. Kış akşamları doğuda yükselen bu küçük, ışıltılı kümeyi çıplak gözle görebilirsin. Hemen yanında, kızıl gözü Aldebaran ile Boğa'nın yüzü parlar.",
+"Ülker'i eski Yunanlılar Pleiadlar diye anardı ve onları Atlas'ın yedi kızı sayardı. Çıplak gözle çoğu zaman altı ya da yedi yıldızı seçilir. Aldebaran'ın adı ise Arapçada \"izleyen\" demektir, çünkü gökte her gece Ülker'in ardından doğar. Osmanlıca metinlerde Boğa burcunun adı Sevr'dir.",
+"Hikâye ani bir yolculukla başlar ama yeni bir kıyıda, yeni bir hayatla biter. Gökyüzündeki boğa da hâlâ o sakin hâliyle, denizden çıkıyormuş gibi durur.",
+"Boğa'da doğanların burcu, ani bir yolculuğun sonunda kurulan yeni bir hayatı anlatır: yeni bir kıyıya alışmak zaman alır ama oraya da kök salınır."]},
+{id:"k_ikizler",t:"İkizler: ayrılmayan iki kardeş",k:"Ölümlü Kastor ile ölümsüz Polydeukes, bir günü gökte bir günü yerin altında geçirerek hep birlikte kalırlar.",m:[
+"Sparta kraliçesi Leda'nın iki oğlu vardı ve birbirlerinden hiç ayrılmazlardı. Kastor iyi bir at terbiyecisiydi, Polydeukes ise usta bir güreşçi. Birlikte ava çıktılar, birlikte Argo gemisine binip altın postun peşine düştüler.",
+"Ama aralarında bir fark vardı. Anlatıya göre Polydeukes'in babası Zeus'tu ve ölümsüzdü. Kastor'un babası ise ölümlü kral Tyndareos'tu.",
+"Bir gün iki kardeş, kuzenleri İdas ve Lynkeus ile kavgaya tutuştu. Kavganın sonunda Kastor ağır yaralandı ve hayatını kaybetti.",
+"Polydeukes kardeşinin başında uzun süre ağladı. Sonra babası Zeus'a seslendi: kardeşi olmadan ölümsüzlük ona hiçbir şey ifade etmiyordu. Ya Kastor'u geri vermesini ya da kendisini de onunla birlikte götürmesini istedi.",
+"Zeus ona bir seçenek sundu. Polydeukes ya tek başına tanrıların arasında yaşayacaktı ya da ölümsüzlüğünü kardeşiyle paylaşacaktı. O zaman ikisi bir günü gökte, bir günü yerin altında geçirecekti. Polydeukes hiç düşünmeden ikincisini seçti.",
+"Zeus da iki kardeşi yan yana gökyüzüne yerleştirdi. İkizler takımyıldızının en parlak iki yıldızı bugün de onların adını taşır: Kastor ve Polluks. Polluks, Polydeukes'in Latince adıdır.",
+"İki kardeş sadakatleriyle de anılır. Kız kardeşleri Helene küçükken kaçırıldığında onu bulup eve geri getirenler de onlardı. Gökyüzündeki Kastor'un da kendine göre bir kalabalığı vardır: uzaktan tek bir ışık gibi görünür ama güçlü bir teleskopla bakılınca birbirinin çevresinde dönen altı yıldızdan oluştuğu anlaşılır. Osmanlıca metinlerde bu burcun adı Cevzâ'dır.",
+"Eski denizciler İkizler'i kendi koruyucuları sayardı. Fırtınalı gecelerde direklerin ucunda beliren ışıkları, iki kardeşin gemiyi selamlaması diye yorumlarlardı. Roma'da da onlara adanmış bir tapınak, kentin meydanı Forum'da yükselirdi; o tapınağın üç sütunu bugün hâlâ ayaktadır.",
+"Kış akşamlarında, Avcı takımyıldızının kuzeydoğusunda iki parlak yıldızı yan yana görürsen, onlar Kastor ile Polluks'tur. Biraz birbirlerinden farklı parlarlar ama hep birlikte doğar, birlikte batarlar.",
+"İkizler'de doğduysan, burcunun hikâyesi bir kardeşliğin, sevdiğini yalnız bırakmamanın hikâyesidir."]},
+{id:"k_yengec",t:"Yengeç: küçük ama yürekli",k:"Herakles dokuz başlı Hydra ile dövüşürken Hera'nın gönderdiği küçük bir yengeç ayağına sarılır.",m:[
+"Herakles'in on iki büyük işinden ikincisi, Lerna bataklığında yaşayan Hydra'yı yenmekti. Hydra dokuz başlı bir su yılanıydı ve bir başı kesildiğinde yerine yenisi çıkıyordu.",
+"Herakles yeğeni İolaos ile birlikte bataklığa gitti. Dövüş uzun ve zorluydu. Tanrıça Hera ise Herakles'i hiç sevmezdi ve bu işin başarısız olmasını istiyordu.",
+"Hera bataklığa küçük bir yengeç gönderdi. Yengeç sudan çıktı ve Herakles'in ayağına kıskaçlarıyla sarıldı. Dünyanın en güçlü kahramanına karşı küçücük bir yengeç ne yapabilirdi ki? Herakles onu bir hamlede yere bastırdı ve dövüşe döndü. Sonunda Hydra'yı da yendi.",
+"Yengecin kendi hikâyesi orada bitti. Ama Hera onu unutmadı. Kendi uğruna bu kadar büyük bir rakibin karşısına çıkan küçük hayvanı onurlandırmak için onu gökyüzüne yerleştirdi.",
+"Yengeç, on iki burç takımyıldızının en sönüklerindendir. Ortasında, çıplak gözle karanlık bir gecede soluk bir bulut gibi görünen bir yıldız kümesi vardır. Eskiler buna \"yemlik\" dediler.",
+"Yemliğin iki yanındaki iki yıldızın da kendi hikâyesi vardır. Hyginus'un aktardığına göre, şarap tanrısı Dionysos bir bataklığı geçmek zorunda kalmış, orada iki eşekle karşılaşmıştı. Eşeklerden biri onu sırtında karşıya taşıdı. Dionysos teşekkür olarak ikisini de göğe koydu. Bugün bile bu iki yıldızın adı Latincede \"küçük eşekler\" demektir. Yemliğin başında durur, otlarını yerler.",
+"Yemliğe ilk kez teleskopla bakan Galileo, soluk bulutun aslında kırktan fazla yıldızdan oluştuğunu gördü. Yengeç'in adı dünya haritalarında da yaşar. Eski çağlarda Güneş yılın en uzun gününde bu takımyıldızın önünden geçerdi. Kuzey yarımkürede Güneş'in tepeye çıktığı en kuzey çizgiye bu yüzden Yengeç Dönencesi denir. Osmanlıca metinlerde burcun adı Seretân'dır.",
+"Yengeç gökte gösterişli değildir. Onu bulmak için Aslan ile İkizler'in arasına, sakin bir gecede bakmak gerekir. Ama orada, küçük olmasına rağmen yerini almıştır ve yanında, yemliğin başında iki sadık eşek de vardır.",
+"Yengeç'te doğanların burcu, küçük ama yerinden kımıldamayan bir yüreğin hikâyesini taşır."]},
+{id:"k_aslan",t:"Aslan: Nemea'nın aslanı",k:"Herakles'in ilk büyük işi, hiçbir silahın işlemediği Nemea aslanıyla karşılaşmaktır.",m:[
+"Herakles'in on iki işinin ilki, Nemea vadisindeki aslanı yenmekti. Bu aslan sıradan bir hayvan değildi. Postu öyle sertti ki ok da, kılıç da, mızrak da onu delemezdi. Çevredeki köylüler sürülerini otlatmaya çıkamaz olmuştu.",
+"Herakles önce oklarını denedi. Oklar aslanın postuna çarpıp yere düştü. Sopasıyla vurdu, aslan sersemledi ama yaralanmadı. Herakles silahın işe yaramadığını anladı.",
+"Aslanın iki girişli bir mağarası vardı. Herakles girişlerden birini taşlarla kapattı, öbüründen içeri girdi. Karanlıkta aslanla göğüs göğüse dövüştü ve onu çıplak elleriyle yendi.",
+"Sonra hayvanın postunu yüzdü ve onu bir pelerin gibi omzuna aldı. Aslanın başı kalpağı oldu. Eski heykellerde ve resimlerde Herakles'i hemen tanımamızın sebebi budur: omzunda hep o aslan postu vardır.",
+"Aslan da gökyüzüne yerleştirildi. Eski anlatıcılar bu konuda ayrılır. Kimine göre onu göğe, Herakles'e karşı tuttuğu için Hera koydu. Kimine göre Zeus koydu, çünkü aslan hayvanların kralıydı.",
+"Aslan takımyıldızı, şekline en çok benzeyen burçlardan biridir. Bahar akşamlarında yükselen bir orak ya da ters soru işareti, aslanın başını ve yelesini çizer. Bu yıldız dizisine bugün kısaca \"Orak\" denir. Arkasındaki üçgen de gövdesi ve kuyruğudur.",
+"En parlak yıldızı Regulus'tur ve adı Latincede \"küçük kral\" demektir. Güneş'in yıllık yolunun neredeyse tam üstünde durur. Bu yüzden Ay ve gezegenler sık sık onun yanından geçer.",
+"Aslan'ın kuyruğundaki yıldızın adı Denebola'dır ve Arapçada \"aslanın kuyruğu\" demektir. Her yıl kasım ortasında görülen Aslan meteor yağmuru da adını buradan alır, çünkü kayan yıldızlar gökte bu takımyıldızın yönünden saçılıyormuş gibi görünür. Osmanlıca metinlerde Aslan burcunun adı Esed'dir.",
+"Herakles'in büyük işleri bu aslanla başladı. Gökteki Aslan, eski hikâyenin ilk sayfası gibi her bahar yeniden doğar.",
+"Aslan'da doğduysan, burcunun hikâyesi zor bir ilk adımın, bir başlangıcın hikâyesidir."]},
+{id:"k_basak",t:"Başak: göğe çekilen adalet",k:"Adalet tanrıçası Astraia, insanlar arasında yaşadığı altın çağdan sonra göğe çekilir ve elindeki başakla orada durur.",m:[
+"Eski şair Aratos, Başak takımyıldızını Astraia ya da Dike adıyla anlatır. Dike \"adalet\" demektir.",
+"Anlatıya göre, insanlığın ilk zamanlarında, altın çağda, Dike insanların arasında yaşardı. Kentlerde, meydanlarda dolaşır, ihtiyarları toplayıp onlara adil yasaları anlatırdı. Kimse savaşı bilmezdi. Tarlaları sürmek için öküzler yeterdi, denize açılmaya gerek duyulmazdı.",
+"Sonra gümüş çağı geldi. İnsanlar eski hâllerinden uzaklaşmaya başladı. Dike artık kalabalıkların arasına inmiyor, yalnızca akşamları dağlardan iner ve insanlara ne kaybettiklerini hatırlatıp geri dönerdi.",
+"Tunç çağında insanlar ilk kılıçları dövdü. Dike bunu görünce yeryüzünü tamamen bıraktı ve göğe çekildi. O zamandan beri geceleri gökyüzünde görünür.",
+"Başak'ın elinde bir buğday başağı vardır. Takımyıldızın en parlak yıldızının adı Spika'dır ve Latincede tam olarak \"başak\" demektir. Tek bir ışık gibi görünse de Spika, birbirinin çevresinde dört günde bir dönen iki sıcak yıldızdan oluşur. Burcun Türkçe adı da buradan gelir.",
+"Başka anlatılar bu kızı farklı tanrıçalarla birleştirir. Kimine göre o, tarlaların ve bereketin tanrıçası Demeter'dir. Kimine göre talih tanrıçası Tykhe'dir. Hikâyeler değişse de elindeki başak hep aynı kalır.",
+"Bu hikâyenin bir de umutlu bir devamı vardır. Roma şairi Vergilius bir şiirinde, yeni bir çağın başlayacağını ve kızın, yani adaletin, yeryüzüne geri döneceğini yazmıştı.",
+"Başak, burç kuşağının en büyük takımyıldızıdır. Bütün gökyüzünde ondan daha geniş bir yer kaplayan tek takımyıldız Suyılanı'dır. Osmanlıca metinlerde bu burcun adı Sünbüle'dir ve o da başak demektir. Tarlada olgunlaşan başak, burcun takvimdeki yerine de uyar: Güneş, yaz sonunda, hasat zamanında bu burçtan geçer.",
+"Bahar akşamlarında Spika'yı güneydoğuda, mavi beyaz bir ışık olarak görebilirsin. Adalet uzağa çekilmiş olabilir ama hâlâ oradadır, geri dönecek bir yer gözetir gibi.",
+"Başak'ta doğanların burcu, adaletin ve hasadın hikâyesini birlikte taşır: ikisi de sabırla büyür."]},
+{id:"k_terazi",t:"Terazi: kıskaçtan teraziye",k:"Eski Yunanlılar bu yıldızları akrebin kıskaçları sayardı; Romalılar onları adaletin terazisine dönüştürdü.",m:[
+"Terazi, on iki burç arasında canlı olmayan tek simgedir. Öbür on bir burç bir insanı ya da bir hayvanı anlatır. Ama Terazi de hep böyle değildi.",
+"Eski Yunan gökbilimcileri bu bölgedeki yıldızları ayrı bir takımyıldız olarak görmezdi. Onlara göre bunlar, hemen yanındaki Akrep'in uzanmış kıskaçlarıydı. Bölgeye \"Khelai\", yani \"kıskaçlar\" derlerdi.",
+"Bu eski bakışın izi bugün bile yıldızların adlarında yaşar. Terazi'nin en parlak iki yıldızının adı Arapçadan gelir ve \"güney kıskaç\" ile \"kuzey kıskaç\" demektir. Terazi'ye dönüşmüş olsa da yıldızlar hâlâ akrebin kollarını hatırlar.",
+"Teraziyi ayrı bir burç olarak yerleştiren Romalılar oldu. Onlar bu yıldızlarda, hemen yanındaki Başak'ın, yani adalet tanrıçası Astraia'nın elinden düşmemiş terazisini gördüler. Adaletin kızı göğe çekilirken terazisini de yanına almıştı.",
+"Terazi simgesinin gökbilimle de bir bağı vardır. Eski çağlarda Güneş, sonbaharın başında, gece ile gündüzün eşitlendiği günlerde bu yıldızların önünden geçerdi. O günlerde ışık ile karanlık, bir terazinin iki kefesi gibi denk gelirdi.",
+"Gökyüzünün yavaşça kayması yüzünden bugün sonbahar eşitliği başka bir noktaya düşer. Ama simge yerinde kalmıştır.",
+"Osmanlıca metinlerde Terazi burcunun adı Mîzân'dır. Bu sözcük hem terazi hem de ölçü, denge anlamına gelir. Eski şairler sonbaharı anlatırken Güneş'in Mîzân'a girdiğini yazar, gece ile gündüzün eşitlendiğini böyle söylerlerdi. Bugün de dilimizde bir şeyin dengesini anlatırken \"mizan\" sözcüğü kullanılır.",
+"Terazi'yi yaz akşamlarında güney ufkunun üstünde, Başak'ın parlak Spika'sı ile Akrep'in kızıl Antares'i arasında arayabilirsin. Göze çarpan bir takımyıldız değildir ama iki büyük komşusunun arasında dengeyi kurar gibi durur.",
+"Bir akrebin kıskacından adaletin terazisine uzanan bu yol, gökyüzünün de zamanla yeniden okunabildiğini gösterir. Aynı yıldızlara bakan farklı insanlar, farklı hikâyeler görmüştür.",
+"Terazi'de doğduysan, burcunun hikâyesi aynı şeye iki yandan bakabilmenin hikâyesidir."]},
+{id:"k_akrep",t:"Akrep: Avcı'yı bekleyen akrep",k:"Büyük avcı Orion'un böbürlenmesine karşı yeryüzü küçük bir akrep gönderir; ikisi gökte hiç karşılaşmaz.",m:[
+"Orion, eski Yunan anlatılarının en büyük avcısıydı. Hiçbir hayvanın ondan kaçamayacağını söylerdi. Bir gün daha da ileri gitti ve yeryüzündeki bütün hayvanları avlayabileceğini söyleyerek böbürlendi.",
+"Bu sözler, bütün canlıların annesi sayılan Gaia'nın, yani Toprak'ın kulağına gitti. Gaia, kendi çocuklarını korumak için yerden küçük bir akrep çıkardı.",
+"Dev avcı ile küçük akrep karşılaştı. Orion'un gücü, oklarının ve sopasının hiçbiri onu küçük akrebin iğnesinden koruyamadı. Avcının hikâyesi orada sona erdi.",
+"İkisi de gökyüzüne yerleştirildi. Ama birbirlerinin tam karşısına. Bu yüzden ikisi gökte hiçbir zaman birlikte görünmez. Akrep doğudan yükselirken Avcı batıdan batar. Kışın Avcı göğe hükmeder, yazın ise Akrep. Eski anlatıcılar bunu, avcının akrepten hâlâ kaçması diye yorumlardı.",
+"Akrep, gerçekten de adına benzeyen birkaç takımyıldızdan biridir. Yaz akşamlarında güney ufkunun hemen üstünde, kıvrılan bir kuyruk ve onun ucunda bir iğne gibi duran yıldızları görebilirsin.",
+"Akrep'in kalbinde kırmızı, iri bir yıldız parlar: Antares. Adı \"Ares'in rakibi\" demektir. Ares, Romalıların Mars dediği savaş tanrısıydı. Antares de kızıl rengiyle Mars gezegenine öyle benzer ki eskiler ikisini sık sık karşılaştırdı.",
+"Antares yalnızca renginden dolayı değil, boyutuyla da dikkat çeker. Güneş'ten yüzlerce kat büyük, yaşlanmış dev bir yıldızdır. Onu bizim Güneş'imizin yerine koyabilseydik, Mars'ın yörüngesi bile içinde kalırdı. Osmanlıca metinlerde burcun adı da hemen hemen aynıdır: Akreb.",
+"Akrep'in bulunduğu yer, Samanyolu'nun en yoğun ve en parlak bölgesine yakındır. Şehir ışıklarından uzak bir yaz gecesinde, kuyruğun çevresinde yıldız tozu gibi bir ışık görürsün.",
+"Bu hikâye, en küçük canlının bile hesaba katılması gerektiğini anlatır. Yaz geceleri Akrep yükselirken Avcı'nın yerinde olmaması, gökyüzünün bu dersi her yıl yeniden hatırlatma biçimidir.",
+"Akrep'te doğanların burcu, en küçüğün bile sayıldığı bir dünyanın hikâyesini anlatır."]},
+{id:"k_yay",t:"Yay: alkışı bulan okçu",k:"Çoğu kitap Yay'ı bir kentaur olarak anlatır; eski yazar Hyginus ise onun Musalarla yaşayan okçu Krotos olduğunu söyler.",m:[
+"Yay takımyıldızı, eski çizimlerde gerilmiş bir yay tutan, belinden aşağısı at olan bir figür olarak gösterilir. Bu yüzden pek çok kitap onu bilge kentaur Kheiron ile anlatır.",
+"Ama eski yazarlar bu konuda aynı fikirde değildi. Hyginus, kentaurların ok ve yay kullanmadığını, Kheiron'un ayrı bir takımyıldızda, Kentaur'da yer aldığını hatırlatır. Ona göre Yay, Krotos adında bir başka kahramandır.",
+"Krotos, Musaların sütannesi olan Eupheme'nin oğluydu. Sanatların ve şiirin tanrıçaları olan Musalarla birlikte, Helikon dağında büyüdü. Onlarla oyunlar oynadı, şarkılarını dinledi.",
+"Anlatıya göre Krotos ok ve yayı kullanmayı bulan ilk kişiydi. Yaban hayvanlarını avlayarak yaşardı. Ama asıl önemli buluşu başkaydı.",
+"Musalar şarkı söylerken Krotos, ellerini birbirine vurarak onlara tempo tutardı. Böylece şarkının ritmi duyulur hâle gelirdi. Eski Yunancada \"krotos\" sözcüğü, el çırpma sesi ve alkış demektir. Kendi adını taşıyan sesi bulmuştu.",
+"Musalar onun bu yardımını unutmadı ve Zeus'tan Krotos'u gökyüzüne yerleştirmesini istedi. Zeus kabul etti ve Krotos'u, okçuluğunu hatırlatan gerilmiş yayıyla göğe koydu. Ayaklarının dibindeki küçük yıldız halkası, oyun sırasında düşürdüğü bir taç olarak görülür.",
+"Yay'ı yaz akşamları güney ufkunun hemen üstünde görebilirsin. Bugün çoğu kişi onu bir çaydanlık biçiminde tanır. Çaydanlığın ağzının yakınında Samanyolu en yoğun hâlindedir, çünkü galaksimizin merkezi tam o yönde, Yay'ın içinde durur.",
+"Osmanlıca metinlerde bu burcun adı Kavs'tır ve Arapçada \"yay\" demektir. Aynı sözcük bugün takımyıldızın yıldız adlarında da yaşar: çaydanlığın üç yıldızına Kaus Australis, Kaus Media ve Kaus Borealis, yani güney, orta ve kuzey yay denir. Yani Krotos'un yayı hem Latince hem Arapça adlarda gökte durmaya devam eder.",
+"Bir dahaki sefere bir şarkının sonunda alkışladığında, bu sesi Musaların yanında ilk kez bulan okçuyu hatırlayabilirsin.",
+"Yay'da doğduysan, burcunun hikâyesi başkalarının şarkısına tempo tutan, onları alkışlayan birinin hikâyesidir."]},
+{id:"k_oglak",t:"Oğlak: suya atlayan Pan",k:"Tanrılar korkunç Typhon'dan kaçarken Pan nehre atlar; suyun altındaki yarısı balığa, üstündeki yarısı keçiye dönüşür.",m:[
+"Oğlak, gökyüzünün en tuhaf yaratıklarından biridir: önden bakınca bir keçi, arkadan bakınca bir balık. Bu biçimin hikâyesi, eski tanrıların bile korktuğu bir günde başlar.",
+"Bir gün yeryüzünde Typhon adında devasa bir canavar belirdi. O kadar büyük ve öfkeliydi ki tanrılar bile karşısında durmadı, kaçmaya başladılar. Anlatıya göre Mısır'a kadar uzandılar ve orada kendilerini gizlemek için hayvan biçimlerine girdiler.",
+"Kırların ve çobanların tanrısı Pan da onlarla birlikteydi. Kaçarken bir nehrin kıyısına geldi ve suya atladı. Ama telaştan dönüşümünü tam yapamadı. Suyun içinde kalan alt yarısı balığa, suyun üstündeki yarısı keçiye dönüştü.",
+"Bu karışık hâl, Zeus'un çok hoşuna gitti. O günü ve Pan'ın kurnazlığını unutmamak için bu biçimi gökyüzüne yerleştirdi.",
+"Hyginus bir de başka bir anlatı aktarır. Zeus, Titanlarla savaşırken Pan, düşmanların içine öyle bir korku saldı ki hepsi dağıldı. Bugün kullandığımız \"panik\" sözcüğü de bu tanrının adından gelir.",
+"Oğlak'ı Zeus'u çocukken emziren keçi Amaltheia ile karıştıranlar da olur. Ama gökyüzünde Amaltheia'nın yeri başkadır: Arabacı takımyıldızındaki parlak Kapella yıldızı, yani \"küçük keçi\", onu anlatır.",
+"Oğlak, sonbahar akşamlarında güney göğünde görünür. Sönük yıldızlardan oluşur ve büyük bir üçgene ya da gülümseyen bir ağza benzer. Şehir ışıklarında seçmek zor olabilir ama karanlık bir gecede, Yay'ın hemen doğusunda bulunabilir.",
+"Oğlak da adını dünya haritalarına bırakmıştır. Eski çağlarda Güneş yılın en kısa gününde bu takımyıldızın önünden geçerdi. Güney yarımkürede Güneş'in tepeye çıktığı en güney çizgiye bu yüzden Oğlak Dönencesi denir. Osmanlıca metinlerde burcun adı Cedy'dir ve o da oğlak, yani keçi yavrusu demektir.",
+"Panikle suya atlayan bir tanrının yarım kalmış dönüşümü, binlerce yıldır gökyüzünde duruyor. Belki de bu hikâyenin en güzel yanı, en telaşlı anın bile gökte sakin bir şekle dönüşebilmesidir.",
+"Oğlak'ta doğanların burcu, telaşın ortasında bir çıkış yolu bulmanın hikâyesidir."]},
+{id:"k_kova",t:"Kova: tanrıların sakisi",k:"Truvalı genç Ganymedes, Zeus'un kartalı tarafından Olimpos'a götürülür ve tanrıların sofrasına su taşıyan saki olur.",m:[
+"Truva'nın kurucularından kral Tros'un bir oğlu vardı: Ganymedes. Anlatılar onu, ölümlüler arasında yaşamış en güzel genç olarak anlatır. Babasının sürülerini İda dağının yamaçlarında otlatırdı. Bu dağ, bugün Kaz Dağları dediğimiz dağdır.",
+"Bir gün Zeus'un kartalı gökten süzüldü ve genci kanatlarının arasına alıp Olimpos'a götürdü. Ganymedes orada tanrıların sakisi oldu. Sofralarına ölümsüzlük içkisi olan nektarı o taşıdı.",
+"Oğlunun birden kaybolmasına Tros çok üzüldü. Zeus, babanın kederini dindirmek için ona rüzgâr kadar hızlı atlar gönderdi ve oğlunun artık ölümsüzlerin arasında olduğunu haber verdi. Bunu duyan baba teselli buldu.",
+"Ganymedes'in suyu döktüğü testi, Kova takımyıldızına adını verir. Gökyüzünde onu taşıyan kartalı da görebilirsin. Kartal takımyıldızı, Kova'nın hemen kuzeybatısında, parlak Altair yıldızıyla yerini alır.",
+"Kova'nın testisinden dökülen su, eski çizimlerde gökyüzünde akan bir dere gibi aşağı iner ve Güney Balığı takımyıldızının ağzına ulaşır. O balığın ağzında parlayan yıldızın adı Fomalhaut'tur. Adı Arapçadan gelir ve tam olarak \"balığın ağzı\" demektir.",
+"Kova'yı başka kahramanlarla anlatanlar da vardır. Kimine göre o, büyük tufandan sonra insanlığı yeniden başlatan Deukalion'dur. Ama en bilinen hikâye, Truvalı çoban gencinkidir.",
+"Kova, sonbahar akşamlarında güney göğünde görünür. Sönük yıldızlardan oluştuğu için onu bulmak sabır ister. Çevresinde Balina, Balıklar ve Güney Balığı gibi suyla ilgili takımyıldızlar vardır.",
+"Kova'nın en parlak yıldızlarından birinin adı Sadalsuud'dur. Bu ad Arapçadan gelir ve \"uğurların en uğurlusu\" diye çevrilir. Eskiler, bu yıldız Güneş'le birlikte doğduğunda kışın en sert günlerinin geride kaldığını, yağmurların başladığını düşünürdü. Osmanlıca metinlerde burcun adı Delv'dir ve o da kova demektir.",
+"Bir dağ yamacında sürü güden bir gencin, sonunda gökyüzünde su dağıtan bir figüre dönüşmesi, Kova'yı burçların en sakin hikâyelerinden biri yapar.",
+"Kova'da doğduysan, burcunun hikâyesi bir sofrada herkese su dağıtan, paylaştıran birinin hikâyesidir."]},
+{id:"k_balik",t:"Balık: iple bağlanan iki balık",k:"Afrodit ile oğlu Eros, Typhon'dan kaçarken bir nehre atlar ve birbirlerini kaybetmemek için iki balığa dönüşür.",m:[
+"Bu hikâye de Oğlak'ınki gibi, tanrıların bile korktuğu canavar Typhon'un ortaya çıktığı günde geçer.",
+"Aşk ve güzellik tanrıçası Afrodit, oğlu Eros ile birlikte bir nehrin kıyısında dolaşıyordu. Anlatıların bir kısmı bu nehri Fırat olarak anar. Birden Typhon yakınlarda belirdi. Kaçacak başka yer yoktu.",
+"Afrodit, oğlunun elini tuttu ve birlikte nehre atladılar. Suya girer girmez ikisi de birer balığa dönüştü. Böylece canavarın gözünden kayboldular ve suyun içinde güvenle uzaklaştılar.",
+"Bazı anlatılara göre onları taşıyan da iki balıktı. Hikâye ister öyle, ister böyle anlatılsın, sonunda iki balık o anı hatırlatmak için gökyüzüne yerleştirildi.",
+"Eski çizimlerde iki balık, kuyruklarından bir iple birbirine bağlıdır. Takımyıldızdaki yıldızlardan birinin adı Alrescha'dır ve Arapçada \"ip\" demektir. İp, iki balığın kesiştiği yeri, bir düğüm gibi işaretler. Hikâyeyi sevenler bu ipi, anne ile oğlun suyun içinde birbirini kaybetmeme isteği olarak görür.",
+"Balıklar'ın gökbilimde de özel bir yeri vardır. Güneş'in her bahar ekvatoru geçtiği nokta, yani ilkbahar noktası, bugün bu takımyıldızın içindedir. Binlerce yıl önce bu nokta Koç'taydı. Gökyüzü yavaşça kaydıkça Balıklar'a geçti.",
+"Balıklar'ı sonbahar akşamlarında görebilirsin. Sönük yıldızlardan oluşur. Bir balık Pegasus'un büyük karesinin altında, öbürü kuzeydoğuda, Andromeda'ya doğru yüzer.",
+"Osmanlıca metinlerde Balıklar burcunun adı Hût'tur. Bu sözcük büyük balık demektir. Takımyıldızın en parlak yıldızı bile oldukça sönüktür ve şehir ışıklarında kaybolur. Ama karanlık bir gecede, büyük karenin altındaki küçük yıldız halkasını bulursan, batıdaki balığın başını bulmuş olursun.",
+"Balık'ta doğanların burcu, zor anda bile sevdiğinin elini bırakmamanın hikâyesidir.",
+"Bu hikâyede kimse yenilmez, kimse cezalandırılmaz; yalnızca kaçan ve birbirini koruyan iki kişi vardır. Bir canavardan kaçarken bile birbirlerinin elini bırakmayan bu iki kişinin hikâyesi, burç çemberini kapatır. Bir sonraki burç yine Koç'tur ve hikâyeler oradan yeniden başlar."]}
+];
+
+/* ---- Yedi Gök: adımız nereden geliyor? ---- */
+K.YEDIGOK={id:"k_yedigok",t:"Yedi Gök: adımız nereden geliyor?",k:"Eski gökbilimde Ay'dan Satürn'e yedi gezegen yedi ayrı kat gökte dolaşırdı; uygulamanın adı bu düzenden gelir.",m:[
+"Eski gökbilimciler gökyüzünü iç içe geçmiş saydam katlar gibi düşünürdü. Arapça ve Osmanlıca metinlerde bu katlara \"felek\" denir. Dünya ortada dururdu, çıplak gözle görülen yedi gök cismi de her biri kendi katında, kendi hızıyla dönerdi.",
+"Sıra şöyleydi: en alttaki birinci kat gökte Ay, ikincide Merkür (Utarid), üçüncüde Venüs (Zühre), dördüncüde, tam ortada Güneş (Şems), beşincide Mars (Merih), altıncıda Jüpiter (Müşteri) ve en dıştaki yedinci kat gökte Satürn (Zühal). Bunun da üstünde sabit yıldızların ve burçların katı, en dışta da hepsini çeviren dokuzuncu felek vardı.",
+"Bu yedi gök cisminin hepsi çıplak gözle görülür. Uranüs ve Neptün ise teleskopla çok sonra bulundu, bu yüzden eski düzende yer almazlar. Yedi Gök onları da hesaplar ama haftanın günlerine onlardan biri düşmez.",
+"Divan şairleri bu yedi gezegeni birer kişi gibi anlatırdı. Merkür göğün kâtibiydi, Venüs çalgıcısı. Güneş tahtta oturan sultandı, Mars komutan. Jüpiter adalet dağıtan kadıydı, Satürn ise en yüksek kattaki bekçi.",
+"Haftanın yedi günü de eski gelenekte bu yedi gezegene bağlanırdı. Pazar Güneş'in, pazartesi Ay'ın, salı Mars'ın, çarşamba Merkür'ün, perşembe Jüpiter'in, cuma Venüs'ün, cumartesi Satürn'ün günüydü. Günün Çarkı'nda her güne bir gezegen düşmesi buradan gelir.",
+"Erzurumlu İbrahim Hakkı 1757'de yazdığı Marifetname'de bu katları çizimleriyle anlatır. Kitabın bir bölümüne göre her felek dönerken kendi sesini çıkarır ve bu seslerle Yaratıcı'yı anar. Eski müzisyenlerin makamları bu seslerden çıkardığı da anlatılır.",
+"İbrahim Hakkı'yı ilginç kılan bir şey daha vardır. Kitabında eski felekleri anlattıktan sonra, Kâtib Çelebi'nin aktardığı yeni gökbilimi de yazar: Dünya yuvarlaktır, hem kendi çevresinde hem de Güneş'in çevresinde döner.",
+"Yedi Gök de iki bakışı bir arada tutmaya çalışır. Hesaplarını bugünün gökbiliminin kesinliğiyle yapar. Adını ise yıldızlara bakıp onlara anlam veren eski geleneğin yedi kat göğünden alır."]};
+
+/* ---- Günün Çarkı: haftanın gününe düşen gök (getDay sırasıyla: 0 pazar … 6 cumartesi) ---- */
+K.GOK=[
+{id:"gk_gunes",t:"Dördüncü kat gök",m:"Pazar, eski gelenekte Güneş'in günüdür. Eski gökbilimde Güneş, yedi kat göğün tam ortasında, dördüncü katta döner. Divan şairleri onu göğün sultanı diye anardı: üç gezegen altında, üç gezegen üstünde, tahtın ortasında oturur."},
+{id:"gk_ay",t:"Birinci kat gök",m:"Pazartesi, eski gelenekte Ay'ın günüdür. Eski gökbilimde Ay, yedi kat göğün en alttakinde, bize en yakın olanında dolaşır. Marifetname bu katı \"dünya göğü\" diye de anar. Değişen yüzüyle göğü yeryüzüne en çok yaklaştıran odur."},
+{id:"gk_mars",t:"Beşinci kat gök",m:"Salı, eski gelenekte Mars'ın günüdür. Eski gökbilimde Mars (Merih) beşinci kat gökte döner. Divan şairleri onu göğün komutanı diye anlatırdı; kızıl rengi gökte kolayca seçilir."},
+{id:"gk_merkur",t:"İkinci kat gök",m:"Çarşamba, eski gelenekte Merkür'ün günüdür. Eski gökbilimde Merkür (Utarid) ikinci kat gökte döner. Divan şairleri ona göğün kâtibi derdi: elinde kalemi, her şeyi yazıp kaydeden bir yazıcı."},
+{id:"gk_jupiter",t:"Altıncı kat gök",m:"Perşembe, eski gelenekte Jüpiter'in günüdür. Eski gökbilimde Jüpiter (Müşteri) altıncı kat gökte döner. Divan şairleri onu göğün kadısı sayardı; eski metinlerde \"büyük uğur\" diye de anılır."},
+{id:"gk_venus",t:"Üçüncü kat gök",m:"Cuma, eski gelenekte Venüs'ün günüdür. Eski gökbilimde Venüs (Zühre) üçüncü kat gökte döner. Divan şairleri onu çalgısıyla göğü şenlendiren bir çalgıcı olarak anlatırdı."},
+{id:"gk_saturn",t:"Yedinci kat gök",m:"Cumartesi, eski gelenekte Satürn'ün günüdür. Eski gökbilimde Satürn (Zühal), yedinci ve en yüksek kat gökte döner. Divan şairleri onu göğün bekçisi ve hazinedarı diye anardı; yedi göğün en dışında, en yavaş yürüyen odur."}];
+
+/* ---- Tefviz-name ---- */
+K.TEFVIZ={id:"k_tefviz",t:"Tefviz-name: \"Neylerse güzel eyler\"",k:"İbrahim Hakkı'nın, başa gelen her şeyde bir güzellik arayan teselli şiiri.",
+ giris:[
+ "Erzurumlu İbrahim Hakkı 1703'te Hasankale'de, bugünkü Pasinler'de doğdu. Gençliğinde Siirt'in Tillo kasabasına gidip hocası İsmâil Fakîrullah'ın yanında yetişti. 1780'de vefat etti ve Tillo'da hocasının türbesine defnedildi.",
+ "En tanınan eseri, 1757'de tamamladığı Marifetname'dir. Kitap, gökyüzünden insan bedenine, bilgiden gönül hâllerine kadar pek çok konuyu bir araya getiren büyük bir derlemedir. Tefviz-name, bu kitabın içindeki bir şiirdir.",
+ "\"Tefvîz\", insanın elinden geleni yaptıktan sonra işini Allah'a bırakması, ona güvenip teslim olması demektir. Şiirin her bendi aynı sözle biter: \"Mevlâ görelim neyler, neylerse güzel eyler.\" Yani: bakalım Rabbimiz ne eyleyecek; o ne eylerse güzel eyler.",
+ "Bu şiir bir kehanet değil, bir tesellidir. Yüzyıllardır zor günlerde okunur."],
+ nakarat:["Mevlâ görelim neyler","Neylerse güzel eyler"],
+ bent:[
+ ["Hak şerleri hayr eyler","Zannetme ki gayr eyler","Ârif anı seyr eyler"],
+ ["Sen Hakk'a tevekkül kıl","Tefvîz id ü râhat bul","Sabreyle ve râzı ol"],
+ ["Hallâk-ı Rahîm oldur","Rezzâk-ı Kerîm oldur","Fa‘‘âl-i Hakîm oldur"],
+ ["Bil kâdı-i hâcâtı","Kıl ana münâcâtı","Terk eyle murâdâtı"],
+ ["Bir işi murâd etme","Olduysa ‘inâd etme","Hakk'dandır o reddetme"],
+ ["Hakk'ın olacak işler","Boşdur gam ü teşvişler","Ol hikmetini işler"],
+ ["Hep işleri fâyıkdır","Birbirine lâyıkdır","Neylerse muvâfıkdır"],
+ ["Mü'min işi reng olmaz","Âkil huyu ceng olmaz","Ârif dili teng olmaz"],
+ ["Hôş sabr-ı cemîlimdir","Takdîr kefîlimdir","Allâh ki vekîlimdir"],
+ ["Her dilde anın adı","Her cânda anın yâdı","Her kuladır imdâdı"],
+ ["Nâçâr olacak yerde","Nâgâh açar ol perde","Dermân eder ol derde"],
+ ["Her kuluna her anda","Geh kahr ü geh ihsânda","Her anda o bir şânda"],
+ ["Geh kalbini boş eyler","Geh hulkunu hôş eyler","Geh ‘aşkına dûş eyler"],
+ ["Az ye az uyu az iç","Ten mezbelesinden geç","Dil gülşenine gel göç"],
+ ["Geçmişle geri kalma","Müstakbele hem dalma","Hâl ile dahi olma"],
+ ["Gel hayrete dal bir yol","Kendin unut anı bul","Koy gafleti hâzır ol"],
+ ["Hep remz ü işâretdir","Hep gamz ü beşâretdir","Hep ‘ayn-ı ‘inâyetdir"],
+ ["Bil elsine-i halkı","Aklâm-ı Hakk ey Hakkî","Öğren edeb ü hulkı"]],
+ son:["Vallâhi güzel etmiş","Billâhi güzel etmiş","Tallâhi güzel etmiş","Allâh görelim n'etmiş","N'etmişse güzel etmiş"],
+ not:"Tefviz-name 31 bentten oluşur. Bentlerin sırası ve bazı sözleri yayınlar arasında farklılık gösterir. Burada, sözleri farklı kaynaklarda birbirini tutan 19 bent veriliyor; yazım bu kaynaklardakine göre bırakıldı.",
+ /* zor günlerde sırayla gelen dizeler; anlamlar yeniden yazıldı */
+ dize:[
+ {d:"Hak şerleri hayr eyler",a:"Kötü görünen bir şeyin içinden de iyilik çıkabilir; şair bunu Hakk'ın işi sayar."},
+ {d:"Sabreyle ve râzı ol",a:"Bugün her şeyi hemen düzeltmen gerekmiyor; sabırla beklemek de bir yoldur."},
+ {d:"Nâgâh açar ol perde",a:"Çare yok sanılan yerde perde hiç beklenmedik bir anda açılabilir."},
+ {d:"Dermân eder ol derde",a:"Şair, derdi verenin dermanını da vereceğine güvenir."},
+ {d:"Ol hikmetini işler",a:"Boş yere tasalanma; olan işlerin henüz göremediğimiz bir hikmeti olabilir."},
+ {d:"Olduysa ‘inâd etme",a:"Olmuş bir şeye inatla direnmek insanı yorar; kabullenmek yükü hafifletir."},
+ {d:"Birbirine lâyıkdır",a:"Hayatın parçaları sonunda birbirine uyar; bugünkü taş da yerini bulur."},
+ {d:"Geçmişle geri kalma",a:"Dünü düşünüp durmak bugünü elinden alır; geçeni geçmişte bırak."},
+ {d:"Müstakbele hem dalma",a:"Yarının kaygısına da dalma; elindeki şimdiye bak."},
+ {d:"Geh hulkunu hôş eyler",a:"Gönül bazen daralır, bazen yeniden ferahlar; bugünkü sıkıntı da geçecek."},
+ {d:"Her kuladır imdâdı",a:"Şaire göre yardım herkese ulaşır; kimse büsbütün yalnız bırakılmaz."},
+ {d:"Gel hayrete dal bir yol",a:"Bir an dur ve olan bitene hayretle bak; kendini unutunca yük hafifler."},
+ {d:"Hep ‘ayn-ı ‘inâyetdir",a:"Şair başa gelen her şeyde bir lütfun izini görür."},
+ {d:"Takdîr kefîlimdir",a:"Olacak olan bana kefildir, der şair; bunu bilmek insanın içini rahatlatır."},
+ {d:"Neylerse güzel eyler",a:"Şiirin her bendinde dönen söz: O ne eylerse güzel eyler."}]};
+
+/* ---- Ay'ın 28 menzili (liste ve giriş TUT_TR.MZ'den okunur) ---- */
+K.MENZIL={id:"m_intro",t:"Ay'ın 28 menzili",k:"Ay'ın gökte her gece konakladığı 28 durak, adları, yıldızları ve eskilerin onlara verdiği anlamlarla."};
+return K})();
+if(typeof module!=="undefined")module.exports=KUT_TR;
+</script>
 <script>/* Yedi Gök — arayüz metinleri (V0.8). Uygulama kabuğundaki (app.html, mobile.js) düğme ve mesajlar.
    Diğer diller aynı anahtarlarla; DOM listesi yalnızca Türkçe dışı dillerde sayfadaki sabit yazıların yerine konur. */
 var UI_TR={DOM:[]};
 if(typeof module!=="undefined")module.exports=UI_TR;
 </script>
 <script></script>
-<script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),TUTL=dilPaket("TUT");</script>
+<script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT");</script>
 <script>/* Yorum motoru V0.3 — dönem + bakış açısı + konu -> okunabilir yorum (HTML) */
 var Reading=(function(E,X,L){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -3265,6 +3530,8 @@ function render(c,o){const [y,m,d]=o.date,now=o.now||new Date(),pl=o.place,sg=se
  const myH=sg.filter(h=>h.p===me.p&&h.s.getHours()>=7&&(!isToday||h.e>now)).slice(0,2);
  const hh=h=>`<span class="ghc" style="--pc:${G.PC[h.p]}"><i>${G.PG[h.p]}</i>${ft(h.s)}–${ft(h.e)}</span>`;
  let top=`<section class="gtop"><div class="gwheel">${W}</div><div class="ginfo"><div class="gdate">${d} ${L.MON[m-1]} ${L.WD[F.wd]}</div><h2>${G.DAY[F.wp].split(":")[0]}</h2><p>${G.DAY[F.wp].split(":").slice(1).join(":").trim()}</p>`;
+ /* V0.7.3: haftanın gününün göğü (Kütüphane), o gezegenin günüyle ilk karşılaşmada bir kez */
+ if(o.seen&&typeof Kutuphane!=="undefined"){try{const g=Kutuphane.gokHTML(F.wd,o.seen);top+=g.html;if(o.shown)o.shown.push(...g.shown)}catch(x){}}
  top+=`<p class="gnow" id="gnow"${LV.n?"":" hidden"}>${LV.n}</p>`;
  top+=`<h3>${G.hoursHead}</h3><div class="ghl">${up.length?up.map(hh).join(""):"—"}</div><p class="gsm">${G.luckyNote}</p>`;
  top+=`<h3>${G.mine}: ${G.PG[me.p]} ${pnm(me.p)}</h3><div class="ghl">${myH.map(hh).join("")||"—"}</div><p class="gsm">${G.mineWhy(pnm(me.p),me.why)}</p>`;
@@ -3548,6 +3815,68 @@ return {pcA,tmL,render,tick,teaser,todayHTML,menzil,menzilHTML,nextSolar,nextLun
 })(typeof Astronomy!=="undefined"?Astronomy:require("astronomy-engine"),Engine,typeof LANG!=="undefined"?LANG:LANG_TR,typeof TUTL!=="undefined"&&TUTL?TUTL:TUT_TR,typeof DUNYA!=="undefined"?DUNYA:"");
 if(typeof module!=="undefined")module.exports=Tutulma;
 </script>
+<script>/* Yedi Gök — Kütüphane (V0.7.3)
+   Üç raf: burçların hikâyeleri, gökyüzü masalları (tutulma_tr.js'deki hikâyeler), Marifetname.
+   Okunan yazılar "gokyuzu_hikaye" hafızasına ortak kimlikleriyle yazılır (uygulama tarafında hMark).
+   Ayrıca: Günün Çarkı'na haftanın gününün göğü (ilk karşılaşmada bir kez) ve zor günlerde Tefviz-name'den bir dize. */
+var Kutuphane=(function(){
+const KT=()=>(typeof KUTL!=="undefined"&&KUTL)||KUT_TR;
+const TT=()=>(typeof TUTL!=="undefined"&&TUTL)||(typeof TUT_TR!=="undefined"?TUT_TR:null);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const P=a=>(Array.isArray(a)?a:[a]).map(x=>`<p>${esc(x)}</p>`).join("");
+const ZS=["♈︎","♉︎","♊︎","♋︎","♌︎","♍︎","♎︎","♏︎","♐︎","♑︎","♒︎","♓︎"];
+const SIGNS=["Koç","Boğa","İkizler","Yengeç","Aslan","Başak","Terazi","Akrep","Yay","Oğlak","Kova","Balık"];
+const TEFK="gokyuzu_tefviz",HARD=-0.25;
+
+function item(id,ic,t,k,body,seen){const r=seen&&seen.has(id),U=KT().UI;
+ return `<details class="kitem${r?" kread":""}" data-kid="${esc(id)}"><summary><span class="kic">${ic}</span><span class="kst"><b>${esc(t)}</b><span class="kk">${esc(k)}</span></span>${r?`<small class="kok">✓ ${esc(U.read)}</small>`:""}</summary><div class="kbody">${body}</div></details>`}
+
+/* raflardaki bütün yazılar: [raf, id, simge, başlık, özet, gövde] */
+function items(){const K=KT(),T=TT(),L=[];
+ K.BURC.forEach((b,i)=>L.push(["burc",b.id,ZS[i],b.t,b.k,()=>P(b.m)]));
+ (T&&T.STORIES||[]).forEach(s=>L.push(["masal",s.id,"✧",s.t,s.k,()=>P(s.m)]));
+ const Y=K.YEDIGOK;L.push(["marif",Y.id,"✦",Y.t,Y.k,()=>P(Y.m)]);
+ const F=K.TEFVIZ;L.push(["marif",F.id,"❖",F.t,F.k,()=>tefvizFull()]);
+ if(T&&T.MZ){const M=K.MENZIL;L.push(["marif",M.id,"☽︎",M.t,M.k,()=>menzilFull()])}
+ return L}
+function tefvizFull(){const F=KT().TEFVIZ,n=F.nakarat.map(esc).join("<br>");
+ return P(F.giris)+`<div class="kpoem">${F.bent.map(b=>`<p>${b.map(esc).join("<br>")}<br><i>${n}</i></p>`).join("")}<p>${F.son.map(esc).join("<br>")}</p></div><p class="tsm">${esc(F.not)}</p>`}
+function menzilFull(){const T=TT(),Z=T.MZ,U=KT().UI;
+ return P(Z.intro)+`<ol class="kmz">${Z.L.map(m=>`<li><b>${esc(m.n)}</b> <span class="tsm">(${esc(m.a)})</span><br><span class="tsm">${esc(m.y)}</span><br>${esc(m.h)}<br><span class="tsm">${esc(U.menzilCols.suits)}: ${esc(m.u.join(", "))} · ${esc(U.menzilCols.wait)}: ${esc(m.b.join(", "))}</span></li>`).join("")}</ol>`}
+
+/* o: {seen: okunmuş kimlikler (Set), sun: güneş burcu 0–11 ya da null} */
+function render(o){o=o||{};const K=KT(),U=K.UI,seen=o.seen||new Set(),L=items(),SH=["burc","masal","marif"];
+ const nRead=L.filter(x=>seen.has(x[1])).length;
+ let h=`<div class="kut"><section class="tsec kintro"><h2>${esc(U.title)}</h2><p>${esc(U.intro)}</p>`;
+ if(o.sun!=null&&K.BURC[o.sun])h+=`<button type="button" class="btn main kmine" data-kopen="${esc(K.BURC[o.sun].id)}">${ZS[o.sun]} ${esc(U.mine(SIGNS[o.sun]))}</button>`;
+ if(nRead)h+=`<p class="tsm">${esc(U.count(nRead,L.length))}</p>`;
+ h+=`</section>`;
+ SH.forEach(s=>{const li=L.filter(x=>x[0]===s);if(!li.length)return;
+  h+=`<section class="tsec kshelf" data-shelf="${s}"><h3>${esc(U.shelf[s])}</h3><p class="tsm">${esc(U.shelfSub[s])}</p>${li.map(x=>item(x[1],x[2],x[3],x[4],x[5](),seen)).join("")}</section>`});
+ return {html:h+`</div>`,count:L.length,shelves:SH.map(s=>L.filter(x=>x[0]===s).length)}}
+
+/* Günün Çarkı: haftanın gününün göğü; o gezegenin günüyle ilk karşılaşmada bir kez */
+function gokHTML(wd,seen){const g=KT().GOK[wd];if(!g||(seen&&seen.has(g.id)))return {html:"",shown:[]};const U=KT().UI;
+ return {html:`<div class="kgok"><b>${esc(U.gokHead)} · ${esc(g.t)}</b><p>${esc(g.m)}</p><button type="button" class="lnk" data-kgo="${esc(KT().YEDIGOK.id)}">${esc(U.gokMore)} →</button></div>`,shown:[g.id]}}
+
+/* Tefviz-name kutusu: zor günde (puan ≤ −0,25), profil başına en fazla 7 günde bir; dizeler sırayla.
+   Aynı gün yeniden bakılırsa aynı dize gelir. */
+const dnum=s=>{const [y,m,d]=String(s).split("-").map(Number);return Date.UTC(y,m-1,d)/864e5};
+function tefvizPick(rec,today){const N=KT().TEFVIZ.dize.length;
+ if(rec&&rec.d===today)return {i:((rec.i|0)%N+N)%N,rec};
+ if(rec&&Math.abs(dnum(today)-dnum(rec.d))<7)return null;
+ const i=rec?((rec.i|0)+1)%N:0;return {i,rec:{d:today,i}}}
+function tefvizBox(i){const F=KT().TEFVIZ,U=KT().UI,x=F.dize[i];if(!x)return "";
+ return `<aside class="ktef"><div class="kth">${esc(U.tefvizHead)}</div><p class="ktd">“${esc(x.d)}”</p><p class="kta">${esc(x.a)}</p><p class="tsm">${esc(U.tefvizSrc)} · <button type="button" class="lnk" data-kgo="${esc(F.id)}">${esc(U.tefvizMore)} →</button></p></aside>`}
+function tefviz(score,key,today,ST){if(!(score<=HARD)||!ST)return "";let m;
+ try{m=JSON.parse(ST.getItem(TEFK)||"{}")||{}}catch(x){m={}}
+ const p=tefvizPick(m[key],today);if(!p)return "";
+ m[key]=p.rec;try{ST.setItem(TEFK,JSON.stringify(m))}catch(x){}
+ return tefvizBox(p.i)}
+
+return {render,items,gokHTML,tefviz,tefvizPick,tefvizBox,SIGNS,HARD,TEFK}})();
+if(typeof module!=="undefined")module.exports=Kutuphane;
+</script>
 <script>// Copyright (c) 2009 Kazuhiko Arase
 // Licensed under the MIT license:
 // DENSO WAVE INCORPORATED
@@ -3650,6 +3979,8 @@ function show(scroll){
  if(!ctx)return;let [y,m,d]=$("seldate").value.split("-").map(Number);
  if(!(y>=1900&&y<=2099&&m>=1&&d>=1)){const t=new Date(Math.min(Math.max(y>0?y:new Date().getFullYear(),1900),2099),(m||1)-1,d||1);y=t.getFullYear();m=t.getMonth()+1;d=t.getDate();$("seldate").value=iso(t)}
  let html;try{html=Reading.render(ctx,kind,persp,[y,m,d],topic);if(kind==="dogum"&&topic==="genel"&&(persp==="bati"||persp==="hepsi"))html+=chartHTML(chartR)}catch(x){$("err").textContent="Yorum hesaplanamadı: "+x.message;return}
+ /* V0.7.3: zor günde, yorumun sonunda Tefviz-name'den bir dize (profil başına en fazla 7 günde bir) */
+ if(kind==="gun")try{const td=iso(new Date());if(iso(new Date(y,m-1,d))===td){const R=Reading.day(ctx,y,m,d);html+=Kutuphane.tefviz((R[persp]||R.hepsi).score,active||"ornek|"+ctx.p.date+"|"+ctx.p.time,td,ST)}}catch(x){}
  $("out").innerHTML=html;ro.disconnect();const w=wbox();if(w)ro.observe(w);
  if(scroll&&window.innerWidth<860)document.querySelector(".selp").scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -3752,7 +4083,7 @@ $("kodekle").addEventListener("click",()=>{let d;try{d=parseCode($("kodin").valu
 
 /* ---- mod geçişi ve tarot (V0.3.5.1) ---- */
 const MODEK="gokyuzu_mod",HISTK="gokyuzu_tarot_gecmis";
-function setMode(m){document.documentElement.dataset.mode=m;document.querySelectorAll(".modes button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===m)));$("m-gok").hidden=m!=="gok";$("m-tarot").hidden=m!=="tarot";$("m-rapor").hidden=m!=="rapor";$("m-gun").hidden=m!=="gun";$("m-tut").hidden=m!=="tut";if(m==="rapor")rWho();if(m==="gun")gShow(false);if(m==="tut")tutShow(false);try{ST.setItem(MODEK,m)}catch(x){}if(m==="tarot"&&!$("tdeckp").hidden)tLayout(false)}
+function setMode(m){document.documentElement.dataset.mode=m;document.querySelectorAll(".modes button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===m)));$("m-gok").hidden=m!=="gok";$("m-tarot").hidden=m!=="tarot";$("m-rapor").hidden=m!=="rapor";$("m-gun").hidden=m!=="gun";$("m-tut").hidden=m!=="tut";$("m-kut").hidden=m!=="kut";if(m==="kut")kutShow();if(m==="rapor")rWho();if(m==="gun")gShow(false);if(m==="tut")tutShow(false);try{ST.setItem(MODEK,m)}catch(x){}if(m==="tarot"&&!$("tdeckp").hidden)tLayout(false)}
 document.querySelector(".modes").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.m)});
 let tView="fal",tSpread="uclu",tCat="karar",tTopic="genel",tDeck=null,tPicks=[],tSF="all";
 function tSetView(v){tView=v;press($("tnav"),$("tnav").querySelector(`[data-v="${v}"]`));["fal","senin","sozluk","gecmis","album"].forEach(k=>$("tv-"+k).hidden=k!==v);if(v==="senin")tSenin();if(v==="sozluk")tSozluk();if(v==="gecmis")tHist();if(v==="album")tAlbum();if(v==="fal"&&!$("tdeckp").hidden)tLayout(false)}
@@ -3936,7 +4267,8 @@ function gToday(){const t=new Date();return [t.getFullYear(),t.getMonth()+1,t.ge
 function gShow(force){const o=$("gout");if(!ctx){$("gneed").hidden=false;o.innerHTML="";gKey="";return}$("gneed").hidden=true;
  const t=new Date(),pl=gPlace(),k=[ctx.p.date,ctx.p.time,ctx.p.noTime,ctx.p.lat,ctx.p.lon,ctx.p.sex,iso(t),pl.lat,pl.lon].join("|");
  if(!force&&k===gKey&&o.firstChild){gLive();return}gKey=k;if(!gCal||force!=="keep")gCal={y:t.getFullYear(),m:t.getMonth()+1,sel:t.getDate()};
- try{o.innerHTML=Gun.render(ctx,{date:gToday(),now:t,place:pl,cy:gCal.y,cm:gCal.m,sel:gCal.sel})}catch(x){o.innerHTML=`<div class="err">Günün Çarkı hesaplanamadı: ${esc(x.message)}</div>`}
+ let gs=null;const gsh=[];try{gs=hSeen()}catch(x){}
+ try{o.innerHTML=Gun.render(ctx,{date:gToday(),now:t,place:pl,cy:gCal.y,cm:gCal.m,sel:gCal.sel,seen:gs,shown:gsh});try{hMark(gsh)}catch(x){}}catch(x){o.innerHTML=`<div class="err">Günün Çarkı hesaplanamadı: ${esc(x.message)}</div>`}
  gExtra(o,t,pl)}
 function gLive(){const w=document.querySelector("#gout .gwheel");if(!w||!ctx)return;try{const L=Gun.live(ctx,{date:gToday(),now:new Date(),place:gPlace()});w.innerHTML=L.w;const n=$("gnow");if(n){n.innerHTML=L.n;n.hidden=!L.n}}catch(x){}}
 function gCalR(){$("gcalb").innerHTML=Gun.calHTML(ctx,gCal.y,gCal.m,gCal.sel,new Date(),gPlace().lat<0)}
@@ -3979,7 +4311,15 @@ $("m-tut").addEventListener("input",e=>{if(e.target.id!=="tpq")return;const q=no
  tHits=q.length<2?[]:cities.filter(c=>c.key.startsWith(q)).concat(cities.filter(c=>!c.key.startsWith(q)&&c.key.includes(q))).slice(0,8);
  $("tpr").innerHTML=tHits.map((c,i)=>`<button type="button" class="chip" data-tpc="${i}">${esc(c.name)}${c.country?", "+esc(c.country):""}</button>`).join("")});
 setInterval(()=>{if(document.documentElement.dataset.mode==="tut"&&document.visibilityState==="visible")tutShow(false)},60000);
-try{const m=ST.getItem(MODEK);if(m==="tarot"||m==="rapor"||m==="gun"||m==="tut")setMode(m)}catch(x){}
+/* ---- Kütüphane (V0.7.3) ---- */
+function hAll(){try{return new Set(JSON.parse(ST.getItem(HKK)||"[]"))}catch(x){return new Set()}}
+function kutShow(){const o=$("kutout");try{o.innerHTML=Kutuphane.render({seen:hAll(),sun:ctx?ctx.sunSign:null}).html}catch(x){o.innerHTML=`<div class="err">Kütüphane açılamadı: ${esc(x.message)}</div>`}}
+function kutOpen(id){const d=[...$("kutout").querySelectorAll("details[data-kid]")].find(x=>x.dataset.kid===id);if(!d)return;d.open=true;try{d.scrollIntoView({behavior:"smooth",block:"start"})}catch(x){}}
+function kutGo(id){if(window.mGo)mGo("kut");else setMode("kut");kutOpen(id)}
+$("m-kut").addEventListener("toggle",e=>{const d=e.target;if(!d.matches||!d.matches("details[data-kid]")||!d.open)return;hMark([d.dataset.kid]);if(!d.classList.contains("kread")){d.classList.add("kread");d.querySelector("summary").insertAdjacentHTML("beforeend",`<small class="kok">✓ ${esc(KUTL.UI.read)}</small>`)}},true);
+$("m-kut").addEventListener("click",e=>{const b=e.target.closest("[data-kopen]");if(b)kutOpen(b.dataset.kopen)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-kgo]");if(b){e.preventDefault();kutGo(b.dataset.kgo)}});
+try{const m=ST.getItem(MODEK);if(m==="tarot"||m==="rapor"||m==="gun"||m==="tut"||m==="kut")setMode(m)}catch(x){}
 
 /* ---- V0.4.1 telefon düzeni: ekran ekran ilerleyen uygulama, alt sekmeler, geri tuşu ----
    Yalnızca telefonda (dokunmatik ve dar ekran) çalışır; bilgisayar görünümü aynı kalır.
@@ -3995,8 +4335,8 @@ if(MOBIL){
  const tabs=mk("nav","mtabs",`<button type="button" data-tab="ana"><i>⌂</i>Ana sayfa</button><button type="button" data-tab="yorum"><i>☉︎</i>Yorum</button><button type="button" data-tab="tarot"><i>✦</i>Tarot</button><button type="button" data-tab="profil"><i>◉</i>Profil</button><button type="button" data-tab="paylas"><i>↗</i>Paylaş</button>`);
  tabs.setAttribute("aria-label","Bölümler");
  wrap.prepend(bar);wrap.appendChild(main);document.body.appendChild(tabs);
- const T={ana:"Yedi Gök",zaman:"Ne zaman?",aci:"Hangi açıdan?",konu:"Hangi konu?",yorum:"Yorum",tmenu:"Fal · Tarot",tsoru:"Sorun ne?",tacilim:"Açılım",tkonu:"Konu",tdeste:"Kartlarını seç",tfal:"Falın",tsenin:"Senin kartların",tsozluk:"Kart sözlüğü",tgecmis:"Geçmiş fallar",profil:"Profil",paylas:"Paylaş",rapor:"Gökyüzü Raporum",gun:"Günün Çarkı",talbum:"Kart albümün",tut:"Tutulmalar"};
- const TAB={ana:"ana",zaman:"yorum",aci:"yorum",konu:"yorum",yorum:"yorum",tmenu:"tarot",tsoru:"tarot",tacilim:"tarot",tkonu:"tarot",tdeste:"tarot",tfal:"tarot",tsenin:"tarot",tsozluk:"tarot",tgecmis:"tarot",profil:"profil",paylas:"paylas",rapor:"ana",gun:"ana",talbum:"tarot",tut:"ana"};
+ const T={ana:"Yedi Gök",zaman:"Ne zaman?",aci:"Hangi açıdan?",konu:"Hangi konu?",yorum:"Yorum",tmenu:"Fal · Tarot",tsoru:"Sorun ne?",tacilim:"Açılım",tkonu:"Konu",tdeste:"Kartlarını seç",tfal:"Falın",tsenin:"Senin kartların",tsozluk:"Kart sözlüğü",tgecmis:"Geçmiş fallar",profil:"Profil",paylas:"Paylaş",rapor:"Gökyüzü Raporum",gun:"Günün Çarkı",talbum:"Kart albümün",tut:"Tutulmalar",kut:"Kütüphane"};
+ const TAB={ana:"ana",zaman:"yorum",aci:"yorum",konu:"yorum",yorum:"yorum",tmenu:"tarot",tsoru:"tarot",tacilim:"tarot",tkonu:"tarot",tdeste:"tarot",tfal:"tarot",tsenin:"tarot",tsozluk:"tarot",tgecmis:"tarot",profil:"profil",paylas:"paylas",rapor:"ana",gun:"ana",talbum:"tarot",tut:"ana",kut:"ana"};
  const ROOT={ana:"ana",yorum:"zaman",tarot:"tmenu",profil:"profil",paylas:"paylas"},last={...ROOT};
  const STP={zaman:"1 / 3",aci:"2 / 3",konu:"3 / 3",tsoru:"1 / 3",tacilim:"2 / 3",tkonu:"3 / 3"};
  const S={};for(const k of Object.keys(T)){const s=mk("section","ms");s.dataset.s=k;main.appendChild(s);S[k]=s}
@@ -4025,7 +4365,7 @@ if(MOBIL){
  $("tdeck").insertAdjacentElement("beforebegin",dmode);$("tdeck").insertAdjacentElement("beforebegin",dhint);
  const setDM=(m,relayout)=>{tDeckMode=m;try{localStorage.setItem("gokyuzu_deste",m)}catch(x){}dmode.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.dm===m)));$("tdeck").classList.toggle("tum",m==="tum");dhint.hidden=m!=="buyuk";if(relayout&&tDeck){$("tdeck").scrollLeft=0;tLayout(true)}};
  dmode.addEventListener("click",e=>{const b=e.target.closest("[data-dm]");if(b&&b.dataset.dm!==tDeckMode)setDM(b.dataset.dm,true)});setDM(tDeckMode,false);const pd=$("paylasd");pd.open=true;S.paylas.appendChild(pd);S.tfal.appendChild($("tout"));
- S.rapor.appendChild($("m-rapor"));S.gun.appendChild($("m-gun"));S.tut.appendChild($("m-tut"));S.tsenin.appendChild($("tv-senin"));S.tsozluk.appendChild($("tv-sozluk"));S.tgecmis.appendChild($("tv-gecmis"));S.talbum.appendChild($("tv-album"));
+ S.rapor.appendChild($("m-rapor"));S.gun.appendChild($("m-gun"));S.tut.appendChild($("m-tut"));S.kut.appendChild($("m-kut"));S.tsenin.appendChild($("tv-senin"));S.tsozluk.appendChild($("tv-sozluk"));S.tgecmis.appendChild($("tv-gecmis"));S.talbum.appendChild($("tv-album"));
 
  /* profil: özet kartı + form; kayıtlı profilde form katlanır */
  const f=$("f"),sum=mk("div","panel msum");S.profil.appendChild(sum);S.profil.appendChild(f);
@@ -4051,7 +4391,7 @@ if(MOBIL){
   return ""}
  /* ana sayfa içeriği */
  function renderHome(){const p=active&&Profiles.get(db,active);
-  const tl=tiles([["☼︎","Günün Çarkı","Şanslı saatler, günün rengi, bugün ne için uygun ve Ay takvimi",'data-mgo="gun" class="wide"'],["☷","Gökyüzü Raporum","Haritan, önümüzdeki 3 yıl, sayılar ve Doğu'nun gözüyle; PDF olarak kaydet",'data-mgo="rapor" class="wide"'],["◐︎","Tutulmalar","Bir sonraki Güneş ve Ay tutulması, şehrinden görünüşü ve haritanda düştüğü ev",'data-mgo="tut" class="wide"'],["☉︎","Yeni yorum","Dönem, bakış açısı ve konu seç",'data-mgo="zaman"'],["☀︎","Günün kartı","Bugün için tek kart",'data-mact="daily"'],["✦","Fal bak","Sorunu sor, kartlarını seç",'data-mgo="tsoru"'],["↗","Paylaş","Uygulamayı ya da profilini gönder",'data-mgo="paylas"']]);
+  const tl=tiles([["☼︎","Günün Çarkı","Şanslı saatler, günün rengi, bugün ne için uygun ve Ay takvimi",'data-mgo="gun" class="wide"'],["☷","Gökyüzü Raporum","Haritan, önümüzdeki 3 yıl, sayılar ve Doğu'nun gözüyle; PDF olarak kaydet",'data-mgo="rapor" class="wide"'],["◐︎","Tutulmalar","Bir sonraki Güneş ve Ay tutulması, şehrinden görünüşü ve haritanda düştüğü ev",'data-mgo="tut" class="wide"'],["§","Kütüphane","Burçların hikâyeleri, gökyüzü masalları ve Marifetname'den yazılar",'data-mgo="kut" class="wide"'],["☉︎","Yeni yorum","Dönem, bakış açısı ve konu seç",'data-mgo="zaman"'],["☀︎","Günün kartı","Bugün için tek kart",'data-mact="daily"'],["✦","Fal bak","Sorunu sor, kartlarını seç",'data-mgo="tsoru"'],["↗","Paylaş","Uygulamayı ya da profilini gönder",'data-mgo="paylas"']]);
   if(!p||!ctx){home.innerHTML=instHTML()+`<div class="panel mwelcome"><h2>Hoş geldin</h2><p>Doğum bilgilerini bir kez gir; uygulama her açılışta senin günlük yorumunla başlasın. Bütün hesaplar bu telefonda yapılır, bilgilerin hiçbir yere gönderilmez.</p><div class="btns"><button class="btn main" type="button" data-mgo="profil">Profilini oluştur</button><button class="btn" type="button" data-mact="ornek">Örnekle dene</button></div></div>`+tl;home.appendChild(qp);return}
   const t=new Date();let b="";try{const h=Reading.render(ctx,"gun","hepsi",[t.getFullYear(),t.getMonth()+1,t.getDate()],"genel"),mm=h.match(/<div class="brief">[\s\S]*?<\/div>/);b=mm?mm[0]:""}catch(x){}
   home.innerHTML=instHTML()+`<div class="mdate">${t.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"})}</div><button type="button" class="mbrief" data-mact="today">${b}<span class="more">Bugünün bütün yorumu →</span></button>`;
@@ -4067,7 +4407,7 @@ if(MOBIL){
   if(s==="ana")renderHome();
   if(s==="zaman")need.hidden=!!ctx;
   if(s==="yorum"){if($("out").querySelector(".empty"))show(false);renderCrumbs()}
-  if(s==="profil")renderSum();if(s==="paylas")renderShare();if(s==="rapor")rWho();if(s==="gun")gShow(false);if(s==="tut")tutShow(false);
+  if(s==="profil")renderSum();if(s==="paylas")renderShare();if(s==="rapor")rWho();if(s==="gun")gShow(false);if(s==="tut")tutShow(false);if(s==="kut")kutShow();
   if(s==="tsenin")_sv("senin");if(s==="tsozluk")_sv("sozluk");if(s==="tgecmis")_sv("gecmis");if(s==="talbum")_sv("album");
   if(s==="tdeste"&&!$("tdeckp").hidden)requestAnimationFrame(()=>tLayout(false))}
  function view(s,dir){if(cur){pos[cur]=scrollY;S[cur].classList.remove("on","back")}cur=s;last[TAB[s]]=s;
@@ -4075,7 +4415,7 @@ if(MOBIL){
   const p=active&&Profiles.get(db,active);$("mtitle").textContent=s==="ana"&&p?`Merhaba, ${p.ad}`:T[s];$("mstp").textContent=STP[s]||"";
   $("mback").style.visibility=s==="ana"?"hidden":"visible";
   tabs.querySelectorAll("button").forEach(b=>{if(b.dataset.tab===TAB[s])b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
-  const md=s==="rapor"?"rapor":s==="gun"?"gun":s==="tut"?"tut":TAB[s]==="tarot"?"tarot":"gok";if(document.documentElement.dataset.mode!==md)setMode(md);
+  const md=s==="rapor"?"rapor":s==="gun"?"gun":s==="tut"?"tut":s==="kut"?"kut":TAB[s]==="tarot"?"tarot":"gok";if(document.documentElement.dataset.mode!==md)setMode(md);
   enter(s);window.scrollTo(0,dir==="back"&&pos[s]!=null?pos[s]:0)}
  function go(s,o={}){if(s==="yorum"&&!ctx)s="zaman";if(!S[s]||(s===cur&&!o.force))return;view(s,o.dir);if(o.replace)history.replaceState({ms:s},"");else{history.pushState({ms:s},"");depth++}}
  window.mGo=s=>go(s);
