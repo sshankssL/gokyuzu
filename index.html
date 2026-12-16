@@ -591,6 +591,11 @@ details.tst p{margin-top:8px}
 .kta{margin:0 0 6px}
 .ktef p{margin:0 0 6px}
 @media(max-width:600px){.kbody{padding-left:0}.kitem summary{grid-template-columns:28px minmax(0,1fr)}.kok{grid-column:2}}
+/* V0.7.4 gezegen hikâyesi kutusu */
+.kgez{margin:10px 0 6px;padding:10px 12px;border-left:3px solid #9cc3ff;background:color-mix(in srgb,#9cc3ff 8%,transparent);border-radius:0 10px 10px 0;font-size:15.5px;line-height:1.5}
+.kgez b{display:block;color:#9cc3ff;font-size:14px;letter-spacing:.03em;margin-bottom:2px}
+.kgez p{margin:0 0 4px}
+.tpc .kgez{font-size:14.5px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#120e19">
@@ -2429,6 +2434,20 @@ K.TEFVIZ={id:"k_tefviz",t:"Tefviz-name: \"Neylerse güzel eyler\"",k:"İbrahim H
 
 /* ---- Ay'ın 28 menzili (liste ve giriş TUT_TR.MZ'den okunur) ---- */
 K.MENZIL={id:"m_intro",t:"Ay'ın 28 menzili",k:"Ay'ın gökte her gece konakladığı 28 durak, adları, yıldızları ve eskilerin onlara verdiği anlamlarla."};
+
+/* ---- V0.7.4: yedi gezegenin hikâyesi (günlük yorumda ilk karşılaşmada bir kez; Kütüphane'de "Yedi gezegen" rafı) ---- */
+K.UI.shelf.gezegen="Yedi gezegen";
+K.UI.shelfSub.gezegen="Eski gökbilimin yedi gezegeni: eski adları, efsaneleri, haritadaki anlamları";
+K.UI.gezHead="Gezegenin hikâyesi";
+K.UI.gezMore="Yedi gezegenin hepsi Kütüphane'de";
+K.GEZEGEN=[
+{id:"p_gunes",n:"Güneş",t:"Güneş: Şems",k:"Eski metinlerin \"en büyük ışık\" dediği yıldız.",m:"Eski dilde Güneş'in birçok adı vardı: Şems, Mihr, Hurşid, Âftâb. Eski metinler ona \"en büyük ışık\" der; Ay ise \"küçük ışık\"tır. Gün de yıl da onun ritmiyle ölçülür. Haritanda Güneş senin özünü anlatır: içindeki sıcaklığı, seni sen yapan ışığı."},
+{id:"p_ay",n:"Ay",t:"Ay: Kamer",k:"Işığını Güneş'ten alan, zamanı yüzüyle sayan komşumuz.",m:"Ay'ın eski adı Kamer'dir. Divan şiiri onu Güneş'in veziri sayar; gerçekten de ışığını Güneş'ten alır. Türkçede \"ay\" hem gökteki bu ışığın hem otuz günlük zamanın adıdır; insanlar zamanı uzun süre onun evreleriyle saydı. Haritanda Ay duygularını anlatır: neyle rahatladığını, neye ihtiyaç duyduğunu."},
+{id:"p_merkur",n:"Merkür",t:"Merkür: Utarid",k:"Tanrıların habercisinin adını taşıyan en hızlı gezegen.",m:"Merkür'ün eski adı Utarid'dir; Romalılar ona tanrıların hızlı habercisinin adını verdi, Yunanlılar Hermes'in. Güneş'in çevresini 88 günde dolaşır; gezegenlerin en hızlısıdır. Eskiler, başka bir gezegenle buluşunca onun huyuna büründüğüne inanırdı. Haritanda Merkür nasıl düşündüğünü ve kendini nasıl anlattığını gösterir."},
+{id:"p_venus",n:"Venüs",t:"Venüs: Zühre",k:"Hem sabah hem akşam yıldızı olan çoban yıldızı.",m:"Venüs'ün eski adı Zühre'dir; halk ona çoban yıldızı da der. Eski metinlerde hem sabah yıldızıdır hem akşam yıldızı, bir de \"küçük uğur\". Romalılar ona sevgi ve güzellik tanrıçasının adını verdi; bir tanrıçanın adını taşıyan tek gezegen odur. Haritanda Venüs neyi ve nasıl sevdiğini anlatır."},
+{id:"p_mars",n:"Mars",t:"Mars: Merih",k:"Kızıl ışığıyla eskilerin hem çekindiği hem saydığı gezegen.",m:"Mars'ın eski adı Merih'tir; Farsçada Behram, Arapçada \"kızıl olan\" diye de anılır. Romalılar bu kızıl ışığa savaş tanrılarının adını verdi, Yunanlılar Ares'in. Eski gelenek ona biraz çekinerek bakardı; ama aynı güç insanı yola çıkaran cesaretin de kaynağıdır. Haritanda Mars enerjini, cesaretini ve bir şey için nasıl çabaladığını gösterir."},
+{id:"p_jupiter",n:"Jüpiter",t:"Jüpiter: Müşteri",k:"Tanrıların kralının adını taşıyan en büyük gezegen.",m:"Jüpiter'in eski adı Müşteri'dir; Hürmüz diye de anılır. Romalılar ona tanrıların kralının adını verdi, Yunanlılar Zeus'un; Güneş sisteminin en büyük gezegeni de odur. Eski bir mesnevi, Mihr ü Müşteri, Güneş ile Jüpiter'in adlarını taşıyan iki can dostun hikâyesini anlatır. Haritanda Jüpiter nerede büyüdüğünü ve şansının hangi kapıdan geldiğini gösterir."},
+{id:"p_saturn",n:"Satürn",t:"Satürn: Zühal",k:"Zamanın tanrısının adını taşıyan sabırlı gezegen.",m:"Satürn'ün eski adı Zühal'dir; Romalılar ona tarımın ve zamanın tanrısının adını verdi. Güneş'in çevresini yaklaşık 29 yılda dolaşır; çıplak gözle görülen gezegenlerin en ağır adımlısıdır. Eski müneccimler onu ağır bir gezegen sayardı; ama yavaşlığı sabrı, ağırlığı da emeğin kalıcılığını anlatır. Haritanda Satürn zamanla öğrendiğin dersleri ve sağlam kurduğun şeyleri gösterir."}];
 return K})();
 if(typeof module!=="undefined")module.exports=KUT_TR;
 </script>
@@ -3815,8 +3834,8 @@ return {pcA,tmL,render,tick,teaser,todayHTML,menzil,menzilHTML,nextSolar,nextLun
 })(typeof Astronomy!=="undefined"?Astronomy:require("astronomy-engine"),Engine,typeof LANG!=="undefined"?LANG:LANG_TR,typeof TUTL!=="undefined"&&TUTL?TUTL:TUT_TR,typeof DUNYA!=="undefined"?DUNYA:"");
 if(typeof module!=="undefined")module.exports=Tutulma;
 </script>
-<script>/* Yedi Gök — Kütüphane (V0.7.3)
-   Üç raf: burçların hikâyeleri, gökyüzü masalları (tutulma_tr.js'deki hikâyeler), Marifetname.
+<script>/* Yedi Gök — Kütüphane (V0.7.3; V0.7.4'te "Yedi gezegen" rafı ve gezegen hikâyesi kutusu eklendi)
+   Dört raf: burçların hikâyeleri, gökyüzü masalları (tutulma_tr.js'deki hikâyeler), Marifetname, yedi gezegen.
    Okunan yazılar "gokyuzu_hikaye" hafızasına ortak kimlikleriyle yazılır (uygulama tarafında hMark).
    Ayrıca: Günün Çarkı'na haftanın gününün göğü (ilk karşılaşmada bir kez) ve zor günlerde Tefviz-name'den bir dize. */
 var Kutuphane=(function(){
@@ -3827,6 +3846,7 @@ const P=a=>(Array.isArray(a)?a:[a]).map(x=>`<p>${esc(x)}</p>`).join("");
 const ZS=["♈︎","♉︎","♊︎","♋︎","♌︎","♍︎","♎︎","♏︎","♐︎","♑︎","♒︎","♓︎"];
 const SIGNS=["Koç","Boğa","İkizler","Yengeç","Aslan","Başak","Terazi","Akrep","Yay","Oğlak","Kova","Balık"];
 const TEFK="gokyuzu_tefviz",HARD=-0.25;
+const PIC={p_gunes:"☉︎",p_ay:"☽︎",p_merkur:"☿︎",p_venus:"♀︎",p_mars:"♂︎",p_jupiter:"♃︎",p_saturn:"♄︎"};
 
 function item(id,ic,t,k,body,seen){const r=seen&&seen.has(id),U=KT().UI;
  return `<details class="kitem${r?" kread":""}" data-kid="${esc(id)}"><summary><span class="kic">${ic}</span><span class="kst"><b>${esc(t)}</b><span class="kk">${esc(k)}</span></span>${r?`<small class="kok">✓ ${esc(U.read)}</small>`:""}</summary><div class="kbody">${body}</div></details>`}
@@ -3838,6 +3858,7 @@ function items(){const K=KT(),T=TT(),L=[];
  const Y=K.YEDIGOK;L.push(["marif",Y.id,"✦",Y.t,Y.k,()=>P(Y.m)]);
  const F=K.TEFVIZ;L.push(["marif",F.id,"❖",F.t,F.k,()=>tefvizFull()]);
  if(T&&T.MZ){const M=K.MENZIL;L.push(["marif",M.id,"☽︎",M.t,M.k,()=>menzilFull()])}
+ (K.GEZEGEN||[]).forEach(g=>L.push(["gezegen",g.id,PIC[g.id]||"✦",g.t,g.k,()=>P(g.m)]));
  return L}
 function tefvizFull(){const F=KT().TEFVIZ,n=F.nakarat.map(esc).join("<br>");
  return P(F.giris)+`<div class="kpoem">${F.bent.map(b=>`<p>${b.map(esc).join("<br>")}<br><i>${n}</i></p>`).join("")}<p>${F.son.map(esc).join("<br>")}</p></div><p class="tsm">${esc(F.not)}</p>`}
@@ -3845,7 +3866,7 @@ function menzilFull(){const T=TT(),Z=T.MZ,U=KT().UI;
  return P(Z.intro)+`<ol class="kmz">${Z.L.map(m=>`<li><b>${esc(m.n)}</b> <span class="tsm">(${esc(m.a)})</span><br><span class="tsm">${esc(m.y)}</span><br>${esc(m.h)}<br><span class="tsm">${esc(U.menzilCols.suits)}: ${esc(m.u.join(", "))} · ${esc(U.menzilCols.wait)}: ${esc(m.b.join(", "))}</span></li>`).join("")}</ol>`}
 
 /* o: {seen: okunmuş kimlikler (Set), sun: güneş burcu 0–11 ya da null} */
-function render(o){o=o||{};const K=KT(),U=K.UI,seen=o.seen||new Set(),L=items(),SH=["burc","masal","marif"];
+function render(o){o=o||{};const K=KT(),U=K.UI,seen=o.seen||new Set(),L=items(),SH=["burc","masal","marif","gezegen"];
  const nRead=L.filter(x=>seen.has(x[1])).length;
  let h=`<div class="kut"><section class="tsec kintro"><h2>${esc(U.title)}</h2><p>${esc(U.intro)}</p>`;
  if(o.sun!=null&&K.BURC[o.sun])h+=`<button type="button" class="btn main kmine" data-kopen="${esc(K.BURC[o.sun].id)}">${ZS[o.sun]} ${esc(U.mine(SIGNS[o.sun]))}</button>`;
@@ -3874,7 +3895,27 @@ function tefviz(score,key,today,ST){if(!(score<=HARD)||!ST)return "";let m;
  m[key]=p.rec;try{ST.setItem(TEFK,JSON.stringify(m))}catch(x){}
  return tefvizBox(p.i)}
 
-return {render,items,gokHTML,tefviz,tefvizPick,tefvizBox,SIGNS,HARD,TEFK}})();
+/* V0.7.4: gezegen hikâyesi. Günlük yorumda bir gezegen öne çıkınca (Kısaca'daki sebep ya da bir konu satırı)
+   o satırın altında küçük bir kutu. Her gezegen cihazda bir kez; aynı gün en fazla bir hikâye
+   (aynı gün yeniden bakılırsa aynı hikâye aynı yerde kalır). Tefviz kutusunun çıktığı gün gösterilmez (blocked). */
+const GEZK="gokyuzu_gezegen",PN={"Güneş":"p_gunes","Ay":"p_ay","Merkür":"p_merkur","Venüs":"p_venus","Mars":"p_mars","Jüpiter":"p_jupiter","Satürn":"p_saturn"};
+const PNR="(Güneş|Ay|Merkür|Venüs|Mars|Jüpiter|Satürn)(?=[\\s'’.,:;)])";
+function gezFind(html){const L=[];let m;html=String(html||"");
+ const b=html.indexOf('<div class="brief">'),e=b>=0?html.indexOf("</div>",b):-1;
+ if(e>0){const re=new RegExp(":\\s"+PNR,"g"),seg=html.slice(b,e);while((m=re.exec(seg)))L.push({id:PN[m[1]],at:e+6})}
+ const re2=new RegExp("<small>[▲▼] <b>"+PNR,"g");
+ while((m=re2.exec(html))){const x=html.indexOf("</small>",m.index);if(x>0)L.push({id:PN[m[1]],at:x+8})}
+ return L}
+function gezBox(id){const g=(KT().GEZEGEN||[]).find(x=>x.id===id);if(!g)return "";const U=KT().UI;
+ return `<aside class="kgez" data-gez="${esc(g.id)}"><b>${PIC[g.id]||"✦"} ${esc(U.gezHead)} · ${esc(g.t)}</b><p>${esc(g.m)}</p><button type="button" class="lnk" data-kgo="${esc(g.id)}">${esc(U.gezMore)} →</button></aside>`}
+function gezegen(html,seen,today,ST,blocked){const out={html,shown:[]};if(blocked||!ST||!html)return out;
+ let rec;try{rec=JSON.parse(ST.getItem(GEZK)||"null")}catch(x){rec=null}
+ const L=gezFind(html);let c;
+ if(rec&&rec.d===today){c=L.find(x=>x.id===rec.id);if(!c)return out}
+ else{c=L.find(x=>x.id&&!(seen&&seen.has(x.id)));if(!c)return out;try{ST.setItem(GEZK,JSON.stringify({d:today,id:c.id}))}catch(x){}}
+ out.html=html.slice(0,c.at)+gezBox(c.id)+html.slice(c.at);out.shown=[c.id];return out}
+
+return {render,items,gokHTML,tefviz,tefvizPick,tefvizBox,gezegen,gezFind,gezBox,SIGNS,HARD,TEFK,GEZK}})();
 if(typeof module!=="undefined")module.exports=Kutuphane;
 </script>
 <script>// Copyright (c) 2009 Kazuhiko Arase
@@ -3980,7 +4021,9 @@ function show(scroll){
  if(!(y>=1900&&y<=2099&&m>=1&&d>=1)){const t=new Date(Math.min(Math.max(y>0?y:new Date().getFullYear(),1900),2099),(m||1)-1,d||1);y=t.getFullYear();m=t.getMonth()+1;d=t.getDate();$("seldate").value=iso(t)}
  let html;try{html=Reading.render(ctx,kind,persp,[y,m,d],topic);if(kind==="dogum"&&topic==="genel"&&(persp==="bati"||persp==="hepsi"))html+=chartHTML(chartR)}catch(x){$("err").textContent="Yorum hesaplanamadı: "+x.message;return}
  /* V0.7.3: zor günde, yorumun sonunda Tefviz-name'den bir dize (profil başına en fazla 7 günde bir) */
- if(kind==="gun")try{const td=iso(new Date());if(iso(new Date(y,m-1,d))===td){const R=Reading.day(ctx,y,m,d);html+=Kutuphane.tefviz((R[persp]||R.hepsi).score,active||"ornek|"+ctx.p.date+"|"+ctx.p.time,td,ST)}}catch(x){}
+ let tef="";if(kind==="gun")try{const td=iso(new Date());if(iso(new Date(y,m-1,d))===td){const R=Reading.day(ctx,y,m,d);tef=Kutuphane.tefviz((R[persp]||R.hepsi).score,active||"ornek|"+ctx.p.date+"|"+ctx.p.time,td,ST);html+=tef}}catch(x){}
+ /* V0.7.4: bugünün yorumunda öne çıkan gezegenin hikâyesi (cihazda her gezegen bir kez, günde en fazla bir; Tefviz günü yok) */
+ if(kind==="gun")try{const td=iso(new Date());if(iso(new Date(y,m-1,d))===td){const g=Kutuphane.gezegen(html,hAll(),td,ST,!!tef);html=g.html;hMark(g.shown)}}catch(x){}
  $("out").innerHTML=html;ro.disconnect();const w=wbox();if(w)ro.observe(w);
  if(scroll&&window.innerWidth<860)document.querySelector(".selp").scrollIntoView({behavior:"smooth",block:"start"});
 }
