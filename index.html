@@ -600,6 +600,31 @@ details.tst p{margin-top:8px}
 .kgez b{display:block;color:#9cc3ff;font-size:14px;letter-spacing:.03em;margin-bottom:2px}
 .kgez p{margin:0 0 4px}
 .tpc .kgez{font-size:14.5px}
+/* V0.7.6 gece masalları: raf satırları, okuma ekranı, davet satırı */
+.kmasal{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(255,255,255,.07);color:inherit;font:inherit;cursor:pointer;padding:12px 0;min-height:44px}
+.kmasal:first-of-type{margin-top:8px}
+.kmasal:hover .kst b,.kmasal:focus-visible .kst b{color:var(--lilac)}
+.kmasal .kdk{white-space:nowrap}
+.kgece h3{color:#c9d3ff}
+.mread{position:fixed;inset:0;z-index:60;background:#0b0a14;color:#e9e4f2;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.mrin{max-width:36em;margin:0 auto;padding:22px 22px 64px}
+.mrtop{font-size:15px;color:#a9a0c4;margin:0 0 26px;min-height:44px}
+.mrsub{font-size:15px;color:#a9a0c4;letter-spacing:.04em;margin:0 0 4px}
+.mread h2{font:600 clamp(30px,5vw,40px)/1.15 "Cormorant Garamond",Georgia,serif;color:#f1ecfb;margin:0 0 26px}
+.mrtxt p{font-size:19.5px;line-height:1.9;margin:0 0 1.15em;color:#e3ddee}
+.mrend{text-align:center;font:italic 600 22px "Cormorant Garamond",Georgia,serif;color:#c9c1e0;margin:38px 0 28px}
+.mrbot{text-align:center}.mread .btn{color:#e9e4f2;border-color:#3a3450}
+.mread .lnk{background:none;border:0;cursor:pointer;padding:0}
+html.mread-on,html.mread-on body{overflow:hidden}
+.mdavet{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin:10px 0;padding:12px 14px;border:1px solid #3a3a62;border-radius:14px;background:linear-gradient(135deg,#17152b,#1d1838);color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.mdavet .mdi{font-family:var(--sym);font-size:24px;color:#c9d3ff}
+.mdavet small{display:block;font-size:13.5px;color:var(--mute)}
+.mdavet b{font-weight:600;font-size:16.5px}
+.gynot{margin:0 0 12px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;font-size:15px;color:var(--mute)}
+.gynot .lnk{margin-left:6px}
+.olg{margin:10px 0 4px;padding:8px 12px;border-left:3px solid var(--ok);background:color-mix(in srgb,var(--ok) 7%,transparent);border-radius:0 10px 10px 0;font-size:15.5px}
+.olg b{color:var(--ok);font-weight:600}
+@media(max-width:600px){.kmasal{grid-template-columns:28px minmax(0,1fr)}.kmasal .kok{grid-column:2}.mrtxt p{font-size:18.5px;line-height:1.85}.mrin{padding:16px 18px 56px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#120e19">
@@ -614,7 +639,7 @@ details.tst p{margin-top:8px}
 <body>
 <div class="wrap">
 <h1>Yedi Gök</h1>
-<p class="sub"><span class="ver">V0.7.5</span>Gökyüzü haritası: doğum haritası, günlük ve yıllık yorumlar, tarot falı. Adını eski gökbilimin yedi kat göğünden alır. Bütün hesaplar bu tarayıcıda yapılır, girdiğin bilgiler hiçbir yere gönderilmez.</p>
+<p class="sub"><span class="ver">V0.7.6</span>Gökyüzü haritası: doğum haritası, günlük ve yıllık yorumlar, tarot falı. Adını eski gökbilimin yedi kat göğünden alır. Bütün hesaplar bu tarayıcıda yapılır, girdiğin bilgiler hiçbir yere gönderilmez.</p>
 
 <nav class="modes" aria-label="Bölüm"><button type="button" data-m="gok" aria-pressed="true">☉︎ Gökyüzü Haritası</button><button type="button" data-m="gun" aria-pressed="false">☼︎ Günün Çarkı</button><button type="button" data-m="tut" aria-pressed="false">◐︎ Tutulmalar</button><button type="button" data-m="kut" aria-pressed="false">§ Kütüphane</button><button type="button" data-m="tarot" aria-pressed="false">✦ Fal · Tarot</button><button type="button" data-m="rapor" aria-pressed="false">☷ Gökyüzü Raporum</button></nav>
 <div id="m-tarot" hidden>
@@ -2613,8 +2638,80 @@ return {
 })();
 if(typeof module!=="undefined")module.exports=EK_TR;
 </script>
+<script>/* Yedi Gök — Gece masalları (V0.7.6), Türkçe. Kütüphane'nin beşinci rafı.
+   On iki burç için yetişkinlere on iki özgün masal: sakin, umut veren, huzurla biten. Hepsi bu uygulama için yazıldı;
+   bilinen masallardan, kitaplardan, şarkılardan cümle alınmadı. Kahramanlar burcun huyunu taşır, burç adı ve astroloji terimi az geçer.
+   Kimlikler m_koc … m_balik (hikâye hafızası "gokyuzu_hikaye"). s: burç sırası (0 Koç … 11 Balık), w: kelime sayısı. */
+var MASAL_TR=(function(){const M={};
+M.UI={
+ shelf:"Gece masalları",
+ shelfSub:"Yetişkinler için on iki burcun on iki masalı. Yatmadan önce, sesli ya da içinden oku; her biri üç dört dakika sürer.",
+ mine:n=>`Senin masalın: ${n}`,
+ dk:n=>`${n} dakikalık masal`,
+ back:"Kütüphane'ye dön",
+ end:"İyi geceler",
+ invite:n=>`Bu gece için bir masal: ${n}`,
+ why:{ilk:"Uyumadan önce kısa bir okuma",dolunay:"Bu gece dolunay",yeniay:"Bu gece yeni ay",dogum:"Doğum günün kutlu olsun"}
+};
+
+M.L=[
+{id:"m_koc",s:0,n:"Koç'un masalı",t:"Tepedeki ateş",k:"Hep ilk koşan Nermin, yılın en uzun gecesinde tepedeki ateşi beklerken közün sırrını öğrenir.",w:508,m:[
+"Dağın yamacında, kışları karın diz boyunu aştığı küçük bir köy vardı. Köyde Nermin adında bir kadın yaşardı. Köyde ne olsa ilk o koşardı. Dere taşınca çizmelerini ilk o giyerdi. Bir damın kirişi çatırdasa merdiveni ilk o dayardı. Komşunun ineği gece doğuracak olsa, kapıyı ilk o çalardı.",
+"Köylüler onu severdi. \"Nermin varsa korkmayız,\" derlerdi. Nermin de bunu duymayı severdi. Ama son zamanlarda geceleri uyuyamıyordu. Yatağa uzanınca aklı köyün içinde dolaşıyordu. Kimin damı akıyordu, kimin odunu bitmişti, yarın ilk iş ne yapılacaktı? Bedeni yorgundu ama yüreği hep bir adım öndeydi.",
+"Köyün eski bir âdeti vardı. Yılın en uzun gecesinde tepede bir ateş yakılır, sabaha kadar söndürülmezdi. Karlı yollarda kalan yolcular o ışığı görsün, köyün yolunu bulsun diye. Ateşi kimin bekleyeceği sorulunca kimse ağzını açmadan Nermin ayağa kalktı. \"Ben beklerim,\" dedi.",
+"Yaşlı ebe Saniye Nine ona uzun uzun baktı. \"Bu gece bari otur, kızım,\" dedi. Nermin güldü. \"Otururum, nine. Ateşin başında otururum.\" Ama ikisi de biliyordu: Nermin oturmayı pek bilmezdi.",
+"Akşam tepeye çıktı. Tepeden bakınca gök bütün genişliğiyle açılıyordu. Yıldızlar o kadar yakındı ki uzansan dokunacakmışsın gibi geliyordu. Eskiler göğün yedi kat olduğunu söylerdi; her katta bir gezegen otururmuş. Nermin onlara bakacak vakit bulamadı. Kuru dalları yığdı, çakmak taşını çaktı. Alevler hemen yükseldi. Nermin durmadan odun attı. Alev büyüdükçe içi rahatlıyordu. Ama gece daha yeni başlamıştı ve odun yığını hızla eriyordu. Gece yarısına varmadan yığının yarısı gitmişti. Nermin telaşlandı. \"Bu gidişle sabaha yetmez,\" diye düşündü.",
+"Tam o sırada ateşin karşısına biri oturdu. Kızıl kaftanlı, yaşlı bir yolcuydu. Yüzü alevin ışığında bakır gibi parlıyordu. Ellerini ateşe tuttu ve gülümsedi. \"Benim adım Merih,\" dedi. \"Göğün beşinci katından gelirim. Ateşi severim, senin ateşini de sevdim. Ama sen bu ateşi koşturuyorsun.\"",
+"\"İnsan ateşi nasıl koşturur?\" diye sordu Nermin.",
+"Merih bir dalla alevleri hafifçe araladı. Altta kıpkırmızı közler göründü. \"Bak,\" dedi. \"Alev gösterişlidir, herkes onu görür. Ama sabaha kadar ısıtan közdür. Köz bağırmaz, acele etmez. Yanında oturanı sessizce ısıtır. Sen yıllardır hep alev oldun. Bu gece biraz köz olmayı dene.\"",
+"Nermin bir süre sustu. Sonra odun atmayı bıraktı. Közlerin üstüne iki kalın kütük koydu, kenarlarını külle hafifçe örttü. Ateş alçaldı ama sönmedi. Turuncu, sabırlı bir ışıkla yanmaya devam etti. Uzaktaki bir yolcu için bu ışık yine yeterdi.",
+"İkisi bir süre sessizce oturdular. Aşağıda köyün damları karın altında uyuyordu. Bacalardan ince dumanlar yükseliyordu. Nermin ilk kez köyü hiçbir şeyi düzeltmek istemeden seyretti. Herkes evindeydi. Herkes kendi gecesini kendisi taşıyordu. Bunu düşününce omuzlarından bir yük kalktı.",
+"\"Ben koşmasam da dünya dönüyormuş,\" dedi.",
+"Merih güldü. \"Döner,\" dedi. \"Sen biraz dinlenirsen, yarın daha güzel koşarsın.\"",
+"Bir ara Nermin başını kaldırdı. Merih gitmişti. Gökyüzünde, doğuya yakın bir yerde yalnızca kızılımsı bir yıldız sakin sakin parlıyordu. Ona bir selam verdi.",
+"Sonra şalına sarındı ve sırtını sıcak bir kayaya dayadı. Köz çıtırdıyordu: yavaş, düzenli, bir yürek gibi. Nermin'in nefesi de ona uydu. Soğuk ve temiz havayı içine çekti, sonra yavaşça bıraktı. Yarın yine erken kalkacaktı. Belki yine ilk o koşacaktı. Ama bu gece yapacak hiçbir şey yoktu. Ateş yanıyordu, köy uyuyordu, yolcular yolunu buluyordu. Sen de şimdi omuzlarını bırak. Bugün yeterince koştun. Yarının işi yarına kalsın; köz sabaha kadar sıcak kalır. İyi geceler."]},
+{id:"m_aslan",s:4,n:"Aslan'ın masalı",t:"Sesi kısılan meddah",k:"Kahvehanenin en parlak sesi Sadık Efendi bir gece sesini kaybeder; Ay ona Güneş'in de dinlendiğini hatırlatır.",w:491,m:[
+"Eski İstanbul'da, Kadırga'ya inen dar bir sokakta küçük bir kahvehane vardı. Kış akşamları burası tıklım tıklım dolardı. Herkes aynı kişiyi beklerdi: meddah Sadık Efendi'yi.",
+"Sadık Efendi omzuna mendilini atar, değneğini yere vurur ve hikâyeye başlardı. Sesi bazen bir paşa gibi gürler, bazen bir serçe gibi incelirdi. Herkesi güldürür, herkesi ağlatırdı. Mahalleli, \"Fenerler sönse odayı yine onun sesi aydınlatır,\" derdi.",
+"Sadık Efendi bu ışığı cömertçe dağıtırdı. Hasta bir çocuğun kapısının önünde hikâye anlatır, yalnız yaşayan bir dul kadına bayram türküsü söylerdi. Ama içinde kimseye söylemediği bir korku vardı. \"Bir gün anlatamazsam kimse bana bakmaz,\" diye düşünürdü. \"Ben sesimden ibaretim.\"",
+"Bir kış sabahı uyandığında sesi gitmişti. Hekim, \"Soğuk almışsın,\" dedi. \"Birkaç gün susarsan geçer.\" O gün evin içinde bir aşağı bir yukarı yürüdü. Aynanın karşısında ağzını açtı; yalnızca bir hırıltı çıktı. Ama Sadık Efendi için o birkaç gün bir ömür gibiydi. Akşam olunca kahvehaneye gidemedi. Evde de oturamadı. Paltosunu giydi ve sahile indi.",
+"Sokaklar ıssızdı. Çeşmenin başında bir kedi kıvrılmış uyuyordu. Fırının penceresinden sıcak ekmek kokusu taşıyordu. Yoldan geçen birkaç kişi ona dönüp bakmadı bile. Sadık Efendi görünmez olmanın nasıl bir şey olduğunu ilk kez düşündü. Şaşırdı; canı sandığı kadar yanmıyordu.",
+"Deniz sakindi. Güneş çoktan batmış, ufuktaki son kızıllık da sönmüştü. Sadık Efendi kumsala çekilmiş bir kayığın kenarına oturdu ve göğe baktı. Ay yükseliyordu. Dolgun, beyaz, suyun üstüne gümüş bir yol seren bir Ay.",
+"Bir süre sonra o gümüş yolun üstünden yumuşak bir ses geldi: \"Neden bu kadar üzgünsün?\"",
+"Sadık Efendi şaşırdı. Konuşan Ay'dı. Eskilerin Kamer dediği, göğün ilk katındaki ışık.",
+"Sadık Efendi cevap veremedi, sesi yoktu. Ama Kamer'in onu dinlemek için sese ihtiyacı yoktu. \"Işığını kaybettiğini sanıyorsun,\" dedi. \"Söyle bakalım, bu akşam Güneş nerede? Gitti, dinleniyor. Bu gece ışığını bana emanet etti. Gördüğün bu gümüş aslında onun ışığı. Kimse 'Güneş bizi unuttu' demiyor. Herkes biliyor ki sabah olunca yine gelecek. Ben de her ay incelir, kaybolurum. Üç gece kimse beni görmez. Sonra yine dönerim, kimse de bana kızmaz.\"",
+"Kamer biraz durdu, sonra devam etti: \"Sen de böylesin. İnsanlar kahvehaneye yalnızca hikâyen için gelmiyor. Seni görmek için geliyor. Sesin dinlenirken sevgin yerinde duruyor. Biraz da başkaları parlasın. Biraz da sen dinle.\"",
+"Sadık Efendi gözlerini kapadı. Dalgalar kıyıdaki taşlara usul usul vuruyordu. Uzakta biri ney üflüyordu. Bir köpek havladı, sonra sustu. Bunca yıl anlatmaktan dinlemeye vakit bulamadığı ne çok ses vardı.",
+"Eve dönerken kahvehanenin önünden geçti. Kapı aralıktı. İçeride çırağı Hasan, elleri titreye titreye, ondan öğrendiği bir hikâyeyi anlatıyordu. Herkes onu sessizce dinliyordu. Biri kapıdaki Sadık Efendi'yi fark etti ve hiçbir şey söylemeden ona bir sandalye çekti. Ötekiler başlarıyla selam verdi. Sadık Efendi oturdu. Ilık bir çay ellerini ısıttı. Ömründe ilk kez bir hikâyeyi en arka sıradan, mutlulukla dinledi.",
+"O gece yatağına uzandığında pencereden Ay'ın ışığı vuruyordu. Göğsü hafifti. Sesi yarın da gelmeyebilirdi, öbür gün de. Ama ışığının bir yere gitmediğini artık biliyordu. Sen de bu gece parlamak zorunda değilsin. Işığını bir geceliğine Ay'a emanet et. Omuzların yumuşasın, nefesin uzasın. Sevilmek için bir şey yapman gerekmiyor. Güneş gibi dinlen; sabah yine doğacaksın. İyi geceler."]}];
+return M})();
+if(typeof module!=="undefined")module.exports=MASAL_TR;
+</script>
+<script>/* Yedi Gök — V0.7.6 ek metinleri (Türkçe). Donmuş dosyalara dokunmamak için yeni dosya; V0.7.6 sonunda dondurma listesine eklenir.
+   1) Yarının Kısaca'sı: yarın seçiliyken Kısaca "Yarın …" diye başlar.
+   2) Gece yarısı notu: 00:00–05:00 arası tarihin yanında kısa not ve "Dünü göster".
+   3) Olağan günlere küçük, olumlu bir öneri (puan 3/5; konuya göre dokuz çeşit, üst üste aynısı gelmez). */
+var EK2_TR={
+ /* Kısaca'nın ilk cümlesi: BRIEF.mood'daki "Bugün …" cümlelerinin yarın hâli (aynı sıra) */
+ yarinMood:[
+  ["Yarın biraz ağır bir gün olabilir; dikkatli ve yavaş git.","Yarın yavaş git, kendini koru.","Yarın işleri azalt, kendine biraz yer aç.","Yarın sabır günü; acele kararlar beklesin.","Yarın temkinli ol; küçük adımlar yeter.","Yarın enerjin düşük olabilir; kendini zorlama."],
+  ["Yarın sakin ve dengeli bir gün.","Yarın sürprizsiz, olağan bir gün.","Yarın her şey yerli yerinde olacak; kendi ritmine güven.","Yarın iniş çıkışı az, sade bir gün.","Yarın olağan akışında geçecek; rutinler iyi gider.","Yarın ne zor ne kolay; dengeyi korumak yeter."],
+  ["Yarın işler kolay akacak.","Yarın rüzgâr arkandan esecek; değerlendir.","Yarın kapılar açık; ertelediğin bir şeye başla.","Yarın enerjin yüksek olacak; bunu bir işe harca.","Yarın şans senden yana; fırsatları kaçırma.","Yarın parlak bir gün; kendine güven."]],
+ /* listede olmayan cümlelerde "bugün" sözcüğü "yarın" olur */
+ yarin:s=>String(s).replace(/\bBugün\b/g,"Yarın").replace(/\bbugün\b/g,"yarın").replace(/^Gün bitmeden /,"Yarın gün bitmeden "),
+ gece:{not:d=>`Gece yarısını geçtin; bu yorum ${d} için.`,dun:"Dünü göster"},
+ olagan:{
+  baslik:"Küçük bir öneri:",
+  genel:["Sevdiğin bir şarkıyı aç; sakin günler küçük sevinçlere yer açar.","Bir dostuna kısa bir mesaj at; sade bir gün böyle güzelleşir.","Ertelediğin küçük bir işi bitir; akşam içinde bir ferahlık olur.","Kendine on dakika ayır ve bir çay demle.","Pencereyi aç, biraz temiz hava al; sade günler de iyi gelir.","Güzel giden bir şey için teşekkür et; sakin günde fark etmek daha kolay.","Akşam kısa bir yürüyüşe çık; adımlar düşünceleri de toplar.","Bir çekmeceyi topla; dışarısı düzelince içerisi de hafifler.","Yeni bir şey denemek için büyük bir gün beklemen gerekmiyor; küçük bir yerden başla."],
+  ask:["Sevdiğin birine sebepsiz güzel bir söz söyle.","Birlikte sade bir akşam planla: bir yemek, bir yürüyüş.","Sakin günler sohbet için iyidir; günü nasıl geçtiğini sor ve dinle.","Eski bir fotoğrafa birlikte bakın; ortak anılar bağı ısıtır.","Kendine de iyi bak; kendini seven kalp sevgiyi kolay taşır.","Küçük bir sürprizin büyük olması gerekmez; bir not ya da bir çiçek yeter.","Yalnızsan sevdiğin bir arkadaşınla buluş; sıcaklık her yerden gelir.","Telefonu bir süre kenara koy, yanındakine bütün dikkatini ver.","Sevdiğin birine bir şarkı gönder; bazen söz yerine müzik konuşur."],
+  is:["Listendeki en küçük işi bitir; hız geri kalanlara da yayılır.","Bir iş arkadaşına yardım teklif et; sakin günler iyi ilişki kurar.","Haftanın planına beş dakika ayır; sonraki günler hafifler.","Merak ettiğin bir konuyu öğrenmeye kısa bir vakit ayır.","Gelen kutunu biraz sadeleştir; zihnin de ferahlar.","İyi giden bir işi not et; küçük başarılar unutulmasın.","Bir fikrini yazıya dök; olgunlaşması için ilk adım bu.","Öğle arasında birkaç dakika yürü; dönüşte daha net düşünürsün.","Teşekkür etmeyi unuttuğun birine iki satır yaz."],
+  para:["Küçük bir tutarı kenara koy; birikim böyle başlar.","Aboneliklerine bir göz at; kullanmadığını kapat.","Bu haftanın harcamalarını bir kâğıda yaz; görmek bile rahatlatır.","Alışverişe listeyle çık; cüzdanın da sen de rahat edersin.","Kullanmadığın bir eşyayı değerlendir; ya sat ya ihtiyacı olana ver.","Faturalarını tek bir yerde topla; düzen huzur getirir.","Kendine küçük ama anlamlı bir keyif ısmarla; ölçülü bir sevinç iyi gelir.","Parayla ilgili merak ettiğin bir konuda kısa bir yazı oku.","Bir hedef için küçük bir kumbara başlat; adını da sen koy."],
+  sag:["Bir bardak fazla su iç; bedenin teşekkür eder.","On dakikalık bir yürüyüşe çık; nefesin açılsın.","Bu akşam ekranı biraz erken kapat; uyku daha derin gelir.","Omuzlarını birkaç kez gevşet ve derin bir nefes al.","Öğününe bir avuç yeşillik ya da meyve ekle.","Sevdiğin bir şarkıyla biraz hareket et.","Güneş varsa birkaç dakika yüzünü ona dön.","Kısa bir mola ver ve uzaklara bak; gözler de dinlenmek ister.","Yatmadan önce birkaç esneme hareketi yap; beden yumuşasın."]}
+};
+if(typeof module!=="undefined")module.exports=EK2_TR;
+</script>
 <script></script>
-<script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT"),EK=dilPaket("EK",false);</script>
+<script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT"),EK=dilPaket("EK",false),MASALL=dilPaket("MASAL",false),EK2=dilPaket("EK2",false);</script>
 <script>/* Yorum motoru V0.3 — dönem + bakış açısı + konu -> okunabilir yorum (HTML) */
 var Reading=(function(E,X,L){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -4135,6 +4232,8 @@ if(typeof module!=="undefined")module.exports=Tutulma;
 var Kutuphane=(function(){
 const KT=()=>(typeof KUTL!=="undefined"&&KUTL)||KUT_TR;
 const TT=()=>(typeof TUTL!=="undefined"&&TUTL)||(typeof TUT_TR!=="undefined"?TUT_TR:null);
+/* V0.7.6: gece masalları (masal_tr.js; V0.8'de dil paketi MASALL) */
+const MT=()=>(typeof MASALL!=="undefined"&&MASALL)||(typeof MASAL_TR!=="undefined"?MASAL_TR:null);
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const P=a=>(Array.isArray(a)?a:[a]).map(x=>`<p>${esc(x)}</p>`).join("");
 const ZS=["♈︎","♉︎","♊︎","♋︎","♌︎","♍︎","♎︎","♏︎","♐︎","♑︎","♒︎","♓︎"];
@@ -4153,6 +4252,7 @@ function items(){const K=KT(),T=TT(),L=[];
  const F=K.TEFVIZ;L.push(["marif",F.id,"❖",F.t,F.k,()=>tefvizFull()]);
  if(T&&T.MZ){const M=K.MENZIL;L.push(["marif",M.id,"☽︎",M.t,M.k,()=>menzilFull()])}
  (K.GEZEGEN||[]).forEach(g=>L.push(["gezegen",g.id,PIC[g.id]||"✦",g.t,g.k,()=>P(g.m)]));
+ const M=MT();(M&&M.L||[]).forEach(x=>L.push(["gece",x.id,ZS[x.s],`${x.n}: ${x.t}`,x.k,()=>"",x]));
  return L}
 function tefvizFull(){const F=KT().TEFVIZ,n=F.nakarat.map(esc).join("<br>");
  return P(F.giris)+`<div class="kpoem">${F.bent.map(b=>`<p>${b.map(esc).join("<br>")}<br><i>${n}</i></p>`).join("")}<p>${F.son.map(esc).join("<br>")}</p></div><p class="tsm">${esc(F.not)}</p>`}
@@ -4160,15 +4260,55 @@ function menzilFull(){const T=TT(),Z=T.MZ,U=KT().UI;
  return P(Z.intro)+`<ol class="kmz">${Z.L.map(m=>`<li><b>${esc(m.n)}</b> <span class="tsm">(${esc(m.a)})</span><br><span class="tsm">${esc(m.y)}</span><br>${esc(m.h)}<br><span class="tsm">${esc(U.menzilCols.suits)}: ${esc(m.u.join(", "))} · ${esc(U.menzilCols.wait)}: ${esc(m.b.join(", "))}</span></li>`).join("")}</ol>`}
 
 /* o: {seen: okunmuş kimlikler (Set), sun: güneş burcu 0–11 ya da null} */
-function render(o){o=o||{};const K=KT(),U=K.UI,seen=o.seen||new Set(),L=items(),SH=["burc","masal","marif","gezegen"];
+function render(o){o=o||{};const K=KT(),U=K.UI,seen=o.seen||new Set(),L=items(),SH=["burc","masal","marif","gezegen","gece"],MU=MT()&&MT().UI;
  const nRead=L.filter(x=>seen.has(x[1])).length;
  let h=`<div class="kut"><section class="tsec kintro"><h2>${esc(U.title)}</h2><p>${esc(U.intro)}</p>`;
  if(o.sun!=null&&K.BURC[o.sun])h+=`<button type="button" class="btn main kmine" data-kopen="${esc(K.BURC[o.sun].id)}">${ZS[o.sun]} ${esc(U.mine(SIGNS[o.sun]))}</button>`;
  if(nRead)h+=`<p class="tsm">${esc(U.count(nRead,L.length))}</p>`;
  h+=`</section>`;
- SH.forEach(s=>{const li=L.filter(x=>x[0]===s);if(!li.length)return;
+ SH.forEach(s=>{let li=L.filter(x=>x[0]===s);if(!li.length)return;
+  if(s==="gece"){/* profil varsa rafın en üstünde kendi burcunun masalı */
+   if(o.sun!=null)li=li.filter(x=>x[6].s===o.sun).concat(li.filter(x=>x[6].s!==o.sun));
+   h+=`<section class="tsec kshelf kgece" data-shelf="gece"><h3>☾︎ ${esc(MU.shelf)}</h3><p class="tsm">${esc(MU.shelfSub)}</p>${li.map(x=>mItem(x[6],seen,o.sun)).join("")}</section>`;return}
   h+=`<section class="tsec kshelf" data-shelf="${s}"><h3>${esc(U.shelf[s])}</h3><p class="tsm">${esc(U.shelfSub[s])}</p>${li.map(x=>item(x[1],x[2],x[3],x[4],x[5](),seen)).join("")}</section>`});
  return {html:h+`</div>`,count:L.length,shelves:SH.map(s=>L.filter(x=>x[0]===s).length)}}
+
+/* ---- V0.7.6: gece masalları ----
+   Rafta her masal bir satır; dokununca sakin okuma ekranı açılır (reader). Okunan masal hikâye hafızasına yazılır (m_koc … m_balik). */
+const dk=w=>Math.max(2,Math.round((w||500)/140));
+function mItem(x,seen,sun){const MU=MT().UI,r=seen&&seen.has(x.id),U=KT().UI;
+ return `<button type="button" class="kitem kmasal${r?" kread":""}" data-masal="${esc(x.id)}" data-kid="${esc(x.id)}"><span class="kic">${ZS[x.s]}</span><span class="kst"><b>${esc(x.n)}: ${esc(x.t)}</b><span class="kk">${sun===x.s?`<i>${esc(MU.mine(x.n))}</i> · `:""}${esc(x.k)} <span class="kdk">· ${esc(MU.dk(dk(x.w)))}</span></span></span>${r?`<small class="kok">✓ ${esc(U.read)}</small>`:""}</button>`}
+function masal(id){const M=MT();return M&&(M.L||[]).find(x=>x.id===id)||null}
+/* okuma ekranı: koyu zemin, büyük yazı, geniş satır arası; sondaki "İyi geceler" küçük bir kapanış satırı olur */
+function reader(id){const x=masal(id);if(!x)return "";const MU=MT().UI,m=x.m.slice(),END=/\s*İyi geceler\.?\s*$/;let last=m[m.length-1];
+ const son=END.test(last);if(son)m[m.length-1]=last.replace(END,"");
+ return `<div class="mread" role="dialog" aria-modal="true" aria-label="${esc(x.n)}" data-mread="${esc(x.id)}"><div class="mrin">
+<button type="button" class="lnk mrtop" data-mback="1">← ${esc(MU.back)}</button>
+<p class="mrsub">${ZS[x.s]} ${esc(x.n)}</p><h2>${esc(x.t)}</h2>
+<div class="mrtxt">${m.filter(p=>p.trim()).map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+<p class="mrend">☾︎ ${esc(MU.end)}</p>
+<div class="mrbot"><button type="button" class="btn" data-mback="1">${esc(MU.back)}</button></div></div></div>`}
+/* Ana sayfadaki davet satırı: yalnızca özel gecelerde (21:00–03:00).
+   Özel gece: cihazda ilk akşam (bu saatlerdeki ilk açılışın gecesi), dolunay ve yeni ay geceleri, doğum günü gecesi.
+   o: {now, sun: güneş burcu 0–11, dogum: "YYYY-AA-GG", seen: okunmuşlar, ST: localStorage} */
+const MSK="gokyuzu_masal";
+const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+function geceAyi(nd){/* nd gecesi: o günün 12:00'sinden ertesi günün 12:00'sine */
+ if(typeof Astronomy==="undefined")return null;const [y,m,d]=nd.split("-").map(Number),a=new Date(y,m-1,d,12),b=new Date(y,m-1,d+1,12);
+ for(const [deg,k] of [[180,"dolunay"],[0,"yeniay"]]){try{const t=Astronomy.SearchMoonPhase(deg,a,1.2);if(t&&t.date>=a&&t.date<b)return k}catch(x){}}return null}
+function ozelGece(now,dogum,ST,kaydet){const h=now.getHours();if(!(h>=21||h<3))return null;
+ const n=new Date(now.getFullYear(),now.getMonth(),now.getDate()-(h<3?1:0)),nd=isoD(n);
+ if(dogum&&String(dogum).slice(5,10)===nd.slice(5,10))return {why:"dogum",nd};
+ const ay=geceAyi(nd);if(ay)return {why:ay,nd};
+ let r={};try{r=JSON.parse(ST&&ST.getItem(MSK)||"{}")||{}}catch(x){r={}}
+ if(!r.ilk&&kaydet!==false){r.ilk=nd;try{ST.setItem(MSK,JSON.stringify(r))}catch(x){}}
+ return r.ilk===nd?{why:"ilk",nd}:null}
+function davetSec(sun,seen){const L=(MT()&&MT().L)||[];if(sun==null||!L.length)return null;
+ const own=L.find(x=>x.s===sun);if(own&&!(seen&&seen.has(own.id)))return own;
+ for(let i=1;i<12;i++){const x=L.find(z=>z.s===(sun+i)%12);if(x&&!(seen&&seen.has(x.id)))return x}return own||L[0]}
+function davet(o){o=o||{};if(o.sun==null||!MT())return null;const g=ozelGece(o.now||new Date(),o.dogum,o.ST,o.kaydet);if(!g)return null;
+ const x=davetSec(o.sun,o.seen);if(!x)return null;const MU=MT().UI;
+ return {id:x.id,why:g.why,nd:g.nd,html:`<button type="button" class="mdavet" data-masal="${esc(x.id)}"><span class="mdi">☾︎</span><span><small>${esc(MU.why[g.why]||"")}</small><b>${esc(MU.invite(x.n))} →</b></span></button>`}}
 
 /* Günün Çarkı: haftanın gününün göğü; o gezegenin günüyle ilk karşılaşmada bir kez */
 function gokHTML(wd,seen){const g=KT().GOK[wd];if(!g||(seen&&seen.has(g.id)))return {html:"",shown:[]};const U=KT().UI;
@@ -4209,7 +4349,7 @@ function gezegen(html,seen,today,ST,blocked){const out={html,shown:[]};if(blocke
  else{c=L.find(x=>x.id&&!(seen&&seen.has(x.id)));if(!c)return out;try{ST.setItem(GEZK,JSON.stringify({d:today,id:c.id}))}catch(x){}}
  out.html=html.slice(0,c.at)+gezBox(c.id)+html.slice(c.at);out.shown=[c.id];return out}
 
-return {render,items,gokHTML,tefviz,tefvizPick,tefvizBox,gezegen,gezFind,gezBox,SIGNS,HARD,TEFK,GEZK}})();
+return {render,items,reader,masal,davet,ozelGece,davetSec,geceAyi,MSK,gokHTML,tefviz,tefvizPick,tefvizBox,gezegen,gezFind,gezBox,SIGNS,HARD,TEFK,GEZK}})();
 if(typeof module!=="undefined")module.exports=Kutuphane;
 </script>
 <script>// Copyright (c) 2009 Kazuhiko Arase
@@ -4351,6 +4491,8 @@ function show(scroll){
  let tef="";if(kind==="gun")try{const td=iso(new Date());if(iso(new Date(y,m-1,d))===td){const R=Reading.day(ctx,y,m,d),ts=tefSkor(R[persp]||R.hepsi,topic);if(ts!==null)tef=Kutuphane.tefviz(ts,active||"ornek|"+ctx.p.date+"|"+ctx.p.time,td,ST);html+=tef}}catch(x){}
  /* V0.7.4: bugünün yorumunda öne çıkan gezegenin hikâyesi (cihazda her gezegen bir kez, günde en fazla bir; Tefviz günü yok) */
  if(kind==="gun")try{const td=iso(new Date());if(iso(new Date(y,m-1,d))===td){const g=Kutuphane.gezegen(html,hAll(),td,ST,!!tef);html=g.html;hMark(g.shown)}}catch(x){}
+ /* V0.7.6: gece yarısı notu (00:00–05:00, bugünün yorumu) ve masaüstünde gece masalı daveti (yalnızca özel gecelerde) */
+ if(kind==="gun")try{const n=new Date();if(iso(new Date(y,m-1,d))===iso(n)){html=gyNot(n)+(window.mGo?"":davetHTML(n))+html}}catch(x){}
  $("out").innerHTML=html;ro.disconnect();const w=wbox();if(w)ro.observe(w);
  if(scroll&&window.innerWidth<860)document.querySelector(".selp").scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -4701,7 +4843,22 @@ setInterval(()=>{if(document.documentElement.dataset.mode==="tut"&&document.visi
 function hAll(){try{return new Set(JSON.parse(ST.getItem(HKK)||"[]"))}catch(x){return new Set()}}
 function kutShow(){const o=$("kutout");try{o.innerHTML=Kutuphane.render({seen:hAll(),sun:ctx?ctx.sunSign:null}).html}catch(x){o.innerHTML=`<div class="err">Kütüphane açılamadı: ${esc(x.message)}</div>`}}
 function kutOpen(id){const d=[...$("kutout").querySelectorAll("details[data-kid]")].find(x=>x.dataset.kid===id);if(!d)return;d.open=true;try{d.scrollIntoView({behavior:"smooth",block:"start"})}catch(x){}}
-function kutGo(id){if(window.mGo)mGo("kut");else setMode("kut");kutOpen(id)}
+function kutGo(id){if(/^m_(?!intro)/.test(id)&&Kutuphane.masal(id)){masalAc(id);return}if(window.mGo)mGo("kut");else setMode("kut");kutOpen(id)}
+/* ---- V0.7.6: gece masalları: okuma ekranı ve davet satırı ---- */
+let mrOdak=null;
+function masalAc(id){const h=Kutuphane.reader(id);if(!h)return;masalKapat(true);mrOdak=id;document.body.insertAdjacentHTML("beforeend",h);document.documentElement.classList.add("mread-on");hMark([id]);
+ const r=document.querySelector(".mread");try{r.scrollTop=0;r.querySelector(".mrtop").focus({preventScroll:true})}catch(x){}}
+function masalKapat(sessiz){const r=document.querySelector(".mread");if(!r)return;r.remove();document.documentElement.classList.remove("mread-on");if(sessiz)return;
+ const id=mrOdak;if(document.documentElement.dataset.mode==="kut")kutShow();else if(window.mGo)mGo("kut");else setMode("kut");
+ try{const b=$("kutout").querySelector(`[data-masal="${id}"]`);if(b){b.scrollIntoView({block:"center"});b.focus({preventScroll:true})}}catch(x){}
+ if(window.MOB_HOME)try{MOB_HOME()}catch(x){}}
+function davetHTML(now){if(!ctx)return "";try{const d=Kutuphane.davet({now:now||new Date(),sun:ctx.sunSign,dogum:ctx.p&&ctx.p.date,seen:hAll(),ST});return d?d.html:""}catch(x){return ""}}
+const E2=()=>(typeof EK2!=="undefined"&&EK2)||EK2_TR;
+function gyNot(n){n=n||new Date();if(n.getHours()>=5)return "";const G=E2().gece;return `<div class="gynot" data-gynot="1">${esc(G.not(n.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"})))} <button type="button" class="lnk" data-dun="1">${esc(G.dun)}</button></div>`}
+function dunGoster(){const t=new Date();t.setDate(t.getDate()-1);if(!ctx)return;if(kind!=="gun"){kind="gun";press($("kinds"),$("kinds").querySelector('[data-k="gun"][data-o="0"]'))}kindO=-1;$("seldate").value=iso(t);if(window.mGo)mGo("yorum");show(false)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-masal],[data-mback],[data-dun]");if(!b)return;e.preventDefault();if(b.dataset.masal)masalAc(b.dataset.masal);else if(b.dataset.mback)masalKapat(false);else dunGoster()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".mread"))masalKapat(false)});
+window.addEventListener("popstate",()=>masalKapat(true));
 $("m-kut").addEventListener("toggle",e=>{const d=e.target;if(!d.matches||!d.matches("details[data-kid]")||!d.open)return;hMark([d.dataset.kid]);if(!d.classList.contains("kread")){d.classList.add("kread");d.querySelector("summary").insertAdjacentHTML("beforeend",`<small class="kok">✓ ${esc(KUTL.UI.read)}</small>`)}},true);
 $("m-kut").addEventListener("click",e=>{const b=e.target.closest("[data-kopen]");if(b)kutOpen(b.dataset.kopen)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-kgo]");if(b){e.preventDefault();kutGo(b.dataset.kgo)}});
@@ -4788,7 +4945,8 @@ if(MOBIL){
   const tl=tilesA([["☼︎","Günün Çarkı","Şanslı saatler, günün rengi, bugün ne için uygun ve Ay takvimi",'data-mgo="gun" class="wide"'],["☷","Gökyüzü Raporum","Haritan, önümüzdeki 3 yıl, sayılar ve Doğu'nun gözüyle; PDF olarak kaydet",'data-mgo="rapor" class="wide"'],["◐︎","Gök olayları","Geri giden gezegenler, dolunaylar, mevsim dönümleri ve tutulmalar; haritanda düştüğü ev",'data-mgo="tut" class="wide"'],["§","Kütüphane","Burçların hikâyeleri, gökyüzü masalları ve Marifetname'den yazılar",'data-mgo="kut" class="wide"'],["☉︎","Yeni yorum","Dönem, bakış açısı ve konu seç",'data-mgo="zaman"'],["☀︎","Günün kartı","Bugün için tek kart",'data-mact="daily"'],["✦","Fal bak","Sorunu sor, kartlarını seç",'data-mgo="tsoru"'],["↗","Paylaş","Uygulamayı ya da profilini gönder",'data-mgo="paylas"']]);
   if(!p||!ctx){home.innerHTML=instHTML()+`<div class="panel mwelcome"><h2>Hoş geldin</h2><p>Doğum bilgilerini bir kez gir; uygulama her açılışta senin günlük yorumunla başlasın. Bütün hesaplar bu telefonda yapılır, bilgilerin hiçbir yere gönderilmez.</p><div class="btns"><button class="btn main" type="button" data-mgo="profil">Profilini oluştur</button><button class="btn" type="button" data-mact="ornek">Örnekle dene</button></div></div>`+ustHTML+tl;home.appendChild(qp);return}
   const t=new Date();let b="";try{const h=Reading.render(ctx,"gun","hepsi",[t.getFullYear(),t.getMonth()+1,t.getDate()],"genel"),mm=h.match(/<div class="brief">[\s\S]*?<\/div>/);b=mm?mm[0]:""}catch(x){}
-  home.innerHTML=instHTML()+`<div class="mdate">${t.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"})}</div><button type="button" class="mbrief" data-mact="today">${b}<span class="more">Bugünün bütün yorumu →</span></button>`+ustHTML;
+  /* V0.7.6: gece yarısından sonra tarihin yanında kısa not; özel gecelerde masal daveti Kısaca'nın altında */
+  home.innerHTML=instHTML()+`<div class="mdate">${t.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"})}</div>`+gyNot(t)+`<button type="button" class="mbrief" data-mact="today">${b}<span class="more">Bugünün bütün yorumu →</span></button>`+davetHTML(t)+ustHTML;
   try{home.insertAdjacentHTML("beforeend",`<button type="button" class="mgun" data-mgo="gun">${Gun.teaser(ctx,{date:gToday(),now:new Date(),place:gPlace()})}</button>`)}catch(x){}
   try{home.insertAdjacentHTML("beforeend",`<button type="button" class="mgun" data-mgo="tut">${Tutulma.olayTeaser(new Date())}</button>`)}catch(x){}
   home.appendChild(qp);home.insertAdjacentHTML("beforeend",tl)}
