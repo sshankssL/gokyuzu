@@ -90,7 +90,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media(max-width:600px){.tps{grid-template-columns:minmax(0,1fr)}}
 .tpc{background:var(--well);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.tph{display:flex;justify-content:space-between;align-items:center;gap:8px}.tph b{font-size:17px}
+.tph{display:flex;justify-content:space-between;align-items:center;gap:8px}.tph b{font-size:17px}.tozet{background:var(--card,rgba(255,255,255,.04));border-radius:14px;padding:12px 14px;margin:0 0 12px}.tozet p{margin:.4em 0}.tnotiz{display:block;color:var(--mute);font-style:italic}.tnot textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:10px;resize:vertical}.tkgr{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}.tkh{font-size:11px;text-align:center;color:var(--mute)}.tkg{min-height:44px;border-radius:8px;padding:2px;text-align:center;font-size:11px;background:rgba(127,127,127,.06)}.tkg.e{background:none}.tkg span{display:block;color:var(--mute)}.tkg small{display:block;font-size:9px;line-height:1.1;overflow:hidden;text-overflow:ellipsis}.tkim{width:26px;height:auto;display:block;margin:1px auto;border-radius:3px}.tkim.rev{transform:rotate(180deg)}.tph .eq{font-size:13px;font-weight:400;color:var(--mute);margin-left:4px}
 #out .tpc p{margin:6px 0 4px;font-size:15px}
 .tpc small{display:block;color:var(--mute);font-size:13px;line-height:1.4;margin-top:3px}
 #out .note,.note{color:var(--mute);font-size:13px}
@@ -322,7 +322,10 @@ body::after{opacity:.25}html[data-mode=tarot] body::after{opacity:.12}
 </style>
 
 <style>#out details.old{margin:4px 0 16px}#out details.old summary{color:var(--mute);font-size:14.5px;cursor:pointer;padding:6px 0}#out details.old p{color:var(--mute)}</style>
-<style>/* V0.7.5 */#out .degisti{border:1px solid var(--line);border-left:4px solid var(--lilac);border-radius:12px;padding:10px 16px;margin:0 0 16px}#out .degisti>b{display:block;margin-bottom:4px}#out .degisti ul{margin:0}#out details.arka{margin:6px 0 12px}#out details.arka summary,details.gnas summary{color:var(--mute);cursor:pointer;padding:6px 0;font-size:14.5px}#out .arka-tam{margin-top:10px}details.gnas{margin:4px 0}</style>
+<style>/* V0.7.5 */#out .degisti{border:1px solid var(--line);border-left:4px solid var(--lilac);border-radius:12px;padding:10px 16px;margin:0 0 16px}#out .degisti>b{display:block;margin-bottom:4px}#out .degisti ul{margin:0}#out details.arka{margin:6px 0 12px}#out details.arka summary,details.gnas summary{color:var(--mute);cursor:pointer;padding:6px 0;font-size:14.5px}#out .arka-tam{margin-top:10px}details.gnas{margin:4px 0}
+.ilgis{display:grid;gap:8px;margin:10px 0}.ilgis button{text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer}.ilgis button b{display:block}.ilgis button span{color:var(--mute);font-size:14.5px}
+#ayar .ay-row{margin:10px 0}#ayar .ay-yb{display:flex;align-items:center;gap:10px}#ayar .ay-yb button{min-width:52px}#ayar label.chk{display:block;margin:4px 0}
+html.gz-melek .gang,html.gz-aytakvim .gcals,html.gz-menzil .gmz,html.gz-renk .gcolr{display:none !important}</style>
 <style id="rpcss">/* Gökyüzü Raporum V0.6 — uygulamada ve tek başına açılan rapor dosyasında aynı stil */
 .rp{--fire:#ff7b5c;--earth:#a9c46f;--air:#b4a7f5;--water:#56c6cc;--ok:#8fd19e;font-size:17px;line-height:1.62}
 .rp h1,.rp h2,.rp h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
@@ -635,7 +638,7 @@ details.tst p{margin-top:8px}
  <div id="tv-senin" hidden><div class="panel" id="tsenin"></div></div>
  <div id="tv-sozluk" hidden><div class="panel"><div class="chips" id="tsf"></div><input id="tss" placeholder="Kart ara: Türkçe ya da İngilizce adı (örn. kule, tower)" style="margin-top:12px"><div id="tsd"></div><div class="tsgrid" id="tsg"></div></div></div>
  <div id="tv-album" hidden><div class="panel" id="talbum"></div></div>
- <div id="tv-gecmis" hidden><div class="panel"><div class="tdh"><b>Geçmiş fallar</b><button class="lnk" type="button" id="thclr">Tümünü sil</button></div><ul class="hl" id="thl"></ul></div><section id="thout" style="margin-top:20px"></section></div>
+ <div id="tv-gecmis" hidden><div class="panel"><div class="tdh"><b>Geçmiş fallar</b><button class="lnk" type="button" id="thclr">Tümünü sil</button></div><div id="thoz"></div><ul class="hl" id="thl"></ul></div><div class="panel" id="thkal"></div><section id="thout" style="margin-top:20px"></section></div>
 </div>
 <div id="m-rapor" hidden>
  <div class="panel rsel" id="rsel"><h2>Gökyüzü Raporum</h2><p class="pick" id="rintro"></p><div class="rwho" id="rwho"></div>
@@ -651,6 +654,7 @@ details.tst p{margin-top:8px}
  <div class="chips" id="skf"><button type="button" class="chip" data-f="story" aria-pressed="true">Hikâye 9:16</button><button type="button" class="chip" data-f="post" aria-pressed="false">Gönderi 4:5</button></div>
  <label class="chk"><input type="checkbox" id="skn" checked> <span id="sknl">Adımı yaz</span></label><div class="skv" id="skv"></div>
  <div class="btns"><button class="btn main" type="button" id="sks">Paylaş</button><button class="btn" type="button" id="skd">Resmi kaydet</button></div><p class="pick" id="skh"></p><div class="okmsg" id="skmsg" role="status"></div></div></div>
+<div class="skm" id="ilgi" hidden role="dialog" aria-modal="true" aria-labelledby="ilgit"><div class="skp"><div class="skh"><b id="ilgit"></b></div><p class="pick" id="ilgip"></p><div class="ilgis" id="ilgib"></div><div class="btns"><button class="lnk" type="button" data-ilgi="gec" id="ilgig"></button></div></div></div>
 <div id="m-tut" hidden><div id="tutout"></div></div>
 <div id="m-kut" hidden><div id="kutout"></div></div>
 <div id="m-gun" hidden><div class="panel" id="gneed" hidden><h2>Günün Çarkı</h2><p>Şanslı saatler, günün rengi ve "bugün ne için uygun?" senin doğum bilgilerinle kişiselleşir. Önce Gökyüzü Haritası bölümünde bilgilerini gir ya da örnekle dene.</p><div class="btns"><button class="btn main" type="button" data-gneed="gok">Bilgilerimi gir</button><button class="btn" type="button" data-gneed="ornek">Örnekle dene</button></div></div><div id="gout"></div></div>
@@ -684,6 +688,7 @@ details.tst p{margin-top:8px}
   <details id="yedek"><summary>Profil yedekleme</summary><p class="pick">Profiller ve fal geçmişi yalnızca bu tarayıcıda saklanır. Başka bir bilgisayara ya da telefona taşımak için dosyaya aktar, orada içe aktar.</p>
    <div class="btns" style="margin-top:8px"><button class="btn" type="button" id="disa">Dışa aktar</button><button class="btn" type="button" id="iceb">İçe aktar</button><input type="file" id="ice" accept=".json,application/json" hidden></div><div class="pick" id="yedekmsg" role="status"></div><div class="kodrow"><input id="kodin" placeholder="Profil bağlantısı ya da kodu yapıştır" autocomplete="off"><button class="btn" type="button" id="kodekle">Kod ile ekle</button></div></details>
   <details id="paylasd"><summary>Paylaş · başka cihaza aktar</summary><div id="paylas"></div></details>
+  <details id="ayard"><summary>Ayarlar</summary><div id="ayar"></div></details>
   
  </form>
 
@@ -1543,14 +1548,15 @@ const TLD={
   ["Enerjin olağan seviyede; mevcut düzenini sürdürmek yeterli.","Dengeli bir gün. Uykuna ve öğünlerine dikkat etmen yeter.","Bedenin sakin. Kısa bir yürüyüş ruhunu da tazeler.","Olağan bir enerji günü. Su içmeyi ve mola vermeyi unutma."],
   ["Enerjin yüksek; spor ve hareket için iyi bir gün.","Canlılığın yerinde. Yeni bir sağlıklı alışkanlığa başlamak için uygun.","Bedenin hareket istiyor. Dışarı çık, biraz yürü.","Güçlü bir enerji günü; yalnızca aşırıya kaçma."],
   ["Enerjin doruğunda: yeni bir spor ya da alışkanlık için en uygun gün.","Canlı ve güçlüsün. Bu enerjiyi bedenine iyi gelecek bir şeye harca."]]};
-const BRIEF={mood:[["Bugün biraz ağır bir gün; dikkatli ve yavaş git.","Bugün yavaş git, kendini koru."],["Bugün sakin ve dengeli bir gün.","Bugün sürprizsiz, olağan bir gün."],["Bugün işler kolay akıyor.","Bugün rüzgâr arkandan esiyor; değerlendir."]],
- best:[t=>`En çok ${t} parlıyor.`,t=>`Günün en güçlü alanı ${t}.`],
- use:[x=>`Gün bitmeden ${x}.`,x=>`İçinden geldikçe ${x}.`],
- bestAct:{ask:["sevdiğin biriyle vakit geçir, içini aç","bir buluşma ayarla ya da güzel bir söz söyle"],is:["bekleyen bir işi bitir, fikrini söyle","bir teklif ya da sunum hazırla, görünür ol"],para:["alacaklarını topla, bütçeni düzenle","iyi bir pazarlık yap, küçük bir birikim ayır"],sag:["hareket et, su iç, iyi uyu","bedenine iyi gelecek küçük bir alışkanlık edin"]},
- worst:[t=>`${t} konusunda bugün acele etme.`,t=>`${t} konusunda kendine biraz daha dikkat et.`],
- worstAct:{ask:["Küçük kırgınlıkları büyütmeden geç.","Sözlerini yumuşak seç."],is:["İmzaları ve büyük kararları aceleye getirme.","Ayrıntıları iki kez kontrol et."],para:["Dürtüsel harcamadan uzak dur.","Borç vermeyi ve büyük alımı ertele."],sag:["Dinlenmeyi erteleme.","Kendini yorma, bu akşam erken yat."]},
- why:[f=>`Sebebi şu: ${f}.`,f=>`Arkasındaki işaret: ${f}.`],
- mild:[t=>`${t} konusunda hafif iniş çıkışlar olabilir; endişelenecek bir şey yok.`,t=>`${t} konusunda küçük pürüzler çıkabilir, büyük bir sorun görünmüyor.`],
+const BRIEF={mood:[["Bugün biraz ağır bir gün; dikkatli ve yavaş git.","Bugün yavaş git, kendini koru.","Bugün işleri azalt, kendine biraz yer aç.","Bugün sabır günü; acele kararlar beklesin.","Bugün temkinli ol; küçük adımlar yeter.","Bugün enerjin düşük olabilir; kendini zorlama."],["Bugün sakin ve dengeli bir gün.","Bugün sürprizsiz, olağan bir gün.","Bugün her şey yerli yerinde; kendi ritmine güven.","Bugün iniş çıkışı az, sade bir gün.","Bugün olağan akışında; rutinler iyi gider.","Bugün ne zor ne kolay; dengeyi korumak yeter."],["Bugün işler kolay akıyor.","Bugün rüzgâr arkandan esiyor; değerlendir.","Bugün kapılar açık; ertelediğin bir şeye başla.","Bugün enerjin yüksek; bunu bir işe harca.","Bugün şans senden yana; fırsatları kaçırma.","Bugün parlak bir gün; kendine güven."]],
+ best:[t=>`En çok ${t} parlıyor.`,t=>`Günün en güçlü alanı ${t}.`,t=>`Bugün en rahat alanın ${t}.`,t=>`Bugün ${t} tarafı daha aydınlık.`,t=>`Gökyüzü bugün en çok ${t} konusunda yardım ediyor.`],
+ use:[x=>`Gün bitmeden ${x}.`,x=>`İçinden geldikçe ${x}.`,x=>`Fırsat varken ${x}.`,x=>`Uygun bir anını bulup ${x}.`],
+ bestAct:{ask:["sevdiğin biriyle vakit geçir, içini aç","bir buluşma ayarla ya da güzel bir söz söyle","sevdiğin birine küçük bir sürpriz yap","yakın biriyle uzun bir sohbete vakit ayır"],is:["bekleyen bir işi bitir, fikrini söyle","bir teklif ya da sunum hazırla, görünür ol","zor bir işi bugün öne al","bir fikrini ilgili kişiye anlat"],para:["alacaklarını topla, bütçeni düzenle","iyi bir pazarlık yap, küçük bir birikim ayır","bir hedef için küçük bir tutar ayır","faturalarını ve alacaklarını yoluna koy"],sag:["hareket et, su iç, iyi uyu","bedenine iyi gelecek küçük bir alışkanlık edin","açık havada biraz yürü","uyku saatini düzene sok"]},
+ worst:[t=>`${t} konusunda bugün acele etme.`,t=>`${t} konusunda kendine biraz daha dikkat et.`,t=>`${t} tarafında bugün biraz yavaşla.`,t=>`${t} bugün biraz ilgi bekliyor.`,t=>`${t} için bugün temkinli olmak iyi gelir.`],
+ worstAct:{ask:["Küçük kırgınlıkları büyütmeden geç.","Sözlerini yumuşak seç.","Bugün sitem yerine bir soru sor.","Alınganlık gelirse biraz bekle, sonra konuş."],is:["İmzaları ve büyük kararları aceleye getirme.","Ayrıntıları iki kez kontrol et.","Önce yarım kalanları kapat, sonra yenisine geç.","Bir yazışmayı göndermeden önce bir kez daha oku."],para:["Dürtüsel harcamadan uzak dur.","Borç vermeyi ve büyük alımı ertele.","Bugün alışverişte listene sadık kal.","Büyük bir ödemeyi birkaç gün sonraya bırakabiliyorsan bırak."],sag:["Dinlenmeyi erteleme.","Kendini yorma, bu akşam erken yat.","Gün içinde kısa molalar ver.","Ağır yemekleri azalt, bol su iç."]},
+ why:[f=>`Sebebi şu: ${f}.`,f=>`Arkasındaki işaret: ${f}.`,f=>`Bunun ardında ${f} var.`,f=>`Destek şuradan geliyor: ${f}.`],
+ whyN:[f=>`Bunun nedeni: ${f}.`,f=>`Zorlayan işaret: ${f}.`,f=>`Bunu getiren: ${f}.`],
+ mild:[t=>`${t} konusunda hafif iniş çıkışlar olabilir; endişelenecek bir şey yok.`,t=>`${t} konusunda küçük pürüzler çıkabilir, büyük bir sorun görünmüyor.`,t=>`${t} tarafında ufak dalgalar var; sakin kalman yeter.`],
  calm:["Seni zorlayan bir konu yok; günü kendi ritminde yaşa.","Bugün seni zorlayan belirgin bir alan görünmüyor."],
  flat:["Hiçbir alan öne çıkmıyor; küçük adımlarla rutinini sürdür.","Bugün sakin bir denge var; olağan işlerini yap, yeter."]};
 const UI={old:n=>`Dünden süren etkiler (${n})`,bgNew:"Bugün değişen",bgAll:"Gezegenlerin yerleri"};
@@ -2469,9 +2475,9 @@ const TOPN={ask:"Aşk",is:"İş",para:"Para",sag:"Sağlık",genel:"Günün"};
 return {
  /* A1 · günlük yorum: önce bugün ne değişti */
  degisti:"Bugün ne değişti?",
- fark:(t,a,b)=>t==="genel"?(a===b?`Dünle aynı: ${b}/5.`:`Günün havası dün ${a}/5'ti, bugün ${b}/5.`):(a===b?`${TOPN[t]}: dünle aynı, ${b}/5.`:`${TOPN[t]} puanın dün ${a}/5'ti, bugün ${b}/5.`),
+ fark:(t,a,b)=>t==="genel"?(a===b?`Dünle aynı: ${b}/5.`:`Dün ${a}/5, bugün ${b}/5.`):(a===b?`${TOPN[t]}: dünle aynı, ${b}/5.`:`${TOPN[t]}: dün ${a}/5, bugün ${b}/5.`),
  ayGecti:(h,dom)=>`Ay bugün ${h}. evine geçti: ${dom}.`,
- ayKaldi:(h,dom)=>`Ay hâlâ ${h}. evinde: ${dom}.`,
+ ayKaldi:(h,dom)=>`Ay hâlâ ${h}. evinde.`,
  acilar:"Bugün kurulan açı",
  gunun:"Günün etkisi",
  /* A1 · uzun süren etkiler: haftada bir tam, diğer günler katlı */
@@ -2483,19 +2489,57 @@ return {
  konumlar:"Gezegenlerin yerleri",
  ayniSeviye:"Dünle aynı seviyede.",
  surer:"Aynı hava sürüyor",
- sakin:["Bu konuda bugün öne çıkan yeni bir etki yok; akış olağan.","Bugün bu alanda yeni bir hareket görünmüyor; dünkü düzen sürüyor.","Gökte bu konuya dokunan taze bir şey yok; kendi ritmine güven."],
+ sakin:["Bu konuda bugün öne çıkan yeni bir etki yok; akış olağan.","Bugün bu alanda yeni bir hareket görünmüyor; dünkü düzen sürüyor.","Gökte bu konuya dokunan taze bir şey yok; kendi ritmine güven.","Bugün bu konuda gök sessiz; kendi bildiğin yoldan git.","Bu alanda bugün ne bir itiş ne bir çekiş var.","Yeni bir etki yok; dünden kalan düzen yeterli.","Bugün bu konuya özel bir işaret düşmüyor; olağan bir gün.","Gökyüzü bu konuda bugün seni kendi hâline bırakıyor."],
+ kisa:["zor","biraz zor","olağan","iyi","çok iyi"],
  /* A1 · konu öğütleri (her gün aynı cümle gelmesin diye; ilki V0.7.4'teki cümle) */
  tip:{
-  ask:["Söylemek istediğin bir şey varsa sakin bir anını bekle, acele etme.","Bugün küçük bir ilgi, büyük sözlerden daha çok şey anlatır.","Karşındakini dinlemeye vakit ayır; yakınlık çoğu zaman oradan başlar.","Kendine de iyi davran; sevgi önce senden başlar.","Bir mesaj yazmak istiyorsan içinden geldiği gibi yaz, gerisini zamana bırak."],
-  is:["Bugün tek bir işi bitirmek, beş işe başlamaktan daha iyi gelir.","Yardım istemekten çekinme; doğru kişiye sorulan soru yolu kısaltır.","Gününü küçük parçalara böl; her biri bitince kendine bir nefes ver.","Emeğini görünür kıl: yaptığın işi kısa bir notla paylaş.","Zor bir konuşma varsa önce ne istediğini kendine netleştir."],
-  para:["Harcamadan önce bir gece beklemek iyi bir alışkanlık olabilir.","Küçük bir birikim bile içini rahatlatır; tutarı değil düzeni önemli.","Bir faturayı ya da alacağı yoluna koymak günün en iyi işi olabilir.","Fiyat konuşacaksan rakamını önceden yaz; sakin kalmak kolaylaşır.","Parayla ilgili büyük bir karar varsa güvendiğin biriyle bir kez daha konuş."],
-  sag:["Bir bardak su ve kısa bir yürüyüş bile fark yaratır.","Bedeninin sesini dinle; yorgunsan ara vermek de bir iştir.","Ekrandan birkaç kez uzaklaş, omuzlarını gevşet, derin nefes al.","Uykunu koru; yarının enerjisi bu gece toplanır.","Seni uzun süredir yoran bir şey varsa doktoruna danışmayı erteleme."]},
+  ask:["Söylemek istediğin bir şey varsa sakin bir anını bekle, acele etme.","Bugün küçük bir ilgi, büyük sözlerden daha çok şey anlatır.","Karşındakini dinlemeye vakit ayır; yakınlık çoğu zaman oradan başlar.","Kendine de iyi davran; sevgi önce senden başlar.","Bir mesaj yazmak istiyorsan içinden geldiği gibi yaz, gerisini zamana bırak.","Sevdiğin birine bugün neden değerli olduğunu bir cümleyle söyle.","Kıyaslamayı bırak; kendi ilişkin kendi hızında ilerler.","Bir anıyı birlikte hatırlamak yakınlığı tazeler.","Kırgınlık varsa önce kendi payını düşün, sonra konuş.","Telefonu bir süre bırakıp karşındakine tam dikkat vermek iyi gelir."],
+  is:["Bugün tek bir işi bitirmek, beş işe başlamaktan daha iyi gelir.","Yardım istemekten çekinme; doğru kişiye sorulan soru yolu kısaltır.","Gününü küçük parçalara böl; her biri bitince kendine bir nefes ver.","Emeğini görünür kıl: yaptığın işi kısa bir notla paylaş.","Zor bir konuşma varsa önce ne istediğini kendine netleştir.","Günün ilk saatini en zor işe ayır; gerisi hafifler.","Bitmiş bir işi kapatmadan yenisine geçme.","Toplantıdan önce iki cümlelik bir not hazırla.","E-postaları belli saatlerde topluca yanıtla.","Takıldığın yerde kısa bir mola, saatlerce zorlamaktan iyidir."],
+  para:["Harcamadan önce bir gece beklemek iyi bir alışkanlık olabilir.","Küçük bir birikim bile içini rahatlatır; tutarı değil düzeni önemli.","Bir faturayı ya da alacağı yoluna koymak günün en iyi işi olabilir.","Fiyat konuşacaksan rakamını önceden yaz; sakin kalmak kolaylaşır.","Parayla ilgili büyük bir karar varsa güvendiğin biriyle bir kez daha konuş.","Bu haftanın harcamalarına beş dakika göz atmak yeter.","Unuttuğun bir aboneliği ya da otomatik ödemeyi kontrol et.","İhtiyaç ile istek arasındaki farkı bir kez daha düşün.","Küçük bir hedef koy; tutturunca kendini kutla.","Ödünç verdiğin ya da alacağın bir şey varsa nazikçe hatırlat."],
+  sag:["Bir bardak su ve kısa bir yürüyüş bile fark yaratır.","Bedeninin sesini dinle; yorgunsan ara vermek de bir iştir.","Ekrandan birkaç kez uzaklaş, omuzlarını gevşet, derin nefes al.","Uykunu koru; yarının enerjisi bu gece toplanır.","Seni uzun süredir yoran bir şey varsa doktoruna danışmayı erteleme.","Gün içinde birkaç kez omuzlarını ve boynunu gevşet.","Öğünlerini atlama; düzenli yemek enerjini dengeler.","Bugün gün ışığında birkaç dakika geçirmeye çalış.","Yatmadan önce ekranı biraz erken bırak.","Merdiveni seçmek ya da bir durak yürümek küçük ama iyi bir adım."]},
  /* A1 · ay boyu değişmeyen satırlar ve Doğu bakışlarında öğüt çeşitleri */
  ayBoyu:"Bu ayın havası",
+ /* D · ilk açılış sorusu ve ayarlar */
+ ilgi:{soru:"Seni en çok ne ilgilendiriyor?",aciklama:"Ana sayfanı ve ilk açılan yorumu buna göre düzenleyeyim. Sonra Profil'deki Ayarlar'dan istediğin zaman değiştirebilirsin.",gec:"Şimdilik geç",
+  secenek:[["ask","Aşk","Günlük yorum aşk konusuyla açılır, fal ve günün kartı öne gelir."],["is","İş ve para","Günlük yorum iş konusuyla açılır, yorum ve rapor öne gelir."],["tarot","Tarot","Günün kartı ve fal bak en üstte."],["gok","Gökyüzünü merak ediyorum","Gök olayları ve Günün Çarkı öne gelir, Batı bakışıyla açılır."],["dogu","Doğu gelenekleri","Çin bakışıyla açılır, Günün Çarkı öne gelir."]]},
+ ayar:{yazi:"Yazı boyu",kucult:"Yazıyı küçült",buyut:"Yazıyı büyüt",cark:"Günün Çarkı'nda gösterilenler",carkB:[["renk","Günün rengi"],["melek","Melek sayıları"],["aytakvim","Ay takvimi"],["menzil","Ay menzili"]],
+  ana:"Ana sayfadaki kutular",anaB:[["gun","Günün Çarkı"],["rapor","Gökyüzü Raporum"],["tut","Gök olayları ve tutulmalar"],["kut","Kütüphane"],["zaman","Yeni yorum"],["daily","Günün kartı"],["tsoru","Fal bak"],["paylas","Paylaş"]],
+  not:"Gizlemek hiçbir bilgiyi silmez; işaretleri geri koyunca bölümler aynen geri gelir. Bu ayarlar yalnızca bu telefonda saklanır."},
+ /* C · Gök olayları */
+ gok:{
+  baslik:"Gök olayları",
+  giris:"Önümüzdeki aylarda gökte olacaklar: geri giden gezegenler, dolunaylar ve yeni aylar, mevsim dönümleri ve tutulmalar. Her birinin senin haritanda hangi eve düştüğü yanında.",
+  geri:p=>`${p} geri gidiyor`,
+  geriAra:(a,b)=>`${a} → ${b}`,
+  geriNow:b=>`şu an geri; ${b} düzlüyor`,
+  geriNe:{"Merkür":"Yazışmalar, yolculuklar ve sözleşmelerde iki kez kontrol et; eski bir konuya dönmek için iyi.","Venüs":"Aşkta ve parada geçmişi tartma zamanı; büyük alışverişi ve yeni ilişkiye atlamayı biraz bekletmek iyi gelir.","Mars":"Enerji içe döner; yeni bir kavgaya ya da işe girişmek yerine yarım kalanı bitir."},
+  dolunay:"Dolunay",yeniay:"Yeni ay",
+  mevsim:{ilkbahar:"İlkbahar ekinoksu",yaz:"Yaz gündönümü",sonbahar:"Sonbahar ekinoksu",kis:"Kış gündönümü"},
+  burcta:s=>`Ay ${s}`,
+  evde:(h,t)=>`Senin haritanda ${h}. evinde: ${t}.`,
+  evYok:"Bu olayların doğum haritanda hangi eve düştüğünü görmek için önce doğum bilgilerini gir.",
+  not:"Tarih ve saatler telefonunun yerel saatine göre, Astronomy Engine ile hesaplandı. Geri gidişin başlangıç ve bitişi, gezegenin gökte durur gibi göründüğü günlerdir; bir gün kayabilir.",
+  teaser:(n,d)=>d<=0?`bugün: ${n}`:d===1?`yarın: ${n}`:`${n}, ${d} gün sonra`,
+  teaserNow:(n,d)=>d<=0?`${n}, bugün düzlüyor`:`${n}; ${d} gün sonra düzlüyor`,
+  ilk:{dolunay:"Dolunayda Güneş ile Ay gökyüzünün iki ucunda durur; Ay bütün yüzünü sana döner. Eskiler bu geceyi bir şeyin olgunlaştığı, görünür olduğu an sayardı. Bir ay önce başladığın bir işe ya da bir duyguya bu gece bir bak: nereye vardı?",
+   yeniay:"Yeni ayda Ay, Güneş'le aynı yere gelir ve gökte görünmez olur. Sessiz, karanlık bir başlangıç gecesi. Eskiler yeni işleri, dilekleri ve niyetleri bu geceye bırakırdı. Küçük bir niyeti bir kâğıda yazmak için iyi bir gece.",
+   geri:"Bir gezegenin \"geri gitmesi\" gerçek değil; Dünya onu yolda geçerken gökte bir süre geriye kayıyormuş gibi görünür. Astroloji bu dönemleri, o gezegenin konularında ileri atılmak yerine geriye bakma zamanı sayar."}},
  /* A4 · Günün Çarkı: değişmeyen açıklamalar ilk haftadan sonra bunun altında */
  nasil:"Nasıl okunur?",
  /* A3 · tarot */
  tarot:{
+  /* E · tarot günlüğü: notlar, ay sonu özeti, günün kartları takvimi */
+  gunluk:{not:"Notun",notYer:"Bu fal sana ne düşündürdü, sonra ne oldu? Kendine kısa bir not bırak.",notKaydet:"Notu kaydet",notOk:"Notun kaydedildi. Profil yedeğine de girer.",notSil:"Notu sil",notIz:"✎",
+   ozetAy:a=>`${a} özetin`,ozet30:"Son 30 falının özeti",
+   sayi:n=>`Bu dönemde ${n} fal baktın.`,enCok:l=>`En sık gelen kartların: ${l}.`,kez:n=>`${n} kez`,
+   oran:(m,r)=>`Kartlarının yüzde ${m}'i büyük arkanadan geldi, yüzde ${r}'i ters çıktı.`,konu:k=>`En çok ${k} üzerine soru sordun.`,
+   KONU:{genel:"genel konular",ask:"aşk",is:"iş",para:"para"},
+   sicak:{buyuk:"Büyük arkananın bu kadar sık gelmesi, hayatında önemli temaların konuştuğu bir dönemden geçtiğini düşündürüyor.",
+    ters:"Ters kartların sık çıkması, içine dönüp bazı tıkanıklıkları fark ettiğin bir dönemi anlatıyor olabilir; fark etmek de ilerlemektir.",
+    denge:"Kartların dengeli bir karışım; hayatın kendi temposunda akıyor gibi.",
+    kapanis:"Kendine ayırdığın bu zaman için teşekkürler. Kartlar yalnızca bir ayna; yolu sen yürüyorsun."},
+   takvim:"Günün kartları takvimi",takvimBos:"Bu ay henüz günün kartı çekilmedi.",onceki:"← Önceki ay",sonraki:"Sonraki ay →",
+   qrNot:"Bu QR kodunda tarot notların da var; yalnızca kendi cihazına aktarırken kullan.",qrNotlu:n=>`${n} tarot notu da aktarıldı.`},
   /* günün kartı ters geldiğinde (V0.7.4'teki cümle ilki) */
   rev:["Kart ters geldi: enerjisi var ama tıkanık ya da içe dönük. Zorlamak yerine fark etmek bugün yeterli.",
    "Kart ters çıktı; bu kötü bir haber değil. Bu enerji bugün daha çok içeride çalışıyor, dışarıda acele etme.",
@@ -2656,7 +2700,7 @@ function period(c,persp,d){const key=persp+"|"+d.getTime();if(c._p.has(key))retu
 
 /* V0.7.5 puan ayarı: CAL[bakış:konu] = ham puanın %2, %12, %34, %66, %88, %98'lik değerleri (tools/kalibre.js üretir).
    Ham puan bu noktalardan -1, -0.75, -0.25, 0.25, 0.75, 1'e doğrusal eşlenir: iyi gün yine iyi, ama 1→5 dağılımı dengeli olur. */
-const CAL=/*CAL<*/{"ay:genel":[-0.7415,-0.4311,0.1526,0.3931,0.6175,0.652],"ay:ask":[-0.24,-0.1,0.066,0.305,0.8,1],"ay:is":[-0.37,-0.141,0.084,0.34,0.74,1],"ay:para":[-0.47,-0.295,-0.04,0.3,0.562,0.796],"ay:sag":[-0.759,-0.5,-0.052,0.2,0.4,0.589],"yuk:genel":[-0.7415,-0.433,0.1452,0.3851,0.6165,0.6524],"yuk:ask":[-0.24,-0.1,0.056,0.3,0.8,1],"yuk:is":[-0.37,-0.141,0.084,0.336,0.74,1],"yuk:para":[-0.47,-0.295,-0.04,0.296,0.564,0.81],"yuk:sag":[-0.761,-0.5,-0.046,0.2,0.4,0.587],"bati:genel":[-0.7036,-0.2975,0.0497,0.3624,0.648,0.885],"bati:ask":[-0.543,-0.16,0.0826,0.429,0.815,1],"bati:is":[-0.586,-0.214,0.092,0.44,0.802,1],"bati:para":[-0.572,-0.292,0.002,0.3088,0.618,0.996],"bati:sag":[-0.791,-0.432,-0.085,0.216,0.47,0.797],"vedik:genel":[-0.9237,-0.5286,-0.2185,0.2353,0.5322,0.792],"vedik:ask":[-0.55,-0.25,0.05,0.25,0.65,1],"vedik:is":[-0.95,-0.65,-0.3,0.15,0.55,1],"vedik:para":[-0.5,-0.3,0,0.3,0.75,1],"vedik:sag":[-1,-0.875,-0.425,-0.125,0.275,0.825],"cin:genel":[-0.7489,-0.4139,0.0525,0.567,0.8233,0.8819],"cin:ask":[-0.6,-0.3,0,0.45,0.89,1],"cin:is":[-0.5,-0.05,0.2,0.54,0.96,1],"cin:para":[-0.7,-0.21,0,0.24,0.8,1],"cin:sag":[-0.78,-0.34,0,0.18,0.55,0.72],"japon:genel":[-0.632,-0.5909,-0.0764,0.4037,0.7107,0.7466],"japon:ask":[-0.25,-0.06,0.09,0.4,0.61,0.81],"japon:is":[-0.3,-0.09,0.15,0.39,0.65,0.88],"japon:para":[-0.3,-0.24,-0.05,0.2,0.5,0.71],"japon:sag":[-0.78,-0.6,-0.4,0.2,0.44,0.5],"num:genel":[-0.1948,-0.1405,0.0542,0.2245,0.4457,0.4808],"num:ask":[-0.2,-0.08,0.08,0.44,0.72,0.9],"num:is":[-0.38,-0.24,0,0.44,0.7,0.92],"num:para":[-0.38,-0.24,-0.1,0.08,0.52,0.92],"num:sag":[-0.24,-0.1,0.04,0.24,0.4,0.54],"hepsi:genel":[-0.4782,-0.2758,-0.0941,0.1038,0.2846,0.481],"hepsi:ask":[-0.811,-0.4718,-0.1663,0.1744,0.4762,0.8269],"hepsi:is":[-0.7836,-0.4662,-0.1745,0.1591,0.4633,0.8147],"hepsi:para":[-0.8591,-0.5113,-0.1957,0.1509,0.4686,0.8235],"hepsi:sag":[-0.8479,-0.4881,-0.1554,0.1901,0.5032,0.8381]}/*>CAL*/;
+const CAL=/*CAL<*/{"ay:genel":[-0.7415,-0.4489,0.1268,0.4131,0.6259,0.652],"ay:ask":[-0.24,-0.13,0.056,0.32,0.84,1],"ay:is":[-0.37,-0.204,0.084,0.354,0.8,1],"ay:para":[-0.47,-0.344,-0.05,0.3,0.6,0.796],"ay:sag":[-0.759,-0.557,-0.075,0.205,0.43,0.589],"yuk:genel":[-0.7415,-0.4526,0.1165,0.4035,0.6245,0.6524],"yuk:ask":[-0.24,-0.13,0.056,0.304,0.84,1],"yuk:is":[-0.37,-0.211,0.084,0.35,0.8,1],"yuk:para":[-0.47,-0.344,-0.06,0.3,0.6,0.81],"yuk:sag":[-0.761,-0.565,-0.059,0.205,0.43,0.587],"bati:genel":[-0.7036,-0.4,0.0355,0.3719,0.6836,0.885],"bati:ask":[-0.543,-0.202,0.07,0.441,0.889,1],"bati:is":[-0.586,-0.252,0.084,0.454,0.865,1],"bati:para":[-0.572,-0.32,-0.016,0.328,0.672,0.996],"bati:sag":[-0.791,-0.484,-0.095,0.226,0.517,0.797],"vedik:genel":[-0.9237,-0.5755,-0.2334,0.2472,0.5758,0.792],"vedik:ask":[-0.55,-0.35,0.05,0.35,0.75,1],"vedik:is":[-0.95,-0.7,-0.3,0.15,0.65,1],"vedik:para":[-0.5,-0.3,0,0.3,0.8,1],"vedik:sag":[-1,-0.925,-0.425,-0.125,0.475,0.825],"cin:genel":[-0.7489,-0.4635,0.0473,0.5863,0.8311,0.8819],"cin:ask":[-0.6,-0.3,0,0.5,0.9,1],"cin:is":[-0.5,-0.11,0.2,0.54,1,1],"cin:para":[-0.7,-0.4,0,0.24,0.8,1],"cin:sag":[-0.78,-0.45,0,0.2,0.6,0.72],"japon:genel":[-0.632,-0.6005,-0.0799,0.4064,0.7186,0.7466],"japon:ask":[-0.25,-0.11,0.09,0.4,0.65,0.81],"japon:is":[-0.3,-0.1,0.15,0.4,0.68,0.88],"japon:para":[-0.3,-0.26,-0.05,0.21,0.56,0.71],"japon:sag":[-0.78,-0.65,-0.4,0.24,0.44,0.5],"num:genel":[-0.1948,-0.1545,0.0542,0.3758,0.4545,0.4808],"num:ask":[-0.2,-0.1,0.08,0.46,0.76,0.9],"num:is":[-0.38,-0.26,-0.02,0.44,0.76,0.92],"num:para":[-0.38,-0.28,-0.1,0.08,0.72,0.92],"num:sag":[-0.24,-0.12,0.04,0.24,0.42,0.54],"hepsi:genel":[-0.4651,-0.3005,-0.1047,0.0956,0.2926,0.4517],"hepsi:ask":[-0.7829,-0.5098,-0.1833,0.1561,0.4838,0.7716],"hepsi:is":[-0.7563,-0.4987,-0.181,0.1565,0.4871,0.7758],"hepsi:para":[-0.8154,-0.533,-0.1939,0.1586,0.5005,0.7879],"hepsi:sag":[-0.8115,-0.5205,-0.1631,0.1849,0.5209,0.7927]}/*>CAL*/;
 function cal(p,t,x){const q=(typeof YG_KALIBRE_YOK!=="undefined"&&YG_KALIBRE_YOK)?null:CAL[p+":"+t];if(!q)return x;const Y=[-1,-0.75,-0.25,0.25,0.75,1];
  if(x<=q[0])return -1;if(x>=q[5])return 1;for(let i=1;i<6;i++)if(x<=q[i]){const a=q[i-1],b=q[i];return b>a?Y[i-1]+(Y[i]-Y[i-1])*(x-a)/(b-a):Y[i]}return 1}
 /* ---------------- günlük analiz (her bakış açısı) ---------------- */
@@ -2737,7 +2781,7 @@ const sent=(x,n)=>{if(!x)return "";const out=[];let st=0;for(let i=0;i<x.length&
 /* V0.7.5: günlükte (o.F verilince) uzun süren etki yerine o günün etkisi öne çıkar; son 6 günde açıklanan gerekçe yeniden açıklanmaz */
 function tpGrid(tp,extra,o){const seen=new Set(),F=o&&o.F,pick=k=>{const r=tp[k].r;if(!F||!r.length)return r[0];const sk=slowK(r[0]);return sk&&!F[sk]?(r.find(x=>!slowK(x))||r[0]):r[0]},
  same=(k,x)=>{const l=x[1];if(o&&seen.has(l))return true;seen.add(l);if(F){const sk=slowK(x);if(sk&&!F[sk])return true}return o&&(o.hist||[o.prev]).some(p=>p&&p[k].r.some(y=>y[1]===l&&(y===p[k].r[0]||!F)))};
- return `<div class="tps">${TK.map((k,i)=>{const l=lvl(tp[k].s),tx=o&&CV?vv(TLVL[k][l],CV.TLD[k][l],o.dn+i*2):TLVL[k][l],x=pick(k),ch=!o||!o.prev||!o.prev[k]||lvl(o.prev[k].s)!==l;/* V0.7.5: puanı dünle aynı konunun uzun metni tekrar edilmez */return `<div class="tpc"><div class="tph"><b>${TOPS[k]}</b>${dots(tp[k].s)}</div>${ch?`<p>${tx}</p>`:`<p class="note">${EKx?EKx.ayniSeviye:""}</p>`}${x?`<small>${x[0]>0?"▲":"▼"} <b>${x[1]}</b>${x[2]&&!same(k,x)?": "+sent(x[2],2):""}</small>`:""}${extra&&extra[k]?`<small>${extra[k]}</small>`:""}</div>`}).join("")}</div>${o?"":`<p class="note">${TX.healthNote}</p>`}`}
+ return `<div class="tps">${TK.map((k,i)=>{const l=lvl(tp[k].s),tx=o&&CV?vv(TLVL[k][l],CV.TLD[k][l],o.dn+i*2):TLVL[k][l],x=pick(k),ch=!o||!o.prev||!o.prev[k]||lvl(o.prev[k].s)!==l;/* V0.7.5: puanı dünle aynı konunun uzun metni tekrar edilmez */return `<div class="tpc"><div class="tph"><b>${TOPS[k]}${o&&!ch&&EKx?` <span class="eq" title="${EKx.ayniSeviye}">＝</span>`:""}</b>${dots(tp[k].s)}</div>${ch?`<p>${tx}</p>`:""}${x?`<small>${x[0]>0?"▲":"▼"} <b>${x[1]}</b>${x[2]&&!same(k,x)?": "+sent(x[2],2):""}</small>`:""}${extra&&extra[k]?`<small>${extra[k]}</small>`:""}</div>`}).join("")}</div>${o?"":`<p class="note">${TX.healthNote}</p>`}`}
 function brief(tp,score,scope,extra,seed,pt){const B=BRIEF,ks=TK.slice().sort((a,b)=>tp[b].s-tp[a].s),bt=ks[0],wt=ks[3],lb=lvl(tp[bt].s),lw=lvl(tp[wt].s),mi=score<=-0.25?0:score>=0.25?2:1,V=seed!=null&&CV?CV.BRIEF:null,z=seed||0;
  const a=[V?vv(B.mood[scope][mi],V.mood[mi],z):B.mood[scope][mi]];
  /* etken: bakış açısı adıysa ("hepsi" modunda) ayrılma hâliyle cümle kurulur, değilse kısa etiket "Başlıca sebep:" ile verilir */
@@ -2747,7 +2791,7 @@ function brief(tp,score,scope,extra,seed,pt){const B=BRIEF,ks=TK.slice().sort((a
  if(pt){const k0=TK.slice().sort((a,b)=>pt[b].s-pt[a].s),p0=fac(pt[k0[0]].r.find(x=>x[0]>0)),n0=fac(pt[k0[3]].r.find(x=>x[0]<0)),eq=(a,b)=>a&&b&&(a.p||a.t)===(b.p||b.t);if(k0[0]===bt&&eq(p0,fp))fp=null;if(k0[3]===wt&&eq(n0,fn))fn=null}
  if(lb<=1&&lw>=1||tp[bt].s-tp[wt].s<0.12)a.push(V?vv(B.flat,V.flat,z):B.flat);
  else{a.push((V?vf(B.best,V.best,z+1):B.best)(TOPS[bt].toLocaleLowerCase(L.LC||"tr")));if(fp)a.push(fp.p?B.whyP(fp.p):(V?vf(B.why,V.why,z):B.why)(fp.t));a.push((V?vf(B.use,V.use,z+2):B.use)(V?vv(B.bestAct[bt],V.bestAct[bt],Math.floor(z/3)):B.bestAct[bt]))}
- if(wt!==bt&&lw<=1){a.push((V?vf(B.worst,V.worst,z):B.worst)(TOPS[wt]));if(fn)a.push(fn.p?B.whyNP(fn.p):B.whyN(fn.t));a.push(V?vv(B.worstAct[wt],V.worstAct[wt],z+1):B.worstAct[wt])}
+ if(wt!==bt&&lw<=1){a.push((V?vf(B.worst,V.worst,z):B.worst)(TOPS[wt]));if(fn)a.push(fn.p?B.whyNP(fn.p):(V&&V.whyN?vf(B.whyN,V.whyN,z):B.whyN)(fn.t));a.push(V?vv(B.worstAct[wt],V.worstAct[wt],z+1):B.worstAct[wt])}
  else if(wt!==bt&&tp[wt].s<-0.1)a.push((V?vf(B.mild,V.mild,z+1):B.mild)(TOPS[wt]));else a.push(V?vv(B.calm[scope],V.calm,z):B.calm[scope]);
  if(extra)a.push(extra);return `<div class="brief"><b>${B.title}</b><p>${a.join(" ")}</p></div>`}
 function why(r,n=6){const top=r.slice(0,n);return top.length?`<ul class="ev rs">${top.map(([w,t,x])=>`<li class="${w>0?"up":"dn"}"><b>${t}</b>${x?`<span class="x">${x}</span>`:""}</li>`).join("")}</ul>`:`<p>${TX.noMove}</p>`}
@@ -2764,15 +2808,15 @@ function daily(c,sel,persp){
   return head(TX.kGun,"hepsi",fdw(dt),R.hepsi.score,TX.dayMoodAll)+brief(R.hepsi.tp,R.hepsi.score,"gun",null,dn,R0.hepsi.tp)+ORD.map(k=>`<div class="pr"><div class="prh"><b>${PERS[k]}</b> ${dots(R[k].score)}</div><p><b>${R[k].head}.</b> ${first(R[k].body[0])}</p></div>`).join("")
   +sec(UI.topics,tpGrid(R.hepsi.tp,null,{dn,prev:R0.hepsi.tp}))
   +sec(TX.nextDays,nx.map(r=>{const top=ORD.reduce((a,k)=>Math.abs(r[k].score)>Math.abs(r[a].score)?k:a,"ay");return `<div class="dr"><div class="dd"><b>${fd(r.date)}</b><span>${WD[r.date.getDay()]}</span></div><div>${dots(r.hepsi.score)} <b>${TX.strongest(PERS[top])}</b> ${r[top].head}</div></div>`}).join(""))}
- const F=fullOf(sel),H=[1,2,3,4,5,6].map(j=>{const t=new Date(sel[0],sel[1]-1,sel[2]-j);return day(c,t.getFullYear(),t.getMonth()+1,t.getDate())});
- /* V0.7.5: son 6 günde okunmuş cümleler katlanır (önce yalnızca dünkü) */
+ const F=fullOf(sel),H=[1,2,3,4,5,6,7,8,9,10,11,12,13].map(j=>{const t=new Date(sel[0],sel[1]-1,sel[2]-j);return day(c,t.getFullYear(),t.getMonth()+1,t.getDate())});
+ /* V0.7.5: son 13 günde okunmuş cümleler katlanır (önce yalnızca dünkü); haftalık dönen günler (haftanın günü, tara) böylece tekrar açılmaz */
  const x=R[persp],x0=R0[persp],prev=new Set(H.flatMap(r=>r[persp].body.flatMap(splitS))),fresh=[],old=[];
  x.body.forEach(b=>{const ss=splitS(b),nf=ss.filter(t=>!prev.has(t)),of=ss.filter(t=>prev.has(t));if(nf.length)fresh.push(nf.join(" "));old.push(...of)});
  const fnB=persp==="ay"||persp==="yuk"?HF[persp]:persp==="bati"?batiHouse:null,chg=[],rows=[];
  if(fnB){const lb=persp==="ay"?TX.lblMoon:persp==="yuk"?yukLbl(c):"",pv2=new Date(sel[0],sel[1]-1,sel[2]-2,12);
   ["Güneş","Merkür","Venüs","Mars"].forEach(p=>{const l=E.lon(p,dt),hh=fnB(c,l),h2=fnB(c,E.lon(p,pv2));rows.push(TX.bgRow(p,LOC[sgn(l)],hh));if(hh!==h2)chg.push(TX.bgChg(p,persp==="bati"?"":lb,hh,DOM[hh-1],PL[p].pv))})}
  const dg=EKx?`<div class="degisti"><b>${EKx.degisti}</b>${list([EKx.fark("genel",lvl(x0.score)+1,lvl(x.score)+1),...chg])}</div>`:"";
- let h=head(TX.kGun,persp,fdw(dt),x.score,TX.dayMood)+dg+brief(x.tp,x.score,"gun",null,dn,x0.tp)+(persp==="yuk"&&!c.has?`<p class="note">${UI.noTimeYuk(SIGNS[c.ascSign])}</p>`:"")+`<p class="lead">${x.head}.</p>`+P(fresh)
+ let h=head(TX.kGun,persp,fdw(dt),x.score,TX.dayMood)+dg+(lvl(x.score)!==lvl(x0.score)||dn%3===0?brief(x.tp,x.score,"gun",null,dn,x0.tp):"")+(persp==="yuk"&&!c.has?`<p class="note">${UI.noTimeYuk(SIGNS[c.ascSign])}</p>`:"")+`<p class="lead">${x.head}.</p>`+P(fresh)
   +(old.length&&CV?`<details class="old"><summary>${CV.UI.old(old.length)}</summary>${P(old)}</details>`:old.length?P(old):"");
  h+=sec(UI.topics,tpGrid(x.tp,null,{dn,prev:x0.tp,hist:H.map(r=>r[persp].tp),F}));
  /* V0.7.5: gezegenlerin yerleri haftada bir açık, diğer günler katlı (yeni geçişler yukarıda, "Bugün ne değişti?" içinde) */
@@ -2963,7 +3007,7 @@ function focus(c,kind,persp,sel,topic){const nm=TOP[topic],gen=render0(c,kind,pe
    rq=x=>x?`${x[0]>0?"▲":"▼"} <b>${x[1]}</b>`:"",rx=(x,last)=>x&&x[2]&&x[1]!==last&&!slowK(x)?`<p>${sent(x[2],2)}</p>`:"";
   if(sys)extra+=sec(TX.bySys,sys.map(k=>{const x=pickR(R[k].tp[topic],R0[k].tp[topic].r.length&&pickR(R0[k].tp[topic])?pickR(R0[k].tp[topic])[1]:null);return `<div class="pr"><div class="prh"><b>${PERS[k]}</b> ${dots(R[k].tp[topic].s)}</div><p>${rq(x)||TX.noEff}</p>${rx(x)}</div>`}).join(""));
   const nx=[1,2,3,4,5,6].map(i=>{const t=new Date(sel[0],sel[1]-1,sel[2]+i);return day(c,t.getFullYear(),t.getMonth()+1,t.getDate())});{const bs=a=>[...a].sort((a,b)=>b[persp].tp[topic].s-a[persp].tp[topic].s)[0],bn=bs(nx),b0=bs([R,...nx.slice(0,5)]);/* V0.7.5: dünkü "en iyi gün" aynıysa tekrar söylenmez */if(b0!==bn||b0===R)dtx=SUM.next(fdw(bn.date))}
-  let last=(pickR(tp)||[])[1];extra+=sec(TX.nextDays,nx.slice(0,3).map(r=>{const q=r[persp].tp[topic],x=pickR(q,last),dq=dayN(r.date.getFullYear(),r.date.getMonth()+1,r.date.getDate()),o=`<div class="dr"><div class="dd"><b>${fd(r.date)}</b><span>${WD[r.date.getDay()]}</span></div><div>${dots(q.s)} ${x?rq(x):sent(CV?vv(TLVL[topic][lvl(q.s)],CV.TLD[topic][lvl(q.s)],dq):TLVL[topic][lvl(q.s)],1)}${rx(x,last)}</div></div>`;if(x)last=x[1];return o}).join(""))}
+  let last=(pickR(tp)||[])[1];extra+=sec(TX.nextDays,nx.slice(0,3).map((r,ri)=>{/* V0.7.5: açıklama yalnız yarın için; sonraki günler kısa */const q=r[persp].tp[topic],x=pickR(q,last),dq=dayN(r.date.getFullYear(),r.date.getMonth()+1,r.date.getDate()),o=`<div class="dr"><div class="dd"><b>${fd(r.date)}</b><span>${WD[r.date.getDay()]}</span></div><div>${dots(q.s)} ${ri&&EKx?`<span class="tsm">${EKx.kisa[lvl(q.s)]}</span>`:x?rq(x):sent(CV?vv(TLVL[topic][lvl(q.s)],CV.TLD[topic][lvl(q.s)],dq):TLVL[topic][lvl(q.s)],1)}${ri?"":rx(x,last)}</div></div>`;if(x)last=x[1];return o}).join(""))}
  else if(kind==="hafta"||kind==="ay"){const days=daysOf(sel,kind).map(d=>day(c,...d)),it=days.map(r=>({key:r.date,tp:r[persp].tp}));lab=kind==="hafta"?TX.kHafta:TX.kAy;
   {const w=tWorst(it,topic,kind==="hafta"?2:3);dtx=SUM.bestD(dlist(tBest(it,topic,kind==="hafta"?2:3)))+(w.length?" "+SUM.hardD(dlist(w)):"")}
   if(kind==="hafta"){tp=agg(it,dlist)[topic];title=`${fd(days[0].date)} – ${fd(days[6].date)}`;extra+=sec(TX.dayByDay,days.map((r,i)=>{const q=r[persp].tp[topic];return `<div class="dr"><div class="dd"><b>${fd(r.date)}</b><span>${WD[r.date.getDay()]}</span></div><div>${dots(q.s)} ${rr(q)}${rowX(q,i?days[i-1][persp].tp[topic]:null)}</div></div>`}).join(""))}
@@ -2972,8 +3016,11 @@ function focus(c,kind,persp,sel,topic){const nm=TOP[topic],gen=render0(c,kind,pe
  else{const y=sel[0],ms=months(c,persp,y);tp=agg(ms,mlist)[topic];title=String(y);lab=UI.kinds.yil;{const w=tWorst(ms,topic,3);dtx=SUM.bestM(mlist(tBest(ms,topic,3)))+(w.length?" "+SUM.hardM(mlist(w)):"")}
   extra+=sec(UI.monthly,ms.map((m,i)=>`<div class="dr"><div class="dd"><b>${MON[m.m-1]}</b><span>${y}</span></div><div>${dots(m.tp[topic].s)} ${rr(m.tp[topic])}${rowX(m.tp[topic],i?ms[i-1].tp[topic]:null)}</div></div>`).join(""));
   if(sys)extra=sec(TX.bySys,sys.map(k=>{const q=agg(months(c,k,y),mlist)[topic];return `<div class="pr"><div class="prh"><b>${PERS[k]}</b> ${dots(q.s)}</div><p>${rr(q)||TX.noEff}</p>${rowX(q)}</div>`}).join(""))+extra}
- if(G&&EKx){const {F,dn,R,R0}=G,L0=CV?vv(TLVL[topic][lvl(tp.s)],CV.TLD[topic][lvl(tp.s)],dn):TLVL[topic][lvl(tp.s)],l1=sent(L0,1);
-  return head(lab,persp,title,tp.s,UI.tpMood(nm))+degisti(c,sel,persp,topic,R,R0)+`<p class="lead">${l1}</p><p>${L0.slice(l1.length).trim()}</p>`+sec(UI.summary,summG(topic,tp,dtx,F,dn))+sec(UI.why,whyG(tp.r,F,dn))+extra+tail}
+ if(G&&EKx){const {F,dn,R,R0}=G,L0=CV?vv(TLVL[topic][lvl(tp.s)],CV.TLD[topic][lvl(tp.s)],dn):TLVL[topic][lvl(tp.s)],l1=sent(L0,1),
+   s0=topic==="genel"?R0[persp].score:R0[persp].tp[topic].s,yeni=lvl(s0)!==lvl(tp.s),
+   fnB=persp==="ay"||persp==="yuk"?HF[persp]:persp==="bati"?batiHouse:null,ayK=fnB&&fnB(c,E.lon("Ay",R.date))===fnB(c,E.lon("Ay",R0.date));
+  /* V0.7.5: seviye dünle aynıysa seviye metni tekrar yazılmaz (dünle aynı olduğu üstte yazıyor); Ay aynı evdeyse ev açıklaması dün yazıldığı için tekrar edilmez */
+  return head(lab,persp,title,tp.s,UI.tpMood(nm))+degisti(c,sel,persp,topic,R,R0)+(yeni?`<p class="lead">${l1}</p><p>${L0.slice(l1.length).trim()}</p>`:"")+sec(UI.summary,summG(topic,tp,dtx,F,dn,ayK))+sec(UI.why,whyG(tp.r,F,dn,ayK))+extra+tail}
  const L0=TLVL[topic][lvl(tp.s)],l1=sent(L0,1);
  return head(lab,persp,title,tp.s,UI.tpMood(nm))+`<p class="lead">${l1}</p><p>${L0.slice(l1.length).trim()}</p>`+sec(UI.summary,summ(topic,tp,dtx))+sec(UI.why,why(tp.r))+extra+tail}
 /* V0.7.5 günlük konu okuması: bugün ne değişti, gerekçeler (o günün etkisi önce, uzun sürenler katlı), öğüt çeşitleri */
@@ -2985,12 +3032,12 @@ function degisti(c,sel,persp,topic,R,R0){const it=[],n=R.date,q=topic==="genel"?
   const pv2=new Date(n.getTime()-2*DAY),lb=persp==="ay"?TX.lblMoon:persp==="yuk"?yukLbl(c):"";["Güneş","Merkür","Venüs","Mars"].forEach(p=>{const hh=fnB(c,E.lon(p,n));if(hh!==fnB(c,E.lon(p,pv2)))it.push(TX.bgChg(p,persp==="bati"?"":lb,hh,DOM[hh-1],PL[p].pv))})}
  else if(R[persp].head)it.push(`${EKx.gunun}: ${R[persp].head}.`);
  return `<div class="degisti"><b>${EKx.degisti}</b>${list(it)}</div>`}
-function summG(topic,tp,days,F,dn){const ok=x=>{const k=slowK(x);return !k||F[k]},pos=tp.r.find(x=>x[0]>0&&!slowK(x))||tp.r.find(x=>x[0]>0&&ok(x)),neg=tp.r.find(x=>x[0]<0&&!slowK(x))||tp.r.find(x=>x[0]<0&&ok(x)),a=[];
+function summG(topic,tp,days,F,dn,ayK){const ok=x=>{const k=slowK(x);return (!k||F[k])&&!(ayK&&x[2]&&MH.includes(x[2]))},pos=tp.r.find(x=>x[0]>0&&ok(x)&&!slowK(x))||tp.r.find(x=>x[0]>0&&ok(x)),neg=tp.r.find(x=>x[0]<0&&ok(x)&&!slowK(x))||tp.r.find(x=>x[0]<0&&ok(x)),a=[];
  if(pos)a.push(SUM.pos(TOPS[topic],`<b>${pos[1]}</b>`)+(pos[2]?" "+sent(pos[2],2):""));if(neg)a.push(SUM.neg(`<b>${neg[1]}</b>`)+(neg[2]?" "+sent(neg[2],2):""));if(!pos&&!neg)a.push(vf(SUM.none,EKx.sakin,dn));
- if(days)a.push(days);a.push(vf(SUM.tip[topic],EKx.tip[topic],dn));return `<p>${a.join(" ")}</p>`}
+ if(days)a.push(days);const TP=EKx.tip&&EKx.tip[topic];/* V0.7.5: öğüt üç günde bir, sırayla (aynı öğüt ay içinde dönmez) */if(TP&&TP.length){if(dn%3===0)a.push(vf(TP[0],TP.slice(1),Math.floor(dn/3)))}else a.push(SUM.tip[topic]);return `<p>${a.join(" ")}</p>`}
 /* Ay evi açıklaması: Ay aynı eve 27 günde döner; gün gün ve dönüşte başka söyleyiş */
 const mhV=(x,dn)=>{if(!CV||!x[2])return x;const i=MH.indexOf(x[2]);return i<0?x:[x[0],x[1],vv(MH[i],CV.MH[i],dn+Math.floor(dn/27)),...x.slice(3)]};
-function whyG(r0,F,dn){const r=r0.map(x=>mhV(x,dn)),fast=r.filter(x=>!slowK(x)),full=r.filter(x=>slowK(x)&&F[slowK(x)]),kat=r.filter(x=>slowK(x)&&!F[slowK(x)]);
+function whyG(r0,F,dn,ayK){const r=r0.map(x=>ayK&&x[2]&&MH.includes(x[2])?[x[0],x[1],"",...x.slice(3)]:mhV(x,dn)),fast=r.filter(x=>!slowK(x)),full=r.filter(x=>slowK(x)&&F[slowK(x)]),kat=r.filter(x=>slowK(x)&&!F[slowK(x)]);
  return (fast.length?why(fast,4):full.length||kat.length?"":`<p>${vf(TX.noMove,EKx.sakin,dn+1)}</p>`)
   +(full.length?`<div class="arka-tam"><b>${full.some(x=>slowK(x)==="w")?EKx.arkaTam:EKx.ayArka}</b>${why(full,4)}</div>`:"")
   +(kat.length?`<details class="arka"><summary>${EKx.arka(kat.length)}</summary>${why(kat,6)}</details>`:"")}
@@ -3218,7 +3265,25 @@ function yourCards(i){const out=[],bc=birthCards(i.y,i.m,i.d);
  if(i.asc!==undefined&&i.asc!==null)out.push({id:T.SIGNCARD[i.asc],title:`Yükselenin ${SIGNS[i.asc]}`,why:"Dışarıya yansıttığın enerjiyi ve ilk izlenimini anlatan kart."});
  if(i.py){const k=i.py===22?0:i.py===33?6:i.py;out.push({id:k,title:`${i.year} yılının kartı`,why:`Kişisel yıl sayın ${i.py}: bu yılın ana dersi ve teması.`})}
  return out}
-return {card,shuffle,secureRand,seeded,hashStr,dailyPick,yesNo,birthCards,img,back,read,detail,yourCards,positions,count,ynv,isoDay,SPREADS:T.SPREADS,CATS:T.CATS,QS:T.QS,UI:T.UI};
+/* V0.7.5 (E) tarot günlüğü: ay sonu ya da 30 fal özeti ve günün kartları takvimi (geçmiş listesinden; hepsi cihazda) */
+const AYAD=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+function ozetSec(L,now){now=now||new Date();const ay=(y,m)=>L.filter(r=>{const d=new Date(r.t);return d.getFullYear()===y&&d.getMonth()===m});
+ if(L.length>=30&&L.length%30<5)return {tur:"30",list:L.slice(0,30)};
+ const g=now.getDate(),son=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+ if(g>=son-2){const l=ay(now.getFullYear(),now.getMonth());if(l.length>=5)return {tur:"ay",y:now.getFullYear(),m:now.getMonth(),list:l}}
+ if(g<=3){const p=new Date(now.getFullYear(),now.getMonth()-1,1),l=ay(p.getFullYear(),p.getMonth());if(l.length>=5)return {tur:"ay",y:p.getFullYear(),m:p.getMonth(),list:l}}
+ return null}
+function ozet(o){const G=TK&&TK.gunluk;if(!o||!G)return "";const L=o.list,ks=L.flatMap(r=>r.picks.slice(0,count(r.spread)||r.picks.length)),cc=new Map(),tc=new Map();
+ ks.forEach(k=>cc.set(k.id,(cc.get(k.id)||0)+1));L.forEach(r=>tc.set(r.topic||"genel",(tc.get(r.topic||"genel")||0)+1));
+ const top=[...cc].filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,3),n=Math.max(ks.length,1),mj=Math.round(100*ks.filter(k=>card(k.id).major).length/n),rv=Math.round(100*ks.filter(k=>k.rev).length/n),tk=[...tc].sort((a,b)=>b[1]-a[1])[0];
+ const a=[G.sayi(L.length)];if(top.length)a.push(G.enCok(top.map(([id,c])=>`${card(id).name} (${G.kez(c)})`).join(", ")));a.push(G.oran(mj,rv));if(tk)a.push(G.konu(G.KONU[tk[0]]||tk[0]));
+ const w=mj>=40?G.sicak.buyuk:rv>=55?G.sicak.ters:G.sicak.denge;
+ return `<div class="tozet"><div class="rk">${o.tur==="ay"?G.ozetAy(AYAD[o.m]+" "+o.y):G.ozet30}</div><p>${a.join(" ")}</p><p>${w} ${G.kapanis}</p></div>`}
+function takvim(L,y,m){const G=TK&&TK.gunluk;if(!G)return "";const by=new Map();L.forEach(r=>{if(!T.SPREADS[r.spread]||!T.SPREADS[r.spread].daily||!r.picks[0])return;const d=new Date(r.t);if(d.getFullYear()!==y||d.getMonth()!==m)return;if(!by.has(d.getDate()))by.set(d.getDate(),r.picks[0])});
+ const n=new Date(y,m+1,0).getDate(),bos=(new Date(y,m,1).getDay()+6)%7,c=[];for(let i=0;i<bos;i++)c.push(`<div class="tkg e"></div>`);
+ for(let d=1;d<=n;d++){const k=by.get(d);c.push(`<div class="tkg${k?" v":""}"><span>${d}</span>${k?img(k.id,k.rev,"tkim")+`<small>${esc(card(k.id).name)}${k.rev?" ↓":""}</small>`:""}</div>`)}
+ return `<div class="tkal"><div class="tdh"><button class="lnk" type="button" data-tk="-1">${G.onceki}</button><b>${AYAD[m]} ${y}</b><button class="lnk" type="button" data-tk="1">${G.sonraki}</button></div><div class="tkgr">${["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"].map(x=>`<div class="tkh">${x}</div>`).join("")}${c.join("")}</div>${by.size?"":`<p class="pd">${G.takvimBos}</p>`}</div>`}
+return {ozetSec,ozet,takvim,card,shuffle,secureRand,seeded,hashStr,dailyPick,yesNo,birthCards,img,back,read,detail,yourCards,positions,count,ynv,isoDay,SPREADS:T.SPREADS,CATS:T.CATS,QS:T.QS,UI:T.UI};
 })(typeof TAROT!=="undefined"?TAROT:TAROT_TR,typeof TAROT_IMG!=="undefined"?TAROT_IMG:{back:"",c:[]});
 if(typeof module!=="undefined")module.exports=Tarot;
 </script>
@@ -3919,10 +3984,10 @@ function storiesHTML(seen){const shown=[],anySeen=T.STORIES.some(s=>seen.has(s.i
  return {html:`<section class="tsec tstories"><h3>${T.storyHead}</h3>${h}${anySeen&&!shown.length?`<p class="tsm">${T.storyNote}</p>`:""}</section>`,shown}}
 function render(c,o){const now=o.now||new Date(),pl=o.place,seen=o.seen||new Set();
  const sol=nextSolar(now),lun=nextLunar(now),first=sol.date<lun.date?[sol,"tsol"]:[lun,"tlun"],second=sol.date<lun.date?[lun,"tlun"]:[sol,"tsol"];
- const st=storiesHTML(seen);
+ const st=storiesHTML(seen);let gk={html:"",shown:[]};try{gk=olayHTML(c,{now,seen})}catch(x){}
  const html=`<div class="tut"><section class="tsec tintro"><h2>${T.title}</h2><p>${T.intro}</p><p class="tsm">${T.place}: <b>${esc(pl.name)}</b> · <button type="button" class="lnk" data-tplace="1">${T.placeChange}</button></p><div class="gplace" id="tplace" hidden><p class="tsm">${T.placeHint}</p><input id="tpq" placeholder="örn. ankara" autocomplete="off"><div class="chips" id="tpr"></div>${o.custom?`<button type="button" class="lnk" data-tpreset="1">${T.placeReset}</button>`:""}</div></section>
- ${hookHTML(now,pl)}${card(first[0],c,pl,now,first[1])}${card(second[0],c,pl,now,second[1])}${st.html}${listHTML(now,pl)}</div>`;
- return {html,shown:st.shown}}
+ ${gk.html}${hookHTML(now,pl)}${card(first[0],c,pl,now,first[1])}${card(second[0],c,pl,now,second[1])}${st.html}${listHTML(now,pl)}</div>`;
+ return {html,shown:st.shown.concat(gk.shown)}}
 /* geri sayımı dakikada bir tazelemek için */
 function tick(root,now){root.querySelectorAll("[data-tcd]").forEach(e=>{const t=+e.dataset.tcd;e.textContent=left(now||new Date(),new Date(t))})}
 /* ana sayfa ve Günün Çarkı satırı: en yakın tutulma */
@@ -3936,6 +4001,44 @@ function todayHTML(c,o){const now=o.now||new Date(),seen=o.seen||new Set(),pl=o.
  const full=!seen.has(id);
  return {html:`<section class="gsec ttoday"><h3>◐ ${T.today}: ${esc(T.KIND[ev.kind][ev.type])}, ${T.at} ${ft(ev.date)}</h3>${vis.t}${full?`<p class="tstory"><b>${s.t}.</b> ${s.m}</p>`:`<p class="tsm">${s.k}</p>`}<p class="tsm">${ev.kind==="Güneş"?T.safe:T.lunSafe}</p><button type="button" class="btn" data-tgo="1">${T.todayLink} →</button></section>`,shown:full?[id]:[]}}
 
+
+/* ---------- V0.7.5 (C): Gök olayları — geri gidişler, dolunay ve yeni aylar, ekinoks ve gündönümleri, tutulmalar ---------- */
+const EKO=()=>(typeof EK!=="undefined"&&EK?EK:typeof EK_TR!=="undefined"?EK_TR:null),GK=()=>EKO()&&EKO().gok;
+const spd=(p,t)=>{const a=E.lon(p,new Date(t-12*H)),b=E.lon(p,new Date(t+12*H));return mod(b-a+180,360)-180};
+function station(p,t0,dirNeg,maxD){let a=t0;const sa=spd(p,a);if(dirNeg?sa<0:sa>0)return a;
+ for(let k=0;k<maxD;k++){const b=a+DAY,sb=spd(p,b);if(dirNeg?sb<0:sb>0){let lo=a,hi=b;for(let i=0;i<22;i++){const m=(lo+hi)/2,sm=spd(p,m);if(dirNeg?sm<0:sm>0)hi=m;else lo=m}return hi}a=b}return null}
+/* gezegenin bir sonraki (ya da sürmekte olan) geri gidişi: {p,s (başlangıç),e (bitiş),now (şu an geri mi)} */
+function retro(p,from){const t=from.getTime();let st,now=false;
+ if(spd(p,t)<0){now=true;let a=t;for(let k=0;k<200;k++){const b=a-DAY;if(spd(p,b)>=0){let lo=b,hi=a;for(let i=0;i<22;i++){const m=(lo+hi)/2;if(spd(p,m)<0)hi=m;else lo=m}st=hi;break}a=b}}
+ else st=station(p,t,true,900);if(st==null)return null;const en=station(p,st+DAY,false,200);return {p,s:new Date(st),e:en?new Date(en):null,now}}
+function phases(from,n){const out=[];let t=A.MakeTime(from);for(let i=0;i<n;i++){const q=A.SearchMoonQuarter(t);if(q.quarter===0||q.quarter===2)out.push({kind:q.quarter===2?"dolunay":"yeniay",date:q.time.date});t=A.MakeTime(new Date(q.time.date.getTime()+H))}return out}
+function seasons(from,n){const out=[];for(let y=from.getFullYear();out.length<n&&y<from.getFullYear()+3;y++){const S=A.Seasons(y);[["ilkbahar",S.mar_equinox],["yaz",S.jun_solstice],["sonbahar",S.sep_equinox],["kis",S.dec_solstice]].forEach(([k,x])=>{if(x.date>from&&out.length<n)out.push({kind:"mevsim",m:k,date:x.date})})}return out}
+/* bütün olaylar, tarihe göre: o.ay = kaç ay ileri (varsayılan 12) */
+function olaylar(from,o){o=o||{};const end=new Date(from.getTime()+(o.ay||12)*30.5*DAY),out=[];
+ ["Merkür","Venüs","Mars"].forEach(p=>{const r=retro(p,from);if(r)out.push({kind:"geri",p,date:r.now?r.e||r.s:r.s,s:r.s,e:r.e,now:r.now})});
+ const ecl=[];try{list(from,6).forEach(ev=>{if(ev.date<end&&ev.date>from){ecl.push(ev.date);out.push({kind:"tutulma",ev,date:ev.date})}})}catch(x){}
+ /* dolunay ve yeni ay: önümüzdeki 3 ay (tutulmayla aynı güne denk gelen ayrıca yazılmaz) */
+ const pe=new Date(from.getTime()+Math.min(o.ay||12,3)*30.5*DAY);phases(from,8).forEach(x=>{if(x.date<pe&&!ecl.some(e=>Math.abs(e-x.date)<DAY))out.push(x)});seasons(from,4).forEach(x=>{if(x.date<end)out.push(x)});
+ return out.sort((a,b)=>a.date-b.date)}
+function olayLon(x){return x.kind==="geri"?E.lon(x.p,x.s):x.kind==="mevsim"?{ilkbahar:0,yaz:90,sonbahar:180,kis:270}[x.m]:x.kind==="tutulma"?(x.ev.kind==="Güneş"?E.lon("Güneş",x.date):E.lon("Ay",x.date)):E.lon("Ay",x.date)}
+function olayEv(c,x){if(!c)return null;const lo=olayLon(x);return c.has?E.houseOf(lo,c.ch.cusps):mod(sgn(lo)-c.sunSign,12)+1}
+function olayAd(x){const G=GK();if(x.kind==="geri")return G.geri(x.p);if(x.kind==="mevsim")return G.mevsim[x.m];if(x.kind==="tutulma")return T.KIND[x.ev.kind][x.ev.type];return G[x.kind]}
+const OIC={geri:"℞",dolunay:"○",yeniay:"●",mevsim:"✺",tutulma:"◐"};
+function olayHTML(c,o){const G=GK();if(!G)return {html:"",shown:[]};const now=o.now||new Date(),seen=o.seen||new Set(),shown=[],X=olaylar(now,{ay:o.ay||12});
+ const rows=X.map(x=>{const h=olayEv(c,x),sg=L.LOC[sgn(olayLon(x))];let t=`<li class="gko gko-${x.kind}"><span class="tic">${OIC[x.kind]}</span><div><b>${olayAd(x)}</b>`;
+  if(x.kind==="geri")t+=` · ${x.now?G.geriNow(fd(x.e||x.s)):G.geriAra(fd(x.s),x.e?fd(x.e):"?")}<br><span class="tsm">${G.geriNe[x.p]}</span>`;
+  else if(x.kind==="dolunay"||x.kind==="yeniay")t+=` · ${fd(x.date)} ${ft(x.date)} · ${G.burcta(sg)}`;
+  else t+=` · ${fd(x.date)} ${ft(x.date)}`;
+  if(h)t+=`<br><span class="tsm">${G.evde(h,T.HT[h-1])}</span>`;
+  const k="o_"+x.kind;if((x.kind==="dolunay"||x.kind==="yeniay")&&!seen.has(k)&&!shown.includes(k)){shown.push(k);t+=`<p class="tstory">${G.ilk[x.kind]}</p>`}
+  if(x.kind==="geri"&&!seen.has("o_geri")&&!shown.includes("o_geri")){shown.push("o_geri");t+=`<p class="tstory">${G.ilk.geri}</p>`}
+  t+=`<div class="tcd tsm" data-tcd="${(x.kind==="geri"&&x.now?(x.e||x.s):x.date).getTime()}">${left(now,x.kind==="geri"&&x.now?(x.e||x.s):x.date)}</div></div></li>`;return t}).join("");
+ return {html:`<section class="tsec gkol"><h3>${G.baslik}</h3><p class="tsm">${G.giris}</p><ul class="tlist gkl">${rows}</ul>${c?(c.has?"":`<p class="tsm">${T.houseNoTime}</p>`):`<p class="tsm">${G.evYok}</p>`}<p class="tsm">${G.not}</p></section>`,shown}}
+/* ana sayfa satırı: en yakın gök olayı (bugün ya da sonrası) */
+function olayTeaser(now){const G=GK();if(!G)return teaser(now);const x=olaylar(new Date(now.getTime()-6*H),{ay:2}).find(x=>x.date>=new Date(now.getFullYear(),now.getMonth(),now.getDate()))||olaylar(now,{ay:12})[0];
+ const a=new Date(now.getFullYear(),now.getMonth(),now.getDate()),d=x.kind==="geri"&&x.now?(x.e||x.s):x.date,b=new Date(d.getFullYear(),d.getMonth(),d.getDate()),n=Math.round((b-a)/DAY);
+ const nm=x.kind==="dolunay"||x.kind==="yeniay"?`${olayAd(x)} ${L.LOC[sgn(olayLon(x))]}`:olayAd(x);
+ return `<i class="ttd">${OIC[x.kind]}</i><span><b>${G.baslik}</b> · ${x.kind==="geri"&&x.now?G.teaserNow(nm,n):G.teaser(nm,n)}</span><span class="more">→</span>`}
 /* ---------- Ay menzilleri ---------- */
 const MW=360/28,mzOf=t=>Math.floor(mod(E.lon("Ay",t),360)/MW)%28;
 function edge(t,i,dir){let a=t.getTime(),b=a;for(let k=0;k<40;k++){b=a+dir*2*H;if(mzOf(new Date(b))!==i)break;a=b}
@@ -3952,7 +4055,7 @@ function menzilHTML(o){const now=o.now||new Date(),seen=o.seen||new Set(),Z=T.MZ
  h+=`<p class="tsm">${Z.since(wd(r.since))} ${Z.until(wd(r.until))}</p>${o.yeni===false&&Z.nasil?`<details class="gnas"><summary class="tsm">${Z.nasil}</summary><p class="tsm">${Z.note}</p>${Z.sayim?`<p class="tsm">${Z.sayim}</p>`:""}</details>`:`<p class="tsm">${Z.note}</p>${Z.sayim?`<details class="gnas"><summary class="tsm">${Z.sayimBas}</summary><p class="tsm">${Z.sayim}</p></details>`:""}`}</section>`;
  return {html:h,shown}}
 
-return {pcA,tmL,render,tick,teaser,todayHTML,menzil,menzilHTML,nextSolar,nextLunar,list,localSolar,localLunar,centralPath,partialZone,moonZone,mapSVG,house,nearest};
+return {retro,phases,seasons,olaylar,olayHTML,olayTeaser,pcA,tmL,render,tick,teaser,todayHTML,menzil,menzilHTML,nextSolar,nextLunar,list,localSolar,localLunar,centralPath,partialZone,moonZone,mapSVG,house,nearest};
 })(typeof Astronomy!=="undefined"?Astronomy:require("astronomy-engine"),Engine,typeof LANG!=="undefined"?LANG:LANG_TR,typeof TUTL!=="undefined"&&TUTL?TUTL:TUT_TR,typeof DUNYA!=="undefined"?DUNYA:"");
 if(typeof module!=="undefined")module.exports=Tutulma;
 </script>
@@ -4149,6 +4252,28 @@ function arkaOpt(k,y,m,d){if(k!=="gun")return undefined;const td=iso(new Date())
 function gunYeni(){try{let f=localStorage.getItem("gokyuzu_gun_ilk");const td=iso(new Date());if(!f){f=td;localStorage.setItem("gokyuzu_gun_ilk",f)}return (new Date(td)-new Date(f))/864e5<7}catch(x){return true}}
 /* V0.7.5 (A5): Tefviz bakılan konunun puanına göre (genelde genel puan); konu puanı 4 ya da 5 ise hiç çıkmaz */
 function tefSkor(X,tp){const ts=tp!=="genel"&&X.tp&&X.tp[tp]?X.tp[tp].s:X.score;return Reading.lvl(ts)>=3?null:ts}
+/* V0.7.5 (D): ilk açılış sorusu, yazı boyu, bölüm gizleme. Hepsi telefonda (gokyuzu_ayar); gizlemek hiçbir veriyi silmez */
+const AYK="gokyuzu_ayar";function ayarAl(){try{return JSON.parse(ST.getItem(AYK)||"{}")||{}}catch(x){return {}}}
+function ayarYaz(a){try{ST.setItem(AYK,JSON.stringify(a))}catch(x){}}
+const ILGI={ask:{p:"hepsi",t:"ask",ilk:["tsoru","daily"]},is:{p:"hepsi",t:"is",ilk:["zaman","rapor"]},tarot:{p:null,t:"genel",ilk:["daily","tsoru"]},gok:{p:"bati",t:"genel",ilk:["tut","gun"]},dogu:{p:"cin",t:"genel",ilk:["gun","rapor"]}};
+const YB=[0.9,1,1.1,1.2,1.35];
+function ayarUygula(bas){const a=ayarAl(),h=document.documentElement;h.style.zoom=a.yazi&&a.yazi!==1?String(a.yazi):"";
+ ["melek","aytakvim","menzil","renk"].forEach(k=>h.classList.toggle("gz-"+k,(a.gizle||[]).includes(k)));
+ if(bas&&a.ilgi&&ILGI[a.ilgi]){const I=ILGI[a.ilgi];if(I.p){const b=$("persps").querySelector(`[data-p="${I.p}"]`);if(b){press($("persps"),b);persp=I.p}}const tb=$("topics").querySelector(`[data-t="${I.t}"]`);if(tb){press($("topics"),tb);topic=I.t}}}
+function ilgiSor(){const a=ayarAl();if(a.ilgi||a.ilgiSoruldu)return false;const E=typeof EK!=="undefined"&&EK?EK:EK_TR,Q=E.ilgi;
+ $("ilgit").textContent=Q.soru;$("ilgip").textContent=Q.aciklama;$("ilgig").textContent=Q.gec;$("ilgib").innerHTML=Q.secenek.map(([k,b,t])=>`<button type="button" data-ilgi="${k}"><b>${b}</b><span>${t}</span></button>`).join("");$("ilgi").hidden=false;return true}
+$("ilgi").addEventListener("click",e=>{const b=e.target.closest("[data-ilgi]");if(!b)return;const a=ayarAl(),k=b.dataset.ilgi;a.ilgiSoruldu=1;if(k!=="gec")a.ilgi=k;ayarYaz(a);$("ilgi").hidden=true;
+ if(k!=="gec"){ayarUygula(true);try{show(false)}catch(x){}}ayarCiz();if(typeof MOBIL!=="undefined"&&MOBIL&&window.MOB_HOME)window.MOB_HOME()});
+function ayarCiz(){const o=$("ayar");if(!o)return;const E=typeof EK!=="undefined"&&EK?EK:EK_TR,Q=E.ilgi,A=E.ayar,a=ayarAl(),g=a.gizle||[];
+ o.innerHTML=`<div class="ay-row"><b>${Q.soru}</b><div class="chips" id="ayilgi">${Q.secenek.map(([k,b])=>`<button type="button" class="chip" data-ayilgi="${k}" aria-pressed="${a.ilgi===k}">${b}</button>`).join("")}</div></div>
+ <div class="ay-row"><b>${A.yazi}</b><div class="ay-yb"><button type="button" class="btn" data-ayyb="-1" aria-label="${A.kucult}">A−</button><span id="aybs">%${Math.round((a.yazi||1)*100)}</span><button type="button" class="btn" data-ayyb="1" aria-label="${A.buyut}">A+</button></div></div>
+ <div class="ay-row"><b>${A.cark}</b>${A.carkB.map(([k,t])=>`<label class="chk"><input type="checkbox" data-aygiz="${k}"${g.includes(k)?"":" checked"}> ${t}</label>`).join("")}</div>
+ <div class="ay-row"><b>${A.ana}</b>${A.anaB.map(([k,t])=>`<label class="chk"><input type="checkbox" data-aygiz="t_${k}"${g.includes("t_"+k)?"":" checked"}> ${t}</label>`).join("")}</div><p class="pick">${A.not}</p>`}
+$("ayar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=ayarAl();
+ if(b.dataset.ayilgi){a.ilgi=b.dataset.ayilgi;a.ilgiSoruldu=1;ayarYaz(a);ayarUygula(true);try{show(false)}catch(x){}}
+ else if(b.dataset.ayyb){const i=Math.max(0,Math.min(YB.length-1,YB.indexOf(a.yazi||1)+(+b.dataset.ayyb)));a.yazi=YB[i];ayarYaz(a);ayarUygula(false)}
+ ayarCiz();if(window.MOB_HOME)window.MOB_HOME()});
+$("ayar").addEventListener("change",e=>{const c=e.target.closest("[data-aygiz]");if(!c)return;const a=ayarAl(),k=c.dataset.aygiz,g=new Set(a.gizle||[]);if(c.checked)g.delete(k);else g.add(k);a.gizle=[...g];ayarYaz(a);ayarUygula(false);if(window.MOB_HOME)window.MOB_HOME()});
 function show(scroll){
  if(!ctx)return;let [y,m,d]=$("seldate").value.split("-").map(Number);
  if(!(y>=1900&&y<=2099&&m>=1&&d>=1)){const t=new Date(Math.min(Math.max(y>0?y:new Date().getFullYear(),1900),2099),(m||1)-1,d||1);y=t.getFullYear();m=t.getMonth()+1;d=t.getDate();$("seldate").value=iso(t)}
@@ -4166,7 +4291,7 @@ $("seldate").addEventListener("change",()=>{if(!$("seldate").value)return;kindO=
 $("persps").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;press($("persps"),b);persp=b.dataset.p;show(false)});
 /* ---- profiller (V0.3.1) ---- */
 const LT=LANG,ST=(()=>{try{localStorage.setItem("__t","1");localStorage.removeItem("__t");return localStorage}catch(x){const m={};return {getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}}})();
-let db=Profiles.load(ST),active=null,qEdit=false,silArm=0;
+let db=Profiles.load(ST),active=null,qEdit=false,silArm=0,yeniKayit=0;
 const msg=(t,id="msg")=>{$(id).textContent=t;clearTimeout(msg["_"+id]);msg["_"+id]=setTimeout(()=>{$(id).textContent=""},5000)};
 function fillForm(v){$("ad").value=v.ad||"";$("soyad").value=v.soyad||"";$("tarih").value=v.date||"";$("saatyok").checked=!!v.noTime;$("saat").disabled=!!v.noTime;$("saat").value=v.noTime?"":(v.time||"");$("cins").value=v.sex||"";
  const c=v.city&&cities.find(x=>x.name===v.city);if(c)choose(c);else if(v.lat!==undefined&&v.lat!==""){chosen=null;$("yer").value=v.place||"";$("lat").value=v.lat;$("lon").value=v.lon;$("tz").value=v.tz;$("yerinfo").textContent=`${v.lat}°, ${v.lon}° · ${v.tz}`}else{chosen=null;$("yer").value="";$("lat").value="";$("lon").value="";$("yerinfo").textContent="Henüz seçilmedi"}}
@@ -4182,8 +4307,8 @@ function selectProfile(id,quiet){const p=Profiles.get(db,id);if(!p)return;active
 function newPerson(){active=null;db.active=null;persist();fillForm({});ctx=null;$("out").innerHTML=`<div class="empty">Yeni kişinin bilgilerini gir ve <b>Yorumu oku</b>'ya bas. Kalıcı olması için <b>Profil olarak kaydet</b>'e bas.</div>`;renderProfs();$("ad").focus()}
 $("profs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.id)selectProfile(b.dataset.id);else newPerson()});
 $("kaydet").addEventListener("click",()=>{const i=readForm();$("err").textContent=i.err||"";if(i.err)return;
- if(active){Profiles.update(db,active,i);msg("Değişiklikler kaydedildi.")}else{const p=Profiles.add(db,i);active=p.id;msg(`${p.ad} kaydedildi. Bir dahaki açılışta doğrudan yorumla başlar.`)}
- db.active=active;persist();renderProfs();try{runFor(i);show(false)}catch(x){$("err").textContent="Hesaplanamadı: "+x.message}});
+ if(active){Profiles.update(db,active,i);msg("Değişiklikler kaydedildi.")}else{const p=Profiles.add(db,i);active=p.id;msg(`${p.ad} kaydedildi. Bir dahaki açılışta doğrudan yorumla başlar.`);yeniKayit=1}
+ db.active=active;persist();renderProfs();try{runFor(i);show(false)}catch(x){$("err").textContent="Hesaplanamadı: "+x.message}if(yeniKayit){yeniKayit=0;ilgiSor()}});
 $("sil").addEventListener("click",()=>{if(!active)return;if(!silArm){silArm=1;$("sil").textContent="Silmek için tekrar bas";setTimeout(()=>{if(silArm){silArm=0;$("sil").textContent="Profili sil"}},4000);return}
  const p=Profiles.get(db,active),nm=p?p.ad:"";Profiles.remove(db,active);persist();newPerson();msg(`${nm} silindi.`)});
 $("f").addEventListener("submit",e=>{e.preventDefault();const i=readForm();$("err").textContent=i.err||"";if(i.err)return;
@@ -4206,7 +4331,7 @@ $("iceb").addEventListener("click",()=>$("ice").click());
 $("ice").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const txt=await f.text(),r=Profiles.importJSON(db,txt);if(r.error){msg(r.error,"yedekmsg");return}
  let tf=0;try{const o=JSON.parse(txt);if(Array.isArray(o.tarot)){const l=histLoad(),seen=new Set(l.map(x=>x.t));for(const x of o.tarot)if(x&&Number.isFinite(x.t)&&Array.isArray(x.picks)&&x.spread&&!seen.has(x.t)){l.push(x);seen.add(x.t);tf++}l.sort((a,b)=>b.t-a.t);histSave(l)}}catch(x){}
  persist();if(!active&&db.active)selectProfile(db.active,true);else renderProfs();msg(`${r.added} profil eklendi, ${r.updated} güncellendi${r.skipped?`, ${r.skipped} atlandı (bilgisi eksik ya da bozuk)`:""}${tf?`, ${tf} fal eklendi`:""}.`,"yedekmsg")});
-renderProfs();if(db.active)selectProfile(db.active,true);
+ayarUygula(true);ayarCiz();renderProfs();if(db.active)selectProfile(db.active,true);
 
 /* ---- paylaş ve QR ile profil aktarımı (V0.4.3) ----
    Profil kısa bir koda çevrilir ve adresin # kısmında taşınır (#p=…); bu kısım sunucuya gönderilmez. */
@@ -4214,16 +4339,22 @@ const APP_URL="https://sshankssl.github.io/gokyuzu/";
 const IS_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),IS_APP=navigator.standalone===true||(()=>{try{return matchMedia("(display-mode: standalone)").matches}catch(x){return false}})();
 const b64u={enc:s=>{const b=new TextEncoder().encode(s);let t="";b.forEach(c=>{t+=String.fromCharCode(c)});return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")},
  dec:s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";const t=atob(s),b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return new TextDecoder().decode(b)}};
-function profCode(p){const q=(p.quick||[]).map(x=>[x.k,x.o,x.p,x.t]),dq=Profiles.DEF_QUICK.map(x=>[x.k,x.o,x.p,x.t]);
- const o={v:1,a:p.ad,s:p.soyad||"",d:p.date,t:p.time,n:p.noTime?1:0,la:+(+p.lat).toFixed(4),lo:+(+p.lon).toFixed(4),z:p.tz,pl:p.place||"",x:p.sex||""};if(p.city)o.c=p.city;if(JSON.stringify(q)!==JSON.stringify(dq))o.q=q;return b64u.enc(JSON.stringify(o))}
-const profLink=p=>APP_URL+"#p="+profCode(p);
+function profCode(p,notlu){const q=(p.quick||[]).map(x=>[x.k,x.o,x.p,x.t]),dq=Profiles.DEF_QUICK.map(x=>[x.k,x.o,x.p,x.t]);
+ const o={v:1,a:p.ad,s:p.soyad||"",d:p.date,t:p.time,n:p.noTime?1:0,la:+(+p.lat).toFixed(4),lo:+(+p.lon).toFixed(4),z:p.tz,pl:p.place||"",x:p.sex||""};if(p.city)o.c=p.city;if(JSON.stringify(q)!==JSON.stringify(dq))o.q=q;
+ /* V0.7.5 (E): kendi cihazına aktarırken (QR, kodu kopyala) notlu tarot falları da taşınır; kod çok uzamasın diye en yeniden başlayarak sığdığı kadar */
+ if(notlu){const f=[];for(const r of histLoad())if(r.not&&r.pid===p.id&&Array.isArray(r.picks)){const x=[r.t,r.spread,r.topic||"genel",r.picks.map(k=>k.id+(k.rev?"r":"")).join(","),String(r.not).slice(0,300)];if(JSON.stringify(f.concat([x])).length>1100)break;f.push(x)}if(f.length)o.f=f}
+ return b64u.enc(JSON.stringify(o))}
+const profLink=(p,notlu)=>APP_URL+"#p="+profCode(p,notlu);
 function parseCode(txt){let s=String(txt||"").trim();const i=s.indexOf("#p=");if(i>=0)s=s.slice(i+3);s=s.split(/[&\s]/)[0];const o=JSON.parse(b64u.dec(s));
  if(!o||o.v!==1||!o.a||!/^\d{4}-\d\d-\d\d$/.test(o.d)||!Number.isFinite(+o.la)||!Number.isFinite(+o.lo))throw new Error("kod");
- const r={ad:String(o.a).slice(0,60),soyad:String(o.s||"").slice(0,60),date:o.d,time:/^\d{2}:\d{2}$/.test(o.t||"")?o.t:"12:00",noTime:!!o.n||!/^\d{2}:\d{2}$/.test(o.t||""),lat:+o.la,lon:+o.lo,tz:o.z||"Europe/Istanbul",place:String(o.pl||"").slice(0,120),city:o.c||undefined,sex:o.x==="K"||o.x==="E"?o.x:"",quick:Array.isArray(o.q)?o.q.filter(Array.isArray).map(a=>({k:a[0],o:+a[1],p:a[2],t:a[3]})):null};
+ const r={ad:String(o.a).slice(0,60),soyad:String(o.s||"").slice(0,60),date:o.d,time:/^\d{2}:\d{2}$/.test(o.t||"")?o.t:"12:00",noTime:!!o.n||!/^\d{2}:\d{2}$/.test(o.t||""),lat:+o.la,lon:+o.lo,tz:o.z||"Europe/Istanbul",place:String(o.pl||"").slice(0,120),city:o.c||undefined,sex:o.x==="K"||o.x==="E"?o.x:"",quick:Array.isArray(o.q)?o.q.filter(Array.isArray).map(a=>({k:a[0],o:+a[1],p:a[2],t:a[3]})):null,
+  tarot:Array.isArray(o.f)?o.f.filter(a=>Array.isArray(a)&&Number.isFinite(+a[0])&&Tarot.SPREADS[a[1]]&&typeof a[3]==="string").map(a=>({t:+a[0],date:new Date(+a[0]).toISOString(),spread:a[1],topic:["genel","ask","is","para"].includes(a[2])?a[2]:"genel",question:"",picks:a[3].split(",").map(x=>({id:parseInt(x,10),rev:/r$/.test(x)})).filter(k=>k.id>=0&&k.id<78),not:String(a[4]||"").slice(0,300)})).filter(r=>r.picks.length):null};
  if(!Profiles.okRec(r))throw new Error("kod");return r}
 function addFromCode(d){const same=db.list.find(p=>p.ad===d.ad&&(p.soyad||"")===d.soyad&&p.date===d.date&&p.time===d.time);let p;
  if(same){Profiles.update(db,same.id,d);p=same}else p=Profiles.add(db,d);
- if(d.quick){p.quick=[];d.quick.forEach(q=>Profiles.addQuick(db,p.id,q))}persist();selectProfile(p.id,true);return {p,updated:!!same}}
+ if(d.quick){p.quick=[];d.quick.forEach(q=>Profiles.addQuick(db,p.id,q))}
+ let nf=0;if(d.tarot&&d.tarot.length){const l=histLoad();for(const r of d.tarot){const e=l.find(x=>x.t===r.t);if(e){if(!e.not){e.not=r.not;nf++}}else{l.push({...r,pid:p.id,name:p.ad});nf++}}l.sort((a,b)=>b.t-a.t);histSave(l)}
+ persist();selectProfile(p.id,true);return {p,updated:!!same,notes:nf}}
 function qrSVG(text,ec){const q=qrcode(0,ec||"M");q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:4,scalable:true})}
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(x){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(y){}a.remove();return ok}}
 async function shareLink(url,title,text){if(navigator.share){try{await navigator.share({title,text,url});return "paylaşıldı"}catch(x){if(x&&x.name==="AbortError")return ""}}return (await copyText(url))?"kopyalandı":""}
@@ -4240,9 +4371,9 @@ $("paylas").addEventListener("click",e=>{const b=e.target.closest("[data-sk]");i
 $("paylas").addEventListener("click",async e=>{const b=e.target.closest("[data-sh]");if(!b)return;const a=b.dataset.sh,p=active&&Profiles.get(db,active);
  if(a==="app"){const r=await shareLink(APP_URL,"Yedi Gök","Yedi bakış açısıyla doğum haritası, günlük yorumlar ve tarot falı. Telefona kurulur, internetsiz çalışır.");if(r)msg("Bağlantı "+r+".","shmsg")}
  else if(a==="copyapp"){msg((await copyText(APP_URL))?"Bağlantı kopyalandı.":"Kopyalanamadı; adres: "+APP_URL,"shmsg")}
- else if(a==="qrp"&&p){const q=$("qrp");if(q.hidden){q.innerHTML=qrSVG(profLink(p),"L");q.hidden=false;b.textContent="Profil QR kodunu gizle";q.scrollIntoView({behavior:"smooth",block:"center"})}else{q.hidden=true;q.innerHTML="";b.textContent="Profil QR kodunu göster"}}
+ else if(a==="qrp"&&p){const q=$("qrp");if(q.hidden){const lk=profLink(p,true),GG=EK_T().gunluk;q.innerHTML=qrSVG(lk,"L")+(lk.length>profLink(p).length?`<p class="pick">${GG.qrNot}</p>`:"");q.hidden=false;b.textContent="Profil QR kodunu gizle";q.scrollIntoView({behavior:"smooth",block:"center"})}else{q.hidden=true;q.innerHTML="";b.textContent="Profil QR kodunu göster"}}
  else if(a==="sendp"&&p){const r=await shareLink(profLink(p),"Yedi Gök profili",`${p.ad} profili: bu bağlantıyı açınca uygulamaya eklenir.`);if(r)msg("Profil bağlantısı "+r+".","shmsg")}
- else if(a==="copyp"&&p){msg((await copyText(profLink(p)))?"Kod kopyalandı. Diğer cihazda Profil → Profil yedekleme → Kod ile ekle'ye yapıştır.":"Kopyalanamadı.","shmsg")}});
+ else if(a==="copyp"&&p){msg((await copyText(profLink(p,true)))?"Kod kopyalandı. Diğer cihazda Profil → Profil yedekleme → Kod ile ekle'ye yapıştır.":"Kopyalanamadı.","shmsg")}});
 $("paylasd").addEventListener("toggle",()=>{if($("paylasd").open)renderShare()});
 /* kod ile ekle (iPhone'da ana ekran uygulaması Safari'den ayrı sakladığı için) */
 $("kodekle").addEventListener("click",()=>{let d;try{d=parseCode($("kodin").value)}catch(x){msg("Kod okunamadı. Bağlantının ya da kodun tamamını yapıştır.","yedekmsg");return}const r=addFromCode(d);$("kodin").value="";msg(`${r.p.ad} ${r.updated?"güncellendi":"eklendi"}.`,"yedekmsg")});
@@ -4254,7 +4385,7 @@ $("kodekle").addEventListener("click",()=>{let d;try{d=parseCode($("kodin").valu
  document.body.appendChild(o);o.addEventListener("click",async e=>{const b=e.target.closest("[data-pi]");if(!b)return;const a=b.dataset.pi;
   if(a==="no"||a==="done"){o.remove();return}
   if(a==="copy"){const ok=await copyText(raw.slice(3));b.textContent=ok?"Kopyalandı ✓":"Kopyalanamadı";return}
-  const r=addFromCode(d);msg(`${r.p.ad} ${r.updated?"güncellendi":"eklendi"}.`);
+  const r=addFromCode(d);msg(`${r.p.ad} ${r.updated?"güncellendi":"eklendi"}.${r.notes?" "+EK_T().gunluk.qrNotlu(r.notes):""}`);
   if(IS_IOS&&!IS_APP){o.querySelector(".panel").innerHTML=`<b class="pt">${esc(r.p.ad)} eklendi</b><p class="pick">Ana ekrana kurduğun uygulamayı kullanıyorsan oraya da ekle: kodu kopyala, uygulamada <b>Profil → Profil yedekleme → Kod ile ekle</b>'ye yapıştır.</p><div class="btns"><button class="btn main" type="button" data-pi="copy">Kodu kopyala</button><button class="btn" type="button" data-pi="done">Tamam</button></div>`}else o.remove()})})();
 
 /* ---- mod geçişi ve tarot (V0.3.5.1) ---- */
@@ -4307,7 +4438,8 @@ function tWire(root){const figs=[...root.querySelectorAll(".tc")],all=()=>figs.e
  figs.forEach(f=>{f.addEventListener("click",()=>flip(f));f.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip(f)}})});
  const ob=root.querySelector('[data-act="openall"]');if(ob)ob.addEventListener("click",()=>figs.forEach((f,k)=>setTimeout(()=>flip(f),k*230)))}
 function histLoad(){try{const v=JSON.parse(ST.getItem(HISTK)||"[]");return Array.isArray(v)?v:[]}catch(x){return []}}
-function histSave(l){try{ST.setItem(HISTK,JSON.stringify(l.slice(0,60)))}catch(x){}}
+function histSave(l){try{ST.setItem(HISTK,JSON.stringify(l.slice(0,300)))}catch(x){}}
+const EK_T=()=>(typeof EK!=="undefined"&&EK?EK:EK_TR).tarot;
 function tShow(){const p=active&&Profiles.get(db,active),r={t:Date.now(),date:new Date().toISOString(),pid:p?p.id:null,spread:tSpread,topic:tTopic,question:$("tq").value.trim().slice(0,200),picks:tPicks.map(x=>({id:x.id,rev:!!x.rev})),name:tName()};
  const l=histLoad();l.unshift(r);histSave(l);if(Tarot.SPREADS[tSpread].daily&&tPicks[0])albAdd(p?p.id:"misafir",tPicks[0]);
  const dly=Tarot.SPREADS[tSpread].daily;$("tout").innerHTML=Tarot.read(r)+`<div class="btns">${dly?`<button class="btn main" type="button" id="tsk">${GUNL.SH.btn}</button>`:""}<button class="btn${dly?"":" main"}" type="button" id="tagain">Yeniden çek</button><button class="btn" type="button" id="tnew">Yeni soru</button></div>`;if(dly){const pk=tPicks[0];$("tsk").addEventListener("click",()=>skOpen("tarot",pk))}$("tdeckp").hidden=true;tWire($("tout"));
@@ -4329,10 +4461,17 @@ $("tsf").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 $("tss").addEventListener("input",tSozluk);$("tsg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)tDetail(+b.dataset.id)});
 /* geçmiş */
 let thArm=0;
-function tHist(){const p=active&&Profiles.get(db,active),l=histLoad().map((r,k)=>({...r,k})).filter(r=>!p||r.pid===p.id||!r.pid);
- $("thl").innerHTML=l.length?l.map(r=>{const d=new Date(r.t),S=Tarot.SPREADS[r.spread];return `<li><button type="button" class="o" data-k="${r.k}"><b>${esc(S?S.name:r.spread)}</b>${r.question?" · “"+esc(r.question)+"”":""}<small>${d.toLocaleDateString("tr-TR")} ${d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})} · ${r.picks.slice(0,3).map(x=>esc(Tarot.card(x.id).name)+(x.rev?" (ters)":"")).join(", ")}${r.picks.length>3?"…":""}</small></button><button type="button" class="lnk" data-del="${r.k}" aria-label="Sil">×</button></li>`}).join(""):`<li class="pd">Henüz kayıtlı fal yok. Baktığın her fal burada saklanır (yalnızca bu tarayıcıda).</li>`}
+let thAy=null;
+function tHist(){const p=active&&Profiles.get(db,active),l=histLoad().map((r,k)=>({...r,k})).filter(r=>!p||r.pid===p.id||!r.pid),G=EK_T().gunluk;
+ $("thoz").innerHTML=Tarot.ozet(Tarot.ozetSec(l,new Date()));if(!thAy){const n=new Date();thAy=[n.getFullYear(),n.getMonth()]}$("thkal").innerHTML=Tarot.takvim(l,thAy[0],thAy[1]);
+ $("thl").innerHTML=l.length?l.map(r=>{const d=new Date(r.t),S=Tarot.SPREADS[r.spread];return `<li><button type="button" class="o" data-k="${r.k}"><b>${esc(S?S.name:r.spread)}</b>${r.question?" · “"+esc(r.question)+"”":""}<small>${d.toLocaleDateString("tr-TR")} ${d.toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"})} · ${r.picks.slice(0,3).map(x=>esc(Tarot.card(x.id).name)+(x.rev?" (ters)":"")).join(", ")}${r.picks.length>3?"…":""}</small>${r.not?`<small class="tnotiz">${G.notIz} ${esc(String(r.not).slice(0,80))}${String(r.not).length>80?"…":""}</small>`:""}</button><button type="button" class="lnk" data-del="${r.k}" aria-label="Sil">×</button></li>`}).join(""):`<li class="pd">Henüz kayıtlı fal yok. Baktığın her fal burada saklanır (yalnızca bu tarayıcıda).</li>`}
 $("thl").addEventListener("click",e=>{const o=e.target.closest("[data-k]"),d=e.target.closest("[data-del]"),l=histLoad();
- if(d){l.splice(+d.dataset.del,1);histSave(l);tHist();return}if(o){const r=l[+o.dataset.k];if(!r)return;$("thout").innerHTML=Tarot.read({...r,open:true});$("thout").scrollIntoView({behavior:"smooth",block:"start"})}});
+ if(d){l.splice(+d.dataset.del,1);histSave(l);tHist();return}if(o){const r=l[+o.dataset.k];if(!r)return;const G=EK_T().gunluk;$("thout").innerHTML=`<div class="panel tnot"><label for="tnota"><b>${G.not}</b></label><textarea id="tnota" maxlength="300" rows="3" placeholder="${esc(G.notYer)}">${esc(r.not||"")}</textarea><div class="btns"><button class="btn main" type="button" id="tnots" data-k="${o.dataset.k}" data-t="${r.t}">${G.notKaydet}</button>${r.not?`<button class="btn" type="button" id="tnotd">${G.notSil}</button>`:""}</div><div class="okmsg" id="tnotm" role="status"></div></div>`+Tarot.read({...r,open:true});$("thout").scrollIntoView({behavior:"smooth",block:"start"})}});
+/* V0.7.5 (E): falın notu; takvimde ay değiştirme */
+function tNotYaz(t,txt){const l=histLoad(),r=l.find(x=>x.t===t);if(!r)return false;const v=String(txt||"").trim().slice(0,300);if(v)r.not=v;else delete r.not;histSave(l);return true}
+$("thout").addEventListener("click",e=>{const b=e.target.closest("#tnots,#tnotd");if(!b)return;const sv=$("tnots"),t=+sv.dataset.t,sil=b.id==="tnotd";if(sil)$("tnota").value="";
+ if(tNotYaz(t,$("tnota").value)){msg(sil?"":EK_T().gunluk.notOk,"tnotm");if(sil)b.remove();tHist()}});
+$("thkal").addEventListener("click",e=>{const b=e.target.closest("[data-tk]");if(!b||!thAy)return;const d=new Date(thAy[0],thAy[1]+(+b.dataset.tk),1);thAy=[d.getFullYear(),d.getMonth()];tHist()});
 $("thclr").addEventListener("click",()=>{if(!thArm){thArm=1;$("thclr").textContent="Silmek için tekrar bas";setTimeout(()=>{thArm=0;$("thclr").textContent="Tümünü sil"},4000);return}thArm=0;$("thclr").textContent="Tümünü sil";histSave([]);$("thout").innerHTML="";tHist()});
 /* ---- Gökyüzü Raporum (V0.6): seçilebilir bölümlerle uzun kişisel rapor; hepsi bu cihazda hesaplanır ---- */
 const RPT=RAPOR;let rLast=null,rProf=null;
@@ -4478,7 +4617,7 @@ function tutShow(force){const o=$("tutout"),t=new Date(),pl=tPlace(),k=[ctx?[ctx
  try{const r=Tutulma.render(ctx,{now:t,place:pl,custom:pl.custom,seen:hSeen()});o.innerHTML=r.html;hMark(r.shown)}catch(x){o.innerHTML=`<div class="err">Tutulmalar hesaplanamadı: ${esc(x.message)}</div>`}}
 function gExtra(o,t,pl){const g=o.querySelector(".gun");if(!g)return;
  try{const d=Tutulma.todayHTML(ctx,{now:t,place:pl,seen:hSeen()});if(d.html){g.insertAdjacentHTML("afterbegin",d.html);hMark(d.shown)}}catch(x){}
- try{const m=Tutulma.menzilHTML({now:t,seen:hSeen(),yeni:gunYeni()}),gg=g.querySelector(".ggrid");(gg||g).insertAdjacentHTML(gg?"afterend":"beforeend",m.html+`<button type="button" class="mgun gtut" data-tgo="1">${Tutulma.teaser(t)}</button>`);hMark(m.shown)}catch(x){}}
+ try{const m=Tutulma.menzilHTML({now:t,seen:hSeen(),yeni:gunYeni()}),gg=g.querySelector(".ggrid");(gg||g).insertAdjacentHTML(gg?"afterend":"beforeend",m.html+`<button type="button" class="mgun gtut" data-tgo="1">${Tutulma.olayTeaser(t)}</button>`);hMark(m.shown)}catch(x){}}
 $("m-tut").addEventListener("click",e=>{const b=e.target.closest("[data-tplace],[data-tpc],[data-tpreset]");if(!b)return;
  if(b.dataset.tplace){const p=$("tplace");p.hidden=!p.hidden;if(!p.hidden)$("tpq").focus()}
  else if(b.dataset.tpc){const c=tHits[+b.dataset.tpc];if(!c)return;try{ST.setItem(GPK,JSON.stringify({name:c.name,lat:c.lat,lon:c.lon}))}catch(x){}gKey="";tutShow(true)}
@@ -4565,14 +4704,18 @@ if(MOBIL){
   if(isIOS)return `<div class="panel minst"><b>iPhone'a kur</b><p><b>Paylaş</b> düğmesine (kare ve yukarı ok) bas, listeden <b>Ana Ekrana Ekle</b>'yi seç. Uygulama kendi simgesiyle açılır ve internetsiz de çalışır. Kurduktan sonra profilini uygulamanın içinde oluştur; Safari'deki bilgiler oraya geçmez.</p><button class="lnk" type="button" data-mact="insthide">Gizle</button></div>`;
   if(bip)return `<div class="panel minst"><b>Telefona kur</b><p>Uygulamayı ana ekrana ekle; kendi simgesiyle açılır ve internetsiz de çalışır.</p><div class="btns"><button class="btn main" type="button" data-mact="install">Uygulamayı yükle</button><button class="lnk" type="button" data-mact="insthide">Gizle</button></div></div>`;
   return ""}
+ /* V0.7.5 (D): ana sayfa kutuları ilgiye göre sıralanır, Ayarlar'da gizlenenler çıkmaz */
+ const tilesA=list=>{const a=ayarAl(),g=a.gizle||[],key=x=>(x[3].match(/data-m(?:go|act)="([^"]+)"/)||[])[1],ilk=a.ilgi&&ILGI[a.ilgi]?ILGI[a.ilgi].ilk:[];
+  const L=list.filter(x=>!g.includes("t_"+key(x))),o=x=>{const i=ilk.indexOf(key(x));return i<0?99:i};return tiles(L.map((x,i)=>[x,i]).sort((p,q)=>o(p[0])-o(q[0])||p[1]-q[1]).map(x=>x[0]))};
+ window.MOB_HOME=()=>{if(cur==="ana")renderHome()};
  /* ana sayfa içeriği */
  function renderHome(){const p=active&&Profiles.get(db,active);
-  const tl=tiles([["☼︎","Günün Çarkı","Şanslı saatler, günün rengi, bugün ne için uygun ve Ay takvimi",'data-mgo="gun" class="wide"'],["☷","Gökyüzü Raporum","Haritan, önümüzdeki 3 yıl, sayılar ve Doğu'nun gözüyle; PDF olarak kaydet",'data-mgo="rapor" class="wide"'],["◐︎","Tutulmalar","Bir sonraki Güneş ve Ay tutulması, şehrinden görünüşü ve haritanda düştüğü ev",'data-mgo="tut" class="wide"'],["§","Kütüphane","Burçların hikâyeleri, gökyüzü masalları ve Marifetname'den yazılar",'data-mgo="kut" class="wide"'],["☉︎","Yeni yorum","Dönem, bakış açısı ve konu seç",'data-mgo="zaman"'],["☀︎","Günün kartı","Bugün için tek kart",'data-mact="daily"'],["✦","Fal bak","Sorunu sor, kartlarını seç",'data-mgo="tsoru"'],["↗","Paylaş","Uygulamayı ya da profilini gönder",'data-mgo="paylas"']]);
+  const tl=tilesA([["☼︎","Günün Çarkı","Şanslı saatler, günün rengi, bugün ne için uygun ve Ay takvimi",'data-mgo="gun" class="wide"'],["☷","Gökyüzü Raporum","Haritan, önümüzdeki 3 yıl, sayılar ve Doğu'nun gözüyle; PDF olarak kaydet",'data-mgo="rapor" class="wide"'],["◐︎","Gök olayları","Geri giden gezegenler, dolunaylar, mevsim dönümleri ve tutulmalar; haritanda düştüğü ev",'data-mgo="tut" class="wide"'],["§","Kütüphane","Burçların hikâyeleri, gökyüzü masalları ve Marifetname'den yazılar",'data-mgo="kut" class="wide"'],["☉︎","Yeni yorum","Dönem, bakış açısı ve konu seç",'data-mgo="zaman"'],["☀︎","Günün kartı","Bugün için tek kart",'data-mact="daily"'],["✦","Fal bak","Sorunu sor, kartlarını seç",'data-mgo="tsoru"'],["↗","Paylaş","Uygulamayı ya da profilini gönder",'data-mgo="paylas"']]);
   if(!p||!ctx){home.innerHTML=instHTML()+`<div class="panel mwelcome"><h2>Hoş geldin</h2><p>Doğum bilgilerini bir kez gir; uygulama her açılışta senin günlük yorumunla başlasın. Bütün hesaplar bu telefonda yapılır, bilgilerin hiçbir yere gönderilmez.</p><div class="btns"><button class="btn main" type="button" data-mgo="profil">Profilini oluştur</button><button class="btn" type="button" data-mact="ornek">Örnekle dene</button></div></div>`+tl;home.appendChild(qp);return}
   const t=new Date();let b="";try{const h=Reading.render(ctx,"gun","hepsi",[t.getFullYear(),t.getMonth()+1,t.getDate()],"genel"),mm=h.match(/<div class="brief">[\s\S]*?<\/div>/);b=mm?mm[0]:""}catch(x){}
   home.innerHTML=instHTML()+`<div class="mdate">${t.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"})}</div><button type="button" class="mbrief" data-mact="today">${b}<span class="more">Bugünün bütün yorumu →</span></button>`;
   try{home.insertAdjacentHTML("beforeend",`<button type="button" class="mgun" data-mgo="gun">${Gun.teaser(ctx,{date:gToday(),now:new Date(),place:gPlace()})}</button>`)}catch(x){}
-  try{home.insertAdjacentHTML("beforeend",`<button type="button" class="mgun" data-mgo="tut">${Tutulma.teaser(new Date())}</button>`)}catch(x){}
+  try{home.insertAdjacentHTML("beforeend",`<button type="button" class="mgun" data-mgo="tut">${Tutulma.olayTeaser(new Date())}</button>`)}catch(x){}
   home.appendChild(qp);home.insertAdjacentHTML("beforeend",tl)}
  function renderCrumbs(){const kb=$("kinds").querySelector('[aria-pressed="true"]'),pb=$("persps").querySelector('[aria-pressed="true"] b'),tb=$("topics").querySelector('[aria-pressed="true"]');
   crumbs.innerHTML=[[kb?kb.textContent:"",'zaman'],[pb?pb.textContent:"",'aci'],[tb?tb.textContent:"",'konu']].map(([l,g])=>`<button type="button" data-mgo="${g}">${esc(l)}</button>`).join("")}
