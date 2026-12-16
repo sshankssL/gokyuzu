@@ -1,6 +1,8 @@
 # Yedi Gök
 
-Yedi bakış açısıyla gökyüzü haritası: doğum haritası, günlük–haftalık–aylık–yıllık yorumlar, tarot falı, **Tutulmalar** (bir sonraki Güneş ve Ay tutulması, şehrinden görünüşü, dünya haritası), **Kütüphane** (burçların hikâyeleri, gökyüzü masalları, Marifetname'den yazılar ve yedi gezegenin hikâyesi) ve **Gökyüzü Raporum** (haritan, önümüzdeki 3 yıl, sayılar ve Doğu'nun gözüyle; PDF olarak kaydedilebilir). Tek sayfalık bir web uygulaması: bütün hesaplar cihazında yapılır, girdiğin bilgiler hiçbir yere gönderilmez. Bir kez açtıktan sonra internetsiz de çalışır.
+Yedi bakış açısıyla gökyüzü haritası: doğum haritası, günlük–haftalık–aylık–yıllık yorumlar, tarot falı, **Gök olayları** (sıradaki Merkür, Venüs ve Mars geri gidişleri, dolunay ve yeni aylar, tutulmalar, ekinoks ve gündönümleri; geri sayım ve haritanda düştüğü ev; tutulmalarda şehrinden görünüş ve dünya haritası), tarot günlüğü (fallarına not, ay sonu özeti, günün kartları takvimi), **Kütüphane** (burçların hikâyeleri, gökyüzü masalları, Marifetname'den yazılar ve yedi gezegenin hikâyesi) ve **Gökyüzü Raporum** (haritan, önümüzdeki 3 yıl, sayılar ve Doğu'nun gözüyle; PDF olarak kaydedilebilir). Tek sayfalık bir web uygulaması: bütün hesaplar cihazında yapılır, girdiğin bilgiler hiçbir yere gönderilmez. Bir kez açtıktan sonra internetsiz de çalışır.
+
+İlk açılışta seni en çok neyin ilgilendirdiği sorulur; ana sayfa buna göre dizilir. Yazı boyu ve gizlemek istediğin bölümler Ayarlar'dan değişir.
 
 **Telefona kurmak (Android, Chrome):** adresi aç → sağ üstteki ⋮ menü → **Ana ekrana ekle** ya da **Uygulamayı yükle**.
 

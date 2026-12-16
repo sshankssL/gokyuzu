@@ -2546,6 +2546,25 @@ return {
    "Ters gelen kart bir fren gibi: bir şey olgunlaşmak için biraz daha zaman istiyor. Kendine sabır göster.",
    "Kartın ters gelmesi, bu konuda bir düğüm olduğunu söylüyor. Düğümü çekiştirmek yerine nerede olduğunu görmek yeter.",
    "Ters kart bugün seni biraz yavaşlatabilir. Yavaşlamak kaybetmek değil; neye takıldığını görmek için bir fırsat."],
+  /* günün kartı teması (V0.7.4'teki cümle tarot_tr.js DAYT'ta, bunlar ek seçenekler) */
+  dayt:{kupa:["Bugün kalbin sesi biraz daha yüksek: bir sohbet ya da sıcak bir söz günü değiştirebilir.",
+     "Duygular bugün öne çıkıyor. Birine ayıracağın küçük bir zaman, sandığından çok şey taşır.",
+     "Bugün ilişkiler günü: bir mesaj atmak ya da bir teşekkür etmek havayı yumuşatır."],
+   asa:["Bugün içinde bir hareket isteği var: ertelediğin bir işe ilk adımı atmak için iyi bir gün.",
+     "Enerjin bugün dışarı akmak istiyor. Yerinde saymak yerine küçük de olsa bir şey başlat.",
+     "Bugün cesaret ve istek ön planda: bir fikri denemeye dönüştürmek kolaylaşabilir."],
+   kilic:["Bugün zihnin keskin: kafanda dolaşan bir soruyu yazıya dökmek onu çözmeye yardım eder.",
+     "Bugün kararlar ve sözler önemli. Açık konuşmak, susup beklemekten daha az yorar.",
+     "Düşünceler bugün hızlı. Bir konuda net olmak için önce kendi fikrini dinle."],
+   tilsim:["Bugün ayakların yere basıyor: bir ödeme, bir düzen ya da bedenine iyi gelen bir şey için uygun bir gün.",
+     "Bugün somut işler öne çıkıyor. Küçük ama bitmiş bir iş, büyük bir plandan daha çok rahatlatır.",
+     "Bugün emeğin ve kaynakların günü: elindekini düzenlemek sana güven verir."],
+   major:["Bu kart Büyük Arkana'dan: bugün yaşadığın küçük bir an, uzun bir yolun önemli bir durağı olabilir.",
+     "Büyük Arkana kartları önemli dönemeçleri anlatır. Bugün fark ettiğin bir şeyi hafife alma.",
+     "Bugünün kartı Büyük Arkana'dan geldi; günün altında daha derin bir ders yatıyor olabilir."],
+   court:["Bu bir saray kartı: bugün bir kişinin tavrı, belki de senin tavrın, günün gidişini belirleyebilir.",
+     "Saray kartları insanları anlatır. Bugün kiminle nasıl konuştuğun önem kazanıyor.",
+     "Bu kart bir kişiyi temsil ediyor: bugün birinden bir destek ya da bir mesaj gelebilir, ya da o kişi sen olabilirsin."]},
   /* konuya göre ters kart (her takım için) */
   revKw:k=>`Burada dikkat isteyen: ${k}.`,
   /* aşk açılımında iş ya da para sözcüğü geçen öneriler yerine */
@@ -2698,7 +2717,7 @@ function period(c,persp,d){const key=persp+"|"+d.getTime();if(c._p.has(key))retu
   o=fin(T,persp==="vedik"?0.8:1)}
  c._p.set(key,o);return o}
 
-/* V0.7.5 puan ayarı: CAL[bakış:konu] = ham puanın %2, %12, %34, %66, %88, %98'lik değerleri (tools/kalibre.js üretir).
+/* V0.7.5 puan ayarı: CAL[bakış:konu] = ham puanın %2, %9,5, %33, %67, %90,5, %98'lik değerleri (tools/kalibre.js üretir).
    Ham puan bu noktalardan -1, -0.75, -0.25, 0.25, 0.75, 1'e doğrusal eşlenir: iyi gün yine iyi, ama 1→5 dağılımı dengeli olur. */
 const CAL=/*CAL<*/{"ay:genel":[-0.7415,-0.4489,0.1268,0.4131,0.6259,0.652],"ay:ask":[-0.24,-0.13,0.056,0.32,0.84,1],"ay:is":[-0.37,-0.204,0.084,0.354,0.8,1],"ay:para":[-0.47,-0.344,-0.05,0.3,0.6,0.796],"ay:sag":[-0.759,-0.557,-0.075,0.205,0.43,0.589],"yuk:genel":[-0.7415,-0.4526,0.1165,0.4035,0.6245,0.6524],"yuk:ask":[-0.24,-0.13,0.056,0.304,0.84,1],"yuk:is":[-0.37,-0.211,0.084,0.35,0.8,1],"yuk:para":[-0.47,-0.344,-0.06,0.3,0.6,0.81],"yuk:sag":[-0.761,-0.565,-0.059,0.205,0.43,0.587],"bati:genel":[-0.7036,-0.4,0.0355,0.3719,0.6836,0.885],"bati:ask":[-0.543,-0.202,0.07,0.441,0.889,1],"bati:is":[-0.586,-0.252,0.084,0.454,0.865,1],"bati:para":[-0.572,-0.32,-0.016,0.328,0.672,0.996],"bati:sag":[-0.791,-0.484,-0.095,0.226,0.517,0.797],"vedik:genel":[-0.9237,-0.5755,-0.2334,0.2472,0.5758,0.792],"vedik:ask":[-0.55,-0.35,0.05,0.35,0.75,1],"vedik:is":[-0.95,-0.7,-0.3,0.15,0.65,1],"vedik:para":[-0.5,-0.3,0,0.3,0.8,1],"vedik:sag":[-1,-0.925,-0.425,-0.125,0.475,0.825],"cin:genel":[-0.7489,-0.4635,0.0473,0.5863,0.8311,0.8819],"cin:ask":[-0.6,-0.3,0,0.5,0.9,1],"cin:is":[-0.5,-0.11,0.2,0.54,1,1],"cin:para":[-0.7,-0.4,0,0.24,0.8,1],"cin:sag":[-0.78,-0.45,0,0.2,0.6,0.72],"japon:genel":[-0.632,-0.6005,-0.0799,0.4064,0.7186,0.7466],"japon:ask":[-0.25,-0.11,0.09,0.4,0.65,0.81],"japon:is":[-0.3,-0.1,0.15,0.4,0.68,0.88],"japon:para":[-0.3,-0.26,-0.05,0.21,0.56,0.71],"japon:sag":[-0.78,-0.65,-0.4,0.24,0.44,0.5],"num:genel":[-0.1948,-0.1545,0.0542,0.3758,0.4545,0.4808],"num:ask":[-0.2,-0.1,0.08,0.46,0.76,0.9],"num:is":[-0.38,-0.26,-0.02,0.44,0.76,0.92],"num:para":[-0.38,-0.28,-0.1,0.08,0.72,0.92],"num:sag":[-0.24,-0.12,0.04,0.24,0.42,0.54],"hepsi:genel":[-0.4651,-0.3005,-0.1047,0.0956,0.2926,0.4517],"hepsi:ask":[-0.7829,-0.5098,-0.1833,0.1561,0.4838,0.7716],"hepsi:is":[-0.7563,-0.4987,-0.181,0.1565,0.4871,0.7758],"hepsi:para":[-0.8154,-0.533,-0.1939,0.1586,0.5005,0.7879],"hepsi:sag":[-0.8115,-0.5205,-0.1631,0.1849,0.5209,0.7927]}/*>CAL*/;
 function cal(p,t,x){const q=(typeof YG_KALIBRE_YOK!=="undefined"&&YG_KALIBRE_YOK)?null:CAL[p+":"+t];if(!q)return x;const Y=[-1,-0.75,-0.25,0.25,0.75,1];
@@ -3219,7 +3238,7 @@ function read(o){const S=T.SPREADS[o.spread],topic=o.topic||"genel",P=positions(
  else if(o.spread==="evet"){const v=yesNo(o.picks[0]),[ans,txt]=Y.yn[v];ynBlock=`<div class="yn yn${v}"><b>${ans}</b><span>${txt}</span></div>`;W.push(`${B(cs[0])}: ${mean(cs[0])}`);W.push(`<b>${U.advice}:</b> ${tadv(cs[0],topic)}`)}
  else if(o.spread==="evet3"){const v=cs.map(c=>yesNo(c)),y=v.filter(x=>x===1).length,no=v.filter(x=>x===-1).length,sum=y-no,f=sum>0?1:sum<0?-1:0,[ans,txt]=Y.yn[f];ynBlock=`<div class="yn yn${f}"><b>${ans}</b><span>${Y.yn3(y,no,3-y-no)} ${txt}</span></div>`}
  if(o.spread==="gunun"){const c=cs[0];W.push(`${o.name?esc(o.name)+", b":"B"}ugünün kartı ${B(c)}. ${mean(c)}`);const D=T.DAYT;const rvT=c.rev?(TK?TK.rev[(hashStr(String(o.date||isoDay(new Date())))+c.id)%TK.rev.length]:D.rev):"";
-  if(!saglik)W.push([c.major?D.major:D[c.suit],c.court?D.court:"",rvT].filter(Boolean).join(" "));W.push((topic!=="genel"?"":`${U.kw}: ${kwOf(c,topic)}.`)+(c.rev||topic==="ask"?"":` ${D.shadow} ${c.d[1]}.`));W.push(`<b>${U.advice}:</b> ${tadv(c,topic)}`);W.push(Y.daily)}
+  const dh=hashStr(String(o.date||isoDay(new Date())))+c.id,dv=(k,b)=>{const L=TK&&TK.dayt&&TK.dayt[k];if(!L)return b;const i=dh%(L.length+1);return i===0?b:L[i-1]};if(!saglik)W.push([c.major?dv("major",D.major):dv(c.suit,D[c.suit]),c.court?dv("court",D.court):"",rvT].filter(Boolean).join(" "));W.push((topic!=="genel"?"":`${U.kw}: ${kwOf(c,topic)}.`)+(c.rev||topic==="ask"?"":` ${D.shadow} ${c.d[1]}.`));W.push(`<b>${U.advice}:</b> ${tadv(c,topic)}`);W.push(Y.daily)}
  else if(n>1&&!saglik){const v=cs.map(c=>ynv(c.d[7],c.rev)),avg=v.reduce((a,b)=>a+b,0)/n,tone=avg>=0.34?"pos":avg<=-0.34?"neg":"mix",ST=T.STORY,fm=c=>lc(first(mean(c)));
   /* 1. hikâye */const P1=[ST.open(o.name?esc(o.name):"",o.question?esc(o.question):"")];
   if(o.spread==="iliski")P1.push(Y.love(B(cs[0]),B(cs[1]))+` Onun sana bakışını ${esc(nm(cs[2]))} anlatıyor: ${fm(cs[2])}`);
