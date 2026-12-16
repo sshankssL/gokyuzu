@@ -322,6 +322,7 @@ body::after{opacity:.25}html[data-mode=tarot] body::after{opacity:.12}
 </style>
 
 <style>#out details.old{margin:4px 0 16px}#out details.old summary{color:var(--mute);font-size:14.5px;cursor:pointer;padding:6px 0}#out details.old p{color:var(--mute)}</style>
+<style>/* V0.7.5 */#out .degisti{border:1px solid var(--line);border-left:4px solid var(--lilac);border-radius:12px;padding:10px 16px;margin:0 0 16px}#out .degisti>b{display:block;margin-bottom:4px}#out .degisti ul{margin:0}#out details.arka{margin:6px 0 12px}#out details.arka summary,details.gnas summary{color:var(--mute);cursor:pointer;padding:6px 0;font-size:14.5px}#out .arka-tam{margin-top:10px}details.gnas{margin:4px 0}</style>
 <style id="rpcss">/* Gökyüzü Raporum V0.6 — uygulamada ve tek başına açılan rapor dosyasında aynı stil */
 .rp{--fire:#ff7b5c;--earth:#a9c46f;--air:#b4a7f5;--water:#56c6cc;--ok:#8fd19e;font-size:17px;line-height:1.62}
 .rp h1,.rp h2,.rp h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
@@ -610,7 +611,7 @@ details.tst p{margin-top:8px}
 <body>
 <div class="wrap">
 <h1>Yedi Gök</h1>
-<p class="sub"><span class="ver">V0.7.4</span>Gökyüzü haritası: doğum haritası, günlük ve yıllık yorumlar, tarot falı. Adını eski gökbilimin yedi kat göğünden alır. Bütün hesaplar bu tarayıcıda yapılır, girdiğin bilgiler hiçbir yere gönderilmez.</p>
+<p class="sub"><span class="ver">V0.7.5</span>Gökyüzü haritası: doğum haritası, günlük ve yıllık yorumlar, tarot falı. Adını eski gökbilimin yedi kat göğünden alır. Bütün hesaplar bu tarayıcıda yapılır, girdiğin bilgiler hiçbir yere gönderilmez.</p>
 
 <nav class="modes" aria-label="Bölüm"><button type="button" data-m="gok" aria-pressed="true">☉︎ Gökyüzü Haritası</button><button type="button" data-m="gun" aria-pressed="false">☼︎ Günün Çarkı</button><button type="button" data-m="tut" aria-pressed="false">◐︎ Tutulmalar</button><button type="button" data-m="kut" aria-pressed="false">§ Kütüphane</button><button type="button" data-m="tarot" aria-pressed="false">✦ Fal · Tarot</button><button type="button" data-m="rapor" aria-pressed="false">☷ Gökyüzü Raporum</button></nav>
 <div id="m-tarot" hidden>
@@ -2115,7 +2116,12 @@ T.MZ={
  since:t=>`Bu menzile ${t} girdi.`,
  suits:"Ne için uygun",wait:"Beklesin",mid:"Orta",
  intro:"Erzurumlu İbrahim Hakkı 1757'de Marifetname'yi yazdığında gökyüzünü de anlattı: Ay, gökte 28 konakta birer gece konaklayarak yolunu tamamlar. Her konağın (menzilin) bir adı, birkaç yıldızı ve kendine has bir havası vardır. Eskiler işlerini bu konaklara göre sıraya koyardı: bu gece yola çıkılır, bu gece fidan dikilir, bu gece söz verilmez. Bugün Ay'ın konakladığı yeri sana da göstereceğiz.",
- note:"Menzil adları ve gökteki yerleri Marifetname'nin Ay bölümünden; ne için uygun olduğu aynı geleneğin eski kaynaklarından derlendi. Her menzil yaklaşık 12°51′, Koç'un başından sayılır.",
+ note:"Menzil adları Marifetname'nin Ay bölümünden; ne için uygun olduğu aynı geleneğin eski kaynaklarından derlendi. Her menzil yaklaşık 12°51′, Koç'un başından eşit dilimlerle sayılır.",
+ /* V0.7.5 (A6): sayımın dürüst açıklaması */
+ sayimBas:"Menziller nasıl sayılıyor?",
+ sayim:"Burada menziller, Arap ve Avrupa astrolojisinin eski kitaplarındaki (Gâyetü'l-Hakîm gibi) usulle sayılır: Koç'un 0. derecesinden başlayan 28 eşit dilim. Menzillere adını veren yıldızlar ise, gökyüzünün binlerce yılda yavaşça kayması (presesyon) yüzünden bugün yaklaşık 24° ileride durur; örneğin Şerateyn'in iki yıldızı şimdi Boğa'nın 4. derecesi civarında. Yani Ay \"Şerateyn menzilinde\" iken o yıldızların yanında olmayabilir; menzil bir gök bölgesi değil, Ay'ın yolundaki bir dilimdir. Hint geleneğindeki nakşatralar ise yıldızlara sabitlenmiş sayımla (yıldızsal zodyak) hesaplanır.",
+ adVeren:y=>`adını veren yıldızlar: ${y}`,
+ nasil:"Nasıl okunur?",
  newOne:"Bu menzille ilk kez karşılaşıyorsun:",
  L:[
  {n:"Şerateyn",a:"iki işaret",y:"Koç'un boynuzlarındaki iki parlak yıldız",
@@ -2456,8 +2462,61 @@ if(typeof module!=="undefined")module.exports=KUT_TR;
 var UI_TR={DOM:[]};
 if(typeof module!=="undefined")module.exports=UI_TR;
 </script>
+<script>/* Yedi Gök V0.7.5 — "30 gün sürümü"nün yeni Türkçe metinleri (V0.7.4 tonunda: "sen" diye, kısa, sıcak, sahte vaat yok).
+   Günlük yorumda "bugün ne değişti", arka plan, konu öğütleri. V0.8'de ek_en.js ve ek_ru.js aynı anahtarlarla eklenecek. */
+var EK_TR=(function(){
+const TOPN={ask:"Aşk",is:"İş",para:"Para",sag:"Sağlık",genel:"Günün"};
+return {
+ /* A1 · günlük yorum: önce bugün ne değişti */
+ degisti:"Bugün ne değişti?",
+ fark:(t,a,b)=>t==="genel"?(a===b?`Dünle aynı: ${b}/5.`:`Günün havası dün ${a}/5'ti, bugün ${b}/5.`):(a===b?`${TOPN[t]}: dünle aynı, ${b}/5.`:`${TOPN[t]} puanın dün ${a}/5'ti, bugün ${b}/5.`),
+ ayGecti:(h,dom)=>`Ay bugün ${h}. evine geçti: ${dom}.`,
+ ayKaldi:(h,dom)=>`Ay hâlâ ${h}. evinde: ${dom}.`,
+ acilar:"Bugün kurulan açı",
+ gunun:"Günün etkisi",
+ /* A1 · uzun süren etkiler: haftada bir tam, diğer günler katlı */
+ arka:n=>`Arka plan (${n})`,
+ arkaTam:"Uzun süren etkiler",
+ arkaNot:"Bunlar haftalarca süren etkiler. Haftada bir burada tam anlatılır; diğer günler \"Arka plan\" altında katlı durur.",
+ ayArka:"Bu ay boyunca süren etkiler",
+ ayArkaNot:"Bu satırlar ay boyunca aynı kalır. Ayda bir burada tam anlatılır; diğer günler \"Arka plan\" altında katlı durur.",
+ konumlar:"Gezegenlerin yerleri",
+ ayniSeviye:"Dünle aynı seviyede.",
+ surer:"Aynı hava sürüyor",
+ sakin:["Bu konuda bugün öne çıkan yeni bir etki yok; akış olağan.","Bugün bu alanda yeni bir hareket görünmüyor; dünkü düzen sürüyor.","Gökte bu konuya dokunan taze bir şey yok; kendi ritmine güven."],
+ /* A1 · konu öğütleri (her gün aynı cümle gelmesin diye; ilki V0.7.4'teki cümle) */
+ tip:{
+  ask:["Söylemek istediğin bir şey varsa sakin bir anını bekle, acele etme.","Bugün küçük bir ilgi, büyük sözlerden daha çok şey anlatır.","Karşındakini dinlemeye vakit ayır; yakınlık çoğu zaman oradan başlar.","Kendine de iyi davran; sevgi önce senden başlar.","Bir mesaj yazmak istiyorsan içinden geldiği gibi yaz, gerisini zamana bırak."],
+  is:["Bugün tek bir işi bitirmek, beş işe başlamaktan daha iyi gelir.","Yardım istemekten çekinme; doğru kişiye sorulan soru yolu kısaltır.","Gününü küçük parçalara böl; her biri bitince kendine bir nefes ver.","Emeğini görünür kıl: yaptığın işi kısa bir notla paylaş.","Zor bir konuşma varsa önce ne istediğini kendine netleştir."],
+  para:["Harcamadan önce bir gece beklemek iyi bir alışkanlık olabilir.","Küçük bir birikim bile içini rahatlatır; tutarı değil düzeni önemli.","Bir faturayı ya da alacağı yoluna koymak günün en iyi işi olabilir.","Fiyat konuşacaksan rakamını önceden yaz; sakin kalmak kolaylaşır.","Parayla ilgili büyük bir karar varsa güvendiğin biriyle bir kez daha konuş."],
+  sag:["Bir bardak su ve kısa bir yürüyüş bile fark yaratır.","Bedeninin sesini dinle; yorgunsan ara vermek de bir iştir.","Ekrandan birkaç kez uzaklaş, omuzlarını gevşet, derin nefes al.","Uykunu koru; yarının enerjisi bu gece toplanır.","Seni uzun süredir yoran bir şey varsa doktoruna danışmayı erteleme."]},
+ /* A1 · ay boyu değişmeyen satırlar ve Doğu bakışlarında öğüt çeşitleri */
+ ayBoyu:"Bu ayın havası",
+ /* A4 · Günün Çarkı: değişmeyen açıklamalar ilk haftadan sonra bunun altında */
+ nasil:"Nasıl okunur?",
+ /* A3 · tarot */
+ tarot:{
+  /* günün kartı ters geldiğinde (V0.7.4'teki cümle ilki) */
+  rev:["Kart ters geldi: enerjisi var ama tıkanık ya da içe dönük. Zorlamak yerine fark etmek bugün yeterli.",
+   "Kart ters çıktı; bu kötü bir haber değil. Bu enerji bugün daha çok içeride çalışıyor, dışarıda acele etme.",
+   "Ters gelen kart bir fren gibi: bir şey olgunlaşmak için biraz daha zaman istiyor. Kendine sabır göster.",
+   "Kartın ters gelmesi, bu konuda bir düğüm olduğunu söylüyor. Düğümü çekiştirmek yerine nerede olduğunu görmek yeter.",
+   "Ters kart bugün seni biraz yavaşlatabilir. Yavaşlamak kaybetmek değil; neye takıldığını görmek için bir fırsat."],
+  /* konuya göre ters kart (her takım için) */
+  revKw:k=>`Burada dikkat isteyen: ${k}.`,
+  /* aşk açılımında iş ya da para sözcüğü geçen öneriler yerine */
+  askAdv:{maj:"Kalbinin sesini dinle; acele bir karar yerine kendine dürüst bir soru sor.",kupa:"Duygunu sakin bir dille söyle; karşındakine de kendini anlatması için alan bırak.",asa:"İlgini göster ama zorlama; sıcaklık kendi hızında büyür.",kilic:"Kırıcı olmadan açık konuş; yanlış anlaşılmayı büyümeden çöz.",tilsim:"Küçük, düzenli ilgiler bu ilişkiye güven verir; büyük jestlere gerek yok."},
+  askKw:"bu kartın gönül tarafı",
+  /* sağlık soruları */
+  saglik:"Kartlar sağlıkla ilgili bir soruya evet ya da hayır diyemez; bu konuda en doğru cevabı doktorun verir. Aklını kurcalayan bir şey varsa ona danışmayı erteleme.",
+  saglikBas:"Sağlıkla ilgili sorular",
+  saglikIyi:(c,k)=>`Yine de kartın sana söylediği güzel bir şey var: ${c} ${k} getiriyor. Bu enerjiyi kendine iyi bakmak için kullan.`}
+};
+})();
+if(typeof module!=="undefined")module.exports=EK_TR;
+</script>
 <script></script>
-<script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT");</script>
+<script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT"),EK=dilPaket("EK",false);</script>
 <script>/* Yorum motoru V0.3 — dönem + bakış açısı + konu -> okunabilir yorum (HTML) */
 var Reading=(function(E,X,L){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -2474,16 +2533,24 @@ const numX=(n,base)=>(k)=>`${base} ${NUMT[n]?NUMT[n][k]:""}`.trim();
 /* V0.6.1 çeşitler (cesit_tr.js): döngüyle tekrar eden günlük metinlerin farklı söylenişleri */
 const CV=typeof CESIT!=="undefined"?CESIT:typeof CESIT_TR!=="undefined"?CESIT_TR:(typeof require!=="undefined"?(()=>{try{return require("./cesit_tr.js")}catch(x){return null}})():null);
 const dayN=(y,m,d)=>Math.floor(Date.UTC(y,m-1,d)/864e5);
+/* V0.7.5 ek metinler (ek_tr.js) ve uzun süren etkiler: etiket -> "w" (haftalarca: yavaş gezegenler, Güneş/Venüs/Mars'ın evleri, Vedik gochara) ya da "m" (ay boyu: Çin ay sütunu, Japon ay sarayı, kişisel ay/yıl) */
+const EKx=typeof EK!=="undefined"&&EK?EK:typeof EK_TR!=="undefined"?EK_TR:(typeof require!=="undefined"?(()=>{try{return require("./ek_tr.js")}catch(x){return null}})():null);
+const SLOWL=new Map(),markS=(l,k)=>{SLOWL.set(l,k);return l},slowK=x=>SLOWL.get(String(x[1]).split(" · ")[0]);
+let OPT={};
+/* haftada bir / ayda bir tam gösterim: uygulama hafızaya göre verir (o.full); verilmezse pazartesi ve ayın 1'i */
+const fullOf=sel=>OPT.full||{w:new Date(sel[0],sel[1]-1,sel[2]).getDay()===1,m:sel[2]===1};
 const vv=(base,alts,k)=>{if(!alts||!alts.length)return base;const n=alts.length+1,i=((k%n)+n)%n;return i?alts[i-1]:base};
 const vf=(base,alts,k)=>{const a=[base,...(alts||[])],n=a.length;return a[((k%n)+n)%n]};
 const splitS=t=>String(t).split(/(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜА-ЯЁ0-9"“])/).map(x=>x.trim()).filter(Boolean);
 const ASP=[[0,"kavuşum"],[60,"altmışlık"],[-60,"altmışlık"],[90,"kare"],[-90,"kare"],[120,"üçgen"],[-120,"üçgen"],[180,"karşıt"]];
 const aspTone=(tr,type)=>type==="kavuşum"?(PLT[tr]||0):(type==="üçgen"||type==="altmışlık")?0.5:-0.5;
 const LET={A:1,B:2,C:3,Ç:3,D:4,E:5,F:6,G:7,Ğ:7,H:8,I:9,İ:9,J:1,K:2,L:3,M:4,N:5,O:6,Ö:6,P:7,Q:8,R:9,S:1,Ş:1,T:2,U:3,Ü:3,V:4,W:5,X:6,Y:7,Z:8},VOW="AEIİOÖUÜ";
-const MHT=[0.5,0,0.5,-0.5,0.5,0.5,0.5,-1,0.3,0.5,0.7,-0.5];
+/* V0.7.5: Ay evleri derecelendi (önce altı ev aynı 0.5 değerindeydi; Ay burcu puanı neredeyse hep "4" çıkıyordu) */
+const MHT=[0.4,0,0.4,-0.4,0.8,0.1,0.5,-1,0.2,0.6,0.8,-0.5];
 const TGV=[0,-0.6,0.8,0,0.6,0.6,-0.7,0.5,0,0.7];
 const PALV=[-0.8,0.7,0.6,0,0.3,-0.6,0,0.7,0.7];
 const RELV={clash:[-1,-0.5],combine:[0.6,0.3],harm:[-0.5,-0.3],harmony:[0.4,0.2],same:[0,0]};
+const DLORD={"Jüpiter":1,"Venüs":1,"Merkür":0.5,"Ay":0.5,"Güneş":-0.3,"Mars":-0.6,"Satürn":-0.8,"Rahu":-0.7,"Ketu":-0.5};
 const NUMV={1:0.5,2:0,3:0.5,4:0,5:0,6:0.2,7:-0.2,8:0.5,9:-0.2};
 const TARAV=[-0.5,1,-1,0.8,-0.8,1,-1,0.8,1];
 const PLT={"Güneş":0.3,"Ay":0.0,"Merkür":0.0,"Venüs":0.7,"Mars":-0.4,"Jüpiter":0.8,"Satürn":-0.6,"Uranüs":-0.2,"Neptün":-0.1,"Plüton":-0.3};
@@ -2493,7 +2560,8 @@ const KRV={gen:0.8,same:0.5,drain:-0.1,ctrlByMe:0,ctrlMe:-0.8};
 /* ---- V0.3 konu ağırlıkları: aşk (ask), iş (is), para, sağlık/enerji (sag) ---- */
 const TK=["ask","is","para","sag"];
 const HW={
- "Ay":[{sag:.5,ask:.2},{para:.6},{is:.3},{is:-.3,sag:.2},{ask:.8},{is:.6,sag:.4,ask:-.1},{ask:.7,is:.2},{sag:-.6,para:-.3,ask:-.2},{is:.2},{is:.8,ask:-.1},{para:.4,ask:.3},{sag:-.5,is:-.4,ask:-.2}],
+ /* V0.7.5: Ay'ın evlerine para ve sağlık için de küçük ağırlıklar (önce çoğu ev 0'dı; para ve sağlık puanı günlerce aynı kalıyordu) */
+ "Ay":[{sag:.5,ask:.2,para:.1},{para:.6,sag:.1},{is:.3,para:.15,sag:.2},{is:-.3,sag:.2,para:-.2},{ask:.8,sag:.3,para:-.2},{is:.6,sag:.4,ask:-.1,para:.2},{ask:.7,is:.2,para:.2,sag:-.1},{sag:-.6,para:-.4,ask:-.2},{is:.2,sag:.2,para:-.1},{is:.8,ask:-.1,para:.3,sag:-.2},{para:.5,ask:.3,sag:.2},{sag:-.5,is:-.4,ask:-.2,para:-.4}],
  "Güneş":[{sag:.5},{para:.4},{is:.2},{is:-.2,sag:.1},{ask:.5},{is:.3,sag:.3},{ask:.4},{sag:-.4,para:-.1},{is:.2},{is:.6},{para:.3},{sag:-.4}],
  "Venüs":[{ask:.4,sag:.2},{para:.6},{ask:.2},{ask:.2,sag:.2},{ask:.8},{is:.2},{ask:.8},{ask:.3,para:.3},{ask:.2},{is:.4},{para:.4,ask:.3},{ask:-.1}],
  "Mars":[{sag:.3,ask:-.1},{para:-.4},{is:-.1},{sag:-.2},{ask:.3},{is:.4,sag:-.3},{ask:-.5},{sag:-.5,para:-.2},{is:.2},{is:.5},{is:.2},{sag:-.5}],
@@ -2512,7 +2580,7 @@ const STARTOP={peach:{ask:.8},noble:{is:.6,para:.3},horse:{is:.2},acad:{is:.4}};
 const KRTOP={gen:{ask:.5,is:.5,para:.5,sag:.5},same:{ask:.4,sag:.3},drain:{sag:-.4,para:-.3},ctrlByMe:{is:.2,para:.2},ctrlMe:{sag:-.6,is:-.3,para:-.2,ask:-.2}};
 const DSTOP=[null,{ask:.3,sag:-.1},{is:.4},{is:.4},{ask:.4,is:.3},{sag:-.3},{is:.5},{para:.5,ask:.4},{para:.3},{is:.3,ask:-.1}];
 const PALTOP=[{sag:-.6,is:-.3,para:-.2},{is:.8,para:.3},{para:.7,ask:.7},{para:.2,sag:-.2},{is:.6,ask:-.2},{sag:-.5,ask:.3},{is:.3,sag:-.2},{is:.7,sag:.3},{ask:.8,is:.5}];
-const NTOP={1:{is:.6},2:{ask:.6},3:{ask:.5,sag:.3},4:{is:.5,para:.2},5:{sag:.2,ask:.2,para:-.3},6:{ask:.6,para:-.1},7:{sag:.4,is:-.2,para:-.2},8:{para:.8,is:.6,sag:-.1},9:{sag:-.2,ask:-.2,para:-.1},11:{ask:.3},22:{is:.6},33:{ask:.5}};
+const NTOP={1:{is:.6,sag:.2},2:{ask:.6,is:-.2},3:{ask:.5,sag:.3,is:.1},4:{is:.5,para:.2,ask:-.1},5:{sag:.2,ask:.2,para:-.3,is:.2},6:{ask:.6,para:-.1,is:-.1},7:{sag:.4,is:-.2,para:-.2},8:{para:.8,is:.6,sag:-.1},9:{sag:-.2,ask:-.2,para:-.1,is:-.3},11:{ask:.3},22:{is:.6},33:{ask:.5}};
 const clamp=x=>Math.max(-1,Math.min(1,x)),avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const TA=()=>({ask:[],is:[],para:[],sag:[]});
 function add(T,w,txt,f=1,exp=""){if(!w)return;for(const k of TK){const v=(w[k]||0)*f;if(Math.abs(v)>=0.04)T[k].push([v,txt,typeof exp==="function"?exp(k,v):exp])}}
@@ -2558,7 +2626,7 @@ function stations(t0,t1,names){const out=[];for(const n of names){let pv=null;fo
 function moonIngress(y,m,d){const a=new Date(y,m-1,d,0),s0=sgn(E.lon("Ay",a));for(let h=1;h<=24;h++){const t=new Date(y,m-1,d,h),s=sgn(E.lon("Ay",t));if(s!==s0){let lo=t.getTime()-36e5,hi=t.getTime();for(let i=0;i<12;i++){const md=(lo+hi)/2;if(sgn(E.lon("Ay",new Date(md)))===s0)lo=md;else hi=md}return {date:new Date(hi),from:s0,to:s}}}return null}
 
 /* ---------------- konu arka planları ---------------- */
-function bgHouses(T,c,fn,d,f){for(const p of ["Güneş","Venüs","Mars"]){const h=fn(c,E.lon(p,d));add(T,HW[p][h-1],R_.plH(p,h),f,plX(p,h))}for(const p of ["Jüpiter","Satürn"]){const h=fn(c,E.lon(p,d));add(T,HW[p][h-1],R_.plH(p,h),f*0.8,plX(p,h))}}
+function bgHouses(T,c,fn,d,f){for(const p of ["Güneş","Venüs","Mars"]){const h=fn(c,E.lon(p,d));add(T,HW[p][h-1],markS(R_.plH(p,h),"w"),f,plX(p,h))}for(const p of ["Jüpiter","Satürn"]){const h=fn(c,E.lon(p,d));add(T,HW[p][h-1],markS(R_.plH(p,h),"w"),f*0.8,plX(p,h))}}
 const plX=(p,h)=>(k,v)=>`${PTOP[p][k][v>0?0:1]} ${PNAT[p]}`;
 const aspX=(tr,nat,type)=>(k,v)=>{const a=aspSentence(tr,nat,type),r=a.slice(sent(a,1).length).trim();return `${r} ${PTOP[tr]?PTOP[tr][k][v>0?0:1]:""}`.trim()};
 /* V0.7.1: Kigaku günlük yönler — tahtada yıldızın yeri, beş sarı ve karşısı, kendi yıldızın ve karşısı, günün kırılan yönü (saiha) */
@@ -2570,9 +2638,9 @@ function jdirs(hm,ctr,br){const at=s=>X.PAL[X.palace(s,ctr)],bad=[];const put=d=
  const good=[1,2,3,4,6,7,8,9].filter(s=>s!==hm&&s!==ctr&&rank(s)<9&&!bad.includes(at(s))).sort((a,b)=>rank(a)-rank(b));
  return {good:good.map(s=>({d:at(s),s})),bad}}
 function satH(c,d){return mod(Math.floor(X.sid(E.lon("Satürn",d),d)/30)-c.sidMoonSign,12)+1}
-function vedBg(T,c,d,f){for(const p of ["Güneş","Mars","Merkür","Venüs","Jüpiter","Satürn"]){const h=mod(Math.floor(X.sid(E.lon(p,d),d)/30)-c.sidMoonSign,12)+1,g=X.GOOD[p].includes(h);add(T,GW[p],R_.goch(p,h,g),(g?1:-1)*f,GOCHX(p,h,g))}
- const rh=mod(Math.floor(X.sid(X.meanNode(d),d)/30)-c.sidMoonSign,12)+1,rg=X.GOOD["Rahu"].includes(rh);add(T,GW["Rahu"],R_.goch("Rahu",rh,rg),(rg?1:-1)*f,GOCHX("Rahu",rh,rg));
- {const sh=satH(c,d);if([12,1,2].includes(sh))add(T,{sag:-.4,is:-.2},R_.sadeSati,f,sadeSati(sh))}}
+function vedBg(T,c,d,f){for(const p of ["Güneş","Mars","Merkür","Venüs","Jüpiter","Satürn"]){const h=mod(Math.floor(X.sid(E.lon(p,d),d)/30)-c.sidMoonSign,12)+1,g=X.GOOD[p].includes(h);add(T,GW[p],markS(R_.goch(p,h,g),"w"),(g?1:-1)*f,GOCHX(p,h,g))}
+ const rh=mod(Math.floor(X.sid(X.meanNode(d),d)/30)-c.sidMoonSign,12)+1,rg=X.GOOD["Rahu"].includes(rh);add(T,GW["Rahu"],markS(R_.goch("Rahu",rh,rg),"w"),(rg?1:-1)*f,GOCHX("Rahu",rh,rg));
+ {const sh=satH(c,d);if([12,1,2].includes(sh))add(T,{sag:-.4,is:-.2},markS(R_.sadeSati,"w"),f,sadeSati(sh))}}
 function love(T,c,tg,f){if(c.sex==="E"&&(tg===4||tg===5))add(T,{ask:.6},TX.loveE,f,LOVEX.E);if(c.sex==="K"&&(tg===6||tg===7))add(T,{ask:.6},TX.loveK,f,LOVEX.K)}
 /* dönemin (ay ya da yıl içindeki ay) konu puanı: yavaş etkenler */
 function period(c,persp,d){const key=persp+"|"+d.getTime();if(c._p.has(key))return c._p.get(key);let o;
@@ -2586,6 +2654,11 @@ function period(c,persp,d){const key=persp+"|"+d.getTime();if(c._p.has(key))retu
   o=fin(T,persp==="vedik"?0.8:1)}
  c._p.set(key,o);return o}
 
+/* V0.7.5 puan ayarı: CAL[bakış:konu] = ham puanın %2, %12, %34, %66, %88, %98'lik değerleri (tools/kalibre.js üretir).
+   Ham puan bu noktalardan -1, -0.75, -0.25, 0.25, 0.75, 1'e doğrusal eşlenir: iyi gün yine iyi, ama 1→5 dağılımı dengeli olur. */
+const CAL=/*CAL<*/{"ay:genel":[-0.7415,-0.4311,0.1526,0.3931,0.6175,0.652],"ay:ask":[-0.24,-0.1,0.066,0.305,0.8,1],"ay:is":[-0.37,-0.141,0.084,0.34,0.74,1],"ay:para":[-0.47,-0.295,-0.04,0.3,0.562,0.796],"ay:sag":[-0.759,-0.5,-0.052,0.2,0.4,0.589],"yuk:genel":[-0.7415,-0.433,0.1452,0.3851,0.6165,0.6524],"yuk:ask":[-0.24,-0.1,0.056,0.3,0.8,1],"yuk:is":[-0.37,-0.141,0.084,0.336,0.74,1],"yuk:para":[-0.47,-0.295,-0.04,0.296,0.564,0.81],"yuk:sag":[-0.761,-0.5,-0.046,0.2,0.4,0.587],"bati:genel":[-0.7036,-0.2975,0.0497,0.3624,0.648,0.885],"bati:ask":[-0.543,-0.16,0.0826,0.429,0.815,1],"bati:is":[-0.586,-0.214,0.092,0.44,0.802,1],"bati:para":[-0.572,-0.292,0.002,0.3088,0.618,0.996],"bati:sag":[-0.791,-0.432,-0.085,0.216,0.47,0.797],"vedik:genel":[-0.9237,-0.5286,-0.2185,0.2353,0.5322,0.792],"vedik:ask":[-0.55,-0.25,0.05,0.25,0.65,1],"vedik:is":[-0.95,-0.65,-0.3,0.15,0.55,1],"vedik:para":[-0.5,-0.3,0,0.3,0.75,1],"vedik:sag":[-1,-0.875,-0.425,-0.125,0.275,0.825],"cin:genel":[-0.7489,-0.4139,0.0525,0.567,0.8233,0.8819],"cin:ask":[-0.6,-0.3,0,0.45,0.89,1],"cin:is":[-0.5,-0.05,0.2,0.54,0.96,1],"cin:para":[-0.7,-0.21,0,0.24,0.8,1],"cin:sag":[-0.78,-0.34,0,0.18,0.55,0.72],"japon:genel":[-0.632,-0.5909,-0.0764,0.4037,0.7107,0.7466],"japon:ask":[-0.25,-0.06,0.09,0.4,0.61,0.81],"japon:is":[-0.3,-0.09,0.15,0.39,0.65,0.88],"japon:para":[-0.3,-0.24,-0.05,0.2,0.5,0.71],"japon:sag":[-0.78,-0.6,-0.4,0.2,0.44,0.5],"num:genel":[-0.1948,-0.1405,0.0542,0.2245,0.4457,0.4808],"num:ask":[-0.2,-0.08,0.08,0.44,0.72,0.9],"num:is":[-0.38,-0.24,0,0.44,0.7,0.92],"num:para":[-0.38,-0.24,-0.1,0.08,0.52,0.92],"num:sag":[-0.24,-0.1,0.04,0.24,0.4,0.54],"hepsi:genel":[-0.4782,-0.2758,-0.0941,0.1038,0.2846,0.481],"hepsi:ask":[-0.811,-0.4718,-0.1663,0.1744,0.4762,0.8269],"hepsi:is":[-0.7836,-0.4662,-0.1745,0.1591,0.4633,0.8147],"hepsi:para":[-0.8591,-0.5113,-0.1957,0.1509,0.4686,0.8235],"hepsi:sag":[-0.8479,-0.4881,-0.1554,0.1901,0.5032,0.8381]}/*>CAL*/;
+function cal(p,t,x){const q=(typeof YG_KALIBRE_YOK!=="undefined"&&YG_KALIBRE_YOK)?null:CAL[p+":"+t];if(!q)return x;const Y=[-1,-0.75,-0.25,0.25,0.75,1];
+ if(x<=q[0])return -1;if(x>=q[5])return 1;for(let i=1;i<6;i++)if(x<=q[i]){const a=q[i-1],b=q[i];return b>a?Y[i-1]+(Y[i]-Y[i-1])*(x-a)/(b-a):Y[i]}return 1}
 /* ---------------- günlük analiz (her bakış açısı) ---------------- */
 function day(c,y,m,d){
  const key=y*1e4+m*100+d;if(c._d.has(key))return c._d.get(key);
@@ -2615,27 +2688,32 @@ function day(c,y,m,d){
  const vb=[`${TX.vedMoon(nk.name,ta+1,X.TARA[ta],TARATR[ta])} ${CV?vv(TARAT[ta],CV.TARAT[ta],Math.floor(dn/9)):TARAT[ta]}`];if(chandra)vb.push(CHANDRA);vb.push(TX.dayPl(CV?vv(VARA[noon.getDay()],CV.VARA[noon.getDay()],Math.floor(dn/7)):VARA[noon.getDay()]));
  if(da)vb.push(TX.dasha(pn(da.maha.lord),pn(da.antar.lord),pn(da.prat.lord),fd(da.prat.start),fd(da.prat.end)));
  const TV=TA();add(TV,TARATOP[ta],R_.tara(ta,X.TARA[ta]),1,`${CV?vv(TARAT[ta],CV.TARAT[ta],Math.floor(dn/9)):TARAT[ta]} ${TX.vedMoon2(nk.name,ta+1)}`);if(chandra)add(TV,CHTOP,R_.chandra,1,CHANDRA);add(TV,VARATOP[noon.getDay()],R_.vara(noon.getDay()),0.5,VARAX[noon.getDay()]);vedBg(TV,c,noon,0.25);
- R.vedik={score:TARAV[ta]+(chandra?-0.8:0)*1,head:TX.vedHead(X.TARA[ta],TARATR[ta],chandra),body:vb,ta,chandra,tp:fin(TV)};
+ /* V0.7.5: Vedik günlük puan tek göstergeye (tara) dayanmaz: tara, Ay'ın natal Ay'a göre evi, Jüpiter ve Satürn'ün Ay'a göre evleri, dasha/antardasha efendileri ve Chandrashtama birlikte */
+ const vRaw=TARAV[ta]*0.45+(X.GOOD["Ay"].includes(vh)?0.25:-0.2)+(X.GOOD["Jüpiter"].includes(mod(Math.floor(X.sid(E.lon("Jüpiter",noon),noon)/30)-c.sidMoonSign,12)+1)?0.2:-0.12)+(X.GOOD["Satürn"].includes(satH(c,noon))?0.15:-0.18)+(da?(DLORD[da.antar.lord]||0)*0.12+(DLORD[da.prat.lord]||0)*0.08:0)+(chandra?-0.6:0);
+ R.vedik={score:vRaw,head:TX.vedHead(X.TARA[ta],TARATR[ta],chandra),body:vb,ta,chandra,tp:fin(TV)};
  /* Çin */
  const dp=X.P(X.dayIdx(y,m,d)),tg=X.tenGod(c.dm,dp.s);let cs=TGV[tg];const cb=[`${TX.cinDay(X.ST[dp.s]+X.BR[dp.b],stn(dp.s),ani(dp.b),tgn(tg),X.TGZ[tg])} ${CV?vv(TGT[tg],CV.TGT[tg],Math.floor(dn/10)):TGT[tg]}`];
  const TC=TA();add(TC,TGTOP[tg],R_.tg(tgn(tg),X.TGZ[tg]),1,`${CV?vv(TGT[tg],CV.TGT[tg],Math.floor(dn/10)):TGT[tg]} ${TX.cinDay2(X.ST[dp.s]+X.BR[dp.b],tgn(tg))}`);love(TC,c,tg,1);
  const flags=[];[[c.dayB,0],[c.yearB,1]].forEach(([nb,i])=>X.rel(dp.b,nb).forEach(r=>{cb.push(`${ani(dp.b)} ${RELT[r][i].charAt(0).toLocaleLowerCase(L.LC||"tr")+RELT[r][i].slice(1)}`);cs+=RELV[r][i];flags.push(r+(i?"Y":""));add(TC,RELTOP[r],R_.rel(r,i),i?0.5:1,`${RELT[r][i]} ${TX.dayAnimal(ani(dp.b))}`)}));
  const st=[];if(dp.b===X.PEACH(c.dayB)||dp.b===X.PEACH(c.yearB))st.push("peach");if(X.NOBLE[c.dm].includes(dp.b))st.push("noble");if(dp.b===X.HORSE(c.dayB)||dp.b===X.HORSE(c.yearB))st.push("horse");if(dp.b===X.ACAD[c.dm])st.push("acad");
  st.forEach(k=>{cb.push(TX.starDay(STAR[k][0],STAR[k][1]));cs+=STARV[k];add(TC,STARTOP[k],R_.star(k),1,TX.starDay(STAR[k][0],STAR[k][1]))});
- const cmp=X.monthP(noon),ctg=X.tenGod(c.dm,cmp.s);add(TC,TGTOP[ctg],R_.tg(tgn(ctg),X.TGZ[ctg])+TX.annM(ani(cmp.b)),0.3,TX.monthMood(TGT[ctg]));
+ const cmp=X.monthP(noon),ctg=X.tenGod(c.dm,cmp.s);add(TC,TGTOP[ctg],markS(R_.tg(tgn(ctg),X.TGZ[ctg])+TX.annM(ani(cmp.b)),"m"),0.3,TX.monthMood(TGT[ctg]));
  R.cin={score:clamp(cs),head:TX.cinHead(X.ST[dp.s]+X.BR[dp.b],ani(dp.b),tgn(tg),flags.includes("clash")),body:cb,flags,st,tg,tp:fin(TC)};
  /* Japon */
  const ds=X.dayStar(y,m,d),kr=X.kRel(ds,c.honmei),mc=X.monthStar(noon),mp=X.palace(c.honmei,mc);
- const TJ=TA();add(TJ,KRTOP[kr],R_.kr(kr),1,`${CV?vv(KRT[kr][1],CV.KRT[kr],Math.floor(dn/9)):KRT[kr][1]} ${TX.jpStar2(kn(ds),kn(c.honmei))}`);add(TJ,DSTOP[ds],R_.ds(kn(ds)),0.5,DSTX[ds]);add(TJ,PALTOP[mp],R_.pal(pal(mp),0),0.3,TX.thisMonth(PALT[mp]));
+ const TJ=TA();add(TJ,KRTOP[kr],R_.kr(kr),1,`${CV?vv(KRT[kr][1],CV.KRT[kr],Math.floor(dn/9)):KRT[kr][1]} ${TX.jpStar2(kn(ds),kn(c.honmei))}`);add(TJ,DSTOP[ds],R_.ds(kn(ds)),0.5,DSTX[ds]);add(TJ,PALTOP[mp],markS(R_.pal(pal(mp),0),"m"),0.3,TX.thisMonth(PALT[mp]));
  const jb=[`${TX.jpStar(X.KS[ds],kn(ds),X.KS[c.honmei])} ${CV?vv(KRT[kr][1],CV.KRT[kr],Math.floor(dn/9)):KRT[kr][1]}`];
  if(CV&&CV.JPD){jb.push(CV.JPD[ds][Math.floor(dn/9)%2]);const J=jdirs(c.honmei,ds,X.P(X.dayIdx(y,m,d)).b);jb.push(J.good.length?CV.JDIR.good(dirn(J.good[0].d),kn(J.good[0].s))+" "+CV.JDIR.bad(J.bad.slice(0,3).map(dirn).join(", ")):CV.JDIR.none)}
  jb.push(TX.thisMonth(PALT[mp]));
  R.japon={score:KRV[kr],head:TX.jpHead(X.KS[ds],KRT[kr][0]),body:jb,kr,tp:fin(TJ)};
  /* Numeroloji */
  const py=X.pYear(c.bm,c.bd,y),pm=X.pMonth(py,m),pd=X.pDay(pm,d);
- const TN=TA();add(TN,NTOP[pd],R_.num("gün",pd),1,numX(pd,CV?vv(NUM[pd][1],CV.NUM1[pd],Math.floor(dn/9)):NUM[pd][1]));add(TN,NTOP[pm],R_.num("ay",pm),0.4,numX(pm,NUM[pm][2]));add(TN,NTOP[py],R_.num("yıl",py),0.2,numX(py,NUMY[py]||NUM[py][3]));
+ const TN=TA();add(TN,NTOP[pd],R_.num("gün",pd),1,numX(pd,CV?vv(NUM[pd][1],CV.NUM1[pd],Math.floor(dn/9)):NUM[pd][1]));add(TN,NTOP[pm],markS(R_.num("ay",pm),"m"),0.4,numX(pm,NUM[pm][2]));add(TN,NTOP[py],markS(R_.num("yıl",py),"m"),0.2,numX(py,NUMY[py]||NUM[py][3]));
  R.num={score:NUMV[pd]||0,head:TX.numHead(pd,NUM[pd][0]),body:[`${TX.numDay(pd)} ${CV?vv(NUM[pd][1],CV.NUM1[pd],Math.floor(dn/9)):NUM[pd][1]}`,...(CV&&CV.DATEN?[CV.DATEN[d]]:[]),TX.numPMY(pm,NUM[pm][0],py,NUM[py][0])],pd,tp:fin(TN)};
+ /* V0.7.5 puan dengesi: her bakışın genel puanı günün kendi göstergesiyle konu puanlarının ortalamasından; sonra bakış ve konu başına ayarlanır (sıra korunur, 1→5 dağılımı dengelenir) */
+ ["ay","yuk",...ORD.slice(1)].forEach(k=>{const x=R[k];x.raw=x.score;x.tp_raw_avg=avg(TK.map(t=>x.tp[t].s));x.score=cal(k,"genel",0.65*x.score+0.35*x.tp_raw_avg);TK.forEach(t=>{x.tp[t].raw=x.tp[t].s;x.tp[t].s=cal(k,t,x.tp[t].s)})});
  R.hepsi={score:ORD.reduce((a,k)=>a+R[k].score,0)/ORD.length,tp:merge(ORD.map(k=>[PERS[k],R[k].tp]))};
+ R.hepsi.score=cal("hepsi","genel",R.hepsi.score);TK.forEach(t=>R.hepsi.tp[t].s=cal("hepsi",t,R.hepsi.tp[t].s));
  c._d.set(key,R);return R;
 }
 
@@ -2656,8 +2734,10 @@ function mlist(ms){const a=[...new Set(ms)].sort((x,y)=>x-y),g=[];a.forEach(m=>{
 function agg(items,fmt){const o={},n=items.length;for(const t of TK){const m=new Map();items.forEach(it=>it.tp[t].r.forEach(([w,txt,x])=>{const e=m.get(txt)||{w:0,k:[],x};e.w+=w/n;e.k.push(it.key);m.set(txt,e)}));
  const r=[...m.entries()].map(([txt,e])=>[e.w,e.k.length<n?`${txt} · ${fmt(e.k)}`:txt,e.x]).sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]));o[t]={s:avg(items.map(it=>it.tp[t].s)),r}}return o}
 const sent=(x,n)=>{if(!x)return "";const out=[];let st=0;for(let i=0;i<x.length&&out.length<n;i++){const ch=x[i];if((ch==="."||ch==="!"||ch==="?")&&(i+1===x.length||x[i+1]===" ")&&!/[0-9]/.test(x[i-1]||"")){out.push(x.slice(st,i+1).trim());st=i+1}}if(out.length<n&&st<x.length&&x.slice(st).trim())out.push(x.slice(st).trim());return out.join(" ")};
-function tpGrid(tp,extra,o){const seen=new Set(),same=k=>{const l=tp[k].r.length&&tp[k].r[0][1];if(o&&seen.has(l))return true;seen.add(l);return o&&o.prev&&o.prev[k].r.length&&tp[k].r.length&&o.prev[k].r[0][1]===l};
- return `<div class="tps">${TK.map((k,i)=>{const l=lvl(tp[k].s),tx=o&&CV?vv(TLVL[k][l],CV.TLD[k][l],o.dn+i*2):TLVL[k][l];return `<div class="tpc"><div class="tph"><b>${TOPS[k]}</b>${dots(tp[k].s)}</div><p>${tx}</p>${tp[k].r.length?`<small>${tp[k].r[0][0]>0?"▲":"▼"} <b>${tp[k].r[0][1]}</b>${tp[k].r[0][2]&&!same(k)?": "+sent(tp[k].r[0][2],2):""}</small>`:""}${extra&&extra[k]?`<small>${extra[k]}</small>`:""}</div>`}).join("")}</div>${o?"":`<p class="note">${TX.healthNote}</p>`}`}
+/* V0.7.5: günlükte (o.F verilince) uzun süren etki yerine o günün etkisi öne çıkar; son 6 günde açıklanan gerekçe yeniden açıklanmaz */
+function tpGrid(tp,extra,o){const seen=new Set(),F=o&&o.F,pick=k=>{const r=tp[k].r;if(!F||!r.length)return r[0];const sk=slowK(r[0]);return sk&&!F[sk]?(r.find(x=>!slowK(x))||r[0]):r[0]},
+ same=(k,x)=>{const l=x[1];if(o&&seen.has(l))return true;seen.add(l);if(F){const sk=slowK(x);if(sk&&!F[sk])return true}return o&&(o.hist||[o.prev]).some(p=>p&&p[k].r.some(y=>y[1]===l&&(y===p[k].r[0]||!F)))};
+ return `<div class="tps">${TK.map((k,i)=>{const l=lvl(tp[k].s),tx=o&&CV?vv(TLVL[k][l],CV.TLD[k][l],o.dn+i*2):TLVL[k][l],x=pick(k),ch=!o||!o.prev||!o.prev[k]||lvl(o.prev[k].s)!==l;/* V0.7.5: puanı dünle aynı konunun uzun metni tekrar edilmez */return `<div class="tpc"><div class="tph"><b>${TOPS[k]}</b>${dots(tp[k].s)}</div>${ch?`<p>${tx}</p>`:`<p class="note">${EKx?EKx.ayniSeviye:""}</p>`}${x?`<small>${x[0]>0?"▲":"▼"} <b>${x[1]}</b>${x[2]&&!same(k,x)?": "+sent(x[2],2):""}</small>`:""}${extra&&extra[k]?`<small>${extra[k]}</small>`:""}</div>`}).join("")}</div>${o?"":`<p class="note">${TX.healthNote}</p>`}`}
 function brief(tp,score,scope,extra,seed,pt){const B=BRIEF,ks=TK.slice().sort((a,b)=>tp[b].s-tp[a].s),bt=ks[0],wt=ks[3],lb=lvl(tp[bt].s),lw=lvl(tp[wt].s),mi=score<=-0.25?0:score>=0.25?2:1,V=seed!=null&&CV?CV.BRIEF:null,z=seed||0;
  const a=[V?vv(B.mood[scope][mi],V.mood[mi],z):B.mood[scope][mi]];
  /* etken: bakış açısı adıysa ("hepsi" modunda) ayrılma hâliyle cümle kurulur, değilse kısa etiket "Başlıca sebep:" ile verilir */
@@ -2684,17 +2764,21 @@ function daily(c,sel,persp){
   return head(TX.kGun,"hepsi",fdw(dt),R.hepsi.score,TX.dayMoodAll)+brief(R.hepsi.tp,R.hepsi.score,"gun",null,dn,R0.hepsi.tp)+ORD.map(k=>`<div class="pr"><div class="prh"><b>${PERS[k]}</b> ${dots(R[k].score)}</div><p><b>${R[k].head}.</b> ${first(R[k].body[0])}</p></div>`).join("")
   +sec(UI.topics,tpGrid(R.hepsi.tp,null,{dn,prev:R0.hepsi.tp}))
   +sec(TX.nextDays,nx.map(r=>{const top=ORD.reduce((a,k)=>Math.abs(r[k].score)>Math.abs(r[a].score)?k:a,"ay");return `<div class="dr"><div class="dd"><b>${fd(r.date)}</b><span>${WD[r.date.getDay()]}</span></div><div>${dots(r.hepsi.score)} <b>${TX.strongest(PERS[top])}</b> ${r[top].head}</div></div>`}).join(""))}
- const x=R[persp],x0=R0[persp],prev=new Set(x0.body.flatMap(splitS)),fresh=[],old=[];
+ const F=fullOf(sel),H=[1,2,3,4,5,6].map(j=>{const t=new Date(sel[0],sel[1]-1,sel[2]-j);return day(c,t.getFullYear(),t.getMonth()+1,t.getDate())});
+ /* V0.7.5: son 6 günde okunmuş cümleler katlanır (önce yalnızca dünkü) */
+ const x=R[persp],x0=R0[persp],prev=new Set(H.flatMap(r=>r[persp].body.flatMap(splitS))),fresh=[],old=[];
  x.body.forEach(b=>{const ss=splitS(b),nf=ss.filter(t=>!prev.has(t)),of=ss.filter(t=>prev.has(t));if(nf.length)fresh.push(nf.join(" "));old.push(...of)});
- let h=head(TX.kGun,persp,fdw(dt),x.score,TX.dayMood)+brief(x.tp,x.score,"gun",null,dn,x0.tp)+(persp==="yuk"&&!c.has?`<p class="note">${UI.noTimeYuk(SIGNS[c.ascSign])}</p>`:"")+`<p class="lead">${x.head}.</p>`+P(fresh)
+ const fnB=persp==="ay"||persp==="yuk"?HF[persp]:persp==="bati"?batiHouse:null,chg=[],rows=[];
+ if(fnB){const lb=persp==="ay"?TX.lblMoon:persp==="yuk"?yukLbl(c):"",pv2=new Date(sel[0],sel[1]-1,sel[2]-2,12);
+  ["Güneş","Merkür","Venüs","Mars"].forEach(p=>{const l=E.lon(p,dt),hh=fnB(c,l),h2=fnB(c,E.lon(p,pv2));rows.push(TX.bgRow(p,LOC[sgn(l)],hh));if(hh!==h2)chg.push(TX.bgChg(p,persp==="bati"?"":lb,hh,DOM[hh-1],PL[p].pv))})}
+ const dg=EKx?`<div class="degisti"><b>${EKx.degisti}</b>${list([EKx.fark("genel",lvl(x0.score)+1,lvl(x.score)+1),...chg])}</div>`:"";
+ let h=head(TX.kGun,persp,fdw(dt),x.score,TX.dayMood)+dg+brief(x.tp,x.score,"gun",null,dn,x0.tp)+(persp==="yuk"&&!c.has?`<p class="note">${UI.noTimeYuk(SIGNS[c.ascSign])}</p>`:"")+`<p class="lead">${x.head}.</p>`+P(fresh)
   +(old.length&&CV?`<details class="old"><summary>${CV.UI.old(old.length)}</summary>${P(old)}</details>`:old.length?P(old):"");
- h+=sec(UI.topics,tpGrid(x.tp,null,{dn,prev:x0.tp}));
- const fnB=persp==="ay"||persp==="yuk"?HF[persp]:persp==="bati"?batiHouse:null;
- if(fnB){const lb=persp==="ay"?TX.lblMoon:persp==="yuk"?yukLbl(c):"",pv2=new Date(sel[0],sel[1]-1,sel[2]-2,12),rows=[],chg=[];
-  ["Güneş","Merkür","Venüs","Mars"].forEach(p=>{const l=E.lon(p,dt),hh=fnB(c,l),h2=fnB(c,E.lon(p,pv2));rows.push(TX.bgRow(p,LOC[sgn(l)],hh));if(hh!==h2)chg.push(TX.bgChg(p,persp==="bati"?"":lb,hh,DOM[hh-1],PL[p].pv))});
-  h+=sec(TX.dayBg,(chg.length?list(chg):"")+`<p class="note">${CV?CV.UI.bgAll+": ":""}${rows.join(" · ")}</p>`)}
+ h+=sec(UI.topics,tpGrid(x.tp,null,{dn,prev:x0.tp,hist:H.map(r=>r[persp].tp),F}));
+ /* V0.7.5: gezegenlerin yerleri haftada bir açık, diğer günler katlı (yeni geçişler yukarıda, "Bugün ne değişti?" içinde) */
+ if(fnB){const note=`<p class="note">${CV?CV.UI.bgAll+": ":""}${rows.join(" · ")}</p>`;h+=F.w||!EKx?sec(TX.dayBg,(chg.length&&!EKx?list(chg):"")+note):`<details class="arka"><summary>${TX.dayBg}</summary>${note}</details>`}
  const nx=[1,2,3].map(i=>{const t=new Date(sel[0],sel[1]-1,sel[2]+i);return day(c,t.getFullYear(),t.getMonth()+1,t.getDate())});
- h+=sec(TX.nextDays,nx.map(r=>`<div class="dr"><div class="dd"><b>${fd(r.date)}</b><span>${WD[r.date.getDay()]}</span></div><div>${dots(r[persp].score)} <b>${r[persp].head}</b></div></div>`).join(""));
+ h+=sec(TX.nextDays,nx.map((r,i)=>`<div class="dr"><div class="dd"><b>${fd(r.date)}</b><span>${WD[r.date.getDay()]}</span></div><div>${dots(r[persp].score)} <b>${EKx&&r[persp].head===(i?nx[i-1][persp]:x).head?EKx.surer:r[persp].head}</b></div></div>`).join(""));
  return h;
 }
 function weekly(c,sel,persp){
@@ -2868,14 +2952,18 @@ function natal(c,persp){
  return head(TX.kNatal,persp,nm||TX.kNatal,null,"")+S.join("");
 }
 /* ---------------- konu odaklı okuma ---------------- */
-function focus(c,kind,persp,sel,topic){const nm=TOP[topic],gen=render(c,kind,persp,sel,"genel"),tail=(topic==="sag"?`<p class="note">${SAGNOT}</p>`:"")+`<details class="gen"><summary>${UI.showGeneral}</summary>${gen}</details>`;
+function focus(c,kind,persp,sel,topic){const nm=TOP[topic],gen=render0(c,kind,persp,sel,"genel"),tail=(topic==="sag"?`<p class="note">${SAGNOT}</p>`:"")+`<details class="gen"><summary>${UI.showGeneral}</summary>${gen}</details>`;
  if(kind==="dogum"){const o=natTopics(c,persp),title=`${esc((c.p.ad+" "+c.p.soyad).trim())} · ${nm}`;
   return head(TX.kNatal,persp,title,null,"")+(o?P(o[topic]):`<p>${UI.noNatalTopic(PERS[persp])}</p>`)+tail}
- let tp,title,lab,extra="",dtx="";const sys=persp==="hepsi"?ORD:null;
+ let tp,title,lab,extra="",dtx="",G=null;const sys=persp==="hepsi"?ORD:null;
  if(kind==="gun"){const R=day(c,...sel);tp=R[persp].tp[topic];title=fdw(R.date);lab=TX.kGun;
-  if(sys)extra+=sec(TX.bySys,sys.map(k=>`<div class="pr"><div class="prh"><b>${PERS[k]}</b> ${dots(R[k].tp[topic].s)}</div><p>${rr(R[k].tp[topic])||TX.noEff}</p>${rowX(R[k].tp[topic])}</div>`).join(""));
-  const nx=[1,2,3,4,5,6].map(i=>{const t=new Date(sel[0],sel[1]-1,sel[2]+i);return day(c,t.getFullYear(),t.getMonth()+1,t.getDate())});{const bn=[...nx].sort((a,b)=>b[persp].tp[topic].s-a[persp].tp[topic].s)[0];dtx=SUM.next(fdw(bn.date))}
-  extra+=sec(TX.nextDays,nx.map((r,i)=>{const q=r[persp].tp[topic];return `<div class="dr"><div class="dd"><b>${fd(r.date)}</b><span>${WD[r.date.getDay()]}</span></div><div>${dots(q.s)} ${rr(q)}${rowX(q,i?nx[i-1][persp].tp[topic]:null)}</div></div>`}).join(""))}
+  /* V0.7.5: o günün etkisi öne; uzun süren etkiler haftada (ay boyu olanlar ayda) bir tam, diğer günler katlı; sonraki günlerde aynı gerekçe üst üste gelmez */
+  const F=fullOf(sel),dn=dayN(...sel),pv=new Date(sel[0],sel[1]-1,sel[2]-1),R0=day(c,pv.getFullYear(),pv.getMonth()+1,pv.getDate());G={F,dn,R,R0};
+  const ok=x=>{const k=slowK(x);return !k||F[k]},pickR=(q,last)=>q.r.filter(x=>!slowK(x)).concat(q.r.filter(x=>slowK(x)&&F[slowK(x)])).find(x=>x[1]!==last),
+   rq=x=>x?`${x[0]>0?"▲":"▼"} <b>${x[1]}</b>`:"",rx=(x,last)=>x&&x[2]&&x[1]!==last&&!slowK(x)?`<p>${sent(x[2],2)}</p>`:"";
+  if(sys)extra+=sec(TX.bySys,sys.map(k=>{const x=pickR(R[k].tp[topic],R0[k].tp[topic].r.length&&pickR(R0[k].tp[topic])?pickR(R0[k].tp[topic])[1]:null);return `<div class="pr"><div class="prh"><b>${PERS[k]}</b> ${dots(R[k].tp[topic].s)}</div><p>${rq(x)||TX.noEff}</p>${rx(x)}</div>`}).join(""));
+  const nx=[1,2,3,4,5,6].map(i=>{const t=new Date(sel[0],sel[1]-1,sel[2]+i);return day(c,t.getFullYear(),t.getMonth()+1,t.getDate())});{const bs=a=>[...a].sort((a,b)=>b[persp].tp[topic].s-a[persp].tp[topic].s)[0],bn=bs(nx),b0=bs([R,...nx.slice(0,5)]);/* V0.7.5: dünkü "en iyi gün" aynıysa tekrar söylenmez */if(b0!==bn||b0===R)dtx=SUM.next(fdw(bn.date))}
+  let last=(pickR(tp)||[])[1];extra+=sec(TX.nextDays,nx.slice(0,3).map(r=>{const q=r[persp].tp[topic],x=pickR(q,last),dq=dayN(r.date.getFullYear(),r.date.getMonth()+1,r.date.getDate()),o=`<div class="dr"><div class="dd"><b>${fd(r.date)}</b><span>${WD[r.date.getDay()]}</span></div><div>${dots(q.s)} ${x?rq(x):sent(CV?vv(TLVL[topic][lvl(q.s)],CV.TLD[topic][lvl(q.s)],dq):TLVL[topic][lvl(q.s)],1)}${rx(x,last)}</div></div>`;if(x)last=x[1];return o}).join(""))}
  else if(kind==="hafta"||kind==="ay"){const days=daysOf(sel,kind).map(d=>day(c,...d)),it=days.map(r=>({key:r.date,tp:r[persp].tp}));lab=kind==="hafta"?TX.kHafta:TX.kAy;
   {const w=tWorst(it,topic,kind==="hafta"?2:3);dtx=SUM.bestD(dlist(tBest(it,topic,kind==="hafta"?2:3)))+(w.length?" "+SUM.hardD(dlist(w)):"")}
   if(kind==="hafta"){tp=agg(it,dlist)[topic];title=`${fd(days[0].date)} – ${fd(days[6].date)}`;extra+=sec(TX.dayByDay,days.map((r,i)=>{const q=r[persp].tp[topic];return `<div class="dr"><div class="dd"><b>${fd(r.date)}</b><span>${WD[r.date.getDay()]}</span></div><div>${dots(q.s)} ${rr(q)}${rowX(q,i?days[i-1][persp].tp[topic]:null)}</div></div>`}).join(""))}
@@ -2884,10 +2972,31 @@ function focus(c,kind,persp,sel,topic){const nm=TOP[topic],gen=render(c,kind,per
  else{const y=sel[0],ms=months(c,persp,y);tp=agg(ms,mlist)[topic];title=String(y);lab=UI.kinds.yil;{const w=tWorst(ms,topic,3);dtx=SUM.bestM(mlist(tBest(ms,topic,3)))+(w.length?" "+SUM.hardM(mlist(w)):"")}
   extra+=sec(UI.monthly,ms.map((m,i)=>`<div class="dr"><div class="dd"><b>${MON[m.m-1]}</b><span>${y}</span></div><div>${dots(m.tp[topic].s)} ${rr(m.tp[topic])}${rowX(m.tp[topic],i?ms[i-1].tp[topic]:null)}</div></div>`).join(""));
   if(sys)extra=sec(TX.bySys,sys.map(k=>{const q=agg(months(c,k,y),mlist)[topic];return `<div class="pr"><div class="prh"><b>${PERS[k]}</b> ${dots(q.s)}</div><p>${rr(q)||TX.noEff}</p>${rowX(q)}</div>`}).join(""))+extra}
+ if(G&&EKx){const {F,dn,R,R0}=G,L0=CV?vv(TLVL[topic][lvl(tp.s)],CV.TLD[topic][lvl(tp.s)],dn):TLVL[topic][lvl(tp.s)],l1=sent(L0,1);
+  return head(lab,persp,title,tp.s,UI.tpMood(nm))+degisti(c,sel,persp,topic,R,R0)+`<p class="lead">${l1}</p><p>${L0.slice(l1.length).trim()}</p>`+sec(UI.summary,summG(topic,tp,dtx,F,dn))+sec(UI.why,whyG(tp.r,F,dn))+extra+tail}
  const L0=TLVL[topic][lvl(tp.s)],l1=sent(L0,1);
  return head(lab,persp,title,tp.s,UI.tpMood(nm))+`<p class="lead">${l1}</p><p>${L0.slice(l1.length).trim()}</p>`+sec(UI.summary,summ(topic,tp,dtx))+sec(UI.why,why(tp.r))+extra+tail}
-function render(c,kind,persp,sel,topic){if(topic&&topic!=="genel")return focus(c,kind,persp,sel,topic);if(kind==="dogum")return natal(c,persp);if(kind==="gun")return daily(c,sel,persp);if(kind==="hafta")return weekly(c,sel,persp);if(kind==="yil")return yearly(c,sel,persp);return monthly(c,sel,persp)}
-return {context,render,day,period,months,PERS,MON,WD,TOP,UI,TK,_profection:profection,
+/* V0.7.5 günlük konu okuması: bugün ne değişti, gerekçeler (o günün etkisi önce, uzun sürenler katlı), öğüt çeşitleri */
+function degisti(c,sel,persp,topic,R,R0){const it=[],n=R.date,q=topic==="genel"?null:topic;
+ it.push(EKx.fark(q||"genel",lvl(q?R0[persp].tp[q].s:R0[persp].score)+1,lvl(q?R[persp].tp[q].s:R[persp].score)+1));
+ const fnB=persp==="ay"||persp==="yuk"?HF[persp]:persp==="bati"?batiHouse:null;
+ if(fnB){const h=fnB(c,E.lon("Ay",n)),h0=fnB(c,E.lon("Ay",new Date(n.getTime()-DAY)));it.push(h!==h0?EKx.ayGecti(h,DOM[h-1]):EKx.ayKaldi(h,DOM[h-1]));
+  aspectEvents(c,new Date(n.getTime()-0.75*DAY),new Date(n.getTime()+0.75*DAY),["Güneş","Merkür","Venüs","Mars"],3).slice(0,2).forEach(e=>it.push(`${EKx.acilar}: ${aspSentence(e.tr,e.nat,e.type)}`));
+  const pv2=new Date(n.getTime()-2*DAY),lb=persp==="ay"?TX.lblMoon:persp==="yuk"?yukLbl(c):"";["Güneş","Merkür","Venüs","Mars"].forEach(p=>{const hh=fnB(c,E.lon(p,n));if(hh!==fnB(c,E.lon(p,pv2)))it.push(TX.bgChg(p,persp==="bati"?"":lb,hh,DOM[hh-1],PL[p].pv))})}
+ else if(R[persp].head)it.push(`${EKx.gunun}: ${R[persp].head}.`);
+ return `<div class="degisti"><b>${EKx.degisti}</b>${list(it)}</div>`}
+function summG(topic,tp,days,F,dn){const ok=x=>{const k=slowK(x);return !k||F[k]},pos=tp.r.find(x=>x[0]>0&&!slowK(x))||tp.r.find(x=>x[0]>0&&ok(x)),neg=tp.r.find(x=>x[0]<0&&!slowK(x))||tp.r.find(x=>x[0]<0&&ok(x)),a=[];
+ if(pos)a.push(SUM.pos(TOPS[topic],`<b>${pos[1]}</b>`)+(pos[2]?" "+sent(pos[2],2):""));if(neg)a.push(SUM.neg(`<b>${neg[1]}</b>`)+(neg[2]?" "+sent(neg[2],2):""));if(!pos&&!neg)a.push(vf(SUM.none,EKx.sakin,dn));
+ if(days)a.push(days);a.push(vf(SUM.tip[topic],EKx.tip[topic],dn));return `<p>${a.join(" ")}</p>`}
+/* Ay evi açıklaması: Ay aynı eve 27 günde döner; gün gün ve dönüşte başka söyleyiş */
+const mhV=(x,dn)=>{if(!CV||!x[2])return x;const i=MH.indexOf(x[2]);return i<0?x:[x[0],x[1],vv(MH[i],CV.MH[i],dn+Math.floor(dn/27)),...x.slice(3)]};
+function whyG(r0,F,dn){const r=r0.map(x=>mhV(x,dn)),fast=r.filter(x=>!slowK(x)),full=r.filter(x=>slowK(x)&&F[slowK(x)]),kat=r.filter(x=>slowK(x)&&!F[slowK(x)]);
+ return (fast.length?why(fast,4):full.length||kat.length?"":`<p>${vf(TX.noMove,EKx.sakin,dn+1)}</p>`)
+  +(full.length?`<div class="arka-tam"><b>${full.some(x=>slowK(x)==="w")?EKx.arkaTam:EKx.ayArka}</b>${why(full,4)}</div>`:"")
+  +(kat.length?`<details class="arka"><summary>${EKx.arka(kat.length)}</summary>${why(kat,6)}</details>`:"")}
+function render(c,kind,persp,sel,topic,o){OPT=o||{};try{return render0(c,kind,persp,sel,topic)}finally{OPT={}}}
+function render0(c,kind,persp,sel,topic){if(topic&&topic!=="genel")return focus(c,kind,persp,sel,topic);if(kind==="dogum")return natal(c,persp);if(kind==="gun")return daily(c,sel,persp);if(kind==="hafta")return weekly(c,sel,persp);if(kind==="yil")return yearly(c,sel,persp);return monthly(c,sel,persp)}
+return {context,render,day,lvl,period,months,PERS,MON,WD,TOP,UI,TK,_profection:profection,
  /* Gökyüzü Raporum (report.js) için iç yardımcılar */
  _:{aspectEvents,ingresses,retros,segs,months,yearTp,period,natTopics,profection,sadeSati,satH,batiHouse,fromMoon,aspW,aspTone,lvl,clamp,avg,LET,VOW,fd,fdy,esc,cap,sgn,mod,DAY,ASP,rng}};
 })(Engine,East,typeof LANG!=="undefined"?LANG:LANG_TR);
@@ -3043,18 +3152,28 @@ const count=(key)=>positions(key).length;
 /* ---------- okuma ---------- */
 function topicLine(c,rev,topic){if(!topic||topic==="genel")return "";return rev?T.REVT[c.suit][topic]:c.d[{ask:4,is:5,para:6}[topic]]}
 const lc=s=>s.charAt(0).toLocaleLowerCase("tr")+s.slice(1),first=s=>s.split(/(?<=[.!?])\s/)[0];
-function opener(c){const role=T.ROLE[c.pos[0]]||(c.dyn?"time":"pos"),t=T.ROLET[role][c.rev?1:0],K=c.rev?c.d[1]:c.d[0];return t.replace("{C}",`<b>${esc(c.name)}</b>`).replace("{K}",K).replace("{P}",esc(c.pos[0]))}
+function opener(c,topic){const role=T.ROLE[c.pos[0]]||(c.dyn?"time":"pos"),t=T.ROLET[role][c.rev?1:0],K=kwOf(c,topic||"genel");return t.replace("{C}",`<b>${esc(c.name)}</b>`).replace("{K}",K).replace("{P}",esc(c.pos[0]))}
 const advOf=c=>c.rev?T.REVADV[c.suit]:c.adv;
+/* V0.7.5 (A3): konu seçilince pozisyon metni, özet ve öneri o konunun anlamıyla; aşkta iş/para sözcüğü yok; sağlık sorusuna evet/hayır yok */
+const EKT=(typeof EK!=="undefined"&&EK?EK:typeof EK_TR!=="undefined"?EK_TR:(typeof require!=="undefined"?(()=>{try{return require("./ek_tr.js")}catch(x){return null}})():null))||null,TK=EKT&&EKT.tarot;
+const ISW=/ekip|bütçe|terfi|patron|tahsilat|yatırım|fatura|iş yeri|iş arkadaş|kariyer|maaş/i;
+const SAGQ=/sağlı[kğ]|hastal|hasta\b|doğum(?!\s*gün)|hamile|gebe|bebek bekl|ameliyat|tedavi|teşhis|tahlil|ilaç|kanser|tümör|doktor|hastane|iyileş/i;
+const isHealth=q=>!!q&&SAGQ.test(String(q));
+const kwOf=(c,topic)=>{const k=c.rev?c.d[1]:c.d[0];if(topic!=="ask")return k;const f=k.split(/,\s*/).filter(x=>!ISW.test(x));return f.length?f.join(", "):(TK?TK.askKw:k)};
+const tmean=(c,topic)=>{if(!topic||topic==="genel")return c.rev?c.d[3]:c.d[2];if(!c.rev)return c.d[{ask:4,is:5,para:6}[topic]];const f=c.d[3].split(/(?<=[.!?])\s/)[0];return `${T.REVT[c.suit][topic]} ${topic==="ask"&&ISW.test(f)?(TK?TK.revKw(kwOf(c,topic)):""):f}`.trim()};
+const tadv=(c,topic)=>{const a=advOf(c);return topic==="ask"&&TK&&ISW.test(a)?TK.askAdv[c.suit]:a};
 function read(o){const S=T.SPREADS[o.spread],topic=o.topic||"genel",P=positions(o.spread,o.date),n=P.length,U=T.UI,Y=T.SYN,open=!!o.open;
- const cs=o.picks.slice(0,n).map((p,i)=>({...card(p.id),rev:!!p.rev,pos:P[i],dyn:!!S.dyn})),nm=c=>`${c.name}${c.rev?" (ters)":""}`,B=c=>`<b>${esc(nm(c))}</b>`,mean=c=>c.rev?c.d[3]:c.d[2],lock=open?"":" lock";
+ const cs=o.picks.slice(0,n).map((p,i)=>({...card(p.id),rev:!!p.rev,pos:P[i],dyn:!!S.dyn})),nm=c=>`${c.name}${c.rev?" (ters)":""}`,MC=new Map(),B=c=>{MC.set(c.id,(MC.get(c.id)||0)+1);return `<b>${esc(nm(c))}</b>`},B2=c=>(MC.get(c.id)||0)<2,mean=c=>tmean(c,topic),saglik=isHealth(o.question),lock=open?"":" lock";
  let h=`<div class="rhd"><div class="rk">Tarot · ${esc(S.name)}${topic!=="genel"?" · "+U.topicLbl[topic]:""}</div><h2>${o.question?"“"+esc(o.question)+"”":esc(S.name)}</h2><div class="sc">${o.question?"":U.noQ+" "}${open?"":U.tapHint}</div></div>`;
  h+=`<div class="tspread sp-${o.spread} n${n}">${cs.map((c,i)=>`<figure class="tc${open?" on":""}" data-i="${i}" tabindex="0" role="button" aria-label="${i+1}. kart: ${esc(c.pos[0])}"><div class="tflip"><div class="tface tb">${back()}</div><div class="tface tf">${img(c.id,c.rev)}</div></div><figcaption><b>${n>1?(i+1)+". ":""}${esc(c.pos[0])}</b><span class="cn">${esc(c.name)}${c.rev?` <i>· ${U.rev}</i>`:""}</span></figcaption></figure>`).join("")}</div>`;
  if(!open&&n>1)h+=`<div class="btns" style="justify-content:center;margin-top:0"><button class="btn" type="button" data-act="openall">${U.openAll}</button></div>`;
  const W=[];let ynBlock="";
- if(o.spread==="evet"){const v=yesNo(o.picks[0]),[ans,txt]=Y.yn[v];ynBlock=`<div class="yn yn${v}"><b>${ans}</b><span>${txt}</span></div>`;W.push(`${B(cs[0])}: ${mean(cs[0])}`);if(topic!=="genel")W.push(topicLine(cs[0],cs[0].rev,topic));W.push(`<b>${U.advice}:</b> ${advOf(cs[0])}`)}
+ if(saglik&&TK){const c0=cs.reduce((a,c)=>ynv(c.d[7],c.rev)>ynv(a.d[7],a.rev)?c:a,cs[0]);ynBlock=`<div class="yn yn0 saglik"><b>${TK.saglikBas}</b><span>${TK.saglik}</span></div>`;W.push(TK.saglikIyi(`<b>${esc(c0.name)}</b>`,c0.d[0]))}
+ else if(o.spread==="evet"){const v=yesNo(o.picks[0]),[ans,txt]=Y.yn[v];ynBlock=`<div class="yn yn${v}"><b>${ans}</b><span>${txt}</span></div>`;W.push(`${B(cs[0])}: ${mean(cs[0])}`);W.push(`<b>${U.advice}:</b> ${tadv(cs[0],topic)}`)}
  else if(o.spread==="evet3"){const v=cs.map(c=>yesNo(c)),y=v.filter(x=>x===1).length,no=v.filter(x=>x===-1).length,sum=y-no,f=sum>0?1:sum<0?-1:0,[ans,txt]=Y.yn[f];ynBlock=`<div class="yn yn${f}"><b>${ans}</b><span>${Y.yn3(y,no,3-y-no)} ${txt}</span></div>`}
- if(o.spread==="gunun"){const c=cs[0];W.push(`${o.name?esc(o.name)+", b":"B"}ugünün kartı ${B(c)}. ${mean(c)}`);const D=T.DAYT;W.push([c.major?D.major:D[c.suit],c.court?D.court:"",c.rev?D.rev:""].filter(Boolean).join(" "));W.push((topic!=="genel"?topicLine(c,c.rev,topic):`${U.kw}: ${c.rev?c.d[1]:c.d[0]}.`)+(c.rev?"":` ${D.shadow} ${c.d[1]}.`));W.push(`<b>${U.advice}:</b> ${advOf(c)}`);W.push(Y.daily)}
- else if(n>1){const v=cs.map(c=>ynv(c.d[7],c.rev)),avg=v.reduce((a,b)=>a+b,0)/n,tone=avg>=0.34?"pos":avg<=-0.34?"neg":"mix",ST=T.STORY,fm=c=>lc(first(mean(c)));
+ if(o.spread==="gunun"){const c=cs[0];W.push(`${o.name?esc(o.name)+", b":"B"}ugünün kartı ${B(c)}. ${mean(c)}`);const D=T.DAYT;const rvT=c.rev?(TK?TK.rev[(hashStr(String(o.date||isoDay(new Date())))+c.id)%TK.rev.length]:D.rev):"";
+  if(!saglik)W.push([c.major?D.major:D[c.suit],c.court?D.court:"",rvT].filter(Boolean).join(" "));W.push((topic!=="genel"?"":`${U.kw}: ${kwOf(c,topic)}.`)+(c.rev||topic==="ask"?"":` ${D.shadow} ${c.d[1]}.`));W.push(`<b>${U.advice}:</b> ${tadv(c,topic)}`);W.push(Y.daily)}
+ else if(n>1&&!saglik){const v=cs.map(c=>ynv(c.d[7],c.rev)),avg=v.reduce((a,b)=>a+b,0)/n,tone=avg>=0.34?"pos":avg<=-0.34?"neg":"mix",ST=T.STORY,fm=c=>lc(first(mean(c)));
   /* 1. hikâye */const P1=[ST.open(o.name?esc(o.name):"",o.question?esc(o.question):"")];
   if(o.spread==="iliski")P1.push(Y.love(B(cs[0]),B(cs[1]))+` Onun sana bakışını ${esc(nm(cs[2]))} anlatıyor: ${fm(cs[2])}`);
   else if(o.spread==="onun")P1.push(Y.mind(B(cs[0]),B(cs[1]),B(cs[2]))+` Kısaca: ${fm(cs[1])}`);
@@ -3062,23 +3181,23 @@ function read(o){const S=T.SPREADS[o.spread],topic=o.topic||"genel",P=positions(
   else if(S.dyn){const k0=S.dyn==="hafta"?0:1;if(k0)P1.push(Y.theme(B(cs[0]))+" "+first(mean(cs[0])));const idx=[...Array(n).keys()].slice(k0),bi=idx.reduce((a,b)=>v[b]>v[a]?b:a,idx[0]),wi=idx.reduce((a,b)=>v[b]<v[a]?b:a,idx[0]);
    P1.push(Y.timeBest(`<b>${esc(cs[bi].pos[0])}</b>`,esc(nm(cs[bi])))+" "+first(mean(cs[bi])));if(v[wi]<v[bi])P1.push(Y.timeHard(`<b>${esc(cs[wi].pos[0])}</b>`,esc(nm(cs[wi])))+" "+first(mean(cs[wi])))}
   else{P1.push(ST.start(B(cs[0]),fm(cs[0])));const bk=cs.findIndex(c=>T.ROLE[c.pos[0]]==="block");if(bk>0)P1.push(ST.block(B(cs[bk]),fm(cs[bk])));
-   const oi=S.out!==undefined?S.out:n-1;if(oi>0&&oi!==bk)P1.push(ST.end(B(cs[oi]),fm(cs[oi])))}
+   const oi=S.out!==undefined?S.out:n-1;if(oi>0&&oi!==bk&&oi!==S.adv)P1.push(ST.end(B(cs[oi]),fm(cs[oi])))}
   if(o.spread==="iliski")P1.push(ST.block(B(cs[4]),fm(cs[4])));
   if(o.spread==="eski")P1.push(Y.back(B(cs[3]),v[3]));
-  if(S.out!==undefined&&!S.dyn&&o.spread!=="ikiyol"){const ov=v[S.out];P1.push(Y.link(B(cs[0]),B(cs[S.out]),ov>0?"pos":ov<0?"neg":"mid"))}
+  if(S.out!==undefined&&!S.dyn&&o.spread!=="ikiyol"&&B2(cs[0])&&B2(cs[S.out])&&cs[0].id!==cs[S.out].id){const ov=v[S.out];P1.push(Y.link(B(cs[0]),B(cs[S.out]),ov>0?"pos":ov<0?"neg":"mid"))}
   /* 2. desenler */const P2=[`${lc(Y.tone[tone].charAt(0).toLocaleUpperCase("tr")+Y.tone[tone].slice(1))}`.replace(/^./,ch=>ch.toLocaleUpperCase("tr"))];
-  const mj=cs.filter(c=>c.major);P2.push(mj.length===0?Y.maj0:mj.length===1?Y.maj1(`<b>${esc(mj[0].name)}</b>`):mj.length/n>=0.4?Y.majMany(mj.length,n):"");
+  const mj=cs.filter(c=>c.major);P2.push(mj.length===0?Y.maj0:mj.length===1?(B2(mj[0])?Y.maj1(B(mj[0])):""):mj.length/n>=0.4?Y.majMany(mj.length,n):"");
   const cnt={};SUITK.forEach(k=>cnt[k]=cs.filter(c=>c.suit===k).length);const mx=Math.max(...SUITK.map(k=>cnt[k])),dom=SUITK.filter(k=>cnt[k]===mx);
   if(mx>=2&&dom.length===1)P2.push(Y.suit[dom[0]]);
   if(n>=5&&topic==="ask"&&cnt.kupa===0)P2.push(Y.noCupLove);if(n>=4&&topic==="para"&&cnt.tilsim===0)P2.push(Y.noPentMoney);
   const rv=cs.filter(c=>c.rev).length;if(rv/n>=0.6)P2.push(Y.revMany);else if(rv===0&&n>=3)P2.push(Y.revNone);
   if(cs.filter(c=>c.court).length>=2)P2.push(Y.courts);if(cs.filter(c=>!c.major&&c.rank===1).length>=2)P2.push(Y.aces);
   const rk={};cs.filter(c=>!c.major&&c.rank>=2&&c.rank<=10).forEach(c=>rk[c.rank]=(rk[c.rank]||0)+1);Object.keys(rk).filter(k=>rk[k]>=2).forEach(k=>P2.push(Y.rank[k]));
-  /* 3. kapanış */const P3=[];if(S.adv!==undefined){const ac=cs[S.adv];P3.push(Y.advice(B(ac),mean(ac),ac.rev))}else{const bc=cs.reduce((a,c,i)=>v[i]>v[a]?i:a,0);P3.push(`<b>${U.advice}:</b> ${advOf(cs[bc])}`)}P3.push(ST.close[tone]);
-  W.push(P1.filter(Boolean).join(" "),P2.filter(Boolean).join(" "),P3.join(" "))}
+  /* 3. kapanış */const P3=[];if(S.adv!==undefined){const ac=cs[S.adv];P3.push(B2(ac)?Y.advice(B(ac),mean(ac),ac.rev):`<b>${U.advice}:</b> ${tadv(ac,topic)}`)}else{const bc=cs.reduce((a,c,i)=>v[i]>v[a]?i:a,0);P3.push(`<b>${U.advice}:</b> ${tadv(cs[bc],topic)}`)}P3.push(ST.close[tone]);
+  W.push(P1.filter(Boolean).join(" ").replace(/^./,ch=>ch.toLocaleUpperCase("tr")),P2.filter(Boolean).join(" "),P3.join(" "))}
  h+=ynBlock?`<div class="whole${n===1?lock:" lock-all"+(open?" shown":"")}">${ynBlock}</div>`:"";
  h+=`<section class="sec whole${n===1?lock:" lock-all"+(open?" shown":"")}"><h3>${n===1&&!ynBlock?esc(S.name):U.whole}</h3>${W.filter(Boolean).map(x=>x.startsWith(`<b>${U.advice}`)?`<p class="adv">${x}</p>`:`<p>${x}</p>`).join("")}</section>`;
- if(n>1||o.spread==="evet")h+=`<section class="sec"><h3>${U.cards}</h3>${cs.map((c,i)=>`<div class="tcr${n>1?lock:""}" data-i="${i}"><div class="tcrh">${img(c.id,c.rev,"mini")}<div><h4>${n>1?(i+1)+". ":""}${esc(c.pos[0])} · ${esc(nm(c))}</h4><p class="pd">${esc(c.pos[1])}</p></div></div><p>${opener(c)} ${mean(c)}</p>${topic!=="genel"?`<p>${topicLine(c,c.rev,topic)}</p>`:""}<p class="adv"><b>${U.advice}:</b> ${advOf(c)}</p></div>`).join("")}</section>`;
+ if(n>1||o.spread==="evet")h+=`<section class="sec"><h3>${U.cards}</h3>${cs.map((c,i)=>`<div class="tcr${n>1?lock:""}" data-i="${i}"><div class="tcrh">${img(c.id,c.rev,"mini")}<div><h4>${n>1?(i+1)+". ":""}${esc(c.pos[0])} · ${esc(nm(c))}</h4><p class="pd">${esc(c.pos[1])}</p></div></div><p>${opener(c,topic)} ${mean(c)}</p><p class="adv"><b>${U.advice}:</b> ${tadv(c,topic)}</p></div>`).join("")}</section>`;
  return h+`<p class="note">${U.note}</p>`}
 /* ---------- kart sözlüğü ---------- */
 function astroOf(c){return c.major?T.ASTRO[c.num]:`${c.el} elementi`}
@@ -3543,6 +3662,9 @@ function live(c,o){const [y,m,d]=o.date,now=o.now||new Date(),pl=o.place,sg=o.sg
  const w=wheel(sg,{d0,me:mine(c).p,now:isToday?now:null,col:G.WCOL[wd].h,wp,wn:L.WD[wd],rise:P.polar?null:P.rise,set:P.polar?null:P.set});
  const n=curH?`<b>${G.now}:</b> ${G.PG[curH.p]} ${G.GEN[curH.p]} saati (${ft(curH.s)}–${ft(curH.e)}): ${G.HOUR[curH.p]}.`:"";
  return {w,n}}
+/* V0.7.5 (A4): değişmeyen açıklamalar ilk 7 gün açık, sonra "Nasıl okunur?" altında katlı (o.yeni===false) */
+const EKG=typeof EK!=="undefined"&&EK?EK:typeof EK_TR!=="undefined"?EK_TR:null;
+function nas(o,t){return o.yeni===false&&EKG?`<details class="gnas"><summary class="gsm">${EKG.nasil}</summary><p class="gsm">${t}</p></details>`:`<p class="gsm">${t}</p>`}
 function render(c,o){const [y,m,d]=o.date,now=o.now||new Date(),pl=o.place,sg=segs(y,m,d,pl.lat,pl.lon),P=pday(y,m,d,pl.lat,pl.lon),me=mine(c),col=color(c,y,m,d),F=fit(c,y,m,d),d0=new Date(y,m-1,d);
  const isToday=same(now,d0),LV=live(c,{...o,sg,P}),W=LV.w;
  const up=sg.filter(h=>(h.p==="Jüpiter"||h.p==="Venüs")&&h.s.getHours()>=7&&(!isToday||h.e>now)).slice(0,4);
@@ -3552,17 +3674,17 @@ function render(c,o){const [y,m,d]=o.date,now=o.now||new Date(),pl=o.place,sg=se
  /* V0.7.3: haftanın gününün göğü (Kütüphane), o gezegenin günüyle ilk karşılaşmada bir kez */
  if(o.seen&&typeof Kutuphane!=="undefined"){try{const g=Kutuphane.gokHTML(F.wd,o.seen);top+=g.html;if(o.shown)o.shown.push(...g.shown)}catch(x){}}
  top+=`<p class="gnow" id="gnow"${LV.n?"":" hidden"}>${LV.n}</p>`;
- top+=`<h3>${G.hoursHead}</h3><div class="ghl">${up.length?up.map(hh).join(""):"—"}</div><p class="gsm">${G.luckyNote}</p>`;
+ top+=`<h3>${G.hoursHead}</h3><div class="ghl">${up.length?up.map(hh).join(""):"—"}</div>${nas(o,G.luckyNote)}`;
  top+=`<h3>${G.mine}: ${G.PG[me.p]} ${pnm(me.p)}</h3><div class="ghl">${myH.map(hh).join("")||"—"}</div><p class="gsm">${G.mineWhy(pnm(me.p),me.why)}</p>`;
  top+=`<p class="gsm gpl">${G.place}: <b>${esc(pl.name)}</b>${pl.birth?` (${G.placeBirth})`:""} · ${G.sunrise} ${P.polar?"—":ft(P.rise)} · ${G.sunset} ${P.polar?"—":ft(P.set)} · <button type="button" class="lnk" data-gplace="1">${G.placeChange}</button></p>`;
  if(P.polar)top+=`<p class="gsm">${G.polar}</p>`;
  top+=`<div class="btns" style="margin-top:10px"><button type="button" class="btn main" data-gshare="1">${G.SH?G.SH.btn:"✧"}</button></div>`;
  top+=`<div class="gplace" id="gplace" hidden><p class="gsm">${G.placeHint}</p><input id="gpq" placeholder="örn. ankara" autocomplete="off"><div class="chips" id="gpr"></div>${pl.birth?"":`<button type="button" class="lnk" data-gpreset="1">${G.placeReset}</button>`}</div></div></section>`;
- const cs=`<section class="gsec gcolr"><h3>${G.colorHead}</h3><div class="gsw"><i style="background:${col.w.h}"></i><div><b>${cap(col.w.n)}</b> · ${L.WD[F.wd]}, ${G.GEN[col.wp]} günü<p class="gsm">${G.wcolNote}</p></div></div><div class="gsw"><i style="background:${col.sc.h}"></i><div><b>${G.supCol(col.sc.n)}</b> ${col.txt}<p class="gsm">${G.supWhy}</p></div></div></section>`;
+ const cs=`<section class="gsec gcolr"><h3>${G.colorHead}</h3><div class="gsw"><i style="background:${col.w.h}"></i><div><b>${cap(col.w.n)}</b> · ${L.WD[F.wd]}, ${G.GEN[col.wp]} günü${nas(o,G.wcolNote)}</div></div><div class="gsw"><i style="background:${col.sc.h}"></i><div><b>${G.supCol(col.sc.n)}</b> ${col.txt}${nas(o,G.supWhy)}</div></div></section>`;
  const L2=F.list.slice().sort((p,q)=>q.s-p.s);
- const fs=`<section class="gsec gfit"><h3>${G.fitHead}</h3><ul class="gfl">${L2.map(x=>{const b=bestHour(x.k,sg,isToday?now:null);return `<li class="st${x.st}"><i class="gi">${G.ACT[x.k][0]}</i><div><b>${G.ACT[x.k][1]}</b><span class="gr">${x.why}${b&&x.st>=3?`; ${G.bestH(ft(b.s),ft(b.e),pnm(b.p))}`:""}.</span></div><span class="gst" aria-label="${x.st}/5"><span>${"●".repeat(x.st)}<em>${"●".repeat(5-x.st)}</em></span><small>${G.LV[x.st]}</small></span></li>`}).join("")}</ul><p class="gsm">${G.fitNote}</p></section>`;
- const cy=o.cy||y,cm=o.cm||m,cal=`<section class="gsec gcals"><h3>${G.calHead}</h3><div id="gcalb">${calHTML(c,cy,cm,o.sel||(cy===y&&cm===m?d:1),now,pl.lat<0)}</div><p class="gsm">${G.calNote}</p></section>`;
- const ta=todayAngel(c,y,m,d),an=`<section class="gsec gang"><h3>${G.angHead}</h3><div class="gtn"><b>${ta.n}</b><div><b>${G.angToday}</b><p>${ta.t}</p><p class="gsm">${G.angTodayWhy(ta.pd)}</p></div></div><p class="gsm">${G.angNote}</p><form class="gaf" id="gaf"><input id="gai" inputmode="numeric" maxlength="8" placeholder="${G.angPh}" aria-label="${G.angHead}"><button class="btn" type="submit">${G.angBtn}</button></form><p class="gar" id="gar" role="status"></p></section>`;
+ const fs=`<section class="gsec gfit"><h3>${G.fitHead}</h3><ul class="gfl">${L2.map(x=>{const b=bestHour(x.k,sg,isToday?now:null);return `<li class="st${x.st}"><i class="gi">${G.ACT[x.k][0]}</i><div><b>${G.ACT[x.k][1]}</b><span class="gr">${x.why}${b&&x.st>=3?`; ${G.bestH(ft(b.s),ft(b.e),pnm(b.p))}`:""}.</span></div><span class="gst" aria-label="${x.st}/5"><span>${"●".repeat(x.st)}<em>${"●".repeat(5-x.st)}</em></span><small>${G.LV[x.st]}</small></span></li>`}).join("")}</ul>${nas(o,G.fitNote)}</section>`;
+ const cy=o.cy||y,cm=o.cm||m,cal=`<section class="gsec gcals"><h3>${G.calHead}</h3><div id="gcalb">${calHTML(c,cy,cm,o.sel||(cy===y&&cm===m?d:1),now,pl.lat<0)}</div>${nas(o,G.calNote)}</section>`;
+ const ta=todayAngel(c,y,m,d),an=`<section class="gsec gang"><h3>${G.angHead}</h3><div class="gtn"><b>${ta.n}</b><div><b>${G.angToday}</b><p>${ta.t}</p><p class="gsm">${G.angTodayWhy(ta.pd)}</p></div></div>${nas(o,G.angNote)}<form class="gaf" id="gaf"><input id="gai" inputmode="numeric" maxlength="8" placeholder="${G.angPh}" aria-label="${G.angHead}"><button class="btn" type="submit">${G.angBtn}</button></form><p class="gar" id="gar" role="status"></p></section>`;
  return `<div class="gun">${top}<div class="ggrid">${fs}${cs}${an}</div>${cal}</div>`}
 const cap=s=>s.charAt(0).toLocaleUpperCase(LC)+s.slice(1);
 /* telefon ana sayfası için tek satırlık özet */
@@ -3823,11 +3945,11 @@ function menzilHTML(o){const now=o.now||new Date(),seen=o.seen||new Set(),Z=T.MZ
  const wd=d=>`${L.WD[d.getDay()]} ${tmL(d)}`;
  let h=`<section class="gsec gmz"><h3>☽︎ ${Z.head} <small>· ${Z.sub}</small></h3>`;
  if(!seen.has("m_intro")){shown.push("m_intro");h+=`<p class="tstory">${Z.intro}</p>`}
- h+=`<p>${Z.now(esc(m.n),r.i+1)} <span class="tsm">(“${esc(m.a)}”, ${esc(m.y)})</span></p>`;
+ h+=`<p>${Z.now(esc(m.n),r.i+1)} <span class="tsm">(“${esc(m.a)}”${Z.adVeren?"; "+Z.adVeren(esc(m.y)):", "+esc(m.y)})</span></p>`;
  const id="m_"+(r.i+1);
  if(!seen.has(id)){shown.push(id);h+=`<p class="tstory"><span class="tsm">${Z.newOne}</span> ${m.h}</p>`}else h+=`<details class="tst"><summary class="tsm">${esc(m.n)}: hikâyesi</summary><p>${m.h}</p></details>`;
  h+=`<ul class="gmzl"><li class="ok"><b>${Z.suits}:</b> ${m.u.join(", ")}.</li>${m.m&&m.m.length?`<li><b>${Z.mid}:</b> ${m.m.join(", ")}.</li>`:""}${m.b.length?`<li class="no"><b>${Z.wait}:</b> ${m.b.join(", ")}.</li>`:""}</ul>`;
- h+=`<p class="tsm">${Z.since(wd(r.since))} ${Z.until(wd(r.until))}</p><p class="tsm">${Z.note}</p></section>`;
+ h+=`<p class="tsm">${Z.since(wd(r.since))} ${Z.until(wd(r.until))}</p>${o.yeni===false&&Z.nasil?`<details class="gnas"><summary class="tsm">${Z.nasil}</summary><p class="tsm">${Z.note}</p>${Z.sayim?`<p class="tsm">${Z.sayim}</p>`:""}</details>`:`<p class="tsm">${Z.note}</p>${Z.sayim?`<details class="gnas"><summary class="tsm">${Z.sayimBas}</summary><p class="tsm">${Z.sayim}</p></details>`:""}`}</section>`;
  return {html:h,shown}}
 
 return {pcA,tmL,render,tick,teaser,todayHTML,menzil,menzilHTML,nextSolar,nextLunar,list,localSolar,localLunar,centralPath,partialZone,moonZone,mapSVG,house,nearest};
@@ -4018,12 +4140,21 @@ $("saatyok").addEventListener("change",e=>{$("saat").disabled=e.target.checked;$
 const pad=n=>String(n).padStart(2,"0"),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 let kind="gun",kindO=0,persp="ay",topic="genel",ctx=null,chartR=null;$("seldate").value=iso(new Date());
 function press(box,el){box.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===el)))}
+/* V0.7.5: uzun süren etkiler (arka plan) haftada bir, ay boyu olanlar ayda bir tam; arada katlı. Hafıza cihazda, profil başına */
+function arkaOpt(k,y,m,d){if(k!=="gun")return undefined;const td=iso(new Date());if(iso(new Date(y,m-1,d))!==td)return undefined;
+ let A={};try{A=JSON.parse(localStorage.getItem("gokyuzu_arka")||"{}")||{}}catch(x){}const id=active||"ornek",a=A[id]||{},t=Date.UTC(y,m-1,d)/864e5,ay=td.slice(0,7);
+ const full={w:a.w==null||t-a.w>=7||a.w===t,m:a.m==null||a.m===ay&&a.md===td||a.m!==ay};
+ if(full.w&&a.w!==t)a.w=t;if(full.m&&a.m!==ay){a.m=ay;a.md=td}A[id]=a;try{localStorage.setItem("gokyuzu_arka",JSON.stringify(A))}catch(x){}return {full}}
+/* V0.7.5 (A4): Günün Çarkı'nın açıklamaları ilk 7 gün açık; sonra "Nasıl okunur?" altında */
+function gunYeni(){try{let f=localStorage.getItem("gokyuzu_gun_ilk");const td=iso(new Date());if(!f){f=td;localStorage.setItem("gokyuzu_gun_ilk",f)}return (new Date(td)-new Date(f))/864e5<7}catch(x){return true}}
+/* V0.7.5 (A5): Tefviz bakılan konunun puanına göre (genelde genel puan); konu puanı 4 ya da 5 ise hiç çıkmaz */
+function tefSkor(X,tp){const ts=tp!=="genel"&&X.tp&&X.tp[tp]?X.tp[tp].s:X.score;return Reading.lvl(ts)>=3?null:ts}
 function show(scroll){
  if(!ctx)return;let [y,m,d]=$("seldate").value.split("-").map(Number);
  if(!(y>=1900&&y<=2099&&m>=1&&d>=1)){const t=new Date(Math.min(Math.max(y>0?y:new Date().getFullYear(),1900),2099),(m||1)-1,d||1);y=t.getFullYear();m=t.getMonth()+1;d=t.getDate();$("seldate").value=iso(t)}
- let html;try{html=Reading.render(ctx,kind,persp,[y,m,d],topic);if(kind==="dogum"&&topic==="genel"&&(persp==="bati"||persp==="hepsi"))html+=chartHTML(chartR)}catch(x){$("err").textContent="Yorum hesaplanamadı: "+x.message;return}
+ let html;try{html=Reading.render(ctx,kind,persp,[y,m,d],topic,arkaOpt(kind,y,m,d));if(kind==="dogum"&&topic==="genel"&&(persp==="bati"||persp==="hepsi"))html+=chartHTML(chartR)}catch(x){$("err").textContent="Yorum hesaplanamadı: "+x.message;return}
  /* V0.7.3: zor günde, yorumun sonunda Tefviz-name'den bir dize (profil başına en fazla 7 günde bir) */
- let tef="";if(kind==="gun")try{const td=iso(new Date());if(iso(new Date(y,m-1,d))===td){const R=Reading.day(ctx,y,m,d);tef=Kutuphane.tefviz((R[persp]||R.hepsi).score,active||"ornek|"+ctx.p.date+"|"+ctx.p.time,td,ST);html+=tef}}catch(x){}
+ let tef="";if(kind==="gun")try{const td=iso(new Date());if(iso(new Date(y,m-1,d))===td){const R=Reading.day(ctx,y,m,d),ts=tefSkor(R[persp]||R.hepsi,topic);if(ts!==null)tef=Kutuphane.tefviz(ts,active||"ornek|"+ctx.p.date+"|"+ctx.p.time,td,ST);html+=tef}}catch(x){}
  /* V0.7.4: bugünün yorumunda öne çıkan gezegenin hikâyesi (cihazda her gezegen bir kez, günde en fazla bir; Tefviz günü yok) */
  if(kind==="gun")try{const td=iso(new Date());if(iso(new Date(y,m-1,d))===td){const g=Kutuphane.gezegen(html,hAll(),td,ST,!!tef);html=g.html;hMark(g.shown)}}catch(x){}
  $("out").innerHTML=html;ro.disconnect();const w=wbox();if(w)ro.observe(w);
@@ -4313,7 +4444,7 @@ function gShow(force){const o=$("gout");if(!ctx){$("gneed").hidden=false;o.inner
  const t=new Date(),pl=gPlace(),k=[ctx.p.date,ctx.p.time,ctx.p.noTime,ctx.p.lat,ctx.p.lon,ctx.p.sex,iso(t),pl.lat,pl.lon].join("|");
  if(!force&&k===gKey&&o.firstChild){gLive();return}gKey=k;if(!gCal||force!=="keep")gCal={y:t.getFullYear(),m:t.getMonth()+1,sel:t.getDate()};
  let gs=null;const gsh=[];try{gs=hSeen()}catch(x){}
- try{o.innerHTML=Gun.render(ctx,{date:gToday(),now:t,place:pl,cy:gCal.y,cm:gCal.m,sel:gCal.sel,seen:gs,shown:gsh});try{hMark(gsh)}catch(x){}}catch(x){o.innerHTML=`<div class="err">Günün Çarkı hesaplanamadı: ${esc(x.message)}</div>`}
+ try{o.innerHTML=Gun.render(ctx,{date:gToday(),now:t,place:pl,yeni:gunYeni(),cy:gCal.y,cm:gCal.m,sel:gCal.sel,seen:gs,shown:gsh});try{hMark(gsh)}catch(x){}}catch(x){o.innerHTML=`<div class="err">Günün Çarkı hesaplanamadı: ${esc(x.message)}</div>`}
  gExtra(o,t,pl)}
 function gLive(){const w=document.querySelector("#gout .gwheel");if(!w||!ctx)return;try{const L=Gun.live(ctx,{date:gToday(),now:new Date(),place:gPlace()});w.innerHTML=L.w;const n=$("gnow");if(n){n.innerHTML=L.n;n.hidden=!L.n}}catch(x){}}
 function gCalR(){$("gcalb").innerHTML=Gun.calHTML(ctx,gCal.y,gCal.m,gCal.sel,new Date(),gPlace().lat<0)}
@@ -4347,7 +4478,7 @@ function tutShow(force){const o=$("tutout"),t=new Date(),pl=tPlace(),k=[ctx?[ctx
  try{const r=Tutulma.render(ctx,{now:t,place:pl,custom:pl.custom,seen:hSeen()});o.innerHTML=r.html;hMark(r.shown)}catch(x){o.innerHTML=`<div class="err">Tutulmalar hesaplanamadı: ${esc(x.message)}</div>`}}
 function gExtra(o,t,pl){const g=o.querySelector(".gun");if(!g)return;
  try{const d=Tutulma.todayHTML(ctx,{now:t,place:pl,seen:hSeen()});if(d.html){g.insertAdjacentHTML("afterbegin",d.html);hMark(d.shown)}}catch(x){}
- try{const m=Tutulma.menzilHTML({now:t,seen:hSeen()}),gg=g.querySelector(".ggrid");(gg||g).insertAdjacentHTML(gg?"afterend":"beforeend",m.html+`<button type="button" class="mgun gtut" data-tgo="1">${Tutulma.teaser(t)}</button>`);hMark(m.shown)}catch(x){}}
+ try{const m=Tutulma.menzilHTML({now:t,seen:hSeen(),yeni:gunYeni()}),gg=g.querySelector(".ggrid");(gg||g).insertAdjacentHTML(gg?"afterend":"beforeend",m.html+`<button type="button" class="mgun gtut" data-tgo="1">${Tutulma.teaser(t)}</button>`);hMark(m.shown)}catch(x){}}
 $("m-tut").addEventListener("click",e=>{const b=e.target.closest("[data-tplace],[data-tpc],[data-tpreset]");if(!b)return;
  if(b.dataset.tplace){const p=$("tplace");p.hidden=!p.hidden;if(!p.hidden)$("tpq").focus()}
  else if(b.dataset.tpc){const c=tHits[+b.dataset.tpc];if(!c)return;try{ST.setItem(GPK,JSON.stringify({name:c.name,lat:c.lat,lon:c.lon}))}catch(x){}gKey="";tutShow(true)}
