@@ -1,6 +1,6 @@
 # Yedi Gök
 
-Yedi bakış açısıyla gökyüzü haritası: doğum haritası, günlük–haftalık–aylık–yıllık yorumlar, tarot falı, **Gök olayları** (sıradaki Merkür, Venüs ve Mars geri gidişleri, dolunay ve yeni aylar, tutulmalar, ekinoks ve gündönümleri; geri sayım ve haritanda düştüğü ev; tutulmalarda şehrinden görünüş ve dünya haritası), tarot günlüğü (fallarına not, ay sonu özeti, günün kartları takvimi), **Kütüphane** (burçların hikâyeleri, gökyüzü masalları, Marifetname'den yazılar ve yedi gezegenin hikâyesi) ve **Gökyüzü Raporum** (haritan, önümüzdeki 3 yıl, sayılar ve Doğu'nun gözüyle; PDF olarak kaydedilebilir). Tek sayfalık bir web uygulaması: bütün hesaplar cihazında yapılır, girdiğin bilgiler hiçbir yere gönderilmez. Bir kez açtıktan sonra internetsiz de çalışır.
+Yedi bakış açısıyla gökyüzü haritası: doğum haritası, günlük–haftalık–aylık–yıllık yorumlar, tarot falı, **Gök olayları** (sıradaki Merkür, Venüs ve Mars geri gidişleri, dolunay ve yeni aylar, tutulmalar, ekinoks ve gündönümleri; geri sayım ve haritanda düştüğü ev; tutulmalarda şehrinden görünüş ve dünya haritası), tarot günlüğü (fallarına not, ay sonu özeti, günün kartları takvimi), **Kütüphane** (burçların hikâyeleri, gökyüzü masalları, Marifetname'den yazılar, yedi gezegenin hikâyesi ve yetişkinler için on iki **gece masalı**) ve **Gökyüzü Raporum** (haritan, önümüzdeki 3 yıl, sayılar ve Doğu'nun gözüyle; PDF olarak kaydedilebilir). Tek sayfalık bir web uygulaması: bütün hesaplar cihazında yapılır, girdiğin bilgiler hiçbir yere gönderilmez. Bir kez açtıktan sonra internetsiz de çalışır.
 
 İlk açılışta seni en çok neyin ilgilendirdiği sorulur; ana sayfa buna göre dizilir. Yazı boyu ve gizlemek istediğin bölümler Ayarlar'dan değişir.
 
@@ -19,6 +19,7 @@ Yedi bakış açısıyla gökyüzü haritası: doğum haritası, günlük–haft
 - Dünya haritası: Natural Earth 1:110m kıyı çizgileri (kamu malı)
 - Ay menzilleri, yedi kat gök ve Tefviz-name: Erzurumlu İbrahim Hakkı, Marifetname (1757, kamu malı); açıklamalar bu uygulama için yeniden yazıldı, Tefviz-name'nin dizeleri kaynaklarda birbirini tutan bentlerden alındı
 - Burç hikâyeleri: Aratos, Eratosthenes'e atfedilen Katasterismoi ve Hyginus'un Astronomica'sındaki eski anlatılardan bu uygulama için yeniden yazıldı
+- Gece masalları: on iki burç için, bu uygulama için yazılmış özgün masallar
 - Yedi gezegenin hikâyesi: eski adlar TDV İslâm Ansiklopedisi'nin "Yıldız" maddesinden ve divan şiiri üzerine çalışmalardan, Roma ve Yunan adları genel gökbilim kaynaklarından; metinler bu uygulama için yazıldı
 - Tarot görselleri: Rider–Waite–Smith destesi, 1909, çizim Pamela Colman Smith (kamu malı; tarama Steve P., steve-p.org)
 - Yazı tipleri: Cormorant Garamond, Literata, Noto Sans Symbols 1–2; SIL Open Font License
