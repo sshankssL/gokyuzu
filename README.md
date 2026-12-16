@@ -1,6 +1,6 @@
 # Yedi Gök
 
-Yedi bakış açısıyla gökyüzü haritası: doğum haritası, günlük–haftalık–aylık–yıllık yorumlar, tarot falı, **Tutulmalar** (bir sonraki Güneş ve Ay tutulması, şehrinden görünüşü, dünya haritası), **Kütüphane** (burçların hikâyeleri, gökyüzü masalları ve Marifetname'den yazılar) ve **Gökyüzü Raporum** (haritan, önümüzdeki 3 yıl, sayılar ve Doğu'nun gözüyle; PDF olarak kaydedilebilir). Tek sayfalık bir web uygulaması: bütün hesaplar cihazında yapılır, girdiğin bilgiler hiçbir yere gönderilmez. Bir kez açtıktan sonra internetsiz de çalışır.
+Yedi bakış açısıyla gökyüzü haritası: doğum haritası, günlük–haftalık–aylık–yıllık yorumlar, tarot falı, **Tutulmalar** (bir sonraki Güneş ve Ay tutulması, şehrinden görünüşü, dünya haritası), **Kütüphane** (burçların hikâyeleri, gökyüzü masalları, Marifetname'den yazılar ve yedi gezegenin hikâyesi) ve **Gökyüzü Raporum** (haritan, önümüzdeki 3 yıl, sayılar ve Doğu'nun gözüyle; PDF olarak kaydedilebilir). Tek sayfalık bir web uygulaması: bütün hesaplar cihazında yapılır, girdiğin bilgiler hiçbir yere gönderilmez. Bir kez açtıktan sonra internetsiz de çalışır.
 
 **Telefona kurmak (Android, Chrome):** adresi aç → sağ üstteki ⋮ menü → **Ana ekrana ekle** ya da **Uygulamayı yükle**.
 
@@ -17,6 +17,7 @@ Yedi bakış açısıyla gökyüzü haritası: doğum haritası, günlük–haft
 - Dünya haritası: Natural Earth 1:110m kıyı çizgileri (kamu malı)
 - Ay menzilleri, yedi kat gök ve Tefviz-name: Erzurumlu İbrahim Hakkı, Marifetname (1757, kamu malı); açıklamalar bu uygulama için yeniden yazıldı, Tefviz-name'nin dizeleri kaynaklarda birbirini tutan bentlerden alındı
 - Burç hikâyeleri: Aratos, Eratosthenes'e atfedilen Katasterismoi ve Hyginus'un Astronomica'sındaki eski anlatılardan bu uygulama için yeniden yazıldı
+- Yedi gezegenin hikâyesi: eski adlar TDV İslâm Ansiklopedisi'nin "Yıldız" maddesinden ve divan şiiri üzerine çalışmalardan, Roma ve Yunan adları genel gökbilim kaynaklarından; metinler bu uygulama için yazıldı
 - Tarot görselleri: Rider–Waite–Smith destesi, 1909, çizim Pamela Colman Smith (kamu malı; tarama Steve P., steve-p.org)
 - Yazı tipleri: Cormorant Garamond, Literata, Noto Sans Symbols 1–2; SIL Open Font License
 - Arka planlar, kart arka yüzü ve simge: yapay zekâ ile üretildi
