@@ -1,0 +1,32 @@
+{
+  "name": "Yedi Gök",
+  "short_name": "Yedi Gök",
+  "description": "Sieben Himmel: dein Himmel aus sieben Blickwinkeln. Geburtshoroskop, Tages- und Jahresdeutung, Tarot. Alles wird auf deinem Gerät berechnet.",
+  "lang": "de",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#120e19",
+  "theme_color": "#120e19",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
