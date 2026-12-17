@@ -1,0 +1,32 @@
+{
+  "name": "Yedi Gök",
+  "short_name": "Yedi Gök",
+  "description": "Семь небес: твоё небо с семи сторон. Натальная карта, прогнозы на день и на год, таро. Всё считается на твоём устройстве.",
+  "lang": "ru",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#120e19",
+  "theme_color": "#120e19",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
