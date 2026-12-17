@@ -2864,6 +2864,7 @@ return {
 LC:"tr",          /* büyük/küçük harf ve tarih biçimi için yerel ayar */
 dec:",",          /* ondalık ayırıcı */
 pct,ve,list,gen,dat,
+merhaba:ad=>`Merhaba, ${ad}`,   /* telefonda ana sayfa başlığı */
 asp:{},           /* açı türlerinin görünen adı (anahtar: kavuşum, altmışlık, kare, üçgen, karşıt); Türkçede anahtarın kendisi */
 /* ay ve gün adları; tarih kalıpları */
 MON:["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"],
@@ -3487,7 +3488,8 @@ var EK2_TR={
   ["Yarın işler kolay akacak.","Yarın rüzgâr arkandan esecek; değerlendir.","Yarın kapılar açık; ertelediğin bir şeye başla.","Yarın enerjin yüksek olacak; bunu bir işe harca.","Yarın şans senden yana; fırsatları kaçırma.","Yarın parlak bir gün; kendine güven."]],
  /* listede olmayan cümlelerde "bugün" sözcüğü "yarın" olur */
  yarinMoodBase:["Yarın biraz yorucu bir gün olabilir; yavaş ve dikkatli git.","Yarın dengeli, sakin bir gün.","Yarın akış senden yana."],
- yarin:s=>String(s).replace(/\bBugün\b/g,"Yarın").replace(/\bbugün\b/g,"yarın").replace(/^Gün bitmeden /,"Yarın gün bitmeden ").replace(/\bbu akşam\b/g,"yarın akşam").replace(/\bBu akşam\b/g,"Yarın akşam"),
+ /* V0.8 (C1): \b Türkçe harfte çalışmıyordu ("Bugünün" → "Yarınün"); harf sınırı \p{L} ile, ekli biçimler de çevrilir */
+ yarin:s=>String(s).replace(/(?<!\p{L})([Bb])ugün(ün|ü|kü|e|den|de|le)?(?!\p{L})/gu,(m,b,e)=>(b==="B"?"Y":"y")+"arın"+({"ün":"ın","ü":"ı","kü":"ki","e":"a","den":"dan","de":"da","le":"la"}[e]||"")).replace(/^Gün bitmeden /,"Yarın gün bitmeden ").replace(/\bbu akşam\b/g,"yarın akşam").replace(/\bBu akşam\b/g,"Yarın akşam"),
  gece:{not:d=>`Gece yarısını geçtin; bu yorum ${d} için.`,dun:"Dünü göster"},
  olagan:{
   baslik:"Küçük bir öneri:",
@@ -5018,7 +5020,9 @@ const SYN={
 const UI={title:"Tarot",cats:CATS,rev:"reversed",up:"upright",cards:"Card by card",whole:"The whole spread",question:"Your question",noQ:"No question written; the cards are read in general.",
  birth:(nm,list)=>`${nm?nm+", your":"Your"} birth card is ${list}.`,note:"Tarot is a symbolic tool; the cards are drawn at random, and the readings are for fun and for reflecting on yourself.",
  topicLbl:{genel:"General",ask:"Love",is:"Work",para:"Money"},kw:"Keywords",tapHint:"Tap the cards to open them one by one.",openAll:"Open all",advice:"Advice"};
-return {ADV_MAJ,ADV_SUIT,REVADV,ROLE,ROLET,STORY,DAYT,MAJ_N,ROMAN,MAJ,RANKN,SUITS,REVT,SPREADS,SYN,UI,CATS,MAJ_EN,RANK_EN,SUIT_EN,ASTRO,SIGNCARD,PLANETCARD,SUITX,QS};
+/* English card names: "Knight of Cups", "Ace of Wands" (Turkish puts the suit first: "Kupa Şövalyesi") */
+const adFn=(s,r)=>`${r} of ${s}`;
+return {adFn,ADV_MAJ,ADV_SUIT,REVADV,ROLE,ROLET,STORY,DAYT,MAJ_N,ROMAN,MAJ,RANKN,SUITS,REVT,SPREADS,SYN,UI,CATS,MAJ_EN,RANK_EN,SUIT_EN,ASTRO,SIGNCARD,PLANETCARD,SUITX,QS};
 })();
 if(typeof module!=="undefined")module.exports=TAROT_EN;
 /* Yedi Gök — Eclipses and lunar mansions (V0.8), English. Same keys as tutulma_tr.js.
@@ -5513,7 +5517,7 @@ mob:{
  /* bottom tabs */
  tab:{ana:"Home",yorum:"Reading",tarot:"Tarot",profil:"Profile",paylas:"Share"},
  /* screen titles (keep the order of the screens) */
- T:{ana:"Yedi Gök",zaman:"When?",aci:"From which angle?",konu:"Which topic?",yorum:"Reading",tmenu:"Tarot",tsoru:"What's your question?",tacilim:"Spread",tkonu:"Topic",tdeste:"Choose your cards",tfal:"Your reading",tsenin:"Your cards",tsozluk:"Card dictionary",tgecmis:"Past readings",profil:"Profile",paylas:"Share",rapor:"My Sky Report",gun:"Wheel of the Day",talbum:"Your card album",tut:"Eclipses",kut:"Library"},
+ T:{ana:"Yedi Gök",zaman:"When?",aci:"Which angle?",konu:"Which topic?",yorum:"Reading",tmenu:"Tarot",tsoru:"Your question",tacilim:"Spread",tkonu:"Topic",tdeste:"Pick your cards",tfal:"Your reading",tsenin:"Your cards",tsozluk:"Card dictionary",tgecmis:"Past readings",profil:"Profile",paylas:"Share",rapor:"My Sky Report",gun:"Wheel of the Day",talbum:"Your card album",tut:"Eclipses",kut:"Library"},
  /* reading steps */
  needP:"For readings, your birth details are needed first.",
  profOlustur:"Create your profile",
@@ -5571,6 +5575,7 @@ const pct=n=>`${n}%`;
 const ord=i=>["first","second","third","fourth"][i],th=n=>n+((n%100>=11&&n%100<=13)?"th":(["th","st","nd","rd"][n%10]||"th"));
 return {
 LC:"en",
+merhaba:ad=>`Hello, ${ad}`,   /* home screen title on the phone */
 dec:".",
 pct,ve,list,gen,dat,
 asp:{"kavuşum":"conjunction","altmışlık":"sextile","kare":"square","üçgen":"trine","karşıt":"opposition"},
@@ -6441,7 +6446,7 @@ const UM=()=>(typeof UIM!=="undefined"&&UIM)||(typeof UIM_TR!=="undefined"?UIM_T
 const SUITK=T.SUITS.map(s=>s.key);
 /* ---------- deste ---------- */
 function card(id){if(id<22)return {id,major:true,num:id,name:T.MAJ_N[id],en:T.MAJ_EN[id],roman:T.ROMAN[id],d:T.MAJ[id],suit:"maj",adv:T.ADV_MAJ[id]};
- const si=Math.floor((id-22)/14),r=(id-22)%14+1,S=T.SUITS[si];return {id,major:false,suit:S.key,suitName:S.plural,el:S.el,rank:r,court:r>10,name:`${S.name} ${T.RANKN[r-1]}`,en:`${T.RANK_EN[r-1]} of ${T.SUIT_EN[S.key]}`,roman:r<=10?String(r):"",d:S.cards[r-1],adv:T.ADV_SUIT[S.key][r-1]}}
+ const si=Math.floor((id-22)/14),r=(id-22)%14+1,S=T.SUITS[si];return {id,major:false,suit:S.key,suitName:S.plural,el:S.el,rank:r,court:r>10,name:T.adFn?T.adFn(S.name,T.RANKN[r-1]):`${S.name} ${T.RANKN[r-1]}`,en:`${T.RANK_EN[r-1]} of ${T.SUIT_EN[S.key]}`,roman:r<=10?String(r):"",d:S.cards[r-1],adv:T.ADV_SUIT[S.key][r-1]}}
 function secureRand(){if(typeof crypto!=="undefined"&&crypto.getRandomValues){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}return Math.random()}
 function shuffle(rng){const R=rng||secureRand,a=Array.from({length:78},(_,i)=>i);for(let i=77;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
@@ -6453,7 +6458,7 @@ function yesNo(p){const c=card(p.id),v=ynv(c.d[7],p.rev);return v>=0.5?1:v<=-0.5
 const dsum=n=>String(n).split("").reduce((a,c)=>a+(+c),0);
 function birthCards(y,m,d){let n=dsum(y+m+d);while(n>22)n=dsum(n);const out=[n===22?0:n];let k=n;while(k>=10){k=dsum(k);out.push(k)}return out}
 /* ---------- görseller ---------- */
-const img=(id,rev,cls)=>`<img class="${cls||"cimg"}${rev?" rev":""}" src="${IMG.c[id]}" alt="${esc(card(id).name)}${rev?" (ters)":""}" draggable="false">`;
+const img=(id,rev,cls)=>`<img class="${cls||"cimg"}${rev?" rev":""}" src="${IMG.c[id]}" alt="${esc(card(id).name)}${rev?TT().revTag:""}" draggable="false">`;
 const back=cls=>`<img class="${cls||"cimg"}" src="${IMG.back}" alt="" draggable="false">`;
 /* ---------- açılım pozisyonları ---------- */
 function positions(key,iso){const S=T.SPREADS[key];if(!S.dyn)return S.pos;const d0=iso?new Date(iso):new Date(),D=(k)=>new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+k),fd=d=>UM().dayMon(d.getDate(),UM().MON[d.getMonth()]),Q=TT();
@@ -7889,10 +7894,10 @@ function skData(type,arg,showN){const p=active&&Profiles.get(db,active),nm=showN
   let hs=sg.filter(h=>(h.p==="Jüpiter"||h.p==="Venüs")&&h.s.getHours()>=7&&h.e>t);if(hs.length<2)hs=sg.filter(h=>(h.p==="Jüpiter"||h.p==="Venüs")&&h.s.getHours()>=7);
   return {seed,glyph:G.PG[F.wp],title:G.DAY[F.wp].split(":")[0],sub:UA.gunHafta(dstr,Reading.WD[F.wd])+(nm?SH.forN(nm):""),color:{n:capT(col.w.n),h:col.w.h},colorLabel:SH.colorL,hoursLabel:SH.hoursL,topLabel:SH.topL,
    hours:hs.slice(0,2).map(h=>({g:G.PG[h.p],c:G.PC[h.p],t:`${ftm(h.s)}–${ftm(h.e)}`})),top:F.list.slice().sort((a,b)=>b.s-a.s).slice(0,3).map(x=>G.ACT[x.k][1]),angel:Gun.todayAngel(ctx,y,m,d)}}
- if(type==="kimlik"){const c=ctx,S=LANG.SIGNS,bc=Tarot.card(Tarot.birthCards(c.by,c.bm,c.bd)[0]),M=Report._.matrix(c.by,c.bm,c.bd),me=M.e===8?11:M.e===11?8:M.e,mc=Tarot.card(me===22?0:me);
-  const third=c.has?{lab:SH.BIG[2],g:Share.SG[c.ascSign],s:S[c.ascSign]}:{lab:SH.china,g:East.BR[c.yearB],s:East.ANI[c.yearB]};
+ if(type==="kimlik"){const NX=LANG.NM||{},nx=(k,K)=>i=>(NX[k]||East[K])[i],ANI=nx("ani","ANI"),STN=nx("stn","STN"),KN=nx("kn","KN");/* V0.8: Doğu adları seçili dilde */const c=ctx,S=LANG.SIGNS,bc=Tarot.card(Tarot.birthCards(c.by,c.bm,c.bd)[0]),M=Report._.matrix(c.by,c.bm,c.bd),me=M.e===8?11:M.e===11?8:M.e,mc=Tarot.card(me===22?0:me);
+  const third=c.has?{lab:SH.BIG[2],g:Share.SG[c.ascSign],s:S[c.ascSign]}:{lab:SH.china,g:East.BR[c.yearB],s:ANI(c.yearB)};
   return {seed,name:nm||SH.kimlikK,kicker:nm?SH.kimlikK:"",big3:[{lab:SH.BIG[0],g:Share.SG[c.sunSign],s:S[c.sunSign]},{lab:SH.BIG[1],g:Share.SG[c.moonSign],s:S[c.moonSign]},third],
-   rows:[[SH.R.ved,`${c.nk.name} · ${S[c.sidMoonSign]}`],[SH.R.cin,`${SH.year(East.ANI[c.yearB])} · ${East.STN[c.dm]}`],[SH.R.jap,East.KN[c.honmei]],[SH.R.num,String(East.lifePath(c.by,c.bm,c.bd))],[SH.R.tar,`${bc.roman} · ${bc.name}`],[SH.R.mx,SH.center(M.e,mc.name)]]}}
+   rows:[[SH.R.ved,`${c.nk.name} · ${S[c.sidMoonSign]}`],[SH.R.cin,`${SH.year(ANI(c.yearB))} · ${STN(c.dm)}`],[SH.R.jap,KN(c.honmei)],[SH.R.num,String(East.lifePath(c.by,c.bm,c.bd))],[SH.R.tar,`${bc.roman} · ${bc.name}`],[SH.R.mx,SH.center(M.e,mc.name)]]}}
  if(type==="uyum"&&arg&&p){const U=RAPOR.UY,cA=Reading.context(p),cB=Reading.context(arg.partner),r=Report._.secUyum(cA,cB,arg.rel,p.ad,arg.partner.ad),ini=s=>s.charAt(0).toLocaleUpperCase(UI.LC)+".";
   return {seed,a:showN?p.ad:ini(p.ad),b:showN?arg.partner.ad:ini(arg.partner.ad),rel:U.REL[arg.rel],tot:r.tot,verdict:U.V[r.lv][0],sub:U.V[r.lv][1],bars:Object.keys(U.SYS).map(k=>[U.SYS[k],Math.round(r.SC[k])]),note:SH.uyNote}}
  return null}
@@ -8088,7 +8093,7 @@ if(MOBIL){
   if(s==="tdeste"&&!$("tdeckp").hidden)requestAnimationFrame(()=>tLayout(false))}
  function view(s,dir){if(cur){pos[cur]=scrollY;S[cur].classList.remove("on","back")}cur=s;last[TAB[s]]=s;
   S[s].classList.add("on");S[s].classList.toggle("back",dir==="back");
-  const p=active&&Profiles.get(db,active);$("mtitle").textContent=s==="ana"&&p?`Merhaba, ${p.ad}`:T[s];$("mstp").textContent=STP[s]||"";
+  const p=active&&Profiles.get(db,active);$("mtitle").textContent=s==="ana"&&p?UIM.merhaba(p.ad):T[s];$("mstp").textContent=STP[s]||"";
   $("mback").style.visibility=s==="ana"?"hidden":"visible";
   tabs.querySelectorAll("button").forEach(b=>{if(b.dataset.tab===TAB[s])b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   const md=s==="rapor"?"rapor":s==="gun"?"gun":s==="tut"?"tut":s==="kut"?"kut":TAB[s]==="tarot"?"tarot":"gok";if(document.documentElement.dataset.mode!==md)setMode(md);
@@ -8129,7 +8134,7 @@ if(MOBIL){
  $("kaydet").addEventListener("click",()=>{if($("err").textContent)return;editing=false;renderSum();if(wasNew)go("ana")});
  f.addEventListener("submit",()=>setTimeout(()=>{if(!$("err").textContent&&ctx)go("yorum")},0));
  $("profs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.id){editing=false;renderSum();go("ana")}else{editing=true;renderSum()}});
- const _rp=renderProfs;renderProfs=function(){_rp();if(!active)editing=true;renderSum();if(cur==="ana"){renderHome();const p=active&&Profiles.get(db,active);$("mtitle").textContent=p?`Merhaba, ${p.ad}`:T.ana}};
+ const _rp=renderProfs;renderProfs=function(){_rp();if(!active)editing=true;renderSum();if(cur==="ana"){renderHome();const p=active&&Profiles.get(db,active);$("mtitle").textContent=p?UIM.merhaba(p.ad):T.ana}};
 
  /* açılış */
  editing=!active;renderSum();history.replaceState({ms:"ana"},"");view("ana")
