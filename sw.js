@@ -1,6 +1,6 @@
 /* Yedi Gök: internetsiz çalışma. Uygulama ilk açılışta cihaza kaydedilir;
    internet varsa her açılışta yeni sürüm kontrol edilir (4 sn içinde gelmezse kayıtlı sürüm açılır). */
-const C = "gokyuzu-v0.8.2";
+const C = "gokyuzu-v0.8.3";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./manifest_en.webmanifest", "./manifest_ru.webmanifest", "./manifest_es.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
