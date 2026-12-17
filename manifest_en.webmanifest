@@ -1,0 +1,32 @@
+{
+  "name": "Yedi Gök",
+  "short_name": "Yedi Gök",
+  "description": "Seven Heavens: your sky from seven angles. Birth chart, daily and yearly readings, tarot. Everything is calculated on your device.",
+  "lang": "en",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#120e19",
+  "theme_color": "#120e19",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
