@@ -1,4 +1,4 @@
-/* Yedi Gök 0.8.6 · de dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.8.7 · de dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök (Sieben Himmel) — tägliche Varianten, Deutsch (V0.8.4). Gleiche Schlüssel und Reihenfolge wie cesit_tr.js; aus dem Türkischen übertragen, „du“, geschlechtsneutral.
    Zweite und dritte Fassungen der Texte, die in Zyklen wiederkehren (Haus des Mondes, Mondphase, Tara, persönlicher Tag, Neun-Sterne-Ki,
    BaZi-Tagescharakter, Wochentag, Themen-Zusammenfassungen, „Kurz gesagt“). Der Haupttext steht in lang_de.js; hier gibt es je zwei weitere Fassungen.
@@ -173,6 +173,108 @@ var EK3_DE={
  arsiv:(n,m)=>`${n} ältere Legungen wurden zusammengefasst: Deine Tageskarten bleiben im Kalender${m?`, ${m===1?"deine Notiz bleibt":`deine ${m} Notizen bleiben`} erhalten`:""}.`
 };
 if(typeof module!=="undefined")module.exports=EK3_DE;
+/* Yedi Gök — V0.8.7, Zusatztexte (Deutsch): Deine Sternenkarte und Nachtlicht. Gleiche Schlüssel wie ek4_tr.js. */
+var EK4_DE=(function(){
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+return {
+ gece:"Nachtlicht",
+ yk:{
+  baslik:"Deine Sternenkarte",
+  giris:"Eine Karte aus deinem Horoskop. Die sechs Werte ergeben bei allen zusammen 36; nur die Verteilung ist anders. Tippe auf die Karte, dann dreht sie sich: Auf der Rückseite steht, woher jeder Wert kommt.",
+  cevir:"Karte umdrehen",
+  paylas:"Karte teilen",
+  once:"Speichere zuerst dein Profil, um deine Karte zu sehen.",
+  albumBas:"Karten von Freunden",
+  albumAcik:"Wenn dir jemand den Link zu seinem Profil schickt, wird die Karte hier gesammelt. Tippe auf eine Karte, dann liegen beide Karten nebeneinander.",
+  albumBos:"Noch keine Karten von Freunden. Wenn dir jemand über „Profil-Link senden“ im Bereich Teilen seinen Link schickt, erscheint die Karte hier.",
+  uyumBas:"Zwei Karten nebeneinander",
+  kapat:"Schließen",
+  kartRol:"Karte",
+  kartEtiket:ad=>`Sternenkarte: ${ad}`,
+  adsiz:"Deine Sternenkarte",
+  deg:{guc:"Kraft",caz:"Charme",zek:"Verstand",sez:"Intuition",san:"Glück",day:"Ausdauer"},
+  pl:{"Güneş":"die Sonne","Ay":"der Mond","Merkür":"Merkur","Venüs":"Venus","Mars":"Mars","Jüpiter":"Jupiter","Satürn":"Saturn","Uranüs":"Uranus","Neptün":"Neptun","Plüton":"Pluto"},
+  plIle:q=>({"Venüs":"Venus","Jüpiter":"Jupiter","Mars":"Mars","Satürn":"Saturn"})[q]||q,
+  aci:{kavusum:"in Konjunktion mit",altmislik:"im Sextil zu",kare:"im Quadrat zu",ucgen:"im Trigon zu",karsit:"in Opposition zu"},
+  aciAd:{kavusum:"Konjunktion",altmislik:"Sextil",kare:"Quadrat",ucgen:"Trigon",karsit:"Opposition"},
+  loc:s=>((typeof LANG!=="undefined"&&LANG&&LANG.LOC)||LANG_DE.LOC)[s],
+  sign:s=>((typeof LANG!=="undefined"&&LANG&&LANG.SIGNS)||LANG_DE.SIGNS)[s],
+  tur:["Feuerkarte","Erdkarte","Luftkarte","Wasserkarte"],
+  el:["Feuer","Erde","Luft","Wasser"],
+  uc:["Sonne","Mond","Aszendent"],
+  nadir:"Selten",
+  nadirImza:"Seltenes Merkmal:",
+  imzaBas:"Merkmal:",
+  altSol:"Yedi Gök · Sternenkarte",
+  toplam:n=>`zusammen ${n}`,
+  nedenBas:"Woher die Werte kommen",
+  yukBas:"Merkmal des Aszendenten:",
+  saatYok:"Die Geburtszeit ist nicht bekannt, deshalb hat die Karte keinen Aszendenten und keine Häuser; die Werte kommen aus den Zeichen der Planeten und den Aspekten zwischen ihnen.",
+  neden:{
+   dom:({P,L})=>`${cap(P)} ${L}, im eigenen Zeichen`,
+   exa:({P,L})=>`${cap(P)} ${L}, in der Erhöhung`,
+   det:({P,L})=>`${cap(P)} ${L}, im Exil: wirkt auf Umwegen, über Kompromisse`,
+   fal:({P,L})=>`${cap(P)} ${L}, im Fall: braucht Zeit, um sich zu zeigen`,
+   kose:({P,h})=>`${cap(P)} im ${h}. Haus, an einer Achse des Horoskops`,
+   ard:({P,h})=>`${cap(P)} im ${h}. Haus, auf festem Boden`,
+   dus:({P,h})=>`${cap(P)} im ${h}. Haus, wirkt im Hintergrund`,
+   sev:({P,h})=>`${cap(P)} im ${h}. Haus, im Haus der Freude`,
+   aciI:({P,Q,ac})=>`${cap(P)} ${ac} ${Q}: bekommt Rückenwind`,
+   aciZ:({P,Q,ac})=>`${cap(P)} ${ac} ${Q}: wird durch Mühe stärker`,
+   cazimi:({P})=>`${cap(P)} im Herzen der Sonne (Cazimi)`,
+   yanik:({P})=>`${cap(P)} sehr nah an der Sonne (verbrannt): überlässt der Sonne das Licht`,
+   dolu:()=>`Der Mond ist fast voll: die Intuition ist offen und sichtbar`,
+   yeni:()=>`Der Mond ist fast neu: die Intuition arbeitet leise, von innen`,
+   retro:({P})=>`${cap(P)} ist rückläufig: wirkt nach innen`,
+   gorece:({P,L,yon})=>yon>0?`${cap(P)} ${L}; freier als die anderen Planeten`:`${cap(P)} ${L}; ruhig, in diesem Horoskop führen andere Planeten`,
+   denge:({P,L})=>`${cap(P)} ${L}, im Gleichgewicht`
+  },
+  imza:{
+   yigin5:({S,n})=>`${n} Planeten zusammen im Zeichen ${S}`,
+   yigin:({S,n})=>`${n} Planeten versammelt im Zeichen ${S}`,
+   cazimi:({P})=>`${cap(P)} im Herzen der Sonne (Cazimi)`,
+   tamDolunay:()=>"Geboren bei exaktem Vollmond",
+   tamYeniay:()=>"Geboren bei exaktem Neumond",
+   dolunay:()=>"Geboren nahe am Vollmond",
+   yeniay:()=>"Geboren nahe am Neumond",
+   elementTek:({E,n})=>`${n} der sieben Planeten in ${E}zeichen`,
+   buyukUcgen:({E})=>`Großes Trigon (in ${E}zeichen)`,
+   kendi:({P,S})=>`${cap(P)} im eigenen Zeichen (${S})`,
+   yucelim:({P,S})=>`${cap(P)} in der Erhöhung (${S})`,
+   karsilikli:({A,B})=>`${cap(A)} und ${B} jeweils im Zeichen des anderen (Rezeption)`,
+   yukselende:({P})=>`${cap(P)} am Aszendenten`,
+   tepede:({P})=>`${cap(P)} am höchsten Punkt des Himmels (MC)`,
+   element:({E,n})=>`Stärkstes Element: ${E} (${n} Planeten)`
+  },
+  yukImza:[
+   "Deine Energie geht dir voraus; oft bist du die Person, die als Erste loslegt.",
+   "Du wirkst ruhig und vertrauenswürdig; neben dir werden andere langsamer.",
+   "Deine Neugier sieht man dir an; ein Gespräch anzufangen fällt dir leicht.",
+   "Du hinterlässt einen sanften, fürsorglichen ersten Eindruck; andere öffnen sich dir.",
+   "Wenn du einen Raum betrittst, fällst du auf; deine Wärme füllt ihn aus.",
+   "Du wirkst sorgfältig und aufmerksam; das Detail siehst du zuerst.",
+   "Du hast etwas Anmutiges und Ausgleichendes; du baust Brücken zwischen Menschen.",
+   "Dein Blick ist tief und ruhig; du sprichst wenig und verstehst viel.",
+   "Du wirkst offen und fröhlich; den neuen Weg schlägst meist du vor.",
+   "Du wirkst ernst und verlässlich; Verantwortung findet von selbst zu dir.",
+   "Du hast etwas Eigenes und Freies; den unerwarteten Gedanken sprichst du aus.",
+   "Dein erster Eindruck ist sanft und verträumt; du spürst sofort, was andere fühlen."
+  ],
+  uyum:{
+   el:{ayni:"Eure Sonnen stehen im selben Element: ihr seht die Welt in einem ähnlichen Tempo.",tamam:"Eure Sonnen stehen in Elementen, die sich nähren: einer bringt den anderen leicht in Bewegung.",farkli:"Eure Sonnen stehen in verschiedenen Elementen: ihr bringt einander einen neuen Blick."},
+   ay:{ayni:"Eure Monde stehen im selben Element: eure Gefühlsbedürfnisse ähneln sich.",tamam:"Eure Monde stehen in verträglichen Elementen: ihr beruhigt einander leicht.",farkli:"Eure Monde stehen in verschiedenen Elementen: Gefühle in Worte zu fassen hilft euch."},
+   enler:(a,da,va,b,db,vb)=>`${a}: stärkster Wert ${da} (${va}). ${b}: stärkster Wert ${db} (${vb}).`,
+   ortak:d=>`Bei euch beiden ist ${d} hoch: hier sprecht ihr dieselbe Sprache.`,
+   tamam:"Eure stärksten Werte sind verschieden: ihr ergänzt einander.",
+   vm:(a,b,ad,zor,ac)=>`Venus (${a}) ${ac} Mars (${b}): ${zor?"eine starke Anziehung, mit etwas Reibung":"eine leichte, natürliche Anziehung"}.`
+  },
+  paylasBas:"STERNENKARTE",
+  albumeEkle:"Nur zu den Karten von Freunden",
+  albumeEklendi:ad=>`${ad} ist jetzt bei den Karten von Freunden; dein Profil bleibt offen.`
+ }
+};
+})();
+if(typeof module!=="undefined")module.exports=EK4_DE;
 /* Yedi Gök (Sieben Himmel) — German texts of the V0.7.5 "30-day release" additions (V0.8.4; V0.7.4 tone: "du", short, warm, no false promises).
    Daily reading "what changed today", background influences, topic tips, first-launch question, settings, tarot journal, sky events.
    Same keys as ek_tr.js. Planet names that arrive as Turkish keys are rendered through PN. Every sentence to the reader is gender-neutral.

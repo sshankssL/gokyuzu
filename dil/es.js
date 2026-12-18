@@ -1,4 +1,4 @@
-/* Yedi Gök 0.8.6 · es dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.8.7 · es dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök (Siete cielos) — daily reading variants, Spanish (V0.8.2). Same keys as cesit_tr.js; translated from the Turkish, «tú», gender-neutral.
    Second and third wordings of the texts that repeat in cycles (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character,
    weekday, topic summaries, «En resumen»). The main text is in lang_es.js; here there are two more options for each.
@@ -169,6 +169,108 @@ var EK3_ES={
  arsiv:(n,m)=>`Se resumieron ${n} lecturas más antiguas: tus cartas del día siguen en el calendario${m?`, y ${m===1?"tu nota se conserva":`tus ${m} notas se conservan`}`:""}.`
 };
 if(typeof module!=="undefined")module.exports=EK3_ES;
+/* Yedi Gök — V0.8.7, textos extra (español): Tu Carta Estelar y Luz de noche. Mismas claves que ek4_tr.js. */
+var EK4_ES=(function(){
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+return {
+ gece:"Luz de noche",
+ yk:{
+  baslik:"Tu Carta Estelar",
+  giris:"Una carta hecha con tu mapa natal. Los seis valores suman 36 para todos; solo cambia el reparto. Toca la carta para darle la vuelta: detrás se explica cada valor.",
+  cevir:"Dar la vuelta a la carta",
+  paylas:"Compartir la carta",
+  once:"Guarda primero tu perfil para ver tu carta.",
+  albumBas:"Cartas de amigos",
+  albumAcik:"Cuando un amigo te envía el enlace de su perfil, su carta se guarda aquí. Toca una carta y las dos quedarán lado a lado.",
+  albumBos:"Todavía no hay cartas de amigos. Si un amigo te envía su enlace con «Enviar el enlace del perfil» en la sección Compartir, su carta aparecerá aquí.",
+  uyumBas:"Dos cartas lado a lado",
+  kapat:"Cerrar",
+  kartRol:"carta",
+  kartEtiket:ad=>`Carta estelar: ${ad}`,
+  adsiz:"Tu Carta Estelar",
+  deg:{guc:"Fuerza",caz:"Encanto",zek:"Ingenio",sez:"Intuición",san:"Suerte",day:"Resistencia"},
+  pl:{"Güneş":"el Sol","Ay":"la Luna","Merkür":"Mercurio","Venüs":"Venus","Mars":"Marte","Jüpiter":"Júpiter","Satürn":"Saturno","Uranüs":"Urano","Neptün":"Neptuno","Plüton":"Plutón"},
+  plIle:q=>({"Venüs":"Venus","Jüpiter":"Júpiter","Mars":"Marte","Satürn":"Saturno"})[q]||q,
+  aci:{kavusum:"en conjunción con",altmislik:"en sextil con",kare:"en cuadratura con",ucgen:"en trígono con",karsit:"en oposición a"},
+  aciAd:{kavusum:"conjunción",altmislik:"sextil",kare:"cuadratura",ucgen:"trígono",karsit:"oposición"},
+  loc:s=>((typeof LANG!=="undefined"&&LANG&&LANG.LOC)||LANG_ES.LOC)[s],
+  sign:s=>((typeof LANG!=="undefined"&&LANG&&LANG.SIGNS)||LANG_ES.SIGNS)[s],
+  tur:["Carta de fuego","Carta de tierra","Carta de aire","Carta de agua"],
+  el:["fuego","tierra","aire","agua"],
+  uc:["Sol","Luna","Ascendente"],
+  nadir:"Rara",
+  nadirImza:"Rasgo raro:",
+  imzaBas:"Rasgo:",
+  altSol:"Yedi Gök · Carta Estelar",
+  toplam:n=>`total ${n}`,
+  nedenBas:"Por qué estos valores",
+  yukBas:"Rasgo del ascendente:",
+  saatYok:"No se conoce la hora de nacimiento, así que la carta no tiene ascendente ni casas; los valores salen de los signos de los planetas y de los aspectos entre ellos.",
+  neden:{
+   dom:({P,L})=>`${cap(P)} ${L}, su propio signo`,
+   exa:({P,L})=>`${cap(P)} ${L}, su exaltación`,
+   det:({P,L})=>`${cap(P)} ${L}, su exilio: actúa por caminos indirectos, negociando`,
+   fal:({P,L})=>`${cap(P)} ${L}, su caída: necesita tiempo para mostrarse`,
+   kose:({P,h})=>`${cap(P)} en la casa ${h}, un ángulo de la carta`,
+   ard:({P,h})=>`${cap(P)} en la casa ${h}, en terreno firme`,
+   dus:({P,h})=>`${cap(P)} en la casa ${h}, trabaja en segundo plano`,
+   sev:({P,h})=>`${cap(P)} en la casa ${h}, la casa de su alegría`,
+   aciI:({P,Q,ac})=>`${cap(P)} ${ac} ${Q}: recibe apoyo`,
+   aciZ:({P,Q,ac})=>`${cap(P)} ${ac} ${Q}: se fortalece con esfuerzo`,
+   cazimi:({P})=>`${cap(P)} en el corazón del Sol (cazimi)`,
+   yanik:({P})=>`${cap(P)} muy cerca del Sol (combustión): le cede su luz al Sol`,
+   dolu:()=>`La Luna está cerca de la llena: la intuición está abierta y se nota`,
+   yeni:()=>`La Luna está cerca de la nueva: la intuición trabaja en silencio, por dentro`,
+   retro:({P})=>`${cap(P)} en movimiento retrógrado: trabaja hacia dentro`,
+   gorece:({P,L,yon})=>yon>0?`${cap(P)} ${L}; más a gusto que los demás planetas`:`${cap(P)} ${L}; con calma, en este mapa mandan otros planetas`,
+   denge:({P,L})=>`${cap(P)} ${L}, en equilibrio`
+  },
+  imza:{
+   yigin5:({S,n})=>`${n} planetas juntos en ${S}`,
+   yigin:({S,n})=>`${n} planetas reunidos en ${S}`,
+   cazimi:({P})=>`${cap(P)} en el corazón del Sol (cazimi)`,
+   tamDolunay:()=>"Nacimiento en luna llena exacta",
+   tamYeniay:()=>"Nacimiento en luna nueva exacta",
+   dolunay:()=>"Nacimiento cerca de la luna llena",
+   yeniay:()=>"Nacimiento cerca de la luna nueva",
+   elementTek:({E,n})=>`${n} de los siete planetas en signos de ${E}`,
+   buyukUcgen:({E})=>`Gran trígono (en signos de ${E})`,
+   kendi:({P,S})=>`${cap(P)} en su propio signo (${S})`,
+   yucelim:({P,S})=>`${cap(P)} en exaltación (${S})`,
+   karsilikli:({A,B})=>`${cap(A)} y ${B}, cada uno en el signo del otro (recepción mutua)`,
+   yukselende:({P})=>`${cap(P)} sobre el ascendente`,
+   tepede:({P})=>`${cap(P)} en lo más alto del cielo (MC)`,
+   element:({E,n})=>`Elemento más fuerte: ${E} (${n} planetas)`
+  },
+  yukImza:[
+   "Tu energía entra antes que tú; muchas veces eres quien da el primer paso.",
+   "Transmites calma y confianza; a tu lado la gente baja el ritmo.",
+   "Tu curiosidad se te nota en la cara; empezar una conversación te sale fácil.",
+   "Dejas una primera impresión suave y protectora; la gente se abre contigo.",
+   "Cuando entras en una sala, se nota; tu calidez llena el espacio.",
+   "Das una impresión de cuidado y atención; ves el detalle antes que nadie.",
+   "Tienes un aire elegante y conciliador; haces de puente entre las personas.",
+   "Tu mirada es profunda y serena; hablas poco y entiendes mucho.",
+   "Transmites apertura y alegría; sueles ser quien propone un camino nuevo.",
+   "Das una imagen seria y de confianza; la responsabilidad acaba llegando a ti.",
+   "Tienes un aire distinto y libre; la idea inesperada la dices tú.",
+   "Dejas una primera impresión suave y soñadora; captas al instante lo que sienten los demás."
+  ],
+  uyum:{
+   el:{ayni:"Sus Soles están en el mismo elemento: miran el mundo a un ritmo parecido.",tamam:"Sus Soles están en elementos que se alimentan: uno pone en marcha al otro con facilidad.",farkli:"Sus Soles están en elementos distintos: se aportan una mirada nueva."},
+   ay:{ayni:"Sus Lunas están en el mismo elemento: sus necesidades emocionales se parecen.",tamam:"Sus Lunas están en elementos compatibles: se tranquilizan con facilidad.",farkli:"Sus Lunas están en elementos distintos: poner los sentimientos en palabras les ayuda."},
+   enler:(a,da,va,b,db,vb)=>`${a}: valor más fuerte, ${da} (${va}). ${b}: valor más fuerte, ${db} (${vb}).`,
+   ortak:d=>`Los dos tienen alto el valor ${d}: ahí hablan el mismo idioma.`,
+   tamam:"Sus valores más fuertes son distintos: se complementan.",
+   vm:(a,b,ad,zor,ac)=>`Venus (${a}) ${ac} Marte (${b}): ${zor?"una atracción fuerte, con algo de roce":"una atracción fácil y natural"}.`
+  },
+  paylasBas:"CARTA ESTELAR",
+  albumeEkle:"Solo añadir a las cartas de amigos",
+  albumeEklendi:ad=>`${ad} se añadió a tus cartas de amigos; tu perfil sigue abierto.`
+ }
+};
+})();
+if(typeof module!=="undefined")module.exports=EK4_ES;
 /* Yedi Gök (Siete cielos) — Spanish texts of the V0.7.5 "30-day release" additions (V0.8.2; V0.7.4 tone: «tú», short, warm, no false promises).
    Daily reading "what changed today", background influences, topic tips, first-launch question, settings, tarot journal, sky events.
    Same keys as ek_tr.js. Planet names that arrive as Turkish keys are rendered through PN. Every sentence to the reader is gender-neutral.

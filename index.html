@@ -631,6 +631,99 @@ html.mread-on,html.mread-on body{overflow:hidden}
 .olg b{color:var(--ok);font-weight:600}
 @media(max-width:600px){.kmasal{grid-template-columns:28px minmax(0,1fr)}.kmasal .kok{grid-column:2}.mrtxt p{font-size:18.5px;line-height:1.85}.mrin{padding:16px 18px 56px}}
 </style>
+<style id="ykcss">/* Yedi Gök — V0.8.7: açılış animasyonu, Yıldız Kartın, Gece ışığı.
+   Lacivert–altın yalnız kartta ve açılışta; uygulamanın geri kalanı kendi temasında. */
+:root{--yk-lac:#0d1640;--yk-gece:#070a24;--yk-alt:#d9b45a;--yk-alt2:#f4dc95;--yk-ink:#f3ead2;--yk-mute:#c9bd9c}
+
+/* ---------- açılış ---------- */
+html.acvar,html.acvar body{overflow:hidden}
+.acilis{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+ background:radial-gradient(circle at 50% 42%,#14205a,var(--yk-gece) 72%);color:var(--yk-ink);
+ animation:acSon .4s ease-in 2.1s forwards;contain:strict}
+.acilis.acbitti{opacity:0;transition:opacity .25s;pointer-events:none}
+.acsv{width:min(86vw,62vh,420px);height:auto;overflow:visible}
+.acyer{fill:#3a7bd5;opacity:.95}
+.ach{opacity:.12;animation:acYan .35s ease-out calc(.15s + var(--i)*.17s) forwards}
+.achl{fill:none;stroke:var(--yk-alt);stroke-width:1.1}
+.acgz{fill:var(--yk-alt2)}
+.acis{fill:var(--yk-alt2);font:17px Georgia,"Times New Roman",serif;text-anchor:middle}
+.acad{fill:var(--yk-alt2);font:11.5px system-ui,sans-serif;text-anchor:middle;opacity:0;animation:acAd .7s ease calc(.15s + var(--i)*.17s) forwards}
+.acbas{text-align:center;opacity:0;animation:acYan .4s ease-out 1.45s forwards}
+.acbas b{display:block;font:600 clamp(28px,8vw,38px) Georgia,"Times New Roman",serif;letter-spacing:.12em;color:var(--yk-alt2)}
+.acbas span{display:block;color:var(--yk-mute);font:14px system-ui,sans-serif;margin-top:4px}
+.acgec{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;min-height:44px;min-width:44px;padding:8px 16px;border-radius:22px;
+ background:#0009;color:var(--yk-ink);border:1px solid #d9b45a88;font:15px system-ui,sans-serif;cursor:pointer}
+.acgec:focus-visible{outline:2px solid var(--yk-alt2);outline-offset:2px}
+@keyframes acYan{to{opacity:1}}
+@keyframes acAd{0%{opacity:0}30%{opacity:1}80%{opacity:1}100%{opacity:0}}
+@keyframes acSon{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.acilis{display:none!important}}
+
+/* ---------- Yıldız Kartın ---------- */
+.yk{margin:18px 0 8px}
+.yk h2{margin:0 0 6px}
+.yk .ykn{color:var(--mute);font-size:14.5px;margin:0 0 10px}
+.ykc{perspective:1400px;width:min(100%,340px);margin:0 auto;aspect-ratio:3/5;height:auto;display:grid;position:relative;cursor:pointer;border:0;padding:0;background:none;font:inherit;color:inherit;text-align:left}
+.ykc:focus-visible{outline:3px solid var(--yk-alt2);outline-offset:4px;border-radius:18px}
+.ykic{position:relative;display:grid;min-height:100%;transition:transform .6s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.ykc.ters .ykic{transform:rotateY(180deg)}
+.ykyz{position:relative;grid-area:1/1;min-height:100%;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;overflow:hidden;
+ background:radial-gradient(circle at 50% 30%,#1a2766,var(--yk-lac) 55%,var(--yk-gece));border:2px solid var(--yk-alt);color:var(--yk-ink);
+ box-shadow:0 10px 30px #0008,inset 0 0 0 5px #070a24,inset 0 0 0 6px #d9b45a55;display:flex;flex-direction:column;padding:14px 14px 10px}
+.ykarka{transform:rotateY(180deg);align-items:center;justify-content:flex-start}
+.ykarka svg{width:100%;height:auto}
+.ykarka p{margin:8px 0 0;color:var(--yk-mute);font-size:12.5px;text-align:center}
+.ykust{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ykad{font:600 clamp(17px,5.4vw,21px)/1.15 Georgia,"Times New Roman",serif;color:var(--yk-alt2);overflow-wrap:anywhere;min-width:0}
+.yktur{font-size:11.5px;color:var(--yk-mute);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.yknad{flex:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#1a1306;background:var(--yk-alt2);border-radius:10px;padding:2px 8px;font-weight:600;white-space:nowrap}
+.ykamb{flex:1 1 auto;min-height:0;display:grid;place-items:center;margin:4px 0}
+.ykamb svg,.ykamb img{width:min(58%,150px);height:auto;max-height:100%}
+.ykuc{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;font-size:11.5px;color:var(--yk-mute);text-align:center;margin-bottom:6px}
+.ykuc b{color:var(--yk-ink);font-size:13px;font-weight:600;margin-left:4px}
+.ykuc>span{flex:none;white-space:nowrap}
+.ykdeg{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.ykdeg li{display:grid;grid-template-columns:1.3em minmax(0,1fr) 1.6em;align-items:center;gap:5px;font-size:12.5px}
+.ykdeg .ykg{color:var(--yk-alt2);text-align:center;font-family:Georgia,serif}
+.ykdeg .ykbar{height:6px;border-radius:3px;background:#ffffff1c;position:relative;overflow:hidden}
+.ykdeg .ykbar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#b8892f,var(--yk-alt2));border-radius:3px}
+.ykdeg .ykv{text-align:right;font-variant-numeric:tabular-nums;color:var(--yk-ink);font-weight:600}
+.ykdeg .ykl{grid-column:2;font-size:11.5px;color:var(--yk-mute);line-height:1.2}
+.ykimza{margin-top:6px;font-size:12px;color:var(--yk-ink);border-top:1px solid #d9b45a55;padding-top:5px;line-height:1.3}
+.ykimza b{color:var(--yk-alt2);font-weight:600}
+.ykalt{display:flex;justify-content:space-between;font-size:10.5px;color:var(--yk-mute);margin-top:5px}
+.ykbtn{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.ykneden{margin:10px 0 0;padding-left:18px;font-size:14.5px}
+.ykneden li{margin:3px 0}
+.yksaatyok{color:var(--yk-mute);font-size:12.5px;line-height:1.35;margin:6px 0 0;text-align:center}
+/* albüm: küçük kartlar */
+.ykalb{margin:12px 0 0}.ykalb>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.ykminis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr));gap:10px;margin:10px 0}
+.ykmini{border:1.5px solid var(--yk-alt);border-radius:12px;background:radial-gradient(circle at 50% 25%,#1a2766,var(--yk-lac) 60%,var(--yk-gece));color:var(--yk-ink);
+ padding:8px;min-height:44px;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.ykmini[aria-pressed="true"]{outline:3px solid var(--yk-alt2);outline-offset:2px}
+.ykmini b{font:600 14px/1.2 Georgia,serif;color:var(--yk-alt2);overflow-wrap:anywhere}
+.ykmini span{font-size:11.5px;color:var(--yk-mute)}
+.ykmini svg{width:44px;height:44px;align-self:center}
+.ykuyum{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.ykuyum h3{margin:0 0 6px;font-size:16px}
+.ykyan{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.ykyan .ykmini{cursor:default}
+.ykbtns{justify-content:center}
+.ykalbbos{color:var(--mute);font-size:14.5px}
+@media(prefers-reduced-motion:reduce){.ykic{transition:none}}
+
+/* ---------- Gece ışığı (masal okurken) ---------- */
+/* V0.8.7: masal okurken Gece ışığı (sıcak, loş; mavi ışık az) */
+.mrbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 26px}.mrbar .mrtop{margin:0}
+.gecebtn{font-size:15px;color:#a9a0c4;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.gecebtn::before{content:"";width:12px;height:12px;border-radius:50%;border:1.5px solid currentColor}
+.gecebtn[aria-pressed="true"]::before{background:currentColor}
+.mread.gece{background:#160e07;color:#d9b88c;transition:background .4s}
+.mread.gece h2{color:#e8c597}.mread.gece .mrtxt p{color:#d9b88c}.mread.gece .mrsub,.mread.gece .mrtop,.mread.gece .gecebtn{color:#b8946a}
+.mread.gece .mrend{color:#c9a477}.mread.gece .btn{color:#e8c597;border-color:#5a3e22;background:#22160c}
+@media (prefers-reduced-motion:reduce){.mread.gece{transition:none}}
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#120e19">
 <meta name="mobile-web-app-capable" content="yes">
@@ -641,9 +734,104 @@ html.mread-on,html.mread-on body{overflow:hidden}
 
 </head>
 <body>
+<script>/* Yedi Gök — dil seçimi (V0.8). Seçim yalnızca bu cihazda saklanır (gokyuzu_dil); profil yedeğine ve QR koduna girmez.
+   Öncelik: adres (?dil=en) > Ayarlar'daki seçim > telefonun dili (tr → Türkçe, ru → Русский, es → Español, de → Deutsch, diğerleri → English). Rusça V0.8.1, İspanyolca V0.8.2, Almanca V0.8.4. */
+var DILLER=["tr","en","ru","es","de"],DILAD={tr:"Türkçe",en:"English",ru:"Русский",es:"Español",de:"Deutsch"};
+var DIL=(function(){var v=null;try{var q=/[?&]dil=(tr|en|ru|es|de)\b/.exec(location.search);if(q){v=q[1];try{localStorage.setItem("gokyuzu_dil",v)}catch(x){}}}catch(x){}
+ if(!v){try{v=localStorage.getItem("gokyuzu_dil")}catch(x){}}
+ if(DILLER.indexOf(v)<0){var n=((typeof navigator!=="undefined"&&(navigator.languages&&navigator.languages[0]||navigator.language))||"tr").slice(0,2).toLowerCase();v=DILLER.indexOf(n)>=0?n:"en"}
+ return v})();
+/* dil değiştir: kaydet, sayfayı yeniden aç (bütün metinler baştan seçilen dille kurulur) */
+function dilSec(d){if(DILLER.indexOf(d)<0||d===DIL)return;
+ /* V0.8.5 yayın sürümü: dil paketi ayrı dosya. Önce paketi indir (servis çalışanı önbelleğe alır), sonra geç; inmezse geçme, yazı göster. */
+ if(typeof DILURL==="function"&&d!=="tr"&&typeof fetch==="function"){dilDurum(typeof EK3!=="undefined"&&EK3&&EK3.dilIner,false);
+  fetch(DILURL(d)).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(){dilGec(d)},function(){dilDurum(typeof EK3!=="undefined"&&EK3&&EK3.dilNet,true)});return}
+ dilGec(d)}
+function dilGec(d){try{localStorage.setItem("gokyuzu_dil",d)}catch(x){}
+ try{var u=new URL(location.href);u.searchParams.delete("dil");location.replace(u.pathname+u.search+u.hash)}catch(x){try{location.reload()}catch(y){}}}
+function dilDurum(t,hata){if(typeof document==="undefined"||!t)return;var k=document.getElementById("aydil");if(!k)return;
+ var e=document.getElementById("dildurum");if(!e){e=document.createElement("p");e.id="dildurum";e.className="pd";e.setAttribute("role","status");k.parentNode.appendChild(e)}
+ e.textContent=t;e.classList.toggle("hata",!!hata)}
+/* sayı, tarih ve çoğul: tarayıcının Intl'i ile, seçilen dilin kurallarına göre.
+   cogul(n,{one,few,many,other}): İngilizcede one/other, Rusçada one/few/many (V0.8.1) */
+var DILLOC={tr:"tr-TR",en:"en-GB",ru:"ru-RU",es:"es-ES",de:"de-DE"};
+function dilSayi(n,o){try{return new Intl.NumberFormat(DILLOC[DIL],o).format(n)}catch(x){return String(n)}}
+function dilTarih(d,o){try{return new Intl.DateTimeFormat(DILLOC[DIL],o).format(d)}catch(x){return d.toDateString()}}
+function cogul(n,f){var k="other";try{k=new Intl.PluralRules(DILLOC[DIL]).select(n)}catch(x){k=n===1?"one":"other"}return f[k]!=null?f[k]:f.other}
+/* paket seçimi: o dilin paketi yoksa Türkçe */
+function dilPaket(ad,zorunlu){var g=typeof window!=="undefined"?window:globalThis,D=g["LANG_"+DIL.toUpperCase()]?DIL:"tr",p=g[ad+"_"+D.toUpperCase()];
+ if(typeof document!=="undefined")document.documentElement.lang=D;return p||(zorunlu===false&&D!=="tr"?null:g[ad+"_TR"])}
+/* V0.8: sayfadaki sabit yazılar dil paketinden. app.html'de metin yerine <!--u:anahtar--> ve placeholder="u:anahtar" gibi öznitelikler durur;
+   burada U.dom'daki metinle değiştirilir, işaretler silinir (sonuç, yazıların doğrudan sayfada olduğu hâlle aynıdır). */
+function uiDoldur(U,kok){var D=U&&U.dom;if(!D||typeof document==="undefined")return;if(!kok&&U.LC)document.documentElement.lang=U.LC;
+ /* telefona kurulumda ad ve açıklama seçilen dilde: manifest_en.webmanifest (Türkçede manifest.webmanifest) */
+ if(!kok&&DIL!=="tr"){var mf=document.querySelector('link[rel="manifest"]');if(mf)mf.setAttribute("href","manifest_"+DIL+".webmanifest")}kok=kok||document.body;if(!kok)return;
+ var w=document.createTreeWalker(kok,128),L=[],n;while((n=w.nextNode()))if(n.nodeValue.slice(0,2)==="u:")L.push(n);
+ L.forEach(function(c){var k=c.nodeValue.slice(2),t=document.createElement("template");t.innerHTML=D[k]!=null?D[k]:k;c.parentNode.replaceChild(t.content,c)});
+ var A=["placeholder","aria-label","title","alt"],E=[kok].concat([].slice.call(kok.querySelectorAll?kok.querySelectorAll("[placeholder],[aria-label],[title],[alt]"):[]));
+ E.forEach(function(el){A.forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.slice(0,2)==="u:"){var k=v.slice(2);el.setAttribute(a,D[k]!=null?D[k]:k)}})})}
+</script>
+<script>/* Yedi Gök — V0.8.7 açılış animasyonu (görselsiz, SVG + CSS).
+   Günün ilk açılışında yedi halka içten dışa yanar: Ay, Merkür, Venüs, Güneş, Mars, Jüpiter, Satürn; sonra "Yedi Gök".
+   - Toplam en çok 2,5 sn (CSS: halkalar 0,15 sn'den başlar, başlık 1,45 sn, karartma 2,1–2,5 sn); "Geç" düğmesi.
+   - "Hareketi azalt" açıksa hiç oynamaz. Test sayfasında (#test) ve otomatik tarayıcıda oynamaz. #acilis adresiyle her zaman oynar (ekran görüntüsü için).
+   - Bu betik sayfanın en başında, <body>'nin hemen ardından çalışır; ağır betikler arkada yüklenmeye devam eder (açılışı bekletmez).
+     Zamanlama CSS animasyonuyla yapılır, betik zamanlayıcısı gerekmez: ana iş parçacığı meşgulken de akar.
+   - Dil paketleri bu noktada henüz yüklenmediği için açılışın birkaç kelimesi beş dilde burada durur (dil.js'teki DIL ile seçilir). */
+var ACILIS_ANAHTAR="gokyuzu_acilis";
+var ACILIS_YAZI={
+ tr:{p:["Ay","Merkür","Venüs","Güneş","Mars","Jüpiter","Satürn"],alt:"Ay'dan Satürn'e yedi kat gök",gec:"Geç"},
+ en:{p:["Moon","Mercury","Venus","Sun","Mars","Jupiter","Saturn"],alt:"Seven heavens, from the Moon to Saturn",gec:"Skip"},
+ ru:{p:["Луна","Меркурий","Венера","Солнце","Марс","Юпитер","Сатурн"],alt:"Семь небес, от Луны до Сатурна",gec:"Пропустить"},
+ es:{p:["Luna","Mercurio","Venus","Sol","Marte","Júpiter","Saturno"],alt:"Siete cielos, de la Luna a Saturno",gec:"Saltar"},
+ de:{p:["Mond","Merkur","Venus","Sonne","Mars","Jupiter","Saturn"],alt:"Sieben Himmel, vom Mond bis zum Saturn",gec:"Überspringen"}
+};
+/* oynamalı mı? (gün: cihazın yerel takvim günü) */
+function acilisGerekli(simdi){
+ try{
+  if(typeof window==="undefined"||typeof document==="undefined")return false;
+  var h=location.hash||"";if(h==="#acilis")return true;if(h==="#test")return false;
+  if(navigator.webdriver)return false;
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return false;
+  var g=acilisGun(simdi||new Date());var o=null;try{o=localStorage.getItem(ACILIS_ANAHTAR)}catch(x){}
+  return o!==g;
+ }catch(x){return false}
+}
+function acilisGun(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+/* SVG: ortada küçük mavi yeryüzü, çevresinde yedi ince halka; her halkada gezegenin işareti ve adı */
+var ACILIS_ISARET=["☽","☿","♀","☉","♂","♃","♄"];
+function acilisSVG(T){var s='<svg class="acsv" viewBox="-180 -180 360 360" aria-hidden="true" focusable="false"><circle r="9" class="acyer"/>';
+ for(var i=0;i<7;i++){var r=34+i*21,a=(-72+i*52)*Math.PI/180,x=(r*Math.cos(a)).toFixed(1),y=(r*Math.sin(a)).toFixed(1);
+  s+='<g class="ach" style="--i:'+i+'"><circle r="'+r+'" class="achl"/><circle cx="'+x+'" cy="'+y+'" r="3.2" class="acgz"/>'+
+   '<text x="'+x+'" y="'+(+y-7).toFixed(1)+'" class="acis">'+ACILIS_ISARET[i]+'\uFE0E</text>'+
+   '<text x="'+x+'" y="'+(+y+15).toFixed(1)+'" class="acad">'+acilisKac(T.p[i])+'</text></g>'}
+ return s+'</svg>'}
+function acilisKac(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function acilisKur(dil){var T=ACILIS_YAZI[dil]||ACILIS_YAZI.en;
+ var k=document.createElement("div");k.id="acilis";k.className="acilis";k.setAttribute("role","presentation");k.setAttribute("dir","ltr");
+ k.innerHTML=acilisSVG(T)+'<div class="acbas"><b>Yedi Gök</b><span>'+T.alt+'</span></div>'+
+  '<button type="button" class="acgec" id="acgec">'+T.gec+'</button>';
+ return k}
+function acilisBitir(){var k=document.getElementById("acilis");if(!k)return;k.classList.add("acbitti");
+ setTimeout(function(){if(k.parentNode)k.parentNode.removeChild(k);document.documentElement.classList.remove("acvar")},260)}
+(function(){
+ if(!acilisGerekli())return;
+ var t0=(typeof performance!=="undefined"&&performance.now)?performance.now():0;
+ try{localStorage.setItem(ACILIS_ANAHTAR,acilisGun(new Date()))}catch(x){}
+ var dil=(typeof DIL!=="undefined"&&DIL)||"tr",k=acilisKur(dil);
+ document.documentElement.classList.add("acvar");
+ (document.body||document.documentElement).insertBefore(k,(document.body||document.documentElement).firstChild);
+ k.querySelector(".acgec").addEventListener("click",acilisBitir);
+ /* güvenlik: CSS animasyonu bitince (2,5 sn) kaldır; animasyon olayı gelmese de 2,6 sn'de kaldır */
+ k.addEventListener("animationend",function(e){if(e.target===k)acilisBitir()});
+ setTimeout(acilisBitir,2600);
+ if(typeof window!=="undefined")window.ACILIS_MS=((typeof performance!=="undefined"&&performance.now)?performance.now():0)-t0;
+})();
+if(typeof module!=="undefined")module.exports={acilisGerekli:acilisGerekli,acilisGun:acilisGun,acilisSVG:acilisSVG,ACILIS_YAZI:ACILIS_YAZI};
+</script>
 <div class="wrap">
 <h1><!--u:h1--></h1>
-<p class="sub"><span class="ver">V0.8.6</span><!--u:sub--></p>
+<p class="sub"><span class="ver">V0.8.7</span><!--u:sub--></p>
 
 <nav class="modes" aria-label="u:nav_label"><button type="button" data-m="gok" aria-pressed="true"><!--u:gok--></button><button type="button" data-m="gun" aria-pressed="false"><!--u:gun--></button><button type="button" data-m="tut" aria-pressed="false"><!--u:tut--></button><button type="button" data-m="kut" aria-pressed="false"><!--u:kut--></button><button type="button" data-m="tarot" aria-pressed="false"><!--u:tarot--></button><button type="button" data-m="rapor" aria-pressed="false"><!--u:rapor--></button></nav>
 <div id="m-tarot" hidden="">
@@ -688,7 +876,7 @@ html.mread-on,html.mread-on body{overflow:hidden}
 <div id="m-kut" hidden=""><div id="kutout"></div></div>
 <div id="m-gun" hidden=""><div class="panel" id="gneed" hidden=""><h2><!--u:gneed_h--></h2><p><!--u:gneed_p--></p><div class="btns"><button class="btn main" type="button" data-gneed="gok"><!--u:gneed_gok--></button><button class="btn" type="button" data-gneed="ornek"><!--u:gneed_ornek--></button></div></div><div id="gout"></div></div>
 <div id="m-gok"><div class="grid">
- <form class="panel" id="f" autocomplete="off">
+ <div class="gokleft"><form class="panel" id="f" autocomplete="off">
   <div class="step"><!--u:step_1_f--></div>
   <div class="chips profs" id="profs"></div>
   <div class="row2">
@@ -720,6 +908,7 @@ html.mread-on,html.mread-on body{overflow:hidden}
   <details id="ayard"><summary><!--u:ayard_sum--></summary><div id="ayar"></div></details>
   
  </form>
+ <section class="panel yk" id="yk" hidden="" aria-labelledby="ykbas"></section></div>
 
  <div><div class="panel qp" id="quickp" hidden=""><div class="qh"><span class="t"><!--u:quick_h--></span><span id="qname"></span><button class="lnk" type="button" id="qedit"><!--u:qedit--></button></div><div class="chips" id="quick"></div><div class="qfoot"><button class="chip add" type="button" id="qadd"><!--u:qadd--></button> <span class="pick" id="qmsg" role="status"></span></div></div>
  <div class="panel selp"><div class="step" style="border-top:0;padding-top:0;margin-top:0"><!--u:step_2_m_gok--></div>
@@ -1166,43 +1355,6 @@ var East=(function(A){
   red,lifePath,pYear,pMonth,pDay,jdn,sunLon};
 })(typeof Astronomy!=="undefined"?Astronomy:require("astronomy-engine"));
 if(typeof module!=="undefined")module.exports=East;
-</script>
-<script>/* Yedi Gök — dil seçimi (V0.8). Seçim yalnızca bu cihazda saklanır (gokyuzu_dil); profil yedeğine ve QR koduna girmez.
-   Öncelik: adres (?dil=en) > Ayarlar'daki seçim > telefonun dili (tr → Türkçe, ru → Русский, es → Español, de → Deutsch, diğerleri → English). Rusça V0.8.1, İspanyolca V0.8.2, Almanca V0.8.4. */
-var DILLER=["tr","en","ru","es","de"],DILAD={tr:"Türkçe",en:"English",ru:"Русский",es:"Español",de:"Deutsch"};
-var DIL=(function(){var v=null;try{var q=/[?&]dil=(tr|en|ru|es|de)\b/.exec(location.search);if(q){v=q[1];try{localStorage.setItem("gokyuzu_dil",v)}catch(x){}}}catch(x){}
- if(!v){try{v=localStorage.getItem("gokyuzu_dil")}catch(x){}}
- if(DILLER.indexOf(v)<0){var n=((typeof navigator!=="undefined"&&(navigator.languages&&navigator.languages[0]||navigator.language))||"tr").slice(0,2).toLowerCase();v=DILLER.indexOf(n)>=0?n:"en"}
- return v})();
-/* dil değiştir: kaydet, sayfayı yeniden aç (bütün metinler baştan seçilen dille kurulur) */
-function dilSec(d){if(DILLER.indexOf(d)<0||d===DIL)return;
- /* V0.8.5 yayın sürümü: dil paketi ayrı dosya. Önce paketi indir (servis çalışanı önbelleğe alır), sonra geç; inmezse geçme, yazı göster. */
- if(typeof DILURL==="function"&&d!=="tr"&&typeof fetch==="function"){dilDurum(typeof EK3!=="undefined"&&EK3&&EK3.dilIner,false);
-  fetch(DILURL(d)).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(){dilGec(d)},function(){dilDurum(typeof EK3!=="undefined"&&EK3&&EK3.dilNet,true)});return}
- dilGec(d)}
-function dilGec(d){try{localStorage.setItem("gokyuzu_dil",d)}catch(x){}
- try{var u=new URL(location.href);u.searchParams.delete("dil");location.replace(u.pathname+u.search+u.hash)}catch(x){try{location.reload()}catch(y){}}}
-function dilDurum(t,hata){if(typeof document==="undefined"||!t)return;var k=document.getElementById("aydil");if(!k)return;
- var e=document.getElementById("dildurum");if(!e){e=document.createElement("p");e.id="dildurum";e.className="pd";e.setAttribute("role","status");k.parentNode.appendChild(e)}
- e.textContent=t;e.classList.toggle("hata",!!hata)}
-/* sayı, tarih ve çoğul: tarayıcının Intl'i ile, seçilen dilin kurallarına göre.
-   cogul(n,{one,few,many,other}): İngilizcede one/other, Rusçada one/few/many (V0.8.1) */
-var DILLOC={tr:"tr-TR",en:"en-GB",ru:"ru-RU",es:"es-ES",de:"de-DE"};
-function dilSayi(n,o){try{return new Intl.NumberFormat(DILLOC[DIL],o).format(n)}catch(x){return String(n)}}
-function dilTarih(d,o){try{return new Intl.DateTimeFormat(DILLOC[DIL],o).format(d)}catch(x){return d.toDateString()}}
-function cogul(n,f){var k="other";try{k=new Intl.PluralRules(DILLOC[DIL]).select(n)}catch(x){k=n===1?"one":"other"}return f[k]!=null?f[k]:f.other}
-/* paket seçimi: o dilin paketi yoksa Türkçe */
-function dilPaket(ad,zorunlu){var g=typeof window!=="undefined"?window:globalThis,D=g["LANG_"+DIL.toUpperCase()]?DIL:"tr",p=g[ad+"_"+D.toUpperCase()];
- if(typeof document!=="undefined")document.documentElement.lang=D;return p||(zorunlu===false&&D!=="tr"?null:g[ad+"_TR"])}
-/* V0.8: sayfadaki sabit yazılar dil paketinden. app.html'de metin yerine <!--u:anahtar--> ve placeholder="u:anahtar" gibi öznitelikler durur;
-   burada U.dom'daki metinle değiştirilir, işaretler silinir (sonuç, yazıların doğrudan sayfada olduğu hâlle aynıdır). */
-function uiDoldur(U,kok){var D=U&&U.dom;if(!D||typeof document==="undefined")return;if(!kok&&U.LC)document.documentElement.lang=U.LC;
- /* telefona kurulumda ad ve açıklama seçilen dilde: manifest_en.webmanifest (Türkçede manifest.webmanifest) */
- if(!kok&&DIL!=="tr"){var mf=document.querySelector('link[rel="manifest"]');if(mf)mf.setAttribute("href","manifest_"+DIL+".webmanifest")}kok=kok||document.body;if(!kok)return;
- var w=document.createTreeWalker(kok,128),L=[],n;while((n=w.nextNode()))if(n.nodeValue.slice(0,2)==="u:")L.push(n);
- L.forEach(function(c){var k=c.nodeValue.slice(2),t=document.createElement("template");t.innerHTML=D[k]!=null?D[k]:k;c.parentNode.replaceChild(t.content,c)});
- var A=["placeholder","aria-label","title","alt"],E=[kok].concat([].slice.call(kok.querySelectorAll?kok.querySelectorAll("[placeholder],[aria-label],[title],[alt]"):[]));
- E.forEach(function(el){A.forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.slice(0,2)==="u:"){var k=v.slice(2);el.setAttribute(a,D[k]!=null?D[k]:k)}})})}
 </script>
 <script>/* Yedi Gök — Türkçe metinler (V0.3). V0.4'te lang_en.js aynı anahtarlarla eklenecek. */
 var LANG_TR=(function(){
@@ -3523,8 +3675,109 @@ var EK3_TR={
 };
 if(typeof module!=="undefined")module.exports=EK3_TR;
 </script>
-<script>var DILURL=function(d){return "dil/"+d+".js?v=086"};if(DIL!=="tr")document.write('<script src="'+DILURL(DIL)+'" onerror="DILYOK=DIL;DIL=\'tr\'"><\/script>');</script>
-<script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),UIM=dilPaket("UIM"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT"),EK=dilPaket("EK",false),MASALL=dilPaket("MASAL",false),EK2=dilPaket("EK2",false),EK3=dilPaket("EK3",false)||EK3_TR;uiDoldur(UI);</script>
+<script>/* Yedi Gök — V0.8.7 ek metinleri (Türkçe): Yıldız Kartın ve Gece ışığı. Donmuş dosyalara dokunmamak için yeni dosya; aynı anahtarlarla ek4_en/ru/es/de.js.
+   Açılış animasyonunun birkaç kelimesi acilis.js içinde (dil paketleri yüklenmeden önce çalıştığı için). */
+var EK4_TR={
+ gece:"Gece ışığı",
+ yk:{
+  baslik:"Yıldız Kartın",
+  giris:"Haritandan bir kart. Altı değerin toplamı herkeste 36; fark yalnız dağılımda. Karta dokun, dönsün: arkasında her değerin nedeni yazar.",
+  cevir:"Kartı çevir",
+  paylas:"Kartı paylaş",
+  once:"Kartını görmek için önce profilini kaydet.",
+  albumBas:"Arkadaş kartları",
+  albumAcik:"Bir arkadaşın profil bağlantısını sana gönderdiğinde kartı burada toplanır. Bir karta dokun: iki kart yan yana gelir.",
+  albumBos:"Henüz arkadaş kartı yok. Arkadaşın Paylaş bölümünden \"Profil bağlantısını gönder\" ile bağlantısını yollarsa kartı burada görünür.",
+  uyumBas:"İki kart yan yana",
+  kapat:"Kapat",
+  kartRol:"kart",
+  kartEtiket:ad=>`Yıldız kartı: ${ad}`,
+  adsiz:"Yıldız Kartın",
+  deg:{guc:"Güç",caz:"Cazibe",zek:"Zekâ",sez:"Sezgi",san:"Şans",day:"Dayanıklılık"},
+  pl:{"Güneş":"Güneş","Ay":"Ay","Merkür":"Merkür","Venüs":"Venüs","Mars":"Mars","Jüpiter":"Jüpiter","Satürn":"Satürn","Uranüs":"Uranüs","Neptün":"Neptün","Plüton":"Plüton"},
+  plIle:q=>({"Venüs":"Venüs","Jüpiter":"Jüpiter","Mars":"Mars","Satürn":"Satürn"})[q]||q,
+  aci:{kavusum:"kavuşumda",altmislik:"altmışlık açıda",kare:"kare açıda",ucgen:"üçgen açıda",karsit:"karşıt açıda"},
+  aciAd:{kavusum:"kavuşumda",altmislik:"altmışlık açıda",kare:"kare açıda",ucgen:"üçgen açıda",karsit:"karşıt açıda"},
+  loc:s=>((typeof LANG!=="undefined"&&LANG&&LANG.LOC)||LANG_TR.LOC)[s],
+  sign:s=>((typeof LANG!=="undefined"&&LANG&&LANG.SIGNS)||LANG_TR.SIGNS)[s],
+  tur:["Ateş kartı","Toprak kartı","Hava kartı","Su kartı"],
+  el:["ateş","toprak","hava","su"],
+  uc:["Güneş","Ay","Yükselen"],
+  nadir:"Nadir",
+  nadirImza:"Nadir imza:",
+  imzaBas:"İmza:",
+  altSol:"Yedi Gök · Yıldız Kartın",
+  toplam:n=>`toplam ${n}`,
+  nedenBas:"Değerlerin nedeni",
+  yukBas:"Yükselen imzası:",
+  saatYok:"Doğum saati bilinmediği için kartta yükselen ve ev yok; değerler gezegenlerin burçlarından ve aralarındaki açılardan geliyor.",
+  neden:{
+   dom:({P,L})=>`${P} ${L}, kendi burcunda`,
+   exa:({P,L})=>`${P} ${L}, yüceliminde`,
+   det:({P,L})=>`${P} ${L}, zararında: gücünü dolaylı yoldan, uzlaşarak kullanır`,
+   fal:({P,L})=>`${P} ${L}, düşüşünde: kendini göstermek için zaman ister`,
+   kose:({P,h})=>`${P} ${h}. evde, haritanın köşesinde`,
+   ard:({P,h})=>`${P} ${h}. evde, sağlam bir yerde`,
+   dus:({P,h})=>`${P} ${h}. evde, geri planda çalışır`,
+   sev:({P,h})=>`${P} ${h}. evde, sevindiği evde`,
+   aciI:({P,Q,ac})=>`${P}, ${Q} ile ${ac}: destek alıyor`,
+   aciZ:({P,Q,ac})=>`${P}, ${Q} ile ${ac}: emekle güçlenir`,
+   cazimi:({P})=>`${P} Güneş'in tam kalbinde (cazimi)`,
+   yanik:({P})=>`${P} Güneş'e çok yakın (yanık): ışığını Güneş'e bırakır`,
+   dolu:()=>`Ay dolunaya yakın: sezgi açık ve görünür`,
+   yeni:()=>`Ay yeni aya yakın: sezgi içten içe çalışır`,
+   retro:({P})=>`${P} geri gidiyor: içe dönük çalışır`,
+   gorece:({P,L,yon})=>yon>0?`${P} ${L}; öbür gezegenlere göre daha rahat`:`${P} ${L}; sakin, haritada başka gezegenler öne çıkıyor`,
+   denge:({P,L})=>`${P} ${L}, dengede`
+  },
+  imza:{
+   yigin5:({S,n})=>`${S} burcunda ${n} gezegen birden`,
+   yigin:({S,n})=>`${S} burcunda ${n} gezegen toplanmış`,
+   cazimi:({P})=>`${P} Güneş'in tam kalbinde (cazimi)`,
+   tamDolunay:()=>"Tam dolunayda doğum",
+   tamYeniay:()=>"Tam yeni ayda doğum",
+   dolunay:()=>"Dolunaya yakın doğum",
+   yeniay:()=>"Yeni aya yakın doğum",
+   elementTek:({E,n})=>`Yedi gezegenin ${n} tanesi ${E} burçlarında`,
+   buyukUcgen:({E})=>`Büyük üçgen (${E} burçlarında)`,
+   kendi:({P,S})=>`${P} kendi burcunda (${S})`,
+   yucelim:({P,S})=>`${P} yüceliminde (${S})`,
+   karsilikli:({A,B})=>`${A} ile ${B} birbirinin burcunda (karşılıklı ağırlama)`,
+   yukselende:({P})=>`${P} yükselenin üstünde`,
+   tepede:({P})=>`${P} göğün tepesinde (MC)`,
+   element:({E,n})=>`En güçlü element: ${E} (${n} gezegen)`
+  },
+  yukImza:[
+   "İlk izlenimde enerjin önden gider; işe girişen ilk kişi çoğu zaman sensin.",
+   "Sakin ve güven veren bir duruşun var; insanlar yanında yavaşlar.",
+   "Merakın yüzünden okunur; bir sohbeti başlatmak sana kolay gelir.",
+   "Yumuşak ve koruyucu bir ilk izlenim bırakırsın; insanlar sana açılır.",
+   "Bir odaya girdiğinde fark edilirsin; sıcaklığın ortamı doldurur.",
+   "Dikkatli ve özenli görünürsün; ayrıntıyı ilk sen görürsün.",
+   "Zarif ve uzlaştırıcı bir havan var; insanlar arasında köprü olursun.",
+   "Derin ve sakin bakışların var; az konuşur, çok şey anlarsın.",
+   "Açık ve neşeli bir duruşun var; yeni bir yol önerecek kişi sensin.",
+   "Ciddi ve güvenilir görünürsün; sorumluluk kendiliğinden sana gelir.",
+   "Farklı ve özgür bir havan var; alışılmışın dışındaki fikri sen söylersin.",
+   "Yumuşak ve hayalperest bir ilk izlenimin var; başkalarının duygusunu hemen sezersin."
+  ],
+  uyum:{
+   el:{ayni:"Güneşleriniz aynı elementte: dünyaya benzer bir hızla bakıyorsunuz.",tamam:"Güneşleriniz birbirini besleyen elementlerde: biri ötekini kolayca harekete geçirir.",farkli:"Güneşleriniz farklı elementlerde: birbirinize yeni bir bakış katarsınız."},
+   ay:{ayni:"Aylarınız aynı elementte: duygusal ihtiyaçlarınız benzer.",tamam:"Aylarınız uyumlu elementlerde: birbirinizi kolayca rahatlatırsınız.",farkli:"Aylarınız farklı elementlerde: duygularınızı söze dökmek işinizi kolaylaştırır."},
+   enler:(a,da,va,b,db,vb)=>`${a}: en güçlü yan ${da} (${va}). ${b}: en güçlü yan ${db} (${vb}).`,
+   ortak:d=>`İkinizde de ${d} yüksek: bu alanda aynı dili konuşursunuz.`,
+   tamam:"En güçlü yanlarınız farklı: birbirinizi tamamlarsınız.",
+   vm:(a,b,ac,zor)=>`Venüs (${a}) ile Mars (${b}) ${ac}: ${zor?"çekim güçlü ama sürtüşmeli":"çekim kolay ve doğal"}.`
+  },
+  paylasBas:"YILDIZ KARTIN",
+  albumeEkle:"Yalnız arkadaş kartlarına ekle",
+  albumeEklendi:ad=>`${ad} arkadaş kartlarına eklendi; senin profilin açık kaldı.`
+ }
+};
+if(typeof module!=="undefined")module.exports=EK4_TR;
+</script>
+<script>var DILURL=function(d){return "dil/"+d+".js?v=087"};if(DIL!=="tr")document.write('<script src="'+DILURL(DIL)+'" onerror="DILYOK=DIL;DIL=\'tr\'"><\/script>');</script>
+<script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),UIM=dilPaket("UIM"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT"),EK=dilPaket("EK",false),MASALL=dilPaket("MASAL",false),EK2=dilPaket("EK2",false),EK3=dilPaket("EK3",false)||EK3_TR,EK4=dilPaket("EK4",false)||EK4_TR;uiDoldur(UI);</script>
 <script>/* Yorum motoru V0.3 — dönem + bakış açısı + konu -> okunabilir yorum (HTML) */
 var Reading=(function(E,X,L){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -3660,6 +3913,11 @@ function jdirs(hm,ctr,br){const at=s=>X.PAL[X.palace(s,ctr)],bad=[];const put=d=
  const e=X.KE[hm],rank=s=>{const k=X.KE[s];return mod(k+1,5)===e?0:k===e?1:mod(e+1,5)===k?2:9};
  const good=[1,2,3,4,6,7,8,9].filter(s=>s!==hm&&s!==ctr&&rank(s)<9&&!bad.includes(at(s))).sort((a,b)=>rank(a)-rank(b));
  return {good:good.map(s=>({d:at(s),s})),bad}}
+/* V0.8.7 (düzeltme): Vedik sağlıkta gezegenlerin Ay'a göre evleri (gochara) çoğu gün eksi: Satürn, Mars ve Rahu yalnız birkaç evde iyi sayılır.
+   Bu arka plan aylarca aynı kalıp sağlık puanını 2'ye yığıyordu (V0.8.6'da 2 payı %39). Sağlıkta arka planın toplamı VSCAP'ı geçmez;
+   günü tara, haftanın günü ve Chandrashtama belirler. Öbür konular değişmez. */
+const VSCAP=(typeof YG_VSCAP!=="undefined")?YG_VSCAP:0.035;
+function vsCap(G){const t=G.sag.reduce((a,x)=>a+x[0],0);if(Math.abs(t)>VSCAP){const f=VSCAP/Math.abs(t);G.sag.forEach(x=>x[0]*=f)}}
 function satH(c,d){return mod(Math.floor(X.sid(E.lon("Satürn",d),d)/30)-c.sidMoonSign,12)+1}
 function vedBg(T,c,d,f){for(const p of ["Güneş","Mars","Merkür","Venüs","Jüpiter","Satürn"]){const h=mod(Math.floor(X.sid(E.lon(p,d),d)/30)-c.sidMoonSign,12)+1,g=X.GOOD[p].includes(h);add(T,GW[p],markS(R_.goch(p,h,g),"w"),(g?1:-1)*f,GOCHX(p,h,g))}
  const rh=mod(Math.floor(X.sid(X.meanNode(d),d)/30)-c.sidMoonSign,12)+1,rg=X.GOOD["Rahu"].includes(rh);add(T,GW["Rahu"],markS(R_.goch("Rahu",rh,rg),"w"),(rg?1:-1)*f,GOCHX("Rahu",rh,rg));
@@ -3679,7 +3937,7 @@ function period(c,persp,d){const key=persp+"|"+d.getTime();if(c._p.has(key))retu
 
 /* V0.7.5 puan ayarı: CAL[bakış:konu] = ham puanın %2, %9,5, %33, %67, %90,5, %98'lik değerleri (tools/kalibre.js üretir).
    Ham puan bu noktalardan -1, -0.75, -0.25, 0.25, 0.75, 1'e doğrusal eşlenir: iyi gün yine iyi, ama 1→5 dağılımı dengeli olur. */
-const CAL=/*CAL<*/{"ay:genel":[-0.7694,-0.4562,0.0997,0.34609,0.5948,0.6317],"ay:ask":[-0.2,-0.165,0.035,0.1999,0.735,0.835],"ay:is":[-0.4,-0.3,-0.115,0.235,0.635,0.835],"ay:para":[-0.435,-0.365,-0.165,0.1849,0.535,0.635],"ay:sag":[-0.635,-0.535,-0.065,0.235,0.435,0.535],"yuk:genel":[-0.7694,-0.4562,0.0967,0.34609,0.5948,0.6311],"yuk:ask":[-0.2,-0.165,0.035,0.235,0.735,0.835],"yuk:is":[-0.4,-0.3,-0.115,0.235,0.635,0.835],"yuk:para":[-0.435,-0.365,-0.165,0.1849,0.535,0.635],"yuk:sag":[-0.635,-0.535,-0.065,0.235,0.435,0.535],"bati:genel":[-0.7139,-0.3906,0.0393,0.3779,0.6913,0.8905],"bati:ask":[-0.484,-0.16,0.16,0.37499,0.922,1],"bati:is":[-0.598,-0.264,0.109,0.41499,0.879,1],"bati:para":[-0.572,-0.32,-0.016,0.328,0.672,0.996],"bati:sag":[-0.791,-0.484,-0.095,0.226,0.517,0.797],"vedik:genel":[-0.8167,-0.5044,-0.2229,0.2174,0.4877,0.6186],"vedik:ask":[-0.55,-0.35,0.05,0.35,0.75,1],"vedik:is":[-0.95,-0.7,-0.3,0.15,0.65,1],"vedik:para":[-0.5,-0.3,0,0.3,0.8,1],"vedik:sag":[-1,-0.925,-0.3249,-0.125,0.475,0.825],"cin:genel":[-0.7489,-0.4635,0.0473,0.48265,0.8311,0.8819],"cin:ask":[-0.6,-0.3,0,0.2999,0.9,1],"cin:is":[-0.5,-0.11,0.2,0.3899,1,1],"cin:para":[-0.7,-0.4,0,0.24,0.8,1],"cin:sag":[-0.78,-0.45,0,0.1499,0.6,0.72],"japon:genel":[-0.632,-0.6005,-0.0799,0.4064,0.7186,0.7466],"japon:ask":[-0.25,-0.11,0.09,0.33999,0.65,0.81],"japon:is":[-0.3,-0.1,0.15,0.2399,0.68,0.88],"japon:para":[-0.3,-0.26,-0.05,0.21,0.56,0.71],"japon:sag":[-0.78,-0.65,-0.4,0.24,0.44,0.5],"num:genel":[-0.1948,-0.1545,0.0542,0.0804,0.4545,0.4808],"num:ask":[-0.2,-0.1,0.08,0.2399,0.76,0.9],"num:is":[-0.38,-0.26,-0.02,0.44,0.76,0.92],"num:para":[-0.38,-0.28,-0.1,0.08,0.72,0.92],"num:sag":[-0.24,-0.12,0.04,0.1599,0.42,0.54],"hepsi:genel":[-0.391,-0.217,-0.0113,0.193,0.3849,0.5362],"hepsi:ask":[-0.5813,-0.2894,0.0386,0.3581,0.6589,0.9096],"hepsi:is":[-0.614,-0.3377,-0.0186,0.2998,0.6049,0.8451],"hepsi:para":[-0.7858,-0.5038,-0.158,0.1902,0.5269,0.8134],"hepsi:sag":[-0.7816,-0.4903,-0.1331,0.2106,0.5304,0.7877]}/*>CAL*/;
+const CAL=/*CAL<*/{"ay:genel":[-0.7694,-0.4562,0.0997,0.34609,0.5948,0.6317],"ay:ask":[-0.2,-0.165,0.035,0.1999,0.735,0.835],"ay:is":[-0.4,-0.3,-0.115,0.235,0.635,0.835],"ay:para":[-0.435,-0.365,-0.165,0.1849,0.535,0.635],"ay:sag":[-0.635,-0.535,-0.065,0.235,0.435,0.535],"yuk:genel":[-0.7694,-0.4562,0.0967,0.34609,0.5948,0.6311],"yuk:ask":[-0.2,-0.165,0.035,0.235,0.735,0.835],"yuk:is":[-0.4,-0.3,-0.115,0.235,0.635,0.835],"yuk:para":[-0.435,-0.365,-0.165,0.1849,0.535,0.635],"yuk:sag":[-0.635,-0.535,-0.065,0.235,0.435,0.535],"bati:genel":[-0.7139,-0.3906,0.0393,0.3779,0.6913,0.8905],"bati:ask":[-0.484,-0.16,0.16,0.37499,0.922,1],"bati:is":[-0.598,-0.264,0.109,0.41499,0.879,1],"bati:para":[-0.572,-0.32,-0.016,0.328,0.672,0.996],"bati:sag":[-0.791,-0.484,-0.095,0.226,0.517,0.797],"vedik:genel":[-0.8167,-0.4913,-0.2083,0.2326,0.5052,0.6275],"vedik:ask":[-0.55,-0.35,0.05,0.35,0.75,1],"vedik:is":[-0.95,-0.7,-0.3,0.15,0.65,1],"vedik:para":[-0.5,-0.3,0,0.3,0.8,1],"vedik:sag":[-0.95,-0.8,-0.27,0.04,0.7,0.85],"cin:genel":[-0.7489,-0.4635,0.0473,0.48265,0.8311,0.8819],"cin:ask":[-0.6,-0.3,0,0.2999,0.9,1],"cin:is":[-0.5,-0.11,0.2,0.3899,1,1],"cin:para":[-0.7,-0.4,0,0.24,0.8,1],"cin:sag":[-0.78,-0.45,0,0.1499,0.6,0.72],"japon:genel":[-0.632,-0.6005,-0.0799,0.4064,0.7186,0.7466],"japon:ask":[-0.25,-0.11,0.09,0.33999,0.65,0.81],"japon:is":[-0.3,-0.1,0.15,0.2399,0.68,0.88],"japon:para":[-0.3,-0.26,-0.05,0.21,0.56,0.71],"japon:sag":[-0.78,-0.65,-0.4,0.24,0.44,0.5],"num:genel":[-0.1948,-0.1545,0.0542,0.0804,0.4545,0.4808],"num:ask":[-0.2,-0.1,0.08,0.2399,0.76,0.9],"num:is":[-0.38,-0.26,-0.02,0.44,0.76,0.92],"num:para":[-0.38,-0.28,-0.1,0.08,0.72,0.92],"num:sag":[-0.24,-0.12,0.04,0.1599,0.42,0.54],"hepsi:genel":[-0.3917,-0.2177,-0.0122,0.1925,0.3843,0.5366],"hepsi:ask":[-0.5813,-0.2894,0.0386,0.3581,0.6589,0.9096],"hepsi:is":[-0.614,-0.3377,-0.0186,0.2998,0.6049,0.8451],"hepsi:para":[-0.7858,-0.5038,-0.158,0.1902,0.5269,0.8134],"hepsi:sag":[-0.7526,-0.4526,-0.0936,0.2471,0.5644,0.8139]}/*>CAL*/;
 /* V0.7.5 (düzeltme): ham puan 0 her zaman orta puan (3) olsun; 2 ya da 4 için en az bir gerçek etken gerekir (puan ile yazı çelişmesin) */
 const CALD=0.04;
 function cal(p,t,x){const q0=(typeof YG_KALIBRE_YOK!=="undefined"&&YG_KALIBRE_YOK)?null:CAL[p+":"+t];if(!q0)return x;const q=q0.slice();if(q[2]>-CALD)q[2]=-CALD;if(q[3]<CALD)q[3]=CALD;if(q[1]>=q[2])q[1]=q[2]-1e-3;if(q[0]>=q[1])q[0]=q[1]-1e-3;if(q[4]<=q[3])q[4]=q[3]+1e-3;if(q[5]<=q[4])q[5]=q[4]+1e-3;const Y=[-1,-0.75,-0.25,0.25,0.75,1];
@@ -3712,7 +3970,7 @@ function day(c,y,m,d){
  const sm=X.sid(ml,noon),nk=X.nak(sm),ta=X.tara(c.nk.i,nk.i),vh=mod(Math.floor(sm/30)-c.sidMoonSign,12)+1,chandra=vh===8,da=X.dashaAt(c.dashas,noon);
  const vb=[`${TX.vedMoon(nk.name,ta+1,X.TARA[ta],TARATR[ta])} ${CV?vv(TARAT[ta],CV.TARAT[ta],Math.floor(dn/9)):TARAT[ta]}`];if(chandra)vb.push(CHANDRA);vb.push(TX.dayPl(CV?vv(VARA[noon.getDay()],CV.VARA[noon.getDay()],Math.floor(dn/7)):VARA[noon.getDay()]));
  if(da)vb.push(TX.dasha(pn(da.maha.lord),pn(da.antar.lord),pn(da.prat.lord),fd(da.prat.start),fd(da.prat.end)));
- const TV=TA();add(TV,TARATOP[ta],R_.tara(ta,X.TARA[ta]),1,`${CV?vv(TARAT[ta],CV.TARAT[ta],Math.floor(dn/9)):TARAT[ta]} ${TX.vedMoon2(nk.name,ta+1)}`);if(chandra)add(TV,CHTOP,R_.chandra,1,CHANDRA);add(TV,VARATOP[noon.getDay()],R_.vara(noon.getDay()),0.5,VARAX[noon.getDay()]);vedBg(TV,c,noon,0.25);
+ const TV=TA();add(TV,TARATOP[ta],R_.tara(ta,X.TARA[ta]),1,`${CV?vv(TARAT[ta],CV.TARAT[ta],Math.floor(dn/9)):TARAT[ta]} ${TX.vedMoon2(nk.name,ta+1)}`);if(chandra)add(TV,CHTOP,R_.chandra,1,CHANDRA);add(TV,VARATOP[noon.getDay()],R_.vara(noon.getDay()),0.5,VARAX[noon.getDay()]);{const GV=TA();vedBg(GV,c,noon,0.25);vsCap(GV);TK.forEach(k=>TV[k].push(...GV[k]))}
  /* V0.7.5 (düzeltme): aylarca değişmeyen parçalar (Jüpiter, Satürn, dasha) hafifletildi; bir kişinin bütün ayı 1-2'de kalmasın.
     V0.7.5: Vedik günlük puan tek göstergeye (tara) dayanmaz: tara, Ay'ın natal Ay'a göre evi, Jüpiter ve Satürn'ün Ay'a göre evleri, dasha/antardasha efendileri ve Chandrashtama birlikte */
  /* V0.7.6: ay boyu sabit kalan etkenler (Jüpiter, Satürn evi, antardasha) yarı ağırlıkta; iyi tara ile iyi Ay evi aynı güne denk gelince küçük bir ek.
@@ -4782,12 +5040,199 @@ function uyum(c,w,h,d){const P=h<1500,K=P?.8:1,cy=P?480:640;bg(c,w,h,"#e994b4",d
   c.fillStyle=b[1]>=60?"#8fd19e":b[1]<45?"#ff7b5c":"#d9c48a";c.beginPath();c.roundRect?c.roundRect(bx,yy-8,Math.max(18,(bw-80)*b[1]/100),18,9):c.rect(bx,yy-8,(bw-80)*b[1]/100,18);c.fill();txt(c,U().share.yuzde(b[1]),bx+bw-70,yy+10,`600 ${Math.round(28*K)}px ${BODY}`,INK,"left")});
  if(!P&&d.note){y+=d.bars.length*86+20;wrap(c,d.note,w/2,y,w-260,40,`400 27px ${BODY}`,MUTE,"center",2)}
  foot(c,w,h,K)}
-const DRAW={gun,tarot,kimlik,uyum};
-async function make(type,fmt,d){await fonts();const [w,h]=SIZES[fmt]||SIZES.story,cv=document.createElement("canvas");cv.width=w;cv.height=h;const c=cv.getContext("2d");await DRAW[type](c,w,h,d);return cv}
+/* V0.8.7: Yıldız Kartın paylaşım resmi. Lacivert–altın; doğum tarihi, saati, yeri ve derece yok. Yazı sığmazsa ölçek küçülür (önce ölçülür, sonra çizilir). */
+const YKG="#d9b45a",YKG2="#f4dc95",YKI="#f3ead2",YKM="#c9bd9c";
+function ykBg(c,w,h,seed,gy){const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,"#070a24");g.addColorStop(.5,"#0d1640");g.addColorStop(1,"#070a24");c.fillStyle=g;c.fillRect(0,0,w,h);
+ const r=c.createRadialGradient(w/2,gy,10,w/2,gy,w*.7);r.addColorStop(0,"rgba(217,180,90,.22)");r.addColorStop(.5,"rgba(42,58,138,.18)");r.addColorStop(1,"rgba(13,22,64,0)");c.fillStyle=r;c.fillRect(0,0,w,h);
+ const R=rng(seed);for(let i=0;i<260;i++){const x=R()*w,y=R()*h,s=R()<.08?2.2:R()<.3?1.4:.8,a=.2+R()*.55;c.fillStyle=`rgba(255,246,220,${a.toFixed(2)})`;c.beginPath();c.arc(x,y,s,0,7);c.fill()}}
+function ykCerceve(c,w,h){c.save();const m=48;c.strokeStyle=YKG;c.lineWidth=4;c.beginPath();c.roundRect?c.roundRect(m,m,w-2*m,h-2*m,36):c.rect(m,m,w-2*m,h-2*m);c.stroke();
+ c.strokeStyle="rgba(217,180,90,.45)";c.lineWidth=1.5;c.beginPath();c.roundRect?c.roundRect(m+14,m+14,w-2*m-28,h-2*m-28,26):c.rect(m+14,m+14,w-2*m-28,h-2*m-28);c.stroke();
+ c.fillStyle=YKG;c.font=`26px ${SYM}`;c.textAlign="center";c.textBaseline="middle";[[m+14,m+14],[w-m-14,m+14],[m+14,h-m-14],[w-m-14,h-m-14]].forEach(([x,y])=>c.fillText("✦",x,y));c.restore()}
+function ykAmblem(c,cx,cy,r,s){c.save();const g=c.createRadialGradient(cx,cy-r*.25,r*.1,cx,cy,r);g.addColorStop(0,"#2a3a8a");g.addColorStop(1,"#0d1640");c.fillStyle=g;c.beginPath();c.arc(cx,cy,r,0,7);c.fill();
+ c.strokeStyle=YKG;c.lineWidth=3;c.stroke();c.strokeStyle="rgba(217,180,90,.45)";c.lineWidth=1.5;c.beginPath();c.arc(cx,cy,r*.87,0,7);c.stroke();
+ c.strokeStyle=YKG;c.lineWidth=2.5;c.lineCap="round";for(let i=0;i<12;i++){const a=i*Math.PI/6,r1=r*1.07,r2=r*(i%3===0?1.33:1.22);c.beginPath();c.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);c.lineTo(cx+Math.cos(a)*r2,cy+Math.sin(a)*r2);c.stroke()}
+ c.fillStyle=YKG2;c.font=`${Math.round(r*.95)}px ${SYM}`;c.textAlign="center";c.textBaseline="middle";c.fillText(SG[s],cx,cy+r*.04);c.restore()}
+function ykSatirlar(c,s,maxW,font,maxL){c.font=font;const w=String(s).split(/\s+/),L=[];let cur="";for(const x of w){const t=cur?cur+" "+x:x;if(c.measureText(t).width>maxW&&cur){L.push(cur);cur=x}else cur=t}if(cur)L.push(cur);
+ return maxL&&L.length>maxL?L.slice(0,maxL).map((l,i,a)=>i===a.length-1?l.replace(/[,;:.]?$/,"…"):l):L}
+function ykYerlesim(c,w,h,d,z,ciz,P,yukVar){const X0=110,X1=w-110,W=X1-X0,f=n=>Math.round(n*z),T=(s,x,y,font,col,al)=>{if(ciz)txt(c,s,x,y,font,col,al)};
+ let y=P?128:150;if(ciz)spaced(c,d.baslik,w/2,y,9,`600 ${f(26)}px ${BODY}`,YKG);
+ y+=f(P?78:96);const ad=d.ad||"";if(ad){if(ciz){c.font=fit(c,ad,W-40,f(P?78:96),SER,"700");c.fillStyle=YKI;c.textAlign="center";c.fillText(ad,w/2,y)}y+=f(P?50:60)}
+ T(d.tur+(d.nadir?"   ·   ":""),d.nadir?w/2-f(70):w/2,y,`400 ${f(32)}px ${BODY}`,YKM,"center");if(d.nadir&&ciz){c.font=`400 ${f(32)}px ${BODY}`;const tw=c.measureText(d.tur+"   ·   ").width;txt(c,d.nadir.toLocaleUpperCase(U().LC),w/2-f(70)+tw/2+f(10),y,`700 ${f(28)}px ${BODY}`,YKG2,"left")}
+ const r=f(P?62:96);y+=r+f(P?54:76);if(ciz)ykAmblem(c,w/2,y,r,d.gun);y+=r*1.33+f(P?46:62);
+ const xs=[w/2-W/3,w/2,w/2+W/3];d.uc.forEach((u,i)=>{if(ciz){label(c,u[0],xs[i],y,z);txt(c,u[1],xs[i],y+f(46),`700 ${f(42)}px ${SER}`,YKI)}});y+=f(P?78:90);
+ if(ciz)rule(c,w,y,W*.7);y+=f(P?44:56);
+ const lhR=f(P?32:36),fR=`400 ${f(P?25:28)}px ${BODY}`;c.font=`600 ${f(32)}px ${BODY}`;const lw=Math.max(...d.deg.map(g=>c.measureText(g.ad).width)),bx=X0+f(50)+lw+f(24),bw=Math.max(f(160),X1-f(64)-bx);
+ d.deg.forEach((g,i)=>{if(ciz){txt(c,g.g+VS,X0+f(18),y,`${f(34)}px ${SYM}`,YKG,"center");txt(c,g.ad,X0+f(50),y,`600 ${f(32)}px ${BODY}`,YKI,"left");
+   c.fillStyle="rgba(255,255,255,.12)";c.beginPath();c.roundRect?c.roundRect(bx,y-f(16),bw,f(16),f(8)):c.rect(bx,y-f(16),bw,f(16));c.fill();
+   const gr=c.createLinearGradient(bx,0,bx+bw,0);gr.addColorStop(0,YKG);gr.addColorStop(1,YKG2);c.fillStyle=gr;c.beginPath();c.roundRect?c.roundRect(bx,y-f(16),bw*g.v/10,f(16),f(8)):c.rect(bx,y-f(16),bw*g.v/10,f(16));c.fill();
+   txt(c,String(g.v),X1,y+f(2),`700 ${f(44)}px ${SER}`,YKG2,"right")}
+  y+=f(38);const L=ykSatirlar(c,g.neden,W-f(50),fR,P?1:2);L.forEach((l,j)=>T(l,X0+f(50),y+j*lhR,fR,YKM,"left"));y+=L.length*lhR+f(P?14:22)});
+ y+=f(P?8:14);const fI=`400 ${f(P?27:30)}px ${BODY}`,lhI=f(P?34:40);
+ d.imza.slice(0,P?1:2).forEach(x=>{const L=ykSatirlar(c,x.bas+" "+x.t,W,fI,2);L.forEach((l,j)=>T(l,w/2,y+j*lhI,fI,YKI,"center"));y+=L.length*lhI+f(8)});
+ if(yukVar){y+=f(10);const L=ykSatirlar(c,(d.yuk[0]?d.yuk[0]+" ":"")+d.yuk[1],W,`italic 400 ${f(P?26:29)}px ${BODY}`,3);L.forEach((l,j)=>T(l,w/2,y+j*lhI,`italic 400 ${f(P?26:29)}px ${BODY}`,YKG2,"center"));y+=L.length*lhI}
+ return y}
+function ykart(c,w,h,d){const P=h<1500;ykBg(c,w,h,d.seed||7,P?420:560);ykCerceve(c,w,h);
+ const sinir=h-(P?150:170);let z=1,yuk=true;
+ for(;;){const y=ykYerlesim(c,w,h,d,z,false,P,yuk);if(y<=sinir)break;if(z>0.8){z-=0.04;continue}if(yuk){yuk=false;z=1;continue}if(z>0.62){z-=0.04;continue}break}
+ ykYerlesim(c,w,h,d,z,true,P,yuk);
+ txt(c,d.toplam,w/2,h-(P?110:124),`600 ${P?24:27}px ${BODY}`,YKM);txt(c,"sshankssl.github.io/gokyuzu",w/2,h-(P?76:86),`600 ${P?24:27}px ${BODY}`,YKG);
+ c.__yk={z,yuk}}
+const DRAW={gun,tarot,kimlik,uyum,ykart};
+async function make(type,fmt,d){if(type==="ykart")try{if(document.fonts&&document.fonts.load)await Promise.all(['400 30px Literata','italic 400 30px Literata','700 44px "Cormorant Garamond"'].map(f=>document.fonts.load(f)))}catch(x){}await fonts();const [w,h]=SIZES[fmt]||SIZES.story,cv=document.createElement("canvas");cv.width=w;cv.height=h;const c=cv.getContext("2d");await DRAW[type](c,w,h,d);return cv}
 function blob(cv){return new Promise(ok=>cv.toBlob(b=>ok(b),"image/png"))}
 return {make,blob,SIZES,SG};
 })();
 if(typeof module!=="undefined")module.exports=Share;
+</script>
+<script>/* Yedi Gök — V0.8.7 Yıldız Kartın.
+   Doğum haritasından paylaşılabilir bir kart: altı değer, nedenleri, imza özellikleri, Yükselen imzası.
+   Bütün çizim SVG/CSS (uygulamada) ve canvas (paylaşılan resim, share.js "ykart"); yapay zekâ görseli yok.
+   Amblem için ileride görsel takılabilir: YK_AMBLEM = {0:"img/amblem/koc.webp", ...} tanımlanırsa SVG yerine o resim gösterilir.
+
+   KURALLAR
+   - Altı değer: Güç ♂ Mars, Cazibe ♀ Venüs, Zekâ ☿ Merkür, Sezgi ☽ Ay, Şans ♃ Jüpiter, Dayanıklılık ♄ Satürn.
+     Ham güç = burçtaki durum (kendi burcu +4, yücelim +3, zarar −3, düşüş −3) + ev (köşe +2, ardıl +0,5, düşen −1, sevinç evi +1,5; saat bilinmiyorsa ev yok)
+             + açılar (Venüs/Jüpiter ile uyumlu açı ya da kavuşum +1,2; Mars/Satürn ile kare/karşıt −1,2, kavuşum −0,6, uyumlu açı +0,4)
+             + Güneş'e yakınlık (cazimi 17′ içinde +2,5; yanık 8,5° içinde −1,5; Ay hariç) + geri gidiş −1 + Ay'da evre (dolunaya yakın +, yeni aya yakın −).
+   - Her kartta toplam TOPLAM (36), her değer EN_AZ (3) ile EN_COK (10) arasında: ham güçler ortalamaya göre ölçeklenir, tam sayıya en büyük kalan yöntemiyle yuvarlanır.
+   - Her değerin bir cümlelik nedeni: değerin yönündeki en büyük etken. Değer 6 ise "dengede". Yönünde etken yoksa haritanın öbür gezegenlerine göre konuşur
+     (ör. "öbür gezegenlere göre daha rahat"); hiçbir kart zayıf görünmesin.
+   - İmza: her kartta en az bir (yoksa en güçlü element). Nadir etiketi yalnız NADIR kümesindeki özelliklerde: bir burçta 5+ gezegen, cazimi,
+     tam dolunay ya da tam yeni ay (1° içinde), yedi klasik gezegenin 6'sı ya da 7'si aynı elementte, büyük üçgen (3° içinde).
+     Ölçüm: tools/ykart_olcum.js (1.000 haritada %6,9; 10.000 haritada %8,6; sınır %10).
+   - Yükselen imzası: yükselen burca göre kısa bir cümle; saat bilinmiyorsa yükselen ve ev yok, kart bunu sakin bir cümleyle söyler.
+   - Paylaşılan resimde doğum tarihi, saati, yeri ve derece yok. */
+var YKart=(function(){
+const YG_EL=(typeof YK_EL!=="undefined")?YK_EL:6,YG_BU=(typeof YK_BU!=="undefined")?YK_BU:3;
+const TOPLAM=36,EN_AZ=3,EN_COK=10,OLCEK=0.75;
+const DEG=[["guc","Mars","♂"],["caz","Venüs","♀"],["zek","Merkür","☿"],["sez","Ay","☽"],["san","Jüpiter","♃"],["day","Satürn","♄"]];
+const DOM={"Mars":[0,7],"Venüs":[1,6],"Merkür":[2,5],"Ay":[3],"Jüpiter":[8,11],"Satürn":[9,10],"Güneş":[4]};
+const EXA={"Mars":9,"Venüs":11,"Merkür":5,"Ay":1,"Jüpiter":3,"Satürn":6,"Güneş":0};
+const SEVINC={"Merkür":1,"Ay":3,"Venüs":5,"Mars":6,"Jüpiter":11,"Satürn":12,"Güneş":9};
+const ACI=[[0,"kavusum",8],[60,"altmislik",5],[90,"kare",7],[120,"ucgen",7],[180,"karsit",8]];
+const ELEM=s=>s%4;/* 0 ateş, 1 toprak, 2 hava, 3 su */
+const KLASIK=["Güneş","Ay","Merkür","Venüs","Mars","Jüpiter","Satürn"],ON=["Güneş","Ay","Merkür","Venüs","Mars","Jüpiter","Satürn","Uranüs","Neptün","Plüton"];
+const mod=(a,n)=>((a%n)+n)%n,sgn=l=>Math.floor(mod(l,360)/30),fark=(a,b)=>{let d=Math.abs(mod(a-b,360));return d>180?360-d:d};
+/* gezegen etkenleri: [{t:tür, w:ağırlık, ...}] */
+function etkenler(c,ad){const P=c.ch.planets,g=P.find(x=>x.name===ad),s=sgn(g.lon),E=[];
+ const dom=DOM[ad].includes(s),exa=EXA[ad]===s,det=DOM[ad].some(d=>mod(d+6,12)===s),fal=mod(EXA[ad]+6,12)===s;
+ if(dom)E.push({t:"dom",w:4,s});if(exa)E.push({t:"exa",w:dom?2:3,s});if(det)E.push({t:"det",w:-3,s});if(fal)E.push({t:"fal",w:det?-1.5:-3,s});
+ if(c.has){const h=g.house,kose=[1,4,7,10].includes(h),ard=[2,5,8,11].includes(h);
+  if(kose)E.push({t:"kose",w:2,h});else if(ard)E.push({t:"ard",w:0.5,h});else E.push({t:"dus",w:-1,h});
+  if(SEVINC[ad]===h)E.push({t:"sev",w:1.5,h})}
+ for(const q of ["Venüs","Jüpiter","Mars","Satürn"]){if(q===ad)continue;const o=P.find(x=>x.name===q),d=fark(g.lon,o.lon);
+  for(const [a,ac,orb] of ACI){const sap=Math.abs(d-a);if(sap>orb)continue;const k=1-0.5*sap/orb,iyi=q==="Venüs"||q==="Jüpiter";
+   let w=0;if(iyi){if(ac!=="kare"&&ac!=="karsit")w=1.2*k}else{if(ac==="kare"||ac==="karsit")w=-1.2*k;else if(ac==="kavusum")w=-0.6*k;else w=0.4*k}
+   if(w)E.push({t:w>0?"aciI":"aciZ",w,q,ac});break}}
+ if(ad!=="Ay"){const sun=P[0],d=fark(g.lon,sun.lon);if(d<=17/60)E.push({t:"cazimi",w:2.5});else if(d<=8.5)E.push({t:"yanik",w:-1.5})}
+ else{const el=mod(g.lon-P[0].lon,360),aydin=(1-Math.cos(el*Math.PI/180))/2;/* 0 yeni ay, 1 dolunay */
+  if(aydin>=0.85)E.push({t:"dolu",w:1.2*aydin});else if(aydin<=0.15)E.push({t:"yeni",w:-1.2*(1-aydin)})}
+ if(ad!=="Ay"&&g.retro)E.push({t:"retro",w:-1});
+ return {s,lon:g.lon,E,ham:E.reduce((a,x)=>a+x.w,0)}}
+/* ham güçleri TOPLAM'a ölçekle: ortalama 6, sınırlar 3..10, tam sayı */
+function dagit(ham){const n=ham.length,ort=ham.reduce((a,b)=>a+b,0)/n,hedef=TOPLAM/n;
+ let r=ham.map(h=>Math.max(EN_AZ,Math.min(EN_COK,hedef+OLCEK*(h-ort))));
+ /* sınıra takılanlardan sonra toplamı yeniden TOPLAM'a getir (sınırda olmayanlara eşit pay) */
+ for(let i=0;i<20;i++){const s=r.reduce((a,b)=>a+b,0),d=TOPLAM-s;if(Math.abs(d)<1e-9)break;const ac=r.map((v,j)=>d>0?v<EN_COK:v>EN_AZ);const k=ac.filter(Boolean).length;if(!k)break;r=r.map((v,j)=>ac[j]?Math.max(EN_AZ,Math.min(EN_COK,v+d/k)):v)}
+ const t=r.map(Math.floor);let eksik=TOPLAM-t.reduce((a,b)=>a+b,0);
+ const sira=r.map((v,j)=>[v-Math.floor(v),j,ham[j]]).sort((a,b)=>b[0]-a[0]||b[2]-a[2]);
+ for(const [,j] of sira){if(eksik<=0)break;if(t[j]<EN_COK){t[j]++;eksik--}}
+ for(const [,j] of sira.slice().reverse()){if(eksik>=0)break;if(t[j]>EN_AZ){t[j]--;eksik++}}
+ return t}
+/* nedeni seç */
+function neden(v,G){const pos=G.E.filter(x=>x.w>0).sort((a,b)=>b.w-a.w),neg=G.E.filter(x=>x.w<0).sort((a,b)=>a.w-b.w);
+ if(v>=7)return pos[0]||{t:"gorece",yon:1,s:G.s};
+ if(v<=5)return neg[0]||{t:"gorece",yon:-1,s:G.s};
+ return {t:"denge",s:G.s}}
+/* imza özellikleri */
+const NADIR=["yigin5","cazimi","tamDolunay","tamYeniay","elementTek","buyukUcgen"];
+function imzalar(c){const P=c.ch.planets,L=ON.map(n=>P.find(x=>x.name===n)),out=[];
+ const say={};L.forEach(p=>{const s=sgn(p.lon);say[s]=(say[s]||0)+1});const enS=Object.entries(say).sort((a,b)=>b[1]-a[1])[0];
+ if(+enS[1]>=5)out.push({k:"yigin5",s:+enS[0],n:+enS[1]});else if(+enS[1]>=3)out.push({k:"yigin",s:+enS[0],n:+enS[1]});
+ for(const g of L.slice(1,7)){if(g.name==="Ay")continue;if(fark(g.lon,P[0].lon)<=17/60)out.push({k:"cazimi",p:g.name})}
+ const el=mod(P[1].lon-P[0].lon,360),fd=fark(P[1].lon,P[0].lon);
+ if(fd>=179)out.push({k:"tamDolunay"});else if(fd<=1)out.push({k:"tamYeniay"});else if(fd>=168)out.push({k:"dolunay"});else if(fd<=12)out.push({k:"yeniay"});
+ const kl=KLASIK.map(n=>P.find(x=>x.name===n)),es=[0,0,0,0];kl.forEach(p=>es[ELEM(sgn(p.lon))]++);const enE=es.indexOf(Math.max(...es));
+ if(es[enE]>=YG_EL)out.push({k:"elementTek",e:enE,n:es[enE]});
+ /* büyük üçgen: üç gezegen birbirine üçgen (3° içinde) ve aynı elementte */
+ {let bu=null;const K=L;for(let i=0;i<K.length&&!bu;i++)for(let j=i+1;j<K.length&&!bu;j++)for(let k=j+1;k<K.length&&!bu;k++){const a=K[i],b=K[j],d=K[k];
+  if(Math.abs(fark(a.lon,b.lon)-120)<=YG_BU&&Math.abs(fark(a.lon,d.lon)-120)<=YG_BU&&Math.abs(fark(b.lon,d.lon)-120)<=YG_BU)bu={k:"buyukUcgen",e:ELEM(sgn(a.lon)),p:[a.name,b.name,d.name]}}
+  if(bu)out.push(bu)}
+ for(const g of kl){const s=sgn(g.lon);if(DOM[g.name].includes(s)){out.push({k:"kendi",p:g.name,s});break}}
+ for(const g of kl){const s=sgn(g.lon);if(EXA[g.name]===s){out.push({k:"yucelim",p:g.name,s});break}}
+ /* karşılıklı ağırlama: iki gezegen birbirinin burcunda */
+ {let kr=null;for(let i=0;i<kl.length&&!kr;i++)for(let j=i+1;j<kl.length&&!kr;j++){const a=kl[i],b=kl[j];if(DOM[a.name].includes(sgn(b.lon))&&DOM[b.name].includes(sgn(a.lon)))kr={k:"karsilikli",p:[a.name,b.name]}}if(kr)out.push(kr)}
+ if(c.has){for(const g of L){if(fark(g.lon,c.ch.asc)<=3){out.push({k:"yukselende",p:g.name});break}}for(const g of L){if(fark(g.lon,c.ch.mc)<=3){out.push({k:"tepede",p:g.name});break}}}
+ if(!out.some(x=>x.k==="elementTek"))out.push({k:"element",e:enE,n:es[enE]});
+ const oncelik=k=>NADIR.includes(k)?0:["yigin","karsilikli","yukselende","tepede","dolunay","yeniay"].includes(k)?1:2;
+ out.forEach(x=>x.nadir=NADIR.includes(x.k));
+ return out.sort((a,b)=>oncelik(a.k)-oncelik(b.k))}
+/* kart verisi */
+function hesap(c){const G=DEG.map(([k,ad])=>etkenler(c,ad)),v=dagit(G.map(g=>g.ham));
+ const deg=DEG.map(([k,ad,gl],i)=>({k,p:ad,g:gl,v:v[i],ham:+G[i].ham.toFixed(2),neden:neden(v[i],G[i]),s:G[i].s}));
+ const im=imzalar(c);
+ return {deg,imza:im,nadir:im.some(x=>x.nadir),gun:c.sunSign,ay:c.moonSign,yuk:c.has?c.ascSign:null,tur:ELEM(c.sunSign),saat:!!c.has,ad:(c.p&&c.p.ad)||""}}
+
+/* ---------- metin ---------- */
+const kac=s=>String(s==null?"":s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[ch]);
+function nedenYaz(T,d){const n=d.neden,P=T.pl[d.p],L=T.loc(n.s!=null?n.s:d.s);
+ const f=T.neden[n.t];return f?f({P,L,h:n.h,yon:n.yon,Q:n.q?T.plIle(n.q):"",ac:n.ac?T.aci[n.ac]:""}):""}
+function satir(T,d){return `${T.deg[d.k]} ${d.v}: ${nedenYaz(T,d)}`}
+function imzaYaz(T,x){const f=T.imza[x.k];if(!f)return "";return f({S:x.s!=null?T.sign(x.s):"",n:x.n,P:x.p&&!Array.isArray(x.p)?T.pl[x.p]:"",A:Array.isArray(x.p)?T.pl[x.p[0]]:"",B:Array.isArray(x.p)?T.pl[x.p[1]]:"",E:x.e!=null?T.el[x.e]:""})}
+function yukImza(T,k){return k.saat?T.yukImza[k.yuk]:T.saatYok}
+/* ---------- SVG: amblem (Güneş burcu) ve arka yüz (yedi halka) ---------- */
+const SGG=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"];
+function amblemSVG(s,boy){const isn=[];for(let i=0;i<12;i++){const a=i*Math.PI/6,r1=58,r2=i%3===0?72:66;isn.push(`<line x1="${(r1*Math.cos(a)).toFixed(1)}" y1="${(r1*Math.sin(a)).toFixed(1)}" x2="${(r2*Math.cos(a)).toFixed(1)}" y2="${(r2*Math.sin(a)).toFixed(1)}"/>`)}
+ return `<svg viewBox="-80 -80 160 160" ${boy?`width="${boy}" height="${boy}"`:""} aria-hidden="true" focusable="false"><defs><radialGradient id="ykag${s}" r="60%"><stop offset="0" stop-color="#2a3a8a"/><stop offset="1" stop-color="#0d1640"/></radialGradient></defs>`+
+  `<circle r="54" fill="url(#ykag${s})" stroke="#d9b45a" stroke-width="1.6"/><circle r="47" fill="none" stroke="#d9b45a" stroke-opacity=".45" stroke-width=".8"/>`+
+  `<g stroke="#d9b45a" stroke-width="1.4" stroke-linecap="round">${isn.join("")}</g>`+
+  `<text y="17" text-anchor="middle" font-size="50" fill="#f4dc95" font-family="'Noto Sans Symbols 2','Segoe UI Symbol','Apple Symbols','DejaVu Sans',sans-serif">${SGG[s]}\uFE0E</text></svg>`}
+function amblem(s){const A=typeof YK_AMBLEM!=="undefined"&&YK_AMBLEM&&YK_AMBLEM[s];return A?`<img src="${kac(A)}" alt="" loading="lazy">`:amblemSVG(s)}
+function arkaSVG(lonlar){let s=`<svg viewBox="-170 -170 340 340" aria-hidden="true" focusable="false"><circle r="8" fill="#3a7bd5"/>`;
+ const sira=["Ay","Merkür","Venüs","Güneş","Mars","Jüpiter","Satürn"];
+ sira.forEach((p,i)=>{const r=30+i*20;s+=`<circle r="${r}" fill="none" stroke="#d9b45a" stroke-opacity="${(.45+i*.07).toFixed(2)}" stroke-width="1"/>`;
+  const l=lonlar&&lonlar[p],a=l!=null?(-l)*Math.PI/180:(-80+i*51)*Math.PI/180;s+=`<circle cx="${(r*Math.cos(a)).toFixed(1)}" cy="${(r*Math.sin(a)).toFixed(1)}" r="3.4" fill="#f4dc95"/>`});
+ return s+"</svg>"}
+/* ---------- kartın HTML'i (uygulamada) ---------- */
+function html(T,k,o){o=o||{};const id=o.id||"ykc",ad=kac(o.ad!=null?o.ad:k.ad),im=k.imza.slice(0,2);
+ const on=`<div class="ykyz ykon"${o.ters?' aria-hidden="true"':""}>
+<div class="ykust"><div style="min-width:0"><div class="ykad">${ad||kac(T.adsiz)}</div><div class="yktur">${kac(T.tur[k.tur])}</div></div>${k.nadir?`<span class="yknad">${kac(T.nadir)}</span>`:""}</div>
+<div class="ykamb">${amblem(k.gun)}</div>
+<div class="ykuc"><span>${kac(T.uc[0])}<b>${kac(T.sign(k.gun))}</b></span><span>${kac(T.uc[1])}<b>${kac(T.sign(k.ay))}</b></span><span>${kac(T.uc[2])}<b>${k.saat?kac(T.sign(k.yuk)):"—"}</b></span></div>${k.saat?"":`<p class="yksaatyok">${kac(T.saatYok)}</p>`}
+<ul class="ykdeg">${k.deg.map(d=>`<li><span class="ykg" aria-hidden="true">${d.g}\uFE0E</span><span class="ykbar" role="img" aria-label="${kac(T.deg[d.k])}: ${d.v} / 10"><i style="width:${d.v*10}%"></i></span><span class="ykv" aria-hidden="true">${d.v}</span><span class="ykl" aria-hidden="true">${kac(T.deg[d.k])}</span></li>`).join("")}</ul>
+<div class="ykimza">${im.map(x=>`<div><b>${kac(x.nadir?T.nadirImza:T.imzaBas)}</b> ${kac(imzaYaz(T,x))}</div>`).join("")}</div>
+<div class="ykalt"><span>${kac(T.altSol)}</span><span>${kac(T.toplam(TOPLAM))}</span></div></div>`;
+ const arka=`<div class="ykyz ykarka"${o.ters?"":' aria-hidden="true"'}>
+<h3 class="ykad" style="text-align:center;margin:0 0 6px">${kac(T.nedenBas)}</h3>
+<ol class="ykneden" style="margin:0;padding-left:18px;font-size:12.5px;line-height:1.3;color:var(--yk-ink)">${k.deg.map(d=>`<li>${kac(satir(T,d))}</li>`).join("")}</ol>
+<p class="${k.saat?"ykyukp":"yksaatyok"}" style="font-size:12.5px;color:var(--yk-ink);margin:8px 0 0">${k.saat?`<b style="color:var(--yk-alt2)">${kac(T.yukBas)}</b> `:""}${kac(yukImza(T,k))}</p>
+<div style="width:40%;margin-top:8px;flex:none">${arkaSVG(o.lonlar)}</div></div>`;
+ return `<div class="ykc${o.ters?" ters":""}" id="${id}" role="group" aria-roledescription="${kac(T.kartRol)}" aria-label="${kac(T.kartEtiket(ad||T.adsiz))}"><div class="ykic">${on}${arka}</div></div>`}
+/* küçük kart (albüm) */
+function mini(T,k,ad,id,secili){const enY=k.deg.slice().sort((a,b)=>b.v-a.v)[0];
+ return `<button type="button" class="ykmini" data-ykalb="${kac(id)}" aria-pressed="${secili?"true":"false"}">${amblemSVG(k.gun,44)}<b>${kac(ad)}</b><span>${kac(T.sign(k.gun))} · ${kac(T.tur[k.tur])}</span><span>${kac(T.deg[enY.k])} ${enY.v}</span>${k.nadir?`<span class="yknad" style="align-self:flex-start">${kac(T.nadir)}</span>`:""}</button>`}
+/* ---------- iki kart: uyum özeti ---------- */
+const ELUYUM=(a,b)=>a===b?"ayni":((a===0&&b===2)||(a===2&&b===0)||(a===1&&b===3)||(a===3&&b===1))?"tamam":"farkli";
+function uyum(c1,k1,c2,k2){const r={el:ELUYUM(k1.tur,k2.tur),ay:ELUYUM(ELEM(k1.ay),ELEM(k2.ay))};
+ const en=k=>k.deg.slice().sort((a,b)=>b.v-a.v||b.ham-a.ham)[0];r.enA=en(k1);r.enB=en(k2);
+ const ortak=k1.deg.filter((d,i)=>d.v>=7&&k2.deg[i].v>=7);r.ortak=ortak.length?ortak.sort((a,b)=>b.v-a.v)[0].k:null;
+ r.tamam=r.enA.k!==r.enB.k;
+ /* Venüs–Mars: birinin Venüs'ü öbürünün Mars'ıyla */
+ const ac=(x,y)=>{const d=fark(x,y);for(const [a,n,o] of ACI){if(Math.abs(d-a)<=o)return n}return null};
+ const vm=(ca,cb)=>ac(ca.ch.planets.find(x=>x.name==="Venüs").lon,cb.ch.planets.find(x=>x.name==="Mars").lon);
+ r.vm1=vm(c1,c2);r.vm2=vm(c2,c1);return r}
+function uyumYaz(T,u,adA,adB){const U=T.uyum,L=[U.el[u.el],U.ay[u.ay]];
+ L.push(U.enler(adA,T.deg[u.enA.k],u.enA.v,adB,T.deg[u.enB.k],u.enB.v));
+ if(u.ortak)L.push(U.ortak(T.deg[u.ortak]));else if(u.tamam)L.push(U.tamam);
+ const vm=u.vm1||u.vm2;if(vm)L.push(U.vm(u.vm1?adA:adB,u.vm1?adB:adA,T.aciAd[vm],["kare","karsit"].includes(vm),T.aci[vm]));
+ return L}
+/* ---------- paylaşılan resim için veri (doğum tarihi, saati, yeri, derece yok) ---------- */
+function paylasVeri(T,k,ad){return {ad:ad||"",tur:T.tur[k.tur],nadir:k.nadir?T.nadir:"",gun:k.gun,uc:[[T.uc[0],T.sign(k.gun)],[T.uc[1],T.sign(k.ay)],[T.uc[2],k.saat?T.sign(k.yuk):"—"]],
+ deg:k.deg.map(d=>({g:d.g,ad:T.deg[d.k],v:d.v,neden:nedenYaz(T,d)})),imza:k.imza.slice(0,2).map(x=>({bas:x.nadir?T.nadirImza:T.imzaBas,t:imzaYaz(T,x)})),
+ yuk:[k.saat?T.yukBas:"",yukImza(T,k)],baslik:T.paylasBas,toplam:T.toplam(TOPLAM),seed:k.gun*131+k.ay*17+(k.yuk==null?5:k.yuk)}}
+return {hesap,etkenler,dagit,imzalar,html,mini,uyum,uyumYaz,satir,nedenYaz,imzaYaz,yukImza,paylasVeri,amblemSVG,arkaSVG,DEG,NADIR,TOPLAM,EN_AZ,EN_COK,ELEM};
+})();
+if(typeof module!=="undefined")module.exports=YKart;
 </script>
 <script>/* Yedi Gök — dünya kıyı çizgisi (Natural Earth 1:110m, kamu malı), eşdikdörtgen izdüşüm: x=(boylam+180)*2, y=(90-enlem)*2 */
 var DUNYA="M241 340l-1 1 0 1-5 0-4 0-2-1-2 0 5 0 4 0 2-1 1-1 2 1zM42 339l-4 0-3 0-1-1-1-1 1-1 4 1 2 0 1 1 1 1zM270 336l2 1 1 1 0 1 0 1-3 1-3 0-4 1-4 0-5 0-2-1 0-1 4 0 2-1 1-1 1 0 1-1 2-1 1 0 3 0 3 0zM118 327l2 0 3 0-2 1-1 0-3 0-2-1 3 0zM109 327l3 1-1 0-3-1-3 0 2-1 2 1zM162 324l2 0 2 0 2 1-2 0-2 0-3 0-3 0-2 0-1-1 2-1 2 1 3 0zM223 322l0 1 0 1-1 0-2 1-2 0-3 0 1-1-2 0-2 1-2-1 0-1 2 0 2-1 2 0 0-1 1 0 0-2 1-1 1 0 2 1 1 1 1 1 0 1zM243 308l-1 1-2-1-1 1-2 0-1 1-1 0 0 1 0 1 1 0-2 1-1 0-2 1-1 0-1 1 0 1 0 1 1 0 2 1 2 0 0 1 1 1 0 1 1 0 1 1 0 2 1 1 0 1 1 0-1 1-1 1-1 1-3 0 0 1-2 1-3 0-2 1-3 0-3 0-1 1-3 0-4 0-3 0-3 0 0 1 3 1 2 0 2 1-3 0-3 0-3 1 0 1 2 1 1 1 2 1 5 0 3 0 3 1 4 1 5 0 4 0 4 1 4 1 2 1 1 0 2 0 3-1 4 0 4-1 3-1 5 0 5 1 4 0 2-1 2 0 6 0 3-1 4 0 4 0 5-1 3 0-2-1 0-1-4 0-4 0-4 0-1-1 0-1 1-1 3 0 4-1 2 0 2-1 2-1 3 0 3 0 1 0 3-1 3 0 3 0 2-1 2 0 3-1 2 0 2-1 0-1-2 0 1-1 1-1 2 0 2-1 2 0 2-1 1-1 1 0 3 0 1 0 2 0 1-1 2 0 1 1 2 0 3 0 2-1 3 0 1 1 2 0 2-1 2 0 2 0 2-1 3 0 1-1 1 0 2 0 2 0 1 1 2 1 2-1 1-1 2 0 2 0 1 1 2-1 2 0 2 0 3 0 2 0 2 0 1 1 1 0 2 0 3 0 2 0 2 0 2 0 2-1 2 0 2 0 2-1 2 0 1-1 1-1 2 0 1 1 1 0 2 0 2 1 1 1 2-1 1-1 2 0 2-1 2 0 2 0 2-1 1 0 2-1 2 0 2 0 1-1 2 0 2 0 0-1 2-1 1 0 2 0 2 0 2 0 2 0 1 0 1 1 1 1 1 1 3 0 1 0 2 1 2 0 1 0 2-1 2 0 2 0 2 1 2 0 2 0 1 2 0 1-2 1-1 1 2 0 0 1-1 1-1 1 1 0 3 1 2-1 1-1 1 0 1-1 1-1 1 0 1-1 1 0 2-1 2 0 2 0 1-1 1-1 1 0 2-1 2 0 1-1 1 0 2-1 2 1 1-1 2 0 3 0 1 0 1-2 1 1 1 1 1 0 2 0 2 0 2 0 2 0 1 0 2 0 2 1 1-1 3 0 1 0 2 0 2 0 1-1 1 0 3-2 1 0 1 1 2 1 2 1 2 0 2 0 2 0 2-1 2 0 1-1 3 0 1 0 2 0 1 1 1 0 2 0 2 1 2 0 3 1 2-1 1 0 2-1 1 0 2 0 2 0 2 0 2 0 2 0 2 1 1-1 3 0 2 0 2 0 2 0 2-1 0-1 1 0 1 1 0 1 1 1 2 0 2 0 3 0 2 0 2 0 2 0 3 0 2 0 1 0 0 1 1 1 2 0 3 1 2 0 3 0 2 1 2 0 2-1 1 1 2 0 2 1 2 0 2 0 1 1 3 0 1 1 2 0 3 0 2 1 2 0 3 0 2 0 2 0 2 1 1 0 0 1-1 1-1 1-1 1-3 1-1 0-3 1-1 1-1 0-2 1 0 1-1 0 0 1 0 1 1 1 1 1 4 1 1 1-4 0-3 0-3 0-2 1-1 1 0 1-1 1 2 1 1 0 2 1 2 1 3 0 3 1 5 1 1 1 6 0 1 1 6-1 5 1 3 0 0 11-720 0 0-11 2-1 3 1 1 0 1-1 1 0 3 1 3-1 6 0 2 0 1 0 3 1 6 1 4 0 8 1 6-1 8 1 5 0 5 0 6-1 0-1-8 0-6 0-2-1-5-1 0-1 1 0 1-1-1-1-3 0-2-1-3-1 5 0 5 0 3 1 3-1 4-1 1 0-1-1-2-1-3 0-4 0-4-1-4 0-1-1-3 0-1-1-1-2 1 0 2 1 3-1 4 0 1 1 3 0 3-1 3 0 2-1 3 0 0-1-1-1 1 0 2-1 1 1 3 0 3-1 3 0 2 0 3-1 2 0 3 0 1 0 2 0 2 0 3 0 3 0 3 0 2 0 3 0 3 0 3 0 3 0 3 0 2-1 2 0 3 0 2 0 2-1 1 1 1 1 1 0 2 0 3 1 3 0 2 0 3 0 2 0 3 0 3 0 3 1 1-1-2-1-1-1-2 0-1-1-1 0 0-2 1 1 3 0 2 0 3 0 2 0 1 1 2 0 3 0 3 0 2-1 2 1 3 0 2-2 1 1 2 0 3 0 2 1 2 0 3 0 2 1 2-1 0-1 2 1 3 0 2 0 2 1 2 0 2-1 2 0 3 0 3-1 2 0 2 0 1-1 1-1-1-1 0-1-1 0 0-1-1-1 0-1 1-1 1-1 0-1 0-1 0-1 2-1 1-1 1 0 2-1 1-1 1 0 1-1 2 0 1 0 2-1 1 0 2-1 1 0 1 0 2 0-1 1-2 0zM224 288l3 1 3 0-1 1-2 0-1 0-1 1-1 0-2 0-2-1-2 0-3-1-2-1-2-2 1 0 3 1 3 1 1-1 0-1 2-1 2 0 1 1 0 2zM243 282l1 1 0 1-3 0-1 0-1 1-1-1 2-2 2 1 1-1zM501 279l-4 1 0-2 1 0 0-1 1 1 2 0 0 1zM651 262l2 0 1 0 1 0 2 0 0 2-1 1 0 1-1 0-1 1-1 0-1 0-1-2 0-1-2-2 0-1 2 1zM706 262l0 1 2-1 0 1 0 1-2 2-1 1 1 1-1 0-2 0-1 2-1 2-1 1-1 0-2 0-1 0-3-1 1-2 3-2 1 0 1-1 2-1 1-1 1-1 1-1 0-1 2-1 0 1zM709 252l2 2 0-1 1 1 0 1 2 1 1 0 1-1 1 0 0 2-1 1-2 0 0 1 0 1-1 1-1 2-2 0-1 0 1-2 0-1-2-1 0-1 1 0 0-2 0-1 0-2-1-1-2-2-1-1 1 0 1 1 2 1 0 1zM694 224l-1 1-1-1-1-1-1-1-2-1 0-1 1 0 1 1 1 1 1 0 1 1 1 1zM717 215l0 1-1 1-1-1 0-1 1 0 1 0zM719 214l-2 0 0-1 1 0 1 0 1-1 0 1-1 1zM696 213l-1 0-1-1 2 1zM694 210l1 1-1 0-1 0 0-2 1 1zM460 207l0 3 1 0 0 1-1 1 0-1-1 0 1 2 0 1-1 0 0 2-1 2-1 3-1 4-1 3-1 2-1 0-2 1-1 0-2-1 0-1-1-2 0-1 0-2 0-1 1-1 1-2 0-1-1-1 0-1 0-2 1-1 0-2 1 0 1 0 1 0 1 0 1-2 1-1 1-1 0-1 1 1 1-2 0-1 0-1 1 1 1 1 0 1zM647 208l1 1 1-1 1 1 1 1 0 1 0 2 0 1 1 0 0 2 0 1 1 1 2 1 1 1 2 1-1 0 2 2 0 2 1-1 1 1 1 2 1 1 1 1 2 2 0 1 0 1 0 2 1 1 0 2 0 1-1 2 0 1 0 1-1 2-2 1 0 2-1 1-1 1 0 1-1 2 0 1 0 1-1 1-2 0-2 0-1 1-1 1-2-1-1 0 0-1-1 0-2 2-2-1-1 0-1 0-2-1-1-1 0-2-1-1-1-1-2 0 1-1-1-1-1 1-1 1 1-2 0-1 1-1 0-1-2 2-1 0-1 2-2-1 0-1-1-2-1 0 1-1-3-1-1 0-2-1-4 0-3 1-2 1-2-1-2 1-2 1 0 1-1 1-1 0-2 0-1 0-2 0-1 0-1 1-1 0-1 0-1 1-1 0-2 0-2-1-1-1 0-1 1 0 0-1 1-2-1-1-1-2 0-1 0-1-1-1 0-1-1-1 0-1-1-2 0-1 1 1-1-2 1 1 0 1 0-1-1-2 0-1 0-1 0-1 1-1-1-1 1-1 0 1 1-1 2-1 1-1 1-1 1 0 1 0 1 0 2 0 0-1 1 0 1 0 2-1 1-1 0-1 1-1 1 0 0-1 1-2 1 2 1-1-1-1 1-1 1 1 0-2 1-1 0-1 1 0 0-1 1 1 0-1 1 0 1 0 2 1 1 1 1 0 1 0 0-1 1-2 1 0-1-1 1-1 1-1 1 1 2-1 0-1-1 0 1-1 1 1 1 1 2 0 2 0 1 0 1 0 1 1-1 1 0 1-1 0 0 1-1 1 0 1 2 1 1 1 1 0 2 2 1 0 1 1 1 0 2 0 0-1 1-1 0-1 0-2 0-1 0-2 0-1 1-1-1 0 1-1 0-1 0-1 1-1 1 1 0 2 0 1 1 1 0 1 0 1zM684 201l1 1-2 0 0-2 1 1zM601 200l0 1-3-2 2 0 1 0 1 1-1 0zM682 200l-1 0-1 0-1-1 0-1 2 1 1 1zM683 199l0 1-1-2-1-1 1 0 1 1 0 1zM609 200l-2 1 0-1 1-1 2-1 0-1 2 0 1 0 1 0 1 0-1 0-2 1-2 1-1 1zM596 196l1 1 1 0-2 1-1 0-2 0 1-1 1 0 1-1zM606 196l0 1-3 1-3 0 0-1 1-1 2 1 1 0 2-1zM680 197l-2-1-1 0-1-1 1 0 1 0 1 1 1 1zM675 195l-1-1-1 0 0-1 1 1 1 1zM577 194l4 0 1-1 3 1 1 1 3 1 2 1-2 1-2-1-2 0-2 0-2-1-2-1-2 0 0 1-4-1 0-1-2 0 1-2 3 0 1 1 1 0 0 1zM629 192l-1 2 0-2 1 0 0-1 0 1zM672 194l-1 0-1-1-1-1 0-2 1 1 1 1 1 1 0 1zM664 191l-1 0 0 1-1 0-2 1-1 0-1-1-1-1 2 0 1 0 0-1 0 1 2 0 0-1 1 0 0-2 1 0 1 1 0 1-1 1zM614 187l0 1-2-1 0-1 2 0 0 1zM621 186l1 2-2-1-2 0-1 0-1 0 0-1 3 0 2 0zM666 189l0 1-1-2-1-1-1-1-2-1 1 0 1 1 1 0 1 1 1 1 0 1zM628 182l1 4 2 1 2-2 2-2 2 0 1 1 2 1 2 0 3 2 4 1 2 1 1 1 0 1 3 1 1 1-2 0 0 2 2 1 1 2 2 0 0 1 1 0-1 1 3 1-1 0-1 0-2 0-2-1-2-1-1-1-1-2-3-1-1 1-1 0 0 2-2 1-1-1-2 0-2-1-2-1 0 1-3 0 1-2 1 0 0-3-1-1-4-2-2 0-3-2 0 1-1 0 0-1-2-1 2-1 2 0-1-1-3 0 0-1-2 0-1-1 3-1 1 0 3 1zM610 177l-1 2-2 1-2-1-3 0-2 1 0 1 2 2 1-1 4-1 0 1-1 0-1 1-2 1 2 2 0 1 1 2 0 2-1 0-1 0 1-2-2 1 0-1 0-1-1-1 0-2-1 1 0 2 0 3-1 0-1 0 0-2 0-2-1 0 0-1 0-2 1-1 1-3 0-1 2-2 1 1 3 0 2 0 2-1zM617 178l0 1-1 0 0 2 1 1-1 0-1-1 0-3 0-2 1 0 0 1 1 0 0 1zM572 192l-3 0-1-2-3-2-1-1-1-1-1-2-2-3-1-1-1-2-1-2-2-1-1-2-1-1-2-2 0-1 1 0 3 1 2 1 1 2 1 1 2 2 2 0 2 1 1 2 2 1-1 1 1 1 1 0 0 2 1 1 1 0 1 1 0 3 0 3zM596 176l2 2-2 0-1 2 0 2-2 1 0 2-1 3 0-1-2 1-1-1-1 0-1-1-3 1-1-1-1 0-2 0 0-3-1 0-1-2 0-2 0-2 1-1 2 1 1-1 1-1 1-1 2 0 1-2 1-1 1-1 2-1 1-1 1-2 1 0 1 1 0 1 2 1 1 0 0 1-1 0 0 1-1 1-1 2 1 1 0 1zM613 163l0 1 0 2-1 1 0-2-1 1 0 2 0 1-3-1 0-2 0-1-1-1 0 1-1 0-2 1 1-2 1-1 1 0 1 1 1-1 1-1 1 0 0-2 1 1 1 1 0 1zM522 168l-1 0-1-2-1-2 1-4 2 1 1 2 1 2-1 2-1 1zM238 160l-2 0 1-1 0-1 1 0 0 2zM608 159l-1 1 0 1-1 1-1-1 0-1 1-1 0-1 1 0 0 1 1-1 0 1zM597 161l-3 2 1-1 2-1 1-2 1-2 0 2-1 1-1 1zM604 156l1 1 1 0 0 1-1 1-1 0 0-1 0-1 0-1zM611 156l1 2-2-1 0 1 1 1-1 1 0-2-1 0 0-1 1 0 0-1-1-1 1 0 1 1zM603 154l0 2-1-1-1-2 1 0 1 1zM603 143l1 1 0-1 1 1-1 0 1 2 0 1-2 1 0 2 0 1 2 1 0-1 3 1 0 2 0 1-1-1-1-1-1 1-1-2-2 1-1-1 0-1 1 0-1-1 0 1-1-1 0-1 0-2 1 1 0-3 0-2 2 0zM229 144l-1 0-1 0-1 0 0-1 1 0 1 0 1 1zM206 144l0 1-2-1-1 0 1-1 1 0 1 0 1 1 1 0-2 0zM215 140l2 1 0-1 1 0 2 1 2 0-1 1 1 0 1 1 0 1-1-1-1 0-1 0 0 1-1 0 0-1-1 0-1 2 0-1-2 0-1 0-1 0-1 0-1-1 2 0 2 0-1-1 0-1-1 0 1-1 1 0zM581 143l-2 1-2-1 0-2 1-1 2 0 2 0 0 1-1 0 0 2zM49 142l-1 0 0-1 0-1 0-1 0 1 1 0 1 0 0 1 0 1-1 0zM48 139l-1 0 0-1 1 0 0 1zM45 137l-1 0-1 0 1 0 1 0zM201 134l0 1 2 0 1 0 2 2 1 1 1 0 1 0 0 1 1 0 2 0-1 1-1 0-1 0-2 0-3 0 2-1-1 0-1 0-1-1 0-1-2 0-1-1-1 0-3 0 0-1-2 0-1 1-1 0-1 0-1 0 1 0 1-1 0-1 1 0 2 0 2 0 2 0 2 0zM205 132l-1 1 0-2-1 0 1-1 1 1 0 1zM602 134l-1 2-1-2 0-1 1-2 2-2 1 1 0 1-2 3zM204 127l-2 0 0-1 1 0 1 0 0 1zM206 127l0 1-1 0 0-1-1-1 2 1zM629 112l1 0-2 2 0-1-1 0-1 2-1-1 0-1 1-1 1 0 1-1 1 1zM429 109l-1 1-2 1-1 0 0-1 1 0 0-1 1 0 2 0zM407 109l1 0 2 0 2 0-1 1 2-1-1 1-3 0-2-1zM391 104l-1 1 1 1-1 1-1-1-1 0-3-1 0-1 2 0 3 0 1 0zM378 98l2 1-1 3-1 0-1 0 0-3-1-1 1 0 1 0zM642 106l-1 1 1 1-1 2-3 1-4 0-2 2-2-1 0-1-3 0-3 1-2 0 2 2-1 3-2 1-1-1 1-2-1 0-1-2 2 0 1-1 2-1 1-2 4 0 2 0 2-4 2 1 3-2 1 0 1-3 0-2 1-1 2-1 1 3 0 2-2 2 0 2zM379 96l-1 1-1-2 2-1 0 2zM648 92l1 0 2-1 0 2-3 1-2 2-3-1-1 2-2 0 0-2 1-2 2 0 0-3 1-1 2 2 2 1zM233 87l1 0 2 0-1 1-1 0-2-1-1 0 1-1 1 1zM236 82l-1 0-2-1-2-1 1 0 2 1 2 0 0 1zM113 83l-1 0-3-1-1 0-2-1 0-1-2 0-1-1 0-1 2 1 2 0 1 0 1 1 1 1 2 1 1 1zM248 79l-2 1 2 0 1 0-1 1 2 0 1 0 2 1-1 1 2 0 0 1 1 1-1 2-1 0-1-1 0-1 0-1-3 2-1 0 1-1-2 0-2 0-4 0 0-1 1-1 1-1 2-3 2-2 1 0 1 0-1 2zM95 72l2 0-1 2 2 2-1 0-1-1-1-1-1-1 0-1 1 0zM647 79l2 3-3-1-1 3 2 2 0 2-2-1-1 1 0-2 0-2 0-2 0-1 0-3-1-2 0-3 2-1-1 0 1-1 1 2 1 2-1 1 1 3zM346 75l-3 2-3-1 2-2-1-2 2-1 2-1 2 0 2 1-1 1 0 2-2 1zM385 69l-1 1-2-1 0-1 3 0 0 1zM54 66l-2 1-1-1 0-1 1-1 2 0 1 0 1 1-2 1zM354 63l-2 2 2 0 2 0 0 1-2 2 2 0 2 3 1 0 1 2 1 1 2 1 0 1-1 0 1 1-2 1-3 0-3 1-1 0-1 1-2-1-1 1-2 0 3-2 2-1-3 0-1-1 3-1-2-1 1-1 3 0 0-1-1-1-3-1 1-1-1-1-1 1 0-2-1-1 0-2 2-1 2 0 2 0zM29 60l-1 0-2 0-1 0 2-1 2 0 0 1zM201 56l0 1-1 0-1-1 1-1 1 0 0 1zM196 55l-2 1-2 0 0-1 1-1 3 0 0 1zM17 52l1 1 1 0 2 0 2 0-1 1-1 0-2 0 0-1-2 0-1 0 1-1zM190 49l0 1 1-1 1 1 2 0 3 1 0 1 1 0 2 1-2 0-3 0-1-1-2 1-3 1-1-1-2 0 1-1 1-2 0-1 2 0zM331 47l0 1 2 2-3 1-6 2-1 0-3 0-6-1 2-1-4-1 4 0 0-1-5 0 2-2 3 0 3 2 3-2 2 1 4-1 3 0zM208 46l-2 0 0-1 0-1 2-1 2 1 0 1-2 1zM10 47l1 0 0-1 5 0 4 2-2 1-3 0 0 2-1 0-2 0-1 0-3-1 0-1-2 0-3 0-1 0 1-1-3 0 1 1-1 1 0-8 5 2 5 2 0 1zM169 42l-2 0-2 0-2 0-3-1 2 0 2-1 2 0 1 1 2 1zM720 38l-2 0-1 0 3-1 0 1zM3 38l-3 0 0-1 2 0 3 0 0 1-2 0zM179 41l0 2 3-2 2 2-1 1 2 2 2-2 2-2 0-2 3 0 3 1 2 1 1 1-2 1 1 1 0 1-4 1-2 0-3 0 0 1-2 2-1 0-2 2-3 0-1 1-1 1-2 0-2 2-2 2-1 2 0 2 3 0 0 2 1 2 3-1 4 1 2 1 1 1 3 1 2 0 3 1 2 0 0 1 1 2 1 3 3 2 2-1 1-2-1-3-2-1 4-1 2-2 1-1 0-1-2-2-2-2 2-2-1-2 0-3 1 0 4 0 2 1 1-1 2 1 3 1 0 1 4 0 0 2 0 2 2 0 2 2 3-2 2-2 1-1 1 2 3 3 2 2-1 1 3 1 2 2 3 0 1 1 1 1 2 1 1 3-2 0-1 1-4 1-2 2-3 0-5-1-3 0-2 1-1 1-3 1-3 3-2 1 1 0 4-3 4-1 3 0 2 1-2 1 0 2 1 2 3 1 3-1 2-2 0 1 1 1-2 1-5 2-1 0-3 2-1 0 0-2 3-2-3 0-2 1-2 1-2 1-2 1-1 1-1 0 0 1 1 1 1 0 0 1-1 0-1 0-2 0-1 0-1 1-1 0 3 0-3 1-1 0 0-1-1 1 1 0 0 2-2 1-1-1 0 1 1 0 0 1-1 1-1 2 0-1 1-1-1-1-1-1 0 1 0 1-1 0 1 0 0 2 1 0 0 1 1 2-2 1-2 1-1 1-1 0-1 1 0 1-3 1-1 1-1 1 0 2 0 1 1 2 1 1 0 1 1 2 0 2-1 2-1 0-1-1 0-1-1-1-1-2-1-1 1-1-1-1-1-2-1 0-2 1-1 0-1-1-1-1-2 0-2 0-1 0-1 1 0 1 1 0-1 1-1-1 0 1-2 0-1-1-2 0-1-1-2 1-1 0-2 2-2 0-1 1-1 1 0 2 0 1 1 0-1 2 0 1-1 3 0 1 1 1 0 1 1 2 1 1 0 1 1 1 2 1 1 1 2-1 1 0 2 0 1-1 1-1 1-1 0-1 0-1 2-1 2 0 2 0 1 0 0 1-1 1 0 2 0 1-1 1-1 0 1 0 0 1-1 1 1 0-1 1 1 0-1 1 0 1-1 0 1 1 0-1 1 1 0-1 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 1 1 0 1 1-1 1 1 0-1 1 0 1 0 1 0 1 0 1 0 1-1 0 0 1 1 0 0 1 1 1 1 1 1 1 1 0 1 0 1 0 1-1 1 0 1 0 1 0 1 1 1 0 0 1 1 0 2-2 1 0 0-1 0-1 1-1 1 0 1-1 1 1 2-1 1-1 0-1 1 0 1 1-1 0 0 1-1 0 1 1 0 1-1 1 1 2 1-2-1 0 0-2 3-1-1-1 1 0 1 1 1 0 2 1 0 1 1 0 3 0 1 1 1 0 1-1 3 0 2 0-1 0 0 1 2 0 1 1 1 2 1 0 2 1 1 1 0 1 1 0 1 1 1 1 2 0 2 0 2 0 1 1 1 0 2 2 1 1 1 1 1 3 1 1 0 1-1 2 4 0 0 2 1-1 3 1 3 1 1 1 0 1 2 0 4 1 3 0 3 1 3 3 1 0 2 0 1 1 0 2 1 2-1 3-1 1-3 3-1 2-2 2-1 2 0 3 0 3-1 2 0 1-1 2-2 3 0 2-2 1 0 1-2 0-3 1-2 1-2 0-2 2-2 2 0 1 0 1 0 2-1 1-1 1-2 4-2 2-2 0 0 2-2 2-1 1-2 1-1 0-1 0-2-1-2 0-1-1 0 1 3 2-1 1 2 1-1 1-1 2-3 1-4 1-3 0 1 1-1 1 1 1-1 1-3 0-1 0-1 0 0 2 1 1 1-1 1 1-2 1-1 1-1 2 0 1-2 0-2 1 0 2 2 1 2 0-1 2-2 1-2 3-1 1-1 0 0 3 2 1-1 0-2 0-1 0-2 1 0 2-1 0-2-1-2-1-3-1-1-2 1-1-1-1 0-4 1-2 2-1-3-1 2-1 0-4 3 1 1-4-2-1 0 3-2-1 1-2 1-4 1-1-1-2 0-3 1 0 1-3 1-3 1-3 0-3 0-2 0-2 1-3 1-4 0-4 1-4 0-3-1-3-2-1 0-1-4-2-3-2-2-2-1-1 0-1-1-3-2-3-2-4-1-1-1-2-1-1-1-1 0-1-1-2 1-1 1-1 1-2 0-1-1 1-1-1 0-2 1 0 0-1 1-2 0-1 1 0 1-1 1-1 0-1 1 0 1-2 1-1-1 0 0-1 0-2 0-1 0-1-1-1 0-1-1-1 1-1-1 0-1-1-1 0-1 1-1 0 0 1 1 1-1 0-1 1 0-2 0 1-1 0 0-1-1 0-1-1-1 0 0 1-1-1 0-1-1-1-1 0 0-1-1 0 0 1-1-1-1 0 0-1 1-1-1 0 1 0-1-1-1-1-1-1-1-1 0-1-1 0 0 1-1 0-1-1-1 0-1 0-1-1-1 0-1 0-1-1-3-2-1-1-1 0-2 0-1 0-1 1-2-1-1 0-2-1-1 0-3-1-1-1-1-1-1 0-2-1-1 0-2-2-1-1 0-1 0-1 0-1 0-1 0-1-1-1-2-2-2-1-1-1-2-1 0-1 0-1-1 0-1-1 0-2-1 0-2-1 0-1-1-1-1-1 0-2-2-1-2-1 0 1 0 1 1 2 2 2 1 1 0 1 1 1 1 1 1 1 0 2 1 0 1 1 0 1 1 0 0 1 1 1 0 1-1 0-1-1-1-1-1-1-1 0 0-2-1-1-1-1-1-1 0 1-1-1-1 0-1-1 0-1 1 1 1-1 0-1-2-2-1 0-1-1-1-2 0-1-1-2-1-1-1-1-1 0 0-1-1 0-1-1-2 0 0-1-2-2-2-3 0-1-1 0-1-2-1-2-1-1 1-1 0-2-1-2 1-1 0-4 0-3-1-1 0-1 0-1 3 1 1 2 0-1 0-1-1-2-4-2-1-1-4-1-1-1 0-2-2-1-1-1-2-2 0-1-1 0-2-1 0-2-3-1-1-2-2 0-3 0-3-1-4-2-2 0-3-1-3 0-4-1-2-1-2 1 0 1-1 0-2 1-2 0-2 1-1-1 1-2 2-1 0-1-3 2-1 1-3 1 1 1-1 2-3 1-2 0 0 1-3 1-1 1-2 1-2 0-1 0-2 1-2 1-4 0 2-1 2-1 2-1 3 0 1-1 3-1 2-1 0-2 1-1-2 1-1-1-1 1-1-1-1 1-1-1-2 1-1 0 0-2-1-1-3 0-1-1-2 0 0-1-1-1 1-1 1-1 1-1 1 0 2 0 1-1 2 0 1-1-1-1 1-1-1 0-2 1-1 0-1 0-3 0-3 0-1-1-2-1 3-1 4-1 2 0-1 1 5 0-2-1-2-1-2-1-2-1-3-1 2-1 3 0 3-1 0-1 2-1 2 0 4-1 2 0 3-1 3 1 1 1 1-1 4 0-1 1 4 0 2 0 4 1 4 0 1 0 3 0 3 0 2 1 4 0 3 1 2 0 2-1 2 0 3 0 3-1 3 0 2 0 1 0 1-1 1 0 3 2 3-1 0 1 3 0 1-1 2 0 3 1 5 1 3 0 2 0 2 1-3 1 4 1 5-1 2 0 2 1 2-1-2-1 2 0 2 0 2-1 1 1 2 1 3 0 3 1 3-1 3 0 0-1 2 0 3 1 0 1 1-1 2 0 1-2-3-1-2-1 0-2 3-2 2 0 2 1 3 3-2 1 4 0zM132 34l-1 1 4-1 3 1 2-1 2 1 2 2 1-1-2-2 2 0 2 0 2 1 1 2 1 1 3 1 4 1 0 1-3 0 1 1-1 0-3 0-4 0-2 0-4 0-6 1-3 0-1-1-2-1-2 1-3-2 2 0 3 0 3 0 2-1-4 0-4 0-3 0-1-1 5-1-3 0-4 0 2-2 1 0 6-2 2 1zM151 33l-2 1-3-1 1 0 2 0 2 0zM207 34l-2 0-2 0-2 1-1-1-2-1 1-1 5 1 3 1zM187 34l1 1 2-2 5-1 4 3 0 1 3-1 2 0 5 1 3 0 0 1 4 0 2 1 4 1 2 1 2 2-4 1 5 1 3 0 3 2 3 0 0 2-4 2-2-1-3-2-3 0 0 2 2 1 3 1 2 2-1 2-3-1-5-1 3 1 2 1 1 1-6-1-4-1-2-1-3-1-3-1-5 1-2-1 1-2 4 0 4 0-1-1 1-1 3-2-1 0-1-1-3-1-4-1 2 0-3-2-1 0-2 0-1 0-4 1-7-1-4-1-3 0-2-1 2 0-3 0 0-2 1-2 2-1 5-1-1 2zM159 32l3 1 3-1 1 1-2 1 3 1 0 2-4 0-2 0-1 0-5-2 0-1 4 1-2-2 2-1zM647 34l-3 0-4-1 2-1 2 0 3 1 0 1zM174 34l-3 2-2 0-1-2 0-1 1-1 2 0 4 0 4 0-3 2-2 0zM119 37l-5 1-1-1-5-1 1 0 1-2 2-1-2-2 7 0 3 1 5 0 2 0 2 1-3 1-4 1-3 1 0 1zM661 30l-2 1-3-1-4 0 1-1 3 0 5 1zM173 30l-1 1-3 0-3-1 1-1 3 0 2 0 1 1zM650 29l-1 1-8 0-3 1-4-2 1-1 3 0 5 0 7 1zM163 27l2 0 0 2-1 1-4 0-2 0 0-1-3 0 0-2 2 0 3 0 3 0zM144 28l2 0 2 0 1 1-2 1-6 0-5 1-3 0-1 0 4-1-9 0-2 0 2-2 2-1 6 1 3 1 4 0-3-2 2-1 2 1 1 1zM475 39l-1 0-7-1-4-1 0-1 2 0 0-2 4-1-2 0 5-2-1-1 5-1 6-2 7 0 3-1 4 0 2 1-2 1-7 1-6 0-6 2-3 2-3 2 0 2 4 2zM171 26l2 0 4 0 2 1-1 1 2 0 2 1 2 0 3 0 3 0 4-1 4 1 2 0 0 1-1 1-3 0-2 0-6 0-4 0-4 0-5-1-1-1 0-1-2-1-4 0-2-1 1 0 4 0zM128 25l-1 1-1 1-2 0-4 1-3 0-3 0 4-2 4-1 3 0 3 0zM574 26l0 1 2 0 6 0 5 1 1 0 0 1-2 1-6 1-1 1 2 0 3 0 2 0 1 1 1 0 3-1 7 1 0 1 8 0 1-1 4 0 3 0 3 1 1 1-1 1 2 2 4 0 2-2 3 1 3 0 4 0 1 0 4 0-2-2 3-1 18 2 2 1 5 1 8 0 4 0 2 1-1 2 3 0 3 0 3 0 4 0 4 0 3 2 3-1-2-1 1-1 6 0 4 0 6 1 3 1 0 8-3 1-2 0 2 1 1 1 1 1 0 1-1 0-3 0-6 1-2 1-3 1-3 1 0 1-3-1-5 1-1 0-2 1-3-1-1 2-2 2 2 1 0 3-2 0-1 1 1 1-3 1-1 3-3 0-1 2-2 2-1-1-1-3-1-5 1-3 2-1 0-1 3 0 3-3 4-2 3-1 2-3-2 0-2 2-5 2-1-3-6 1-5 3 2 2-4 0-3 0 0-1-3 0-3 1-6-1-7 1-6 4-8 5 3 0 1 1 2 0 2-1 2 1 3 2 0 2-2 2 0 2-1 3-3 3-1 1-2 3-3 2-1 1-3 1-1 0-1-1-3 2 0 1-1-1-1 1-1 1 0 1-1 1-1 1-1 0-1 0 0 1 0 1 1 0 1 1 1 2 1 1 0 3-1 1-2 0-1 1-2 0 0-1 0-1-1-2 2-1-2-1-1-1 0 1-1-1-1 0 1-1 0-1 1-1-2 0 0-1-3 1-2 1-2 0 1-1 0-1 1-1-1-1-1 1-3 1-1 1-2 1-1 1 1 1 2 0 0 1 1 1 3-2 1 1 2 0 0 1-3 1-1 1-2 1-1 1 2 1 1 2 1 2 2 2 0 1-1 1 0 1 1 0 0 2-1 2-1 0-1 2-2 3-2 2-2 2-3 1-2 1-2 1 0-1-2 1-2 1-2 0-1 2-1 0-1-1 1-1-3 0-1 0-3 2-1 1-1 2 2 2 2 3 2 1 1 1 1 4-1 4-1 1-3 1-1 2-3 2 0-1 0-2-1-1-2 0-1-1-1-2-2-1-1 0 0-2-2 0 0 2-1 3-1 2 0 2 2 0 1 1 0 2 1 1 1 1 1 1 1 0 1 1 1 1 0 2 0 1 0 1 1 1 0 2-1 1-2-2-2-2 0-1-2-1 0-2-1-1 1-1-1-1-1-1 0-1-1-1-1-1 0 1-1-1 1-1 0-2 0-1 1-2-1-1 0-2-1-1 0-3-1-2-1-2-1 1-2 2-1-1-2 0 1-3 0-1-2-3-1-1-1-1-1-1 0-1 0-1-1-2-2 0 0 1 0 1-1 0-1 0-1 0 0 1-2 0-2 0 0 2-1 1-3 1-2 2-2 2-2 1 0 1-1 0-1 1-1 0-1 2 0 2 1 2-1 2 0 3-1 0-1 2 0 1-1 0-1 1-1 1-2-2-1-3-1-2 0-1-1-1-1-3 0-1-2-3-1-4 0-2 0-3-1-2-3 1-1 0-3-2 1-1 0-1-3-1-1-1-1-1-1-2-4 1-3 0-3 0-4-1-2 0-2 0-1-3-1 0-2 0-2 1-2-1-2-1-2-1-1-2-2-2-1 0-1-1-1 1-1 0 0 1 1 2 1 2 1 0 0 1 1 1 0 1 0 1 1 0 0 1 1 0-1-1 1-1 1 0 0 2 0 1 0 1 1-1 0 1 1 0 2 0 1 0 1-2 2-1 1-1 1-1 0 1 0 1 0 1 1 2 1 0 1 1 1 0 1 1 1 1 1 0-1 2-1 1-1 1-1 0 0 1-1 1 1 1-1 0-1 0-1 1 0 1-2 0 0 1 0 1-1 0-2 0-1 1-1 0-1 0-1 1 0 1-2 1-3 1-2 1-1 0-1 1-2 0-1 0-1 0 0 1-1 0 0 1-1 0-1 0-1 0-1-1 1-2-1 0 0-2-1 0 1-1-1 0 1-1 0-1-1-1 0-1-1-1-2-1 0-2-2-1 0-1-2-2 0-1 0-1-1-2-1-1-1-1-1-1 0-1-1-1-1-1-1-2-1-1-1 0 1-1 0-1 0-1-1 1 0 1-1 1 0 1-1-1-1-1-1-3 0 3 2 2 1 3 1 1 1 1 1 2 0 2 2 2 1 0 0 2 0 2 1 3 1 0 1 1 1 2 1 2 1 1 2 2 1 1 2 1 0 1 1 1 1 0 0 1-2 1 1 0 1 0 0 1 1 1 1 0 2 0 2-1 2 0 1 0 1-1 1 0 1 0 2 0 0-1 1 0 0 1 0 1 0 1-1 3-1 2-1 2-2 3-2 3-2 2-2 2-3 2-2 1-2 3 0 1-1 0-1 1-1 1-1 2-1 2-1 0-1 3 1 1 1 1-1 1 1 1-1 1 1 1 1 2 1 1 0 1 0 2 0 1 0 3 1 1-1 2-1 1-1 1-2 1-2 1-2 2-1 1-2 1 0 1-1 1 1 2 1 1 0 2 0 1 0 1-1 1-2 1-2 1-1 0 0 1 1 0 0 1-1 2 0 2-1 1-1 1-1 1-1 1-1 1-2 2-2 2-1 0-2 1-1 0 0 1-2 0-1 0-2 0-1 0-1 0-2 1-2 0-1 1-1 0-1-1-1-1-1 0 1-1-1-2 0-2-1-2-1-1-1-3-2-1-1-2 0-2-1-1 0-3 0-3 0-1-1-1-1-1-1-3-1-1-1-2-1-1 0-2 1-1 0-2 0-1 1-2 0-1 2-1 0-1 0-1 0-2-1-1 0-2 0-1 0-2-1-1-1-1 1-1-1 0 0-2-2-2-2-2-1-2-1-2 0-1 1-2 0-1 0-3 1-1-1-1-1-1-1-1 0-1-2 1-1 0-1 1-1-1-1-1-1-1-1-2-2 0-2 0-1 1-2 0-3 1-1 1-2 1-2-1-1 0-1 0-1 0-3 0-1 1-2 0-1 0-2-1-2-1-2-1-1-2-2-1-1-1 0-2-1-1-1-1-1 0 0-1-1-1-1-1-1 0-1-1 0-1-1-1 1-1-1-2-1 0 1-1 1-1 0-1 0-1 0-1 1-2-1-2 0-1 0-1 0-1-1-1 0-1 0-1 1 0 0-1 0-1 1-1 1-2 1 0 0-1 0-1 1-2 1 0 2-2 1-1 2 0 1-2 1 0 2-2-1-2 1-2 0-1 2-1 2-1 1-1 2-2 0-2 2 0 1 1 2 0 2 1 1 0 2-1 2-1 1-1 2 0 3-1 4 0 1 1 2-1 2 0 2 0 2-1 1 1 0 1 2-1-1 1 0 1 1 1 0 1-2 1 1 1 1 0 0 1 1 1 2 0 1 0 2 1 2 0 1 2 2 1 3 0 2 1 1 0 1-1 0-2 2-1 1-1 3 1 0 1 1 0 1 0 2 0 0 1 3 0 2 0 2 1 1 0 1 0 1-1 2 0 1 0 1 1 0-1 2 1 2 0 1 0 0-1 1-1 0-2 1-2 1-1 0-2 0-1 0-1-1 0-2-1-1 2-3 0-2-1-2 0-2 1-2-1-2 0-1-2-1-1 1-2-2-1 3-2 3 0 0-1 4 0 3-1 2-1 3 0 4 1 3 1 2 0 2 0 2-1 0-1 0-1-1-1-1 0-1-1-3-2-2 0-2-1 2-1 1-1-1-1 3-1 0-1-2 1-1 0-1 1-2 0-2 0 0 2 1 0 2 0 0 1-3 0-2 1-1 0 0-1-2-1 2-1-4-1-2 0 0 1-2 1 0 1-1 0-1 3-1 0-1 2 1 1 0 1 2 0 0 1-3 0-1 1-1 1-1-1 0-1-1 0-1 0-3 1 2 1-1 0-1 0-1-1-1 0 1 2 1 1-1 0 1 1 1 1 0 1-2-1 1 1-1 0 0 2-1 0-2-1 0-1-1-2-1-1-1-1 0-1-1-1 0-2 0-1-1 0 0-1-1 0-2-1-1 0-2-1-2-1 1-1-1 0 0-1-1 0-1 0-1 0 0-1 1 0-2 0-1 0 0 1 0 1 0 1 2 1 1 1 2 2 2 0 0 1 2 1 1 0 2 1 0 1-2-1-1 0-1 1 1 1 0 1-1 0-1 2-1 0 1-2-1-1 0-1-1 0-1-1-1-1-1 0-1-1-2 0-2-2-1-1-1-2-1 0-1-1-1 1-1 0-1 1-2 1-4-1-3 1 0 1 0 1-2 2-2 0-1 1-1 1-1 1 1 2-1 0 0 2-2 0-1 2-3 0-2 0-1 0-1 1-1 0 0-1-1-1-2 0-1 0-1 0-1 0 1-1-1-2-1 0 0-2 1-1 0-2 0-1 0-1 0-1-1-1 3-1 2 0 3 0 2 0 2 0 3 0 1-1 1-4-2-2-2-1-3-1 0-1 2-1 4 1-1-3 2 1 5-1 0-2 2 0 2-1 1 0 1-3 3-1 2 0 2 0 2-1-1-1 0-1-1-1 0-2 1-1 2 0 1-1 1 0 0 1 0 1 1 0-1 1-2 1 1 1 0 1 2 0 0 1 2 0 1-1 2 1 1 0 2 0 3-1 2-1 2 1 2 0 1-1 3 0-1-2 0-2 1-1 2-1 2 2 1 0 1-2 0-1-1 0-1 0 0-1 2-1 3 0 2 0 2 0 2-1-2-1-3 0-4 1-3 0-1-1-2 0 0-2-1-2 1-1 2-2 4-2 2 0 0-1-3-1-4 1-2 1 1 1-3 2-4 2-2 2 2 2 2 1-2 2-2 1-1 3-1 2-3 0-1 1-2 0-1-2-1-2-2-3-1-1-4 2-3 1-3-1 0-2-1-5 2-1 5-2 4-2 4-3 5-4 3-1 5-3 5-1 3 1 3-2 4 0 3 0 7 1-3 1 2 1 2-1 4 1 5 1 8 2 1 1 0 1-2 1-3 1-9-2-2 1 4 1 0 3 2 1 2 0 0-1-1-1 1 0 5 1 2-1-1-1 4-2 2 0 2 1 1-2-2-1 1-1-1-1 6 0 1 2-3 0 0 1 2 1 3-1 0-1 4-1 7-2 2 0-2 2 2 0 2-1 4 0 3-1 2 1 2-1-2-1 1-1 6 1 3 1 7 2 1-1-2-1 0-1-2 0 1-1-2-1 0-1 4-2 1-2 2 0 5 0 1 2-2 1 1 1 1 1-1 3 2 1-1 2-3 2 2 1 1-1 2-1 0-1 2-1-1-1 1-1-2 0-1-1 2-2-3-2 4-1-1-2 1 0 1 1 0 2 2 1-1-2 3-1 4 0 4 1-2-1 0-2 4-1 4 0 5 0-2-1 2-1 3 0 4-1 5-1 6 0 1 0 5-1 4 0 0-1 2-1 5 0 3 0-3 1 5 0zM172 25l-1 0-3 0-1-1 4 0 2 1-1 0zM140 25l-4 0-3 0 2-1 2 0 3 0 0 1zM409 24l-4 1-4 0 2-1-1-1 4 0 1 1 2 0zM141 23l-3 0-3 0 2-1 1 0 3 1zM168 24l-3 0-1 0-1-1 0-1 2 0 1 0 3 1-1 1zM160 23l1 1-4 0-3-1-4 0 2 0-3-1 0-1 4 1 5 0 2 1zM570 23l-11 1 4-2 1-1 2 0 5 2-1 0zM397 21l6 1-5 1-1 1-2 1-1 1-2 0-4-1 1 0-3-1-4-2-1-1 5-1 1 1 3 0 1-1 3 0 3 1zM411 19l4 1-3 1-6 0-6 0 0-1-3 0-2-1 6 0 3 0 2 0 5 0zM462 19l-2 0-2 0 0 1-3 0-2 0 1-1-4 0 4-1 3 0 0 1 1-1 2 0 3 1-1 0zM560 22l-4 0-6 0-3-1-2-1-3-1 6-1 4-1 4 2 4 1 0 2zM186 21l2 0-2 1-4 1-4 1-4-1-2-1 2-1-4 0-2 0-1-1 1-1 1-1 2 0 4-1 3 2 3 0 3 0 2 2zM223 14l5 0 5 0 3 1-5 1-5 1-1 0 4 0-5 1-3 1-3 1-4 1-2 0-6 0 3 1-1 0 1 1-2 1-3 0-1 1-3 1 1 0 3 0-5 2-5-1-6 0-3 0-4 0 0-1 3 0-1-2 2 0 5 1-3-1-3-1 2-1 3 0 1-1-3 0-1-2 6 1 1 0 3-1-4 0-7 0-4-1-1-1-3 0 0-1 3 0 2 0 4-1 3 0 2 0 3 0 1-1 3 0 3 0 7 0 1 0 5 0 5 0 4 0zM306 13l12 2-3 0-8 0-11 1 1 0 7 0 6 0 4 0 2 1-2 1 5-1 9-1 6 1 2 0-9 2-1 0-6 1 5 0-3 1-1 1 0 3 2 1-3 0-3 1 3 1 1 2-2 0 2 1-4 1 2 0-1 1-2 0-3 0 2 2 0 1-4-1-1 0 3 1 3 1 0 2-3 0-2-1-2-1 1 1-3 2 6 0 2 0-5 1-5 2-6 1-3 0-2 1-2 2-5 1-1 0-3 1-3 0-1 1 0 2-1 1-4 2 1 1-1 2-1 2-3 0-3-2-4 0-1-1-2-2-3-2-1-2-1-1-2-2 0-2-1 0 2-3 3 0 1-1 0-2-2 1-1 0-2 0-2 0-1-2 1-1 2 0 4 1-3-1-2-1-2 0-2 0 3-2-2-1-1-1-3-2-2-1 0-1-6-1-4 0-5 0-5 0-2-1-4-1 5-1 4 0-8 0-5-1 1-1 7-1 8-1 0-1-5 0 2-1 7-1 3-1-1-1 4 0 7 0 6 0 2 0 5-1 5 1 3 0 4 1-5-1 0-1 7-1 7 0 3-1 7 0 16 0z";
@@ -5316,11 +5761,38 @@ function renderProfs(){try{if(tView==="senin")tSenin()}catch(x){}$("profs").inne
 function renderQuick(){const p=active&&Profiles.get(db,active);$("quickp").hidden=!p;if(!p)return;$("qname").textContent=p.ad+(p.soyad?" "+p.soyad:"");
  $("quick").innerHTML=p.quick.length?p.quick.map((q,i)=>`<button type="button" class="chip q" data-i="${i}">${esc(Profiles.label(q,LT))}${qEdit?'<span class="x" aria-hidden="true">×</span>':""}</button>`).join(""):`<span class="pick">${UA.kisayolYok}</span>`;
  $("qedit").textContent=qEdit?UA.bitti:UA.duzenle;$("quickp").classList.toggle("editing",qEdit);$("qadd").hidden=qEdit}
-function runFor(i){ctx=Reading.context(i);chartR=compute(i)}
+function runFor(i){ctx=Reading.context(i);chartR=compute(i);ykGoster()}
 function persist(){if(!Profiles.save(ST,db))msg(UA.kayitYok)}
 function selectProfile(id,quiet){const p=Profiles.get(db,id);if(!p)return;active=id;db.active=id;persist();fillForm(p);$("err").textContent="";
  try{runFor({...p});show(!quiet)}catch(x){$("err").textContent=UA.hesapHata(x.message)}renderProfs()}
-function newPerson(){active=null;db.active=null;persist();fillForm({});ctx=null;$("out").innerHTML=`<div class="empty">${UA.yeniKisiBos}</div>`;renderProfs();$("ad").focus()}
+function newPerson(){active=null;db.active=null;persist();fillForm({});ctx=null;ykGoster();$("out").innerHTML=`<div class="empty">${UA.yeniKisiBos}</div>`;renderProfs();$("ad").focus()}
+/* ---- V0.8.7: Yıldız Kartın (Profil'de; dokununca döner; arkadaş kartları albümü ve iki kart yan yana) ---- */
+let ykK=null,ykTers=false,ykSec=null;const ykKes=new Map();const YKT=()=>((typeof EK4!=="undefined"&&EK4)||EK4_TR).yk;
+function ykLon(c){const o={};c.ch.planets.forEach(x=>o[x.name]=x.lon);return o}
+function ykAd(){const p=active&&Profiles.get(db,active);return p?p.ad:String($("ad").value||"").trim()}
+function ykGoster(){const el=$("yk");if(!el)return;if(!ctx){el.hidden=true;el.innerHTML="";ykK=null;return}
+ const T=YKT();try{ykK=YKart.hesap(ctx)}catch(x){el.hidden=true;el.innerHTML="";ykK=null;return}ykTers=false;ykSec=null;const acik=!!($("ykalb")&&$("ykalb").open);
+ el.innerHTML=`<h2 class="ykbas" id="ykbas">${esc(T.baslik)}</h2><p class="pick">${esc(T.giris)}</p><div class="ykyer">${YKart.html(T,ykK,{ad:ykAd(),lonlar:ykLon(ctx)})}</div>
+ <div class="btns ykbtns"><button class="btn" type="button" data-yk="cevir" aria-pressed="false" aria-controls="ykc">${esc(T.cevir)}</button><button class="btn main" type="button" data-yk="paylas">${esc(T.paylas)}</button></div>
+ <details class="ykalb" id="ykalb"${acik?" open":""}><summary>${esc(T.albumBas)}</summary><div id="ykalbic"></div></details>`;el.hidden=false;if(acik)ykAlbum()}
+function ykCevir(){const c=$("ykc");if(!c)return;ykTers=!ykTers;c.classList.toggle("ters",ykTers);
+ const on=c.querySelector(".ykon"),ar=c.querySelector(".ykarka");if(ykTers){on.setAttribute("aria-hidden","true");ar.removeAttribute("aria-hidden")}else{ar.setAttribute("aria-hidden","true");on.removeAttribute("aria-hidden")}
+ const b=$("yk").querySelector('[data-yk="cevir"]');if(b)b.setAttribute("aria-pressed",ykTers?"true":"false")}
+function ykAlbK(p){const key=[p.id,p.date,p.time,p.noTime,p.lat,p.lon,p.tz].join("|");let r=ykKes.get(key);
+ if(!r){try{const c=Reading.context({...p});r={c,k:YKart.hesap(c)};ykKes.set(key,r)}catch(x){return null}}return r}
+function ykAlbum(){const box=$("ykalbic");if(!box)return;const T=YKT(),L=db.list.filter(p=>p.id!==active);
+ if(!L.length){box.innerHTML=`<p class="pick ykalbbos">${esc(T.albumBos)}</p>`;return}
+ box.innerHTML=`<p class="pick">${esc(T.albumAcik)}</p><div class="ykminis">${L.map(p=>{const r=ykAlbK(p);return r?YKart.mini(T,r.k,p.ad,p.id,p.id===ykSec):""}).join("")}</div><div class="ykuyum" id="ykuyum" aria-live="polite"></div>`;ykUyum()}
+function ykUyum(){const box=$("ykuyum");if(!box)return;const p=ykSec&&Profiles.get(db,ykSec);if(!p||!ykK||!ctx){box.innerHTML="";return}
+ const T=YKT(),r=ykAlbK(p);if(!r){box.innerHTML="";return}const a=ykAd()||T.adsiz,L=YKart.uyumYaz(T,YKart.uyum(ctx,ykK,r.c,r.k),a,p.ad);
+ const sabit=h=>h.replace(/^<button type="button"/,'<div').replace(/ data-ykalb="[^"]*" aria-pressed="[^"]*"/,"").replace(/<\/button>$/,"</div>");
+ box.innerHTML=`<h3>${esc(T.uyumBas)}</h3><div class="ykyan">${sabit(YKart.mini(T,ykK,a,"ben",false))}${sabit(YKart.mini(T,r.k,p.ad,p.id,false))}</div><ul>${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button class="lnk" type="button" data-yk="uykapat">${esc(T.kapat)}</button>`}
+$("yk").addEventListener("click",e=>{const b=e.target.closest("[data-yk],[data-ykalb],.ykc");if(!b)return;
+ if(b.dataset.yk==="cevir"||b.classList.contains("ykc"))ykCevir();
+ else if(b.dataset.yk==="paylas")skOpen("ykart");
+ else if(b.dataset.yk==="uykapat"){const id=ykSec;ykSec=null;ykAlbum();const m=id&&$("ykalbic").querySelector(`[data-ykalb="${id.replace(/["\\]/g,"\\$&")}"]`);if(m)m.focus()}
+ else if(b.dataset.ykalb){const id=b.dataset.ykalb;ykSec=ykSec===id?null:id;ykAlbum();const m=$("ykalbic").querySelector(`[data-ykalb="${id.replace(/["\\]/g,"\\$&")}"]`);if(m)m.focus();const u=$("ykuyum");if(u&&ykSec&&u.scrollIntoView)u.scrollIntoView({block:"nearest"})}});
+$("yk").addEventListener("toggle",e=>{if(e.target.id==="ykalb"&&e.target.open)ykAlbum()},true);
 $("profs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.id)selectProfile(b.dataset.id);else newPerson()});
 $("kaydet").addEventListener("click",()=>{const i=readForm();$("err").textContent=i.err||"";if(i.err)return;
  if(active){Profiles.update(db,active,i);msg(UA.degisKaydedildi)}else{const p=Profiles.add(db,i);active=p.id;msg(UA.kaydedildi(p.ad));yeniKayit=1}
@@ -5367,11 +5839,11 @@ function parseCode(txt){let s=String(txt||"").trim();const i=s.indexOf("#p=");if
  const r={ad:String(o.a).slice(0,60),soyad:String(o.s||"").slice(0,60),date:o.d,time:/^\d{2}:\d{2}$/.test(o.t||"")?o.t:"12:00",noTime:!!o.n||!/^\d{2}:\d{2}$/.test(o.t||""),lat:+o.la,lon:+o.lo,tz:o.z||"Europe/Istanbul",place:String(o.pl||"").slice(0,120),city:o.c||undefined,sex:o.x==="K"||o.x==="E"?o.x:"",quick:Array.isArray(o.q)?o.q.filter(Array.isArray).map(a=>({k:a[0],o:+a[1],p:a[2],t:a[3]})):null,
   tarot:Array.isArray(o.f)?o.f.filter(a=>Array.isArray(a)&&Number.isFinite(+a[0])&&Tarot.SPREADS[a[1]]&&typeof a[3]==="string").map(a=>({t:+a[0],date:new Date(+a[0]).toISOString(),spread:a[1],topic:["genel","ask","is","para"].includes(a[2])?a[2]:"genel",question:"",picks:a[3].split(",").map(x=>({id:parseInt(x,10),rev:/r$/.test(x)})).filter(k=>k.id>=0&&k.id<78),not:String(a[4]||"").slice(0,300)})).filter(r=>r.picks.length):null};
  if(!Profiles.okRec(r))throw new Error("kod");return r}
-function addFromCode(d){const same=db.list.find(p=>p.ad===d.ad&&(p.soyad||"")===d.soyad&&p.date===d.date&&p.time===d.time);let p;
+function addFromCode(d,albume){const same=db.list.find(p=>p.ad===d.ad&&(p.soyad||"")===d.soyad&&p.date===d.date&&p.time===d.time);let p;
  if(same){Profiles.update(db,same.id,d);p=same}else p=Profiles.add(db,d);
  if(d.quick){p.quick=[];d.quick.forEach(q=>Profiles.addQuick(db,p.id,q))}
  let nf=0;if(d.tarot&&d.tarot.length){const l=histLoad();for(const r of d.tarot){const e=l.find(x=>x.t===r.t);if(e){if(!e.not){e.not=r.not;nf++}}else{l.push({...r,pid:p.id,name:p.ad});nf++}}l.sort((a,b)=>b.t-a.t);histSave(l)}
- persist();selectProfile(p.id,true);return {p,updated:!!same,notes:nf}}
+ persist();if(albume){renderProfs();if($("ykalb")&&$("ykalb").open)ykAlbum()}else selectProfile(p.id,true);return {p,updated:!!same,notes:nf}}
 function qrSVG(text,ec){const q=qrcode(0,ec||"M");q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:4,scalable:true})}
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(x){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(y){}a.remove();return ok}}
 async function shareLink(url,title,text){if(navigator.share){try{await navigator.share({title,text,url});return "p"}catch(x){if(x&&x.name==="AbortError")return ""}}return (await copyText(url))?"k":""}
@@ -5398,11 +5870,11 @@ $("kodekle").addEventListener("click",()=>{let d;try{d=parseCode($("kodin").valu
 (()=>{if(!location.hash.startsWith("#p="))return;const raw=location.hash;try{history.replaceState(null,"",location.pathname+location.search)}catch(x){}
  let d=null;try{d=parseCode(raw)}catch(x){}const o=document.createElement("div");o.className="pimp";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
  const PI=UA.pi;if(!d){o.innerHTML=`<div class="panel"><b class="pt">${PI.hataH}</b><p class="pick">${PI.hataP}</p><div class="btns"><button class="btn main" type="button" data-pi="done">${PI.tamam}</button></div></div>`;document.body.appendChild(o);o.addEventListener("click",e=>{if(e.target.closest("[data-pi]"))o.remove()});return}
- o.innerHTML=`<div class="panel"><b class="pt">${PI.geldiH}</b><p>${fmtProf(d)}</p><p class="pick">${PI.soru}</p><div class="btns"><button class="btn main" type="button" data-pi="ok">${PI.ekle}</button><button class="btn" type="button" data-pi="no">${PI.vazgec}</button></div></div>`;
+ o.innerHTML=`<div class="panel"><b class="pt">${PI.geldiH}</b><p>${fmtProf(d)}</p><p class="pick">${PI.soru}</p><div class="btns"><button class="btn main" type="button" data-pi="ok">${PI.ekle}</button>${db.list.length?`<button class="btn" type="button" data-pi="alb">${esc(YKT().albumeEkle)}</button>`:""}<button class="btn" type="button" data-pi="no">${PI.vazgec}</button></div></div>`;
  document.body.appendChild(o);o.addEventListener("click",async e=>{const b=e.target.closest("[data-pi]");if(!b)return;const a=b.dataset.pi;
   if(a==="no"||a==="done"){o.remove();return}
   if(a==="copy"){const ok=await copyText(raw.slice(3));b.textContent=ok?PI.kopyalandi:PI.kopyalanamadi;return}
-  const r=addFromCode(d);msg(UA.profEk(r.p.ad,r.updated)+(r.notes?" "+EK_T().gunluk.qrNotlu(r.notes):""));
+  const alb=a==="alb",r=addFromCode(d,alb);msg(alb?YKT().albumeEklendi(r.p.ad):UA.profEk(r.p.ad,r.updated)+(r.notes?" "+EK_T().gunluk.qrNotlu(r.notes):""));
   if(IS_IOS&&!IS_APP){o.querySelector(".panel").innerHTML=`<b class="pt">${PI.eklendiH(esc(r.p.ad))}</b><p class="pick">${PI.iosP}</p><div class="btns"><button class="btn main" type="button" data-pi="copy">${UA.shr.kodKopyala}</button><button class="btn" type="button" data-pi="done">${PI.tamam}</button></div>`}else o.remove()})})();
 
 /* ---- mod geçişi ve tarot (V0.3.5.1) ---- */
@@ -5583,6 +6055,7 @@ function skData(type,arg,showN){const p=active&&Profiles.get(db,active),nm=showN
  if(type==="tarot"){const pk=arg||Tarot.dailyPick(p?p.id:"misafir",t,true),c=Tarot.card(pk.id),src=(Tarot.img(pk.id).match(/src="([^"]+)"/)||[])[1];
   return {seed,img:src,rev:!!pk.rev,title:c.name+(pk.rev?SH.rev:""),roman:c.roman||"",key:capT(c.d[pk.rev?1:0]),text:String(c.d[pk.rev?3:2]||"").split(/(?<=[.!?])\s/)[0],kicker:SH.tarotK(dstr,nm)}}
  if(!ctx)return null;
+ if(type==="ykart")return YKart.paylasVeri(YKT(),YKart.hesap(ctx),nm);
  if(type==="gun"){const pl=gPlace(),F=Gun.fit(ctx,y,m,d),col=Gun.color(ctx,y,m,d),sg=Gun.segs(y,m,d,pl.lat,pl.lon),G=GUNL;
   let hs=sg.filter(h=>(h.p==="Jüpiter"||h.p==="Venüs")&&h.s.getHours()>=7&&h.e>t);if(hs.length<2)hs=sg.filter(h=>(h.p==="Jüpiter"||h.p==="Venüs")&&h.s.getHours()>=7);
   return {seed,glyph:G.PG[F.wp],title:G.DAY[F.wp].split(":")[0],sub:UA.gunHafta(dstr,Reading.WD[F.wd])+(nm?SH.forN(nm):""),color:{n:capT(col.w.n),h:col.w.h},colorLabel:SH.colorL,hoursLabel:SH.hoursL,topLabel:SH.topL,
@@ -5668,7 +6141,13 @@ function kutGo(id){if(/^m_(?!intro)/.test(id)&&Kutuphane.masal(id)){masalAc(id);
 /* ---- V0.7.6: gece masalları: okuma ekranı ve davet satırı ---- */
 let mrOdak=null;
 function masalAc(id){const h=Kutuphane.reader(id);if(!h)return;masalKapat(true);mrOdak=id;document.body.insertAdjacentHTML("beforeend",h);document.documentElement.classList.add("mread-on");hMark([id]);
- const r=document.querySelector(".mread");try{r.scrollTop=0;r.querySelector(".mrtop").focus({preventScroll:true})}catch(x){}}
+ const r=document.querySelector(".mread");geceKur(r);try{r.scrollTop=0;r.querySelector(".mrtop").focus({preventScroll:true})}catch(x){}}
+/* V0.8.7: Gece ışığı (masal okurken sıcak, loş renk; seçim hatırlanır) */
+const GECE_ANAHTAR="gokyuzu_gece_isigi";
+function geceAcik(){try{return localStorage.getItem(GECE_ANAHTAR)==="1"}catch(x){return false}}
+function geceKur(r){const t=r&&r.querySelector(".mrtop");if(!t)return;const bar=document.createElement("div");bar.className="mrbar";t.parentNode.insertBefore(bar,t);bar.appendChild(t);
+ const on=geceAcik(),b=document.createElement("button");b.type="button";b.className="lnk gecebtn";b.textContent=((typeof EK4!=="undefined"&&EK4)||EK4_TR).gece;b.setAttribute("aria-pressed",on?"true":"false");bar.appendChild(b);r.classList.toggle("gece",on);
+ b.addEventListener("click",()=>{const v=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",v?"true":"false");r.classList.toggle("gece",v);try{localStorage.setItem(GECE_ANAHTAR,v?"1":"0")}catch(x){}})}
 function masalKapat(sessiz){const r=document.querySelector(".mread");if(!r)return;r.remove();document.documentElement.classList.remove("mread-on");if(sessiz)return;
  const id=mrOdak;if(document.documentElement.dataset.mode==="kut")kutShow();else if(window.mGo)mGo("kut");else setMode("kut");
  try{const b=$("kutout").querySelector(`[data-masal="${id}"]`);if(b){b.scrollIntoView({block:"center"});b.focus({preventScroll:true})}}catch(x){}
@@ -5733,7 +6212,7 @@ if(MOBIL){
  S.rapor.appendChild($("m-rapor"));S.gun.appendChild($("m-gun"));S.tut.appendChild($("m-tut"));S.kut.appendChild($("m-kut"));S.tsenin.appendChild($("tv-senin"));S.tsozluk.appendChild($("tv-sozluk"));S.tgecmis.appendChild($("tv-gecmis"));S.talbum.appendChild($("tv-album"));
 
  /* profil: özet kartı + form; kayıtlı profilde form katlanır */
- const f=$("f"),sum=mk("div","panel msum");S.profil.appendChild(sum);S.profil.appendChild(f);
+ const f=$("f"),sum=mk("div","panel msum");S.profil.appendChild(sum);if($("yk"))S.profil.appendChild($("yk"));/* V0.8.7: Yıldız Kartın özetin altında */S.profil.appendChild(f);
  const ft=document.querySelector("footer");if(ft)S.profil.appendChild(ft);
  const fw=mk("div","mfields"),r0=f.querySelector(".row2");f.insertBefore(fw,r0);
  for(let n=fw.nextSibling;n;){const nx=n.nextSibling,isBtns=n.classList&&n.classList.contains("btns");fw.appendChild(n);if(isBtns)break;n=nx}
