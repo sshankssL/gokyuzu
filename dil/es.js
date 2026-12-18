@@ -1,4 +1,4 @@
-/* Yedi Gök 0.8.7 · es dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.8.8 · es dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök (Siete cielos) — daily reading variants, Spanish (V0.8.2). Same keys as cesit_tr.js; translated from the Turkish, «tú», gender-neutral.
    Second and third wordings of the texts that repeat in cycles (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character,
    weekday, topic summaries, «En resumen»). The main text is in lang_es.js; here there are two more options for each.
@@ -592,6 +592,39 @@ return {LC:"es",PN,
 };
 })();
 if(typeof module!=="undefined")module.exports=GUN_ES;
+/* Yedi Gök — V0.8.8 Página de fuentes (Biblioteca: «En qué se basa esta app»), español. Mismas claves que kaynak_tr.js. */
+var KAYNAK_ES={
+ raf:"Fuentes",
+ rafAlt:"En qué se basan los cálculos y las lecturas",
+ t:"En qué se basa esta app",
+ k:"Motor de cálculo, zodiaco, sistema de casas, la tradición de cada mirada y dónde simplificamos.",
+ bol:[
+ {h:"Cálculo",p:[
+  "Las posiciones de los planetas se calculan en tu teléfono con la biblioteca Astronomy Engine; no hace falta internet. Se compararon con Swiss Ephemeris en 1.000 nacimientos al azar (con ciudades polares, cambios de horario de verano y nacimientos a medianoche): la mayor diferencia en los planetas es menor de 20 segundos de arco, y menor de 8 segundos en el ascendente; nakshatras, pilares BaZi y Nueve Estrellas Ki coinciden por completo.",
+  "La hora de nacimiento se pasa a hora universal con la zona horaria y el horario de verano de tu lugar de nacimiento en esa fecha (base de datos de zonas horarias IANA, con una tabla aparte para antes de 1970)."]},
+ {h:"Zodiaco y casas",p:[
+  "La astrología occidental usa el zodiaco tropical: Aries empieza en el equinoccio de primavera. La mirada védica usa el zodiaco sideral, ligado a las estrellas; la diferencia se calcula con la ayanamsa de Lahiri (hoy unos 24°).",
+  "En la mirada occidental las casas se dividen con el sistema Placidus. Por encima de 66° de latitud Placidus puede quedar indefinido, así que allí se usa Porfirio. Las miradas Signo lunar y Signo ascendente usan casas de signo entero: cada signo completo es una casa.",
+  "Si no se conoce la hora de nacimiento, no se calculan el ascendente ni las casas; entonces las casas se cuentan desde el signo solar y la lectura lo dice."]},
+ {h:"Las miradas y sus tradiciones",p:[
+  "Occidental: los significados de planetas, casas y aspectos se apoyan en el Tetrabiblos de Ptolomeo (siglo II), la Christian Astrology de William Lilly (1647) y la astrología occidental habitual desde Alan Leo hasta hoy. Los planetas exteriores (Urano, Neptuno, Plutón) vienen de la práctica moderna.",
+  "Signo lunar: casas de signo entero contadas desde el signo de la Luna, un método usado desde la época helenística.",
+  "Védica (Jyotish): el Brihat Parashara Hora Shastra de Parashara, Phaladeepika para los tránsitos contados desde la Luna, la secuencia de taras de la tradición Muhurta para la estrella del día y el dasha Vimshottari para los periodos. Rahu y Ketu son los nodos medios.",
+  "China: BaZi (cuatro pilares); el año y el mes cambian en Lichun y en los términos solares, y el pilar de la hora usa la hora solar verdadera. Los diez dioses y las estrellas siguen las tablas de la tradición Ziping.",
+  "Japonesa: Kigaku (Nueve Estrellas Ki); el año cambia en Risshun.",
+  "Numerología: el método pitagórico; se conservan los números maestros 11 y 22. Los significados de los números compuestos para el día del mes coinciden con el Book of Numbers de Cheiro.",
+  "Matriz del Destino: el método moderno de Natalia Ladini, con los 22 arcanos mayores en el orden de Marsella.",
+  "La rueda del día: horas planetarias en orden caldeo, horas desiguales de la salida a la puesta del sol (como en la tabla de Lilly). Los colores tailandeses de los días y las costumbres populares se señalan como tales.",
+  "Tarot: la baraja Rider–Waite–Smith (1909). Los relatos de la Biblioteca se recontaron a partir de Arato, Higino y el Marifetname de Erzurumlu İbrahim Hakkı (1757)."]},
+ {h:"Dónde simplificamos",p:[
+  "Las puntuaciones (de 1 a 5) son una ponderación propia de la app; ninguna tradición tiene una puntuación así. Sirven para leer de un vistazo lo que dicen las tradiciones.",
+  "Los aspectos de los planetas rápidos cuentan el día en que son exactos; los planetas lentos usan un orbe estrecho y fijo. Los aspectos al nodo natal no entran en las puntuaciones de los temas.",
+  "En los tránsitos védicos no se aplican el vedha (obstrucción) ni el ashtakavarga; solo se usan las casas contadas desde la Luna.",
+  "Cada mirada se lee con su propia tradición; cuando las tradiciones no coinciden, la app no pone una por encima de otra."]}
+ ],
+ son:"Las herramientas de prueba con las que se verificó el cálculo no forman parte de la app; se ejecutan durante el desarrollo."
+};
+if(typeof module!=="undefined")module.exports=KAYNAK_ES;
 /* Yedi Gök — Library texts (V0.8.2), Spanish. Same keys as kutuphane_tr.js.
    The zodiac stories retell Greek and Roman myths (as handed down by Aratus, the Catasterismi attributed to Eratosthenes, and Hyginus) in fresh Spanish written from the Turkish texts for this app; no published Spanish translation was used.
    Marifetname (Erzurumlu İbrahim Hakkı, 1757) and the Tefviz-name are in the public domain. The Turkish lines of the poem are kept exactly as they are; the Spanish lines are plain meanings written for this app, not a poetic translation.

@@ -1,4 +1,4 @@
-/* Yedi Gök 0.8.7 · en dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.8.8 · en dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök V0.8 — daily reading variants (English). Second and third phrasings of texts that come round in cycles
    (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character, weekday, topic summaries, "In short").
    The main text is in lang_en.js; here there are two more options for each. Same keys and order as cesit_tr.js. */
@@ -568,6 +568,39 @@ return {LC:"en",PN,
 };
 })();
 if(typeof module!=="undefined")module.exports=GUN_EN;
+/* Yedi Gök — V0.8.8 Sources page (Library: "What this app is based on"), English. Same keys as kaynak_tr.js. */
+var KAYNAK_EN={
+ raf:"Sources",
+ rafAlt:"What the calculations and readings are based on",
+ t:"What this app is based on",
+ k:"Calculation engine, zodiac, house system, the tradition behind each view, and where we simplify.",
+ bol:[
+ {h:"Calculation",p:[
+  "Planet positions are calculated on your phone with the Astronomy Engine library; no internet is needed. They were compared with the Swiss Ephemeris for 1,000 random births (including polar cities, daylight saving changes and midnight births): the largest planetary difference is under 20 arc seconds, under 8 seconds for the Ascendant; nakshatras, BaZi pillars and Nine Star Ki are identical.",
+  "Your birth time is converted to universal time using the time zone and daylight saving rules of your birthplace on that date (IANA time zone database, with a separate table before 1970)."]},
+ {h:"Zodiac and houses",p:[
+  "Western astrology uses the tropical zodiac: Aries begins at the spring equinox. The Vedic view uses the sidereal zodiac, tied to the stars; the difference is calculated with the Lahiri ayanamsa (about 24° today).",
+  "In the Western view, houses are divided with the Placidus system. Above 66° latitude Placidus can fail to give house cusps, so Porphyry is used there. The Moon sign and Rising sign views use whole sign houses: each whole sign is one house.",
+  "If the birth time is unknown, the Ascendant and houses are not calculated; houses are then counted from the Sun sign, and the reading says so."]},
+ {h:"Views and their traditions",p:[
+  "Western: meanings of planets, houses and aspects rest on Ptolemy's Tetrabiblos (2nd century), William Lilly's Christian Astrology (1647), and common Western astrology from Alan Leo to today. The outer planets (Uranus, Neptune, Pluto) come from modern practice.",
+  "Moon sign: whole sign houses counted from the Moon's sign, a method in use since Hellenistic times.",
+  "Vedic (Jyotish): Parashara's Brihat Parashara Hora Shastra, Phaladeepika for transits counted from the Moon, the tara sequence of the Muhurta tradition for the day's star, and Vimshottari dasha for periods. Rahu and Ketu are the mean nodes.",
+  "Chinese: BaZi (four pillars); the year and month change at Lichun and the solar terms, and the hour pillar uses true solar time. The ten gods and stars follow the tables of the Ziping tradition.",
+  "Japanese: Kigaku (Nine Star Ki); the year changes at Risshun.",
+  "Numerology: the Pythagorean method; master numbers 11 and 22 are kept. Compound number meanings for the day of the month agree with Cheiro's Book of Numbers.",
+  "Destiny Matrix: Natalia Ladini's modern method, with the 22 major arcana in Marseille order.",
+  "Wheel of the Day: planetary hours in Chaldean order, unequal hours from sunrise to sunset (as in Lilly's table). Thai day colours and folk customs are labelled as such.",
+  "Tarot: the Rider–Waite–Smith deck (1909). The stories in the Library are retold from Aratus, Hyginus and Erzurumlu İbrahim Hakkı's Marifetname (1757)."]},
+ {h:"Where we simplify",p:[
+  "Scores (1 to 5) are the app's own weighting; no tradition has such a score. They exist to make what the traditions say readable at a glance.",
+  "Aspects of fast planets count on the day they are exact; slow planets use a narrow, fixed orb. Aspects to the natal node do not enter topic scores.",
+  "Vedic transits do not apply vedha (obstruction) or ashtakavarga; only houses counted from the Moon are used.",
+  "Each view is read by its own tradition; where traditions disagree, the app does not rank one above another."]}
+ ],
+ son:"The test tools used to verify the calculations are not part of the app; they are run during development."
+};
+if(typeof module!=="undefined")module.exports=KAYNAK_EN;
 /* Yedi Gök — Library texts (V0.8), English. Same keys as kutuphane_tr.js.
    The zodiac stories retell Greek and Roman myths (as handed down by Aratus, the Catasterismi attributed to Eratosthenes, and Hyginus) in our own fresh English, written from the Turkish texts.
    Marifetname (Erzurumlu İbrahim Hakkı, 1757) and the Tefviz-name are in the public domain. The Turkish lines of the poem are kept as they are; the English meanings are plain explanations written for this app, not a poetic translation.

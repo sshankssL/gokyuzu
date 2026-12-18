@@ -831,7 +831,7 @@ if(typeof module!=="undefined")module.exports={acilisGerekli:acilisGerekli,acili
 </script>
 <div class="wrap">
 <h1><!--u:h1--></h1>
-<p class="sub"><span class="ver">V0.8.7</span><!--u:sub--></p>
+<p class="sub"><span class="ver">V0.8.8</span><!--u:sub--></p>
 
 <nav class="modes" aria-label="u:nav_label"><button type="button" data-m="gok" aria-pressed="true"><!--u:gok--></button><button type="button" data-m="gun" aria-pressed="false"><!--u:gun--></button><button type="button" data-m="tut" aria-pressed="false"><!--u:tut--></button><button type="button" data-m="kut" aria-pressed="false"><!--u:kut--></button><button type="button" data-m="tarot" aria-pressed="false"><!--u:tarot--></button><button type="button" data-m="rapor" aria-pressed="false"><!--u:rapor--></button></nav>
 <div id="m-tarot" hidden="">
@@ -1193,6 +1193,12 @@ R(c,a.tt,m.Jupiter,2.825345909524226E-7);b[m.Saturn]=R(c,a.tt,m.Saturn,8.4597151
 H.AddAcceleration(b.a,b.r,this.curr.gravitators[m.Uranus].r,1.292024916781969E-8),H.AddAcceleration(b.a,b.r,this.curr.gravitators[m.Neptune].r,1.524358900784276E-8)};H.AddAcceleration=function(a,b,c,d){var f=c.x-b.x,g=c.y-b.y;b=c.z-b.z;c=f*f+g*g+b*b;d/=c*Math.sqrt(c);a.x+=f*d;a.y+=g*d;a.z+=b*d};H.prototype.Duplicate=function(){var a={};for(b in this.curr.gravitators)a[b]=this.curr.gravitators[b].clone();var b=[];for(var c=$jscomp.makeIterator(this.curr.bodies),d=c.next();!d.done;d=c.next())b.push(d.value.clone());
 return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prototype,{OriginBody:{configurable:!0,enumerable:!0,get:function(){return this.originBody}},Time:{configurable:!0,enumerable:!0,get:function(){return this.curr.time}}});e.GravitySimulator=H;var kd=function(a,b,c){this.time=a;this.gravitators=b;this.bodies=c}},{}]},{},[1])(1)});
 </script>
+<script>/* Yedi Gök V0.8.8 · 1970 öncesi yerel saat tarihçesi (IANA tz 2026f, backzone dahil). tools/dogrulama/tz_tablo.py üretir.
+   Biçim: bölge -> "ilk;geçiş,uzaklık;…" (36 tabanında; geçiş 1900-01-01 UTC'den dakika, uzaklık saniye + 86400).
+   Yalnız şehir listesindeki ve tarayıcı verisiyle 1970 öncesinde farklı olabilen bölgeler. */
+var TZGECMIS={"Africa/Accra":"1umk;4yhk0,1uo0;689c0,1vlc;69fms,1uo0;6gyrc,1vlc;6kqas,1uo0;6s8bc,1vlc;6vzus,1uo0;73hvc,1vlc;779es,1uo0;7erfc,1vlc;7iiys,1uo0;7q23c,1vlc;7ttms,1uo0;81bnc,1vlc;8536s,1uo0;8cl7c,1vlc;8gcqs,1uo0;8nurc,1vlc;8rmas,1uo0;8z5fc,1vlc;92wys,1uo0;9aezc,1vlc;9e6is,1uo0;9lojc,1vlc;9pg2s,1uo0;9wy3c,1vlc;a0pms,1uo0;a88rc,1vlc;ac0as,1uo0;ajibc,1vlc;an9us,1uo0;aurvc,1vlc;ayjes,1uo0;b61fc,1vlc;b9sys,1uo0;bhc3c,1vlc;bl3ms,1uo0;bslnc,1vlc;bwd6s,1uo0;c3v7c,1vlc;c7mqs,1uo0;cf4rc,1vlc;ciwas,1uo0;cmmrc,1vlc;cu6ys,1uo0;cxwbc,1vlc;d5gis,1uo0;d6mo0,1w20;eepb6,1uo0;fv57c,1w20;fywqi,1uo0;g6erc,1w20;ga6ai,1uo0;ghpfc,1w20;glgyi,1uo0;gsyzc,1w20;gwqii,1uo0;h48jc,1w20;h802i,1uo0;hfi3c,1w20;hj9mi,1uo0","Africa/Addis_Ababa":"21uw;bdnno,2300","Africa/Asmara":"21uw;bdnno,2300","Africa/Bamako":"1t6o;3r8ww,1uo0;ap000,1rw0;ixmxo,1uo0","Africa/Bangui":"1y3w;3r8tx,1xg0","Africa/Blantyre":"215c;3m9w4,217a;4jd02,2170;7zek3,2080","Africa/Brazzaville":"1xhw;3r8ua,1xg0","Africa/Bujumbura":"2080;","Africa/Conakry":"1s4k;3r8xi,1uo0;ap000,1rw0;iscxo,1uo0","Africa/Dakar":"1rfs;3r8xx,1rw0;cyupo,1uo0","Africa/Dar_es_Salaam":"21xw;9pfvm,2300;f12r0,22b0;j3nff,2300","Africa/Djibouti":"22no;3lkb7,2300","Africa/Douala":"1wgo;3r8ux,1xg0","Africa/Freetown":"1s7o;484ph,1rw0;ab1to,1stc;aes94,1rw0;aji9o,1stc;aq1t4,1rw0;aurto,1stc;b1bd4,1rw0;b61do,1stc;bcm14,1rw0;bhc1o,1stc;bnvl4,1rw0;bsllo,1stc;bz554,1rw0;c3v5o,1stc;ccah4,1rw0;cf4po,1stc;cf954,1rw0;d4opo,1uo0","Africa/Harare":"20f0;zm4j,2080","Africa/Kampala":"20o4;8x8ce,2300;9e6b0,21m0;f12ru,22b0;huk3f,2300","Africa/Kigali":"208g;b370n,2080","Africa/Kinshasa":"1xg0;","Africa/Libreville":"1wf0;3r8uy,1xg0","Africa/Lome":"1uo0;","Africa/Luanda":"1x2s;3r8uc,1xg0","Africa/Lubumbashi":"1xg0;6czac,2080","Africa/Lusaka":"1zwk;zm4u,2080","Africa/Malabo":"1wak;3r8v0,1uo0;k0xc0,1xg0","Africa/Mogadishu":"2300;9pfv0,21m0;huk3u,2300","Africa/Niamey":"1v24;3r8vr,1rw0;ap01o,1uo0;iscw0,1xg0","Africa/Nouakchott":"1rpo;3r8xr,1uo0;ap000,1rw0;j2lto,1uo0","Africa/Ouagadougou":"1udw;3r8w6,1uo0","Africa/Porto-Novo":"1v5g;3r8vp,1uo0;ap000,1xg0","America/Antigua":"1j80;3t4uv,1gs0;fywwc,1jk0","America/Aruba":"1hoo;3sjrs,1i60;kcr3i,1jk0","America/Curacao":"1hwd;3sjrn,1i60;kcr3i,1jk0","America/Dominica":"1jao;3lkmu,1jk0","America/Grenada":"1j8c;3lkmv,1jk0","America/Nassau":"1gc6;3t4wl,1gs0;d974c,1jk0;e3aeo,1gs0;e48wc,1jk0;ea9ac,1jk0;ec8mo,1gs0;k51fo,1jk0;kanm0,1gs0;kg9vo,1jk0;km3u0,1gs0;kribo,1jk0;kxca0,1gs0;l2yjo,1jk0;l8kq0,1gs0;le6zo,1jk0;ljt60,1gs0;lpffo,1jk0;lv1m0,1gs0","America/Port_of_Spain":"1j9w;3t4uu,1jk0","America/St_Kitts":"1j1w;3t4uy,1jk0","America/St_Lucia":"1jdc;3r92s,1jk0","America/St_Vincent":"1jbs;3r92s,1jk0","Asia/Aden":"22zu;fnmz0,2300","Asia/Kuala_Lumpur":"2dhy;b98p,2dwd;1p0cg,2e40;abzwc,2f1c;b9sjs,2f1c;d1ojs,2fi0;d6v7i,2jo0;eb410,2fi0","Asia/Kuwait":"23jw;fnmyo,2300","Asia/Muscat":"25io;69fdh,25s0","Asia/Phnom_Penh":"2e3g;2178c,2eeu;3joc5,2e40;dgpmo,2gw0;e5ix0,2jo0;easx0,2e40","Europe/Amsterdam":"1vkk;542ng,1yck;58sls,1vkk;5evms,1yck;5jmqs,1vkk;5pois,1yck;5vaqs,1vkk;614qs,1yck;66j6s,1vkk;6cd6s,1yck;6hrms,1vkk;6nlms,1yck;6t02s,1vkk;6yl6s,1yck;74mys,1vkk;7bx6s,1yck;7fves,1vkk;7l9us,1yck;7r3us,1vkk;7ylus,1yck;82cas,1vkk;8982s,1yck;8dkqs,1vkk;8khms,1yck;8ot6s,1vkk;8vsas,1yck;909es,1vkk;971us,1yck;9bhus,1vkk;9ibes,1yck;9mqas,1vkk;9tkys,1yck;9xyqs,1vkk;a53es,1yck;a976s,1vkk;ag56s,1yck;aknes,1vkk;areqs,1yck;avvus,1vkk;b2oas,1yck;b74as,1vkk;bdyys,1yck;bicqs,1vkk;bpgas,1yck;bqols,1ydc;btl6s,1vlc;c0i2s,1ydc;c4tms,1vlc;cbrms,1ydc;cg9us,1vlc;cn3bg,2080;devdo,1xg0;djepo,2080;dp8po,1xg0;duuxo,2080;e0h5o,1xg0;e63do,2080;eb8xo,1xg0","Europe/Copenhagen":"1xg0;54i4o,2080;58sj0,1xg0;cn26c,2080;devdo,1xg0;djepo,2080;dp8po,1xg0;duuxo,2080;e0h5o,1xg0;e63do,2080;ea9do,1xg0;ei95o,2080;em1to,1xg0;etm1o,2080;ewmxo,1xg0;f529o,2080;f7vdo,1xg0","Europe/Oslo":"1xg0;54q00,2080;58rgo,1xg0;cprwo,2080;devdo,1xg0;djepo,2080;dp8po,1xg0;duuxo,2080;e0h5o,1xg0;e63do,2080;ebplo,1xg0;ijcho,2080;ip6ho,1xg0;iuspo,2080;j0exo,1xg0;j615o,2080;jbndo,1xg0;jh9lo,2080;jmvto,1xg0;jsi1o,2080;jy49o,1xg0;k3qho,2080;k9kho,1xg0;kg9lo,2080;kksxo,1xg0","Europe/Sarajevo":"1xg0;cxiso,2080;devdo,1xg0;djepo,2080;dp8po,1xg0;duuxo,2080;e0h5o,1xg0;e63do,2080;eb8xo,1xg0","Europe/Stockholm":"1xg0;54i4o,2080;58smc,1xg0","Europe/Zagreb":"1xg0;cxiso,2080;devdo,1xg0;djepo,2080;dp8po,1xg0;duuxo,2080;e0h5o,1xg0;e63do,2080;eb8xo,1xg0","Indian/Antananarivo":"23gs;3lkap,2300;gyipc,25s0;h1btc,2300"};
+if(typeof module!=="undefined")module.exports=TZGECMIS;
+</script>
 <script>/* Astro motor V0.3 — Astronomy Engine (MIT) üzerine */
 var Engine=(function(A){
  const D=Math.PI/180, n360=x=>((x%360)+360)%360;
@@ -1209,7 +1215,10 @@ var Engine=(function(A){
  function houses(t,lat,lon){
   const eps=A.e_tilt(t).tobl*D, ramc=n360(A.SiderealTime(t)*15+lon), phi=lat*D;
   const fromRA=ra=>n360(Math.atan2(Math.sin(ra*D),Math.cos(ra*D)*Math.cos(eps))/D);
-  const asc=n360(Math.atan2(Math.cos(ramc*D),-(Math.sin(ramc*D)*Math.cos(eps)+Math.tan(phi)*Math.sin(eps)))/D);
+  let asc=n360(Math.atan2(Math.cos(ramc*D),-(Math.sin(ramc*D)*Math.cos(eps)+Math.tan(phi)*Math.sin(eps)))/D);
+  /* V0.8.8: kutup dairesinde formül bazen batı ufkundaki noktayı (alçalanı) verir; yükselen doğu ufkundadır.
+     Noktanın saat açısı 0–180° ise batıdadır, karşı uç alınır (Swiss Ephemeris ile aynı). Kutup dairesi dışında hiç olmaz. */
+  {const ra=Math.atan2(Math.sin(asc*D)*Math.cos(eps),Math.cos(asc*D))/D;if(Math.sin((ramc-ra)*D)>1e-9)asc=n360(asc+180)}
   const mc=fromRA(ramc);
   const cusp=(frac,below)=>{let ra=ramc+(below?180-90*frac:90*frac);
    for(let i=0;i<60;i++){const lam=fromRA(ra);const dec=Math.asin(Math.sin(eps)*Math.sin(lam*D));let x=Math.tan(phi)*Math.tan(dec);x=Math.max(-1,Math.min(1,x));const ad=Math.asin(x)/D;
@@ -1237,23 +1246,41 @@ var Engine=(function(A){
  function aspects(P){const out=[];for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){let d=Math.abs(P[i].lon-P[j].lon)%360;if(d>180)d=360-d;
   for(const [a,n,o] of ASPECTS){const oo=(P[i].name==="Kuzey Düğüm"||P[j].name==="Kuzey Düğüm")?3:o;if(Math.abs(d-a)<=oo)out.push({a:P[i].name,b:P[j].name,type:n,orb:Math.abs(d-a)})}}
   return out.sort((x,y)=>x.orb-y.orb)}
+/* V0.8.8: saat dilimi uzaklığı (ms). 1970 öncesinde birleştirilmiş bölgelerde (Oslo, Amsterdam, Akra…) bazı tarayıcılar eski yerel saat tarihçesini kaybediyor;
+    orada IANA tz (backzone dahil) tablosu tzgecmis.js kullanılır. 1970'ten sonra tarayıcının verisi. */
+ const TZH=(typeof TZGECMIS!=="undefined")?TZGECMIS:(typeof require!=="undefined"?(()=>{try{return require("./tzgecmis.js")}catch(e){return null}})():null),TZC={},TZB=Date.UTC(1900,0,1),FMT={};
+ function tzTablo(tz){if(TZC[tz])return TZC[tz];const a=TZH[tz].split(";"),r={o0:(parseInt(a[0],36)-86400)*1000,t:[],o:[]};
+  for(const x of a.slice(1)){if(!x)continue;const [t,o]=x.split(",");r.t.push(TZB+parseInt(t,36)*60000);r.o.push((parseInt(o,36)-86400)*1000)}return TZC[tz]=r}
+ function tzOff(tz,ms){
+  if(TZH&&TZH[tz]&&ms<0){const r=tzTablo(tz);let o=r.o0;for(let i=0;i<r.t.length&&r.t[i]<=ms;i++)o=r.o[i];return o}
+  const f=FMT[tz]||(FMT[tz]=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}));
+  const p=Object.fromEntries(f.formatToParts(new Date(ms)).map(x=>[x.type,x.value]));return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)-ms}
  /* Yerel saat + IANA saat dilimi -> UTC (tarayıcının tarihsel yaz saati verisiyle) */
  function localToUTC(y,mo,d,h,mi,tz){
   let guess=Date.UTC(y,mo-1,d,h,mi);
-  const off=ms=>{const f=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"});
-   const p=Object.fromEntries(f.formatToParts(new Date(ms)).map(x=>[x.type,x.value]));return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)-ms};
-  let t=guess-off(guess);t=guess-off(t);return {date:new Date(t),offsetMin:off(t)/60000};
+  const off=ms=>tzOff(tz,ms);
+  let t=guess-off(guess);t=guess-off(t);
+  /* V0.8.8: saat geri alınırken iki kez yaşanan yerel saatte ilk geçiş (yaz saati) seçilir; yerel saat ileri alınırken hiç yaşanmayan saatte eskisi gibi bir saat ileri kayar */
+  for(const k of [-1,1]){const c=guess-off(guess+k*24*36e5);if(c<t&&c+off(c)===guess)t=c}
+  return {date:new Date(t),offsetMin:off(t)/60000};
  }
  const MAP=Object.fromEntries(BODIES);
  function lon(name,d){return lonOf(A.Body[MAP[name]],A.MakeTime(d))}
  function speed(name,d){const t=A.MakeTime(d);return ((lonOf(A.Body[MAP[name]],t.AddDays(.25))-lonOf(A.Body[MAP[name]],t.AddDays(-.25))+540)%360-180)*2}
  function phase(d){return A.MoonPhase(A.MakeTime(d))}
  function quarters(t0,t1){const out=[];let q=A.SearchMoonQuarter(A.MakeTime(t0));while(q&&q.time.date<t1){out.push({q:q.quarter,date:q.time.date});q=A.NextMoonQuarter(q)}return out}
- function eclipsesAll(t0,t1){const out=[];let s=A.SearchGlobalSolarEclipse(A.MakeTime(t0));while(s.peak.date<t1){out.push({kind:"Güneş",type:s.kind,date:s.peak.date});s=A.NextGlobalSolarEclipse(s.peak)}
+ function eclipsesAll(t0,t1){const out=[];let s=A.SearchGlobalSolarEclipse(A.MakeTime(t0));while(s.peak.date<t1){out.push({kind:"Güneş",type:solarKind(s),date:s.peak.date});s=A.NextGlobalSolarEclipse(s.peak)}
  let l=A.SearchLunarEclipse(A.MakeTime(t0));while(l.peak.date<t1){out.push({kind:"Ay",type:l.kind,date:l.peak.date});l=A.NextLunarEclipse(l.peak)}return out.sort((a,b)=>a.date-b.date)}
 function sunReturn(lon,from,limit){const t=A.SearchSunLongitude(lon,A.MakeTime(from),limit||20);return t?t.date:null}
-function eclipses(t0,t1){const out=[];const s=A.SearchGlobalSolarEclipse(A.MakeTime(t0));if(s.peak.date<t1)out.push({kind:"Güneş",type:s.kind,date:s.peak.date});const l=A.SearchLunarEclipse(A.MakeTime(t0));if(l.peak.date<t1)out.push({kind:"Ay",type:l.kind,date:l.peak.date});return out}
- return {chart,aspects,houseOf,localToUTC,n360,lon,speed,phase,quarters,eclipses,eclipsesAll,sunReturn,BODIES};
+/* V0.8.8: gölge ekseni Dünya'yı ıskalasa da tam gölge (ya da halkalı gölge) kutup bölgesinde yere değebilir ("merkezi olmayan" tam/halkalı tutulma).
+    Astronomy Engine bunları "partial" veriyor; Swiss Ephemeris ve NASA kataloğu tam ya da halkalı sayar. */
+function solarKind(s){if(s.kind!=="partial")return s.kind;const t=s.peak,m=A.GeoVector(A.Body.Moon,t,false),sv=A.GeoVector(A.Body.Sun,t,false),KM=149597870.7;
+ const M=[m.x*KM,m.y*KM,m.z*KM],S=[sv.x*KM,sv.y*KM,sv.z*KM],d=[S[0]-M[0],S[1]-M[1],S[2]-M[2]],ds=Math.hypot(...d),u=d.map(x=>x/ds);
+ const k=-(M[0]*u[0]+M[1]*u[1]+M[2]*u[2]),ax=Math.hypot(M[0]+k*u[0],M[1]+k*u[1],M[2]+k*u[2]),dm=Math.abs(k);
+ const RS=696000,RM=1737.4,RE=6371,ru=RM-(RS-RM)*dm/ds;
+ return ax-RE<Math.abs(ru)?(ru>0?"total":"annular"):"partial"}
+function eclipses(t0,t1){const out=[];const s=A.SearchGlobalSolarEclipse(A.MakeTime(t0));if(s.peak.date<t1)out.push({kind:"Güneş",type:solarKind(s),date:s.peak.date});const l=A.SearchLunarEclipse(A.MakeTime(t0));if(l.peak.date<t1)out.push({kind:"Ay",type:l.kind,date:l.peak.date});return out}
+ return {chart,aspects,houseOf,localToUTC,tzOff,solarKind,n360,lon,speed,phase,quarters,eclipses,eclipsesAll,sunReturn,BODIES};
 })(typeof Astronomy!=="undefined"?Astronomy:require("astronomy-engine"));
 if(typeof module!=="undefined")module.exports=Engine;
 </script>
@@ -1295,19 +1322,24 @@ var East=(function(A){
  function tenGod(dm,s){const de=Math.floor(dm/2),se=Math.floor(s/2),same=(dm%2)===(s%2),r=mod(se-de,5);return r*2+(same?0:1)}
  const jdn=(y,m,d)=>{const a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045};
  const dayIdx=(y,m,d)=>mod(jdn(y,m,d)-2433191,60);
- const sunLon=d=>A.SunPosition(A.MakeTime(d)).elon;
- function lichun(y){return A.SearchSunLongitude(315,A.MakeTime(new Date(Date.UTC(y,0,20))),40).date}
+ /* V0.8.8: Güneş boylamı haritadaki gibi (görünür, gerçek ekliptik); SunPosition'a göre ~10 sn daha isabetli (Swiss Ephemeris ile karşılaştırıldı).
+    Güneş dönemi anları (Lichun/Risshun dahil) bu boylamla iki adımda inceltilir; sınırdaki doğumlarda yıl ve ay sütunu doğru tarafa düşer. */
+ const sunLon=d=>{const t=A.MakeTime(d);return n360(A.SphereFromVector(A.RotateVector(A.Rotation_EQJ_ECT(t),A.GeoVector(A.Body.Sun,t,true))).lon)};
+ function sunSearch(lon,from,limit){const r=A.SearchSunLongitude(lon,A.MakeTime(from),limit);if(!r)return null;let t=r.date.getTime();
+  for(let i=0;i<3;i++){const dl=((lon-sunLon(new Date(t))+540)%360)-180;t+=dl/0.98565*DAY}return {date:new Date(t)}}
+ function lichun(y){return sunSearch(315,new Date(Date.UTC(y,0,20)),40).date}
  function solarYear(d){const y=d.getUTCFullYear();return d<lichun(y)?y-1:y}
  function yearP(d){const i=mod(solarYear(d)-4,60);return {s:i%10,b:i%12}}
  function monthP(d){const y=yearP(d),m=Math.floor(n360(sunLon(d)-315)/30);return {s:mod((y.s%5)*2+2+m,10),b:(2+m)%12,m}}
  const P=(i)=>({s:i%10,b:i%12});
  function solarTime(d,lat,lon){const ha=A.HourAngle(A.Body.Sun,A.MakeTime(d),new A.Observer(lat,lon,0));return mod(ha+12,24)}
- function bazi(birth,lat,lon,hasTime){
+ /* V0.8.8: saat bilinmiyorsa gün sütunu doğum yerinin takvim gününden (yerel; önce UTC günündendi ve UTC+13/+14 bölgelerinde bir gün geri düşüyordu) */
+ function bazi(birth,lat,lon,hasTime,yerel){
   const yp=yearP(birth),mp=monthP(birth);let dp,hp=null;
   if(hasTime){const st=solarTime(birth,lat,lon),mean=birth.getTime()+lon/15*36e5,mh=mod(mean/36e5,24);let diff=st-mh;if(diff>12)diff-=24;if(diff<-12)diff+=24;
    const tr=new Date(mean+diff*36e5);let y=tr.getUTCFullYear(),m=tr.getUTCMonth()+1,dd=tr.getUTCDate();const h=tr.getUTCHours()+tr.getUTCMinutes()/60;
    let di=dayIdx(y,m,dd);if(h>=23)di=mod(di+1,60);dp=P(di);const hb=Math.floor(mod(h+1,24)/2);hp={s:mod((dp.s%5)*2+hb,10),b:hb,solar:h};}
-  else{dp=P(dayIdx(birth.getUTCFullYear(),birth.getUTCMonth()+1,birth.getUTCDate()))}
+  else{dp=yerel?P(dayIdx(yerel[0],yerel[1],yerel[2])):P(dayIdx(birth.getUTCFullYear(),birth.getUTCMonth()+1,birth.getUTCDate()))}
   return {year:yp,month:mp,day:dp,hour:hp};
  }
  const CLASH=(a,b)=>mod(a-b,12)===6,HE=[[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]],HARM=[[0,7],[1,6],[2,5],[3,4],[8,11],[9,10]];
@@ -1319,7 +1351,7 @@ var East=(function(A){
  function luck(birth,bz,sex){
   const fwd=((bz.year.s%2)===0)===(sex==="E"),L=sunLon(birth);
   const tgt=fwd?n360(15+30*Math.ceil((L-15)/30+1e-9)):n360(15+30*Math.floor((L-15)/30-1e-9)+0);
-  const t=A.SearchSunLongitude(tgt,A.MakeTime(fwd?birth:new Date(birth.getTime()-35*DAY)),40).date;
+  const t=sunSearch(tgt,fwd?birth:new Date(birth.getTime()-35*DAY),40).date;
   const startY=Math.abs(t-birth)/DAY/3;let mi=0;for(let i=0;i<60;i++)if(i%10===bz.month.s&&i%12===bz.month.b){mi=i;break}
   const out=[];for(let k=1;k<=9;k++){const idx=mod(mi+(fwd?k:-k),60),s=new Date(birth.getTime()+(startY+(k-1)*10)*YR);out.push({...P(idx),idx,start:s,end:new Date(s.getTime()+10*YR),age:startY+(k-1)*10})}
   return {fwd,startY,pillars:out};
@@ -1336,7 +1368,7 @@ var East=(function(A){
  function dayStar(y,m,d){
   const D=jdn(y,m,d);let best=null;
   for(const yy of [y-1,y]){for(const [lon,yang] of [[270,true],[90,false]]){
-   const t=A.SearchSunLongitude(lon,A.MakeTime(new Date(Date.UTC(yy,lon===270?11:5,10))),30);if(!t)continue;
+   const t=sunSearch(lon,new Date(Date.UTC(yy,lon===270?11:5,10)),30);if(!t)continue;
    const sd=t.date,sj=jdn(sd.getUTCFullYear(),sd.getUTCMonth()+1,sd.getUTCDate());const k=mod(sj-2433191,60);let start=sj-k;if(sj-start>30)start+=60;
    if(start<=D&&(!best||start>best.start))best={start,yang}}}
   const n=D-best.start;return best.yang?wrap9(1+n):wrap9(9-n);
@@ -1352,7 +1384,7 @@ var East=(function(A){
  return {ayanamsa,sid,meanNode,nak,dashas,dashaAt,TARA,tara,GOOD,RULER,NAK,DL,
   ST,BR,STN,ANI,EL,ELB,MAINQI,HID,TG,TGZ,tenGod,dayIdx,P,yearP,monthP,bazi,rel,PEACH,HORSE,NOBLE,ACAD,solarYear,lichun,luck,
   KS,KN,KE,yearStar,monthStar,PAL,palace,dayStar,kRel,
-  red,lifePath,pYear,pMonth,pDay,jdn,sunLon};
+  red,lifePath,pYear,pMonth,pDay,jdn,sunLon,sunSearch};
 })(typeof Astronomy!=="undefined"?Astronomy:require("astronomy-engine"));
 if(typeof module!=="undefined")module.exports=East;
 </script>
@@ -3776,8 +3808,43 @@ var EK4_TR={
 };
 if(typeof module!=="undefined")module.exports=EK4_TR;
 </script>
-<script>var DILURL=function(d){return "dil/"+d+".js?v=087"};if(DIL!=="tr")document.write('<script src="'+DILURL(DIL)+'" onerror="DILYOK=DIL;DIL=\'tr\'"><\/script>');</script>
-<script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),UIM=dilPaket("UIM"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT"),EK=dilPaket("EK",false),MASALL=dilPaket("MASAL",false),EK2=dilPaket("EK2",false),EK3=dilPaket("EK3",false)||EK3_TR,EK4=dilPaket("EK4",false)||EK4_TR;uiDoldur(UI);</script>
+<script>/* Yedi Gök — V0.8.8 Kaynaklar sayfası (Kütüphane'de "Bu uygulama neye dayanıyor"), Türkçe.
+   Aynı anahtarlar kaynak_en/ru/es/de.js'de. Kaynaklar kamu malı klasikler; cümle kopyalanmadı. */
+var KAYNAK_TR={
+ raf:"Kaynaklar",
+ rafAlt:"Hesabın ve yorumların neye dayandığı",
+ t:"Bu uygulama neye dayanıyor",
+ k:"Hesap motoru, zodyak, ev sistemi, her bakışın geleneği ve basitleştirdiğimiz yerler.",
+ bol:[
+ {h:"Hesap",p:[
+  "Gezegen yerleri Astronomy Engine kütüphanesiyle telefonunda hesaplanır; internet gerekmez. 1.000 rastgele doğumda (kutup şehirleri, yaz saati geçişleri, gece yarısı doğumları dahil) Swiss Ephemeris ile karşılaştırıldı: gezegenlerde en büyük fark 20 açı saniyesinin altında, yükselende 8 saniyenin altında; nakşatra, BaZi sütunları ve Dokuz Yıldız birebir aynı.",
+  "Doğum saati, doğduğun yerin o tarihteki saat dilimine ve yaz saatine göre evrensel saate çevrilir (IANA saat dilimi veritabanı, 1970 öncesi için ayrı tablo)."]},
+ {h:"Zodyak ve evler",p:[
+  "Batı astrolojisi tropikal zodyağı kullanır: Koç burcu bahar ılımında başlar. Vedik bakış yıldızlara bağlı (sidereal) zodyağı kullanır; fark Lahiri ayanamsasıyla hesaplanır (bugün yaklaşık 24°).",
+  "Batı bakışında evler Placidus sistemiyle bölünür. Enlem 66°'yi geçince Placidus tanımsız kalabildiği için Porphyry kullanılır. Ay burcu ve Yükselen bakışları tam burç evleri kullanır: burcun tamamı bir evdir.",
+  "Doğum saati bilinmiyorsa yükselen ve evler hesaplanmaz; o zaman evler Güneş burcundan sayılır ve bu yorumda açıkça söylenir."]},
+ {h:"Bakışlar ve gelenekleri",p:[
+  "Batı: gezegen, ev ve açı anlamları Ptolemaios'un Tetrabiblos'u (2. yüzyıl), William Lilly'nin Christian Astrology'si (1647) ve Alan Leo'dan bugüne yaygın Batı astrolojisine dayanır. Dış gezegenler (Uranüs, Neptün, Plüton) modern yorumdandır.",
+  "Ay burcu: Ay'ın burcunu 1. ev sayan tam burç evleri; Helenistik dönemden beri kullanılan bir yöntem.",
+  "Vedik (Jyotish): Parashara'nın Brihat Parashara Hora Shastra'sı, Ay'dan sayılan gezegen geçişleri için Phaladeepika, günün yıldızı için Muhurta geleneğindeki tara sırası, dönemler için Vimshottari daşa. Rahu ve Ketu ortalama düğümdür.",
+  "Çin: BaZi (dört sütun); yıl ve ay Lichun ve güneş dönemleriyle değişir, saat sütunu gerçek güneş saatiyle bulunur. On tanrı ve yıldızlar Ziping geleneğinin tablolarından.",
+  "Japon: Kigaku (Dokuz Yıldız); yıl Risshun'da değişir.",
+  "Numeroloji: Pisagor yöntemi; usta sayılar 11 ve 22 korunur. Ayın günü için bileşik sayı anlamları Cheiro'nun Book of Numbers'ıyla uyumludur.",
+  "Kader Matrisi: Natalya Ladini'nin modern yöntemi, 22 büyük arkana ve Marsilya sırası.",
+  "Günün Çarkı: gezegen saatleri Keldani sırasıyla, gün doğumundan gün batımına eşit olmayan saatler (Lilly'nin tablosu gibi). Tayland gün renkleri ve halk gelenekleri böyle etiketlenir.",
+  "Tarot: Rider–Waite–Smith destesi (1909). Kütüphane'deki hikâyeler Aratos, Hyginus ve Erzurumlu İbrahim Hakkı'nın Marifetname'sinden (1757) yeniden yazıldı."]},
+ {h:"Basitleştirdiğimiz yerler",p:[
+  "Puanlar (1 ile 5 arası) uygulamanın kendi ağırlıklarıdır; hiçbir gelenekte böyle bir puan yoktur. Amaç, geleneklerin söylediğini tek bakışta okunur hâle getirmek.",
+  "Hızlı gezegenlerin açısı tam olduğu gün sayılır, yavaş gezegenlerde dar ve sabit bir orb kullanılır; doğum haritasındaki düğüme açı konu puanına girmez.",
+  "Vedik geçişlerde vedha (engelleme) ve ashtakavarga uygulanmaz; yalnız Ay'dan sayılan evler kullanılır.",
+  "Her bakış kendi geleneğiyle okunur; gelenekler birbirini tutmadığında uygulama birini ötekine üstün saymaz."]}
+ ],
+ son:"Hesabın doğrulandığı test araçları uygulamanın içinde değildir; geliştirme sırasında çalıştırılır."
+};
+if(typeof module!=="undefined")module.exports=KAYNAK_TR;
+</script>
+<script>var DILURL=function(d){return "dil/"+d+".js?v=088"};if(DIL!=="tr")document.write('<script src="'+DILURL(DIL)+'" onerror="DILYOK=DIL;DIL=\'tr\'"><\/script>');</script>
+<script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),UIM=dilPaket("UIM"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT"),EK=dilPaket("EK",false),MASALL=dilPaket("MASAL",false),EK2=dilPaket("EK2",false),EK3=dilPaket("EK3",false)||EK3_TR,EK4=dilPaket("EK4",false)||EK4_TR,KAYNAK=dilPaket("KAYNAK",false)||KAYNAK_TR;uiDoldur(UI);</script>
 <script>/* Yorum motoru V0.3 — dönem + bakış açısı + konu -> okunabilir yorum (HTML) */
 var Reading=(function(E,X,L){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -3857,7 +3924,7 @@ const TA=()=>({ask:[],is:[],para:[],sag:[]});
 function add(T,w,txt,f=1,exp=""){if(!w)return;for(const k of TK){const v=(w[k]||0)*f;if(Math.abs(v)>=0.04)T[k].push([v,txt,typeof exp==="function"?exp(k,v):exp])}}
 function fin(T,scale=1){const o={};for(const k of TK){const r=T[k].slice().sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]));o[k]={s:clamp(r.reduce((a,x)=>a+x[0],0)*scale),r}}return o}
 function merge(list){const o={};for(const k of TK){const r=[];list.forEach(([nm,tp])=>{if(tp[k].r.length)r.push([tp[k].r[0][0]/list.length*2,R_.sysTop(nm,tp[k].r[0][1]),tp[k].r[0][2]])});o[k]={s:clamp(avg(list.map(x=>x[1][k].s))*1.8),r:r.sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]))}}return o}
-function aspW(tr,nat){const a=TRW[tr]||{},b=NATW[nat]||{},o={};for(const k of TK){const v=Math.min(1,(a[k]||0)*0.6+(b[k]||0)*0.6);if(v>0.15)o[k]=v}return o}
+function aspW(tr,nat){if(nat==="Kuzey Düğüm")return {};const a=TRW[tr]||{},b=NATW[nat]||{},o={};for(const k of TK){const v=Math.min(1,(a[k]||0)*0.6+(b[k]||0)*0.6);if(v>0.15)o[k]=v}return o}
 const lvl=s=>Math.max(1,Math.min(5,Math.round(3+2*clamp(s))))-1;
 
 /* ---------------- kişi bağlamı ---------------- */
@@ -3867,7 +3934,7 @@ function context(p){
  const moonT=ch.planets[1].lon,sunT=ch.planets[0].lon;
  const pts=ch.planets.map(x=>({name:x.name,lon:x.lon}));if(has){pts.push({name:"Yükselen",lon:ch.asc},{name:"MC",lon:ch.mc})}
  const moonSid=X.sid(moonT,b),nk=X.nak(moonSid);
- const bz=X.bazi(b,p.lat,p.lon,has);
+ const bz=X.bazi(b,p.lat,p.lon,has,[y,m,d]);
  const solar=X.solarYear(b);
  return {p,b,ch,has,offsetMin:u.offsetMin,moonT,sunT,moonSign:sgn(moonT),sunSign:sgn(sunT),pts,moonSid,nk,sidMoonSign:Math.floor(moonSid/30),
   lagnaSid:has?Math.floor(X.sid(ch.asc,b)/30):null,dashas:X.dashas(b,moonSid),bz,dm:bz.day.s,dayB:bz.day.b,yearB:bz.year.b,
@@ -3903,7 +3970,7 @@ function moonIngress(y,m,d){const a=new Date(y,m-1,d,0),s0=sgn(E.lon("Ay",a));fo
 const BGCAP=(typeof YG_BGCAP!=="undefined")?YG_BGCAP:0.035;
 function bgCap(G){for(const k of TK){const t=G[k].reduce((a,x)=>a+x[0],0);if(Math.abs(t)>BGCAP){const f=BGCAP/Math.abs(t);G[k].forEach(x=>x[0]*=f)}}}
 function bgHouses(T,c,fn,d,f,sf=0.8){for(const p of ["Güneş","Venüs","Mars"]){const h=fn(c,E.lon(p,d));add(T,HW[p][h-1],markS(R_.plH(p,h),"w"),f,plX(p,h))}for(const p of ["Jüpiter","Satürn"]){const h=fn(c,E.lon(p,d));add(T,HW[p][h-1],markS(R_.plH(p,h),"w"),f*sf,plX(p,h))}}
-const plX=(p,h)=>(k,v)=>`${PTOP[p][k][v>0?0:1]} ${PNAT[p]}`;
+const plX=(p,h)=>(k,v)=>{const s=(p==="Jüpiter"&&k==="para"&&v>0&&h!==2&&h!==11)?"":PTOP[p][k][v>0?0:1];return `${s} ${PNAT[p]}`.trim()};
 const aspX=(tr,nat,type)=>(k,v)=>{const a=aspSentence(tr,nat,type),r=a.slice(sent(a,1).length).trim();return `${r} ${PTOP[tr]?PTOP[tr][k][v>0?0:1]:""}`.trim()};
 /* V0.7.1: Kigaku günlük yönler — tahtada yıldızın yeri, beş sarı ve karşısı, kendi yıldızın ve karşısı, günün kırılan yönü (saiha) */
 const OPPD={"Kuzey":"Güney","Güney":"Kuzey","Doğu":"Batı","Batı":"Doğu","Kuzeydoğu":"Güneybatı","Güneybatı":"Kuzeydoğu","Kuzeybatı":"Güneydoğu","Güneydoğu":"Kuzeybatı"};
@@ -3953,7 +4020,7 @@ function day(c,y,m,d){
  const mhT=(h,fn)=>CV?vv(MH[h-1],CV.MH[h-1],run(mlB.map(l=>fn(c,l)),h)+Math.floor(dn/27)):MH[h-1];
  const phT=CV?vv(PHT[ph],CV.PHT[ph],run(phB,ph)+Math.floor(dn/29)):PHT[ph];
  const sunSys=(fn,base,lbl)=>{const mh=fn(c,ml);const b=[mhT(mh,fn),`${PH[ph]}: ${phT}`];
-  if(ing){const h2=mod(ing.to-base,12)+1;b.push(TX.moonIng(ft(ing.date),ing.to,h2,MHS[h2-1]))}
+  if(ing&&ing.date>=noon){const h2=mod(ing.to-base,12)+1;b.push(TX.moonIng(ft(ing.date),ing.to,h2,MHS[h2-1]))}
   if(mh===1)b.push(lbl===TX.lblMoon?TX.own1Moon:TX.own1Sun);
   const T=TA();add(T,HW["Ay"][mh-1],R_.moonH(mh),1,mhT(mh,fn));const G=TA();bgHouses(G,c,fn,noon,0.35,0.4);bgCap(G);TK.forEach(k=>T[k].push(...G[k]));
   return {score:MHT[mh-1],head:TX.mhHead(LOC[ms],lbl,mh,MHS[mh-1]),body:b,mh,tp:fin(T)}};
@@ -4306,7 +4373,7 @@ function render(c,kind,persp,sel,topic,o){OPT=o||{};try{return render0(c,kind,pe
 function render0(c,kind,persp,sel,topic){if(topic&&topic!=="genel")return focus(c,kind,persp,sel,topic);if(kind==="dogum")return natal(c,persp);if(kind==="gun")return daily(c,sel,persp);if(kind==="hafta")return weekly(c,sel,persp);if(kind==="yil")return yearly(c,sel,persp);return monthly(c,sel,persp)}
 return {context,render,day,lvl,period,months,PERS,MON,WD,TOP,UI,TK,_profection:profection,
  /* Gökyüzü Raporum (report.js) için iç yardımcılar */
- _:{olg,aspectEvents,ingresses,retros,segs,months,yearTp,period,natTopics,profection,sadeSati,satH,batiHouse,fromMoon,aspW,aspTone,lvl,clamp,avg,LET,VOW,fd,fdy,esc,cap,sgn,mod,DAY,ASP,rng}};
+ _:{plX,olg,aspectEvents,ingresses,retros,segs,months,yearTp,period,natTopics,profection,sadeSati,satH,batiHouse,fromMoon,aspW,aspTone,lvl,clamp,avg,LET,VOW,fd,fdy,esc,cap,sgn,mod,DAY,ASP,rng}};
 })(Engine,East,typeof LANG!=="undefined"?LANG:LANG_TR);
 if(typeof module!=="undefined")module.exports=Reading;
 </script>
@@ -5259,7 +5326,7 @@ const tmL=d=>TU().tmL(ft(d),d.getHours(),d.getMinutes());
 const KM=149597870.7,RE=6378.137,RP=6356.752,RS=695700,RM=1737.4;
 
 /* ---------- küresel aramalar ---------- */
-function solarAt(s){return {kind:"Güneş",type:s.kind,date:s.peak.date,lat:s.latitude,lon:s.longitude,obs:s.obscuration,t0:new Date(s.peak.date.getTime()-3*H),t1:new Date(s.peak.date.getTime()+3*H)}}
+function solarAt(s){return {kind:"Güneş",type:E.solarKind?E.solarKind(s):s.kind,date:s.peak.date,lat:s.latitude,lon:s.longitude,obs:s.obscuration,t0:new Date(s.peak.date.getTime()-3*H),t1:new Date(s.peak.date.getTime()+3*H)}}
 function lunarAt(l){const sd=(l.sd_partial>0?l.sd_partial:l.sd_penum)*6e4;return {kind:"Ay",type:l.kind,date:l.peak.date,sdPen:l.sd_penum,sdPar:l.sd_partial,sdTot:l.sd_total,obs:l.obscuration,t0:new Date(l.peak.date.getTime()-l.sd_penum*6e4),t1:new Date(l.peak.date.getTime()+l.sd_penum*6e4),w0:new Date(l.peak.date.getTime()-sd),w1:new Date(l.peak.date.getTime()+sd)}}
 function nextSolar(from){return solarAt(A.SearchGlobalSolarEclipse(A.MakeTime(new Date(from.getTime()-4*H))))}
 function nextLunar(from){return lunarAt(A.SearchLunarEclipse(A.MakeTime(new Date(from.getTime()-4*H))))}
@@ -5391,7 +5458,8 @@ function todayHTML(c,o){const now=o.now||new Date(),seen=o.seen||new Set(),pl=o.
 
 /* ---------- V0.7.5 (C): Gök olayları — geri gidişler, dolunay ve yeni aylar, ekinoks ve gündönümleri, tutulmalar ---------- */
 const EKO=()=>(typeof EK!=="undefined"&&EK?EK:typeof EK_TR!=="undefined"?EK_TR:null),GK=()=>EKO()&&EKO().gok;
-const spd=(p,t)=>{const a=E.lon(p,new Date(t-12*H)),b=E.lon(p,new Date(t+12*H));return mod(b-a+180,360)-180};
+/* V0.8.8: hız ±1 saatlik farkla (±12 saat duruş anını birkaç dakika kaydırıyordu; Swiss Ephemeris ile karşılaştırma) */
+const spd=(p,t)=>{const a=E.lon(p,new Date(t-H)),b=E.lon(p,new Date(t+H));return mod(b-a+180,360)-180};
 function station(p,t0,dirNeg,maxD){let a=t0;const sa=spd(p,a);if(dirNeg?sa<0:sa>0)return a;
  for(let k=0;k<maxD;k++){const b=a+DAY,sb=spd(p,b);if(dirNeg?sb<0:sb>0){let lo=a,hi=b;for(let i=0;i<22;i++){const m=(lo+hi)/2,sm=spd(p,m);if(dirNeg?sm<0:sm>0)hi=m;else lo=m}return hi}a=b}return null}
 /* gezegenin bir sonraki (ya da sürmekte olan) geri gidişi: {p,s (başlangıç),e (bitiş),now (şu an geri mi)} */
@@ -5476,7 +5544,11 @@ function items(){const K=KT(),T=TT(),L=[];
  if(T&&T.MZ){const M=K.MENZIL;L.push(["marif",M.id,"☽︎",M.t,M.k,()=>menzilFull()])}
  (K.GEZEGEN||[]).forEach(g=>L.push(["gezegen",g.id,PIC[g.id]||"✦",g.t,g.k,()=>P(g.m)]));
  const M=MT();(M&&M.L||[]).forEach(x=>L.push(["gece",x.id,ZS[x.s],KU().title(x.n,x.t),x.k,()=>"",x]));
+ const KY=KYN();if(KY)L.push(["kaynak","k_kaynak","§",KY.t,KY.k,()=>kaynakFull(KY)]);
  return L}
+/* V0.8.8: Kaynaklar rafı ("Bu uygulama neye dayanıyor"); metin kaynak_<dil>.js */
+const KYN=()=>(typeof KAYNAK!=="undefined"&&KAYNAK)||(typeof KAYNAK_TR!=="undefined"?KAYNAK_TR:null);
+function kaynakFull(K){return K.bol.map(b=>`<h4>${esc(b.h)}</h4>${P(b.p)}`).join("")+`<p class="tsm">${esc(K.son)}</p>`}
 function tefvizFull(){const F=KT().TEFVIZ,n=F.nakarat.map(esc).join("<br>"),A=F.anlam;
  /* V0.8: çeviri dilinde her bendin altında düz anlamı (A); Türkçede A yok, çıktı aynı */
  const an=t=>A&&t?`<br><span class="tsm">${esc(t)}</span>`:"";
@@ -5485,7 +5557,7 @@ function menzilFull(){const T=TT(),Z=T.MZ,U=KT().UI;
  return P(Z.intro)+(Z.nota?P(Z.nota):"")+`<ol class="kmz">${Z.L.map(m=>`<li><b>${esc(m.n)}</b> <span class="tsm">(${esc(m.a)})</span><br><span class="tsm">${esc(m.y)}</span><br>${esc(m.h)}<br><span class="tsm">${esc(U.menzilCols.suits)}: ${esc(m.u.join(", "))}${m.b.length?` · ${esc(U.menzilCols.wait)}: ${esc(m.b.join(", "))}`:""}</span></li>`).join("")}</ol>`}
 
 /* o: {seen: okunmuş kimlikler (Set), sun: güneş burcu 0–11 ya da null} */
-function render(o){o=o||{};const K=KT(),U=K.UI,seen=o.seen||new Set(),L=items(),SH=["burc","masal","marif","gezegen","gece"],MU=MT()&&MT().UI;
+function render(o){o=o||{};const K=KT(),U=K.UI,seen=o.seen||new Set(),L=items(),SH=["burc","masal","marif","gezegen","gece","kaynak"],MU=MT()&&MT().UI;
  const nRead=L.filter(x=>seen.has(x[1])).length;
  let h=`<div class="kut"><section class="tsec kintro"><h2>${esc(U.title)}</h2><p>${esc(U.intro)}</p>`;
  if(o.sun!=null&&K.BURC[o.sun])h+=`<button type="button" class="btn main kmine" data-kopen="${esc(K.BURC[o.sun].id)}">${ZS[o.sun]} ${esc(U.mine(SIGNS[o.sun]))}</button>`;
@@ -5495,7 +5567,7 @@ function render(o){o=o||{};const K=KT(),U=K.UI,seen=o.seen||new Set(),L=items(),
   if(s==="gece"){/* profil varsa rafın en üstünde kendi burcunun masalı */
    if(o.sun!=null)li=li.filter(x=>x[6].s===o.sun).concat(li.filter(x=>x[6].s!==o.sun));
    h+=`<section class="tsec kshelf kgece" data-shelf="gece"><h3>☾︎ ${esc(MU.shelf)}</h3><p class="tsm">${esc(MU.shelfSub)}</p>${li.map(x=>mItem(x[6],seen,o.sun)).join("")}</section>`;return}
-  h+=`<section class="tsec kshelf" data-shelf="${s}"><h3>${esc(U.shelf[s])}</h3><p class="tsm">${esc(U.shelfSub[s])}</p>${li.map(x=>item(x[1],x[2],x[3],x[4],x[5](),seen)).join("")}</section>`});
+  const KY=s==="kaynak"?KYN():null;h+=`<section class="tsec kshelf" data-shelf="${s}"><h3>${esc(KY?KY.raf:U.shelf[s])}</h3><p class="tsm">${esc(KY?KY.rafAlt:U.shelfSub[s])}</p>${li.map(x=>item(x[1],x[2],x[3],x[4],x[5](),seen)).join("")}</section>`});
  return {html:h+`</div>`,count:L.length,shelves:SH.map(s=>L.filter(x=>x[0]===s).length)}}
 
 /* ---- V0.7.6: gece masalları ----

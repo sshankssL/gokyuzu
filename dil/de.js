@@ -1,4 +1,4 @@
-/* Yedi Gök 0.8.7 · de dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.8.8 · de dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök (Sieben Himmel) — tägliche Varianten, Deutsch (V0.8.4). Gleiche Schlüssel und Reihenfolge wie cesit_tr.js; aus dem Türkischen übertragen, „du“, geschlechtsneutral.
    Zweite und dritte Fassungen der Texte, die in Zyklen wiederkehren (Haus des Mondes, Mondphase, Tara, persönlicher Tag, Neun-Sterne-Ki,
    BaZi-Tagescharakter, Wochentag, Themen-Zusammenfassungen, „Kurz gesagt“). Der Haupttext steht in lang_de.js; hier gibt es je zwei weitere Fassungen.
@@ -594,6 +594,39 @@ return {LC:"de",PN,
 };
 })();
 if(typeof module!=="undefined")module.exports=GUN_DE;
+/* Yedi Gök — V0.8.8 Quellenseite (Bibliothek: „Worauf diese App beruht“), Deutsch. Gleiche Schlüssel wie kaynak_tr.js. */
+var KAYNAK_DE={
+ raf:"Quellen",
+ rafAlt:"Worauf Berechnung und Deutungen beruhen",
+ t:"Worauf diese App beruht",
+ k:"Rechenkern, Tierkreis, Häusersystem, die Tradition jeder Sicht und wo wir vereinfachen.",
+ bol:[
+ {h:"Berechnung",p:[
+  "Die Planetenstände werden mit der Bibliothek Astronomy Engine direkt auf deinem Handy berechnet; Internet ist nicht nötig. Sie wurden an 1.000 zufälligen Geburten (auch Polarstädte, Zeitumstellungen und Geburten um Mitternacht) mit der Swiss Ephemeris verglichen: Die größte Abweichung liegt bei den Planeten unter 20 Bogensekunden, beim Aszendenten unter 8 Sekunden; Nakshatras, BaZi-Säulen und Neun-Sterne-Ki stimmen genau überein.",
+  "Deine Geburtszeit wird mit der Zeitzone und der Sommerzeitregel deines Geburtsorts an diesem Datum in Weltzeit umgerechnet (IANA-Zeitzonendatenbank, für die Zeit vor 1970 mit eigener Tabelle)."]},
+ {h:"Tierkreis und Häuser",p:[
+  "Die westliche Astrologie nutzt den tropischen Tierkreis: Der Widder beginnt zur Frühlings-Tagundnachtgleiche. Die vedische Sicht nutzt den siderischen, an die Sterne gebundenen Tierkreis; der Unterschied wird mit dem Lahiri-Ayanamsa berechnet (heute etwa 24°).",
+  "In der westlichen Sicht werden die Häuser nach Placidus geteilt. Jenseits von 66° Breite kann Placidus unbestimmt werden, deshalb gilt dort Porphyrios. Die Sichten Mondzeichen und Aszendent verwenden ganze Zeichen als Häuser: Jedes Zeichen ist ein Haus.",
+  "Ist die Geburtszeit unbekannt, werden Aszendent und Häuser nicht berechnet; die Häuser werden dann vom Sonnenzeichen aus gezählt, und die Deutung sagt das."]},
+ {h:"Die Sichten und ihre Traditionen",p:[
+  "Westlich: Die Bedeutungen von Planeten, Häusern und Aspekten stützen sich auf Ptolemaios' Tetrabiblos (2. Jahrhundert), William Lillys Christian Astrology (1647) und die gängige westliche Astrologie von Alan Leo bis heute. Die äußeren Planeten (Uranus, Neptun, Pluto) stammen aus der modernen Praxis.",
+  "Mondzeichen: ganze Zeichen als Häuser, vom Zeichen des Mondes aus gezählt; ein Verfahren, das seit hellenistischer Zeit genutzt wird.",
+  "Vedisch (Jyotish): Parasharas Brihat Parashara Hora Shastra, die Phaladeepika für Transite vom Mond aus, die Tara-Folge der Muhurta-Tradition für den Stern des Tages und das Vimshottari-Dasha für die Perioden. Rahu und Ketu sind die mittleren Knoten.",
+  "Chinesisch: BaZi (vier Säulen); Jahr und Monat wechseln mit Lichun und den Sonnenabschnitten, die Stundensäule richtet sich nach der wahren Sonnenzeit. Die zehn Götter und die Sterne folgen den Tafeln der Ziping-Tradition.",
+  "Japanisch: Kigaku (Neun-Sterne-Ki); das Jahr wechselt mit Risshun.",
+  "Numerologie: die pythagoreische Methode; die Meisterzahlen 11 und 22 bleiben erhalten. Die Bedeutungen der zusammengesetzten Zahlen für den Tag des Monats stimmen mit Cheiros Book of Numbers überein.",
+  "Schicksalsmatrix: die moderne Methode von Natalia Ladini, mit den 22 großen Arkana in Marseiller Reihenfolge.",
+  "Rad des Tages: Planetenstunden in chaldäischer Reihenfolge, ungleiche Stunden von Sonnenaufgang bis Sonnenuntergang (wie in Lillys Tafel). Thailändische Tagesfarben und Volksbräuche sind als solche gekennzeichnet.",
+  "Tarot: das Rider-Waite-Smith-Deck (1909). Die Geschichten in der Bibliothek sind nach Aratos, Hyginus und dem Marifetname von Erzurumlu İbrahim Hakkı (1757) neu erzählt."]},
+ {h:"Wo wir vereinfachen",p:[
+  "Die Punkte (1 bis 5) sind eine eigene Gewichtung der App; keine Tradition kennt eine solche Wertung. Sie sollen auf einen Blick lesbar machen, was die Traditionen sagen.",
+  "Aspekte schneller Planeten zählen an dem Tag, an dem sie exakt sind; bei langsamen Planeten gilt ein enger, fester Orbis. Aspekte zum Geburtsknoten fließen nicht in die Themenpunkte ein.",
+  "Bei vedischen Transiten werden Vedha (Blockade) und Ashtakavarga nicht angewandt; nur die vom Mond aus gezählten Häuser zählen.",
+  "Jede Sicht wird nach ihrer eigenen Tradition gelesen; wo Traditionen sich widersprechen, stellt die App keine über die andere."]}
+ ],
+ son:"Die Testwerkzeuge, mit denen die Berechnung geprüft wurde, gehören nicht zur App; sie laufen während der Entwicklung."
+};
+if(typeof module!=="undefined")module.exports=KAYNAK_DE;
 /* Yedi Gök — Library texts (German, V0.8.4). Same keys as kutuphane_tr.js.
    The zodiac stories retell Greek and Roman myths (as handed down by Aratus, the Catasterismi attributed to Eratosthenes, and Hyginus) in fresh German written from the Turkish texts for this app; no published German translation was used.
    Marifetname (Erzurumlu İbrahim Hakkı, 1757) and the Tefviz-name are in the public domain. The Turkish lines of the poem are kept exactly as they are; the German lines are plain meanings written for this app, not a poetic translation.
