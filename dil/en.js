@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.0 · en dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.1 · en dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök V0.8 — daily reading variants (English). Second and third phrasings of texts that come round in cycles
    (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character, weekday, topic summaries, "In short").
    The main text is in lang_en.js; here there are two more options for each. Same keys and order as cesit_tr.js. */
@@ -312,7 +312,7 @@ var EK5_EN={
  }
 };
 if(typeof module!=="undefined")module.exports=EK5_EN;
-/* Yedi Gök — V0.9.0 new texts (English). Not frozen yet. Same keys as ek6_tr.js. */
+/* Yedi Gök — V0.9.0 new texts (English). Frozen with V0.9.1. Same keys as ek6_tr.js. */
 var EK6_EN={
  konuT:"Your reading for today",
  yasal:{bag:"Privacy and terms",ac:"Privacy, terms of use and contact (opens in a new tab)"},
@@ -332,6 +332,11 @@ var EK6_EN={
   bitti:"Your data is in. Yedi Gök is reopening."
  }
 };
+/* Yedi Gök — V0.9.1 new texts (English). Not frozen yet. Same keys as ek7_tr.js. */
+var EK7_EN={
+ renk:{baslik:"Colour theme",not:"Your choice is kept only on this phone.",varsayilan:"default"}
+};
+if(typeof module!=="undefined")module.exports=EK7_EN;
 /* Yedi Gök V0.8 — English texts of the V0.7.5 "30-day release" additions (in the V0.7.4 tone: speaking to "you", short, warm, no false promises).
    Daily reading "what changed today", background influences, topic tips, first-launch question, settings, tarot journal, sky events.
    Same keys as ek_tr.js. Planet names that arrive as Turkish keys are rendered through PN. */

@@ -7,8 +7,8 @@
   "start_url": "/gokyuzu/",
   "scope": "/gokyuzu/",
   "display": "standalone",
-  "background_color": "#120e19",
-  "theme_color": "#120e19",
+  "background_color": "#080c24",
+  "theme_color": "#080c24",
   "icons": [
     {
       "src": "icons/icon-192.png",

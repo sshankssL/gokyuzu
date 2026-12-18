@@ -728,7 +728,7 @@ html.acvar,html.acvar body{overflow:hidden}
 <style id="tasarim">/* ===== Yedi Gök V0.8.9 · TASARIM SİSTEMİ (tek değişken dosyası) =====
    Bütün renkler, yazı ölçeği, boşluklar, köşeler ve parlama burada. Uygulamanın geri kalanı yalnız bu değişkenleri kullanır.
    Eski değişken adları (--bg, --panel, --ink, --mute, --coral, --lilac …) aşağıda bu değişkenlere bağlanır; eski kurallar değişmeden yeni temayı alır.
-   Üç tema: html[data-tema=A|B|C]. Bir tema seçilince öteki iki blok silinir, seçilen :root'a taşınır (BENIOKU "Tema seçimi").
+   Üç tema: html[data-tema=A|B|C]; V0.9.1'den beri üçü de Ayarlar'da kalıcı "Renk teması". Varsayılan B (:root onun bloğunda).
    Kontrast: tools/kontrast.js bu dosyayı okur; her temada metin/yüzey çiftleri WCAG AA (4,5:1; büyük yazı ve çizgi 3:1). */
 
 /* ---- 1. Sabit ölçüler (temadan bağımsız) ---- */
@@ -763,18 +763,9 @@ html.acvar,html.acvar body{overflow:hidden}
    Her tema aynı 12 rol: zemin, yüzey, yüzey-2 (çukur: giriş kutusu), çizgi, güçlü çizgi (giriş kenarı, 3:1),
    metin, ikincil metin, altın vurgu, ikinci vurgu (tek), uyarı, olumlu, altın üstündeki yazı. Gökyüzü katmanı (--ys-gok) temanın gece rengini verir. */
 
-/* A · Mor gece: V0.8.6'daki morun incelmiş hâli (daha az doygun, altın vurgu kırmızının yerine) */
-:root,html[data-tema="A"]{
- --ys-zemin:#14101b;--ys-yuzey:#1e1828;--ys-yuzey2:#110d17;--ys-cizgi:#3a3149;--ys-cizgi-g:#7a6d90;
- --ys-metin:#f3eef8;--ys-metin2:#c6bdd4;--ys-altin:#e8c36d;--ys-vurgu:#b6a8f6;--ys-uyari:#ff8f76;--ys-olumlu:#93d4a1;--ys-altin-ust:#1a1208;
- --ys-parlama:0 0 0 1px rgba(232,195,109,.35),0 10px 30px rgba(0,0,0,.45),0 0 28px rgba(232,195,109,.10);
- --ys-golge:0 8px 24px rgba(0,0,0,.40);
- --ys-gok:radial-gradient(ellipse 70% 55% at 12% 0%,rgba(122,96,210,.24),transparent 70%),radial-gradient(ellipse 60% 50% at 95% 30%,rgba(70,110,190,.12),transparent 70%),radial-gradient(ellipse 80% 45% at 50% 108%,rgba(232,195,109,.06),transparent 70%),linear-gradient(#171128,#13101b 55%,#0e0b13);
- --ys-gok-tarot:radial-gradient(ellipse 70% 55% at 85% 0%,rgba(140,60,110,.24),transparent 70%),radial-gradient(ellipse 60% 50% at 0% 45%,rgba(200,150,70,.10),transparent 70%),linear-gradient(#1b111b,#140d14 55%,#0e0a0e);
- --ys-html:#110d18;
-}
-/* B · Lacivert ve altın: V0.8.7 açılışının ve Yıldız Kartın'ın renkleri */
-html[data-tema="B"]{
+/* B · Lacivert ve altın (VARSAYILAN, V0.9.1): V0.8.7 açılışının ve Yıldız Kartın'ın renkleri.
+   :root'ta olduğu için A ve C'den ÖNCE durur; seçili tema (aynı ya da yüksek seçicilikle) sonra gelip ezer. */
+:root,html[data-tema="B"]{
  --ys-zemin:#080c24;--ys-yuzey:#111a3e;--ys-yuzey2:#060919;--ys-cizgi:#2a3768;--ys-cizgi-g:#6d7bb0;
  --ys-metin:#f4eedc;--ys-metin2:#c9c1a6;--ys-altin:#e4c062;--ys-vurgu:#9cbcff;--ys-uyari:#ff967d;--ys-olumlu:#9fd8a8;--ys-altin-ust:#14100a;
  --ys-parlama:0 0 0 1px rgba(228,192,98,.40),0 10px 30px rgba(0,0,0,.50),0 0 32px rgba(228,192,98,.12);
@@ -782,6 +773,16 @@ html[data-tema="B"]{
  --ys-gok:radial-gradient(ellipse 70% 55% at 50% -5%,rgba(40,60,150,.45),transparent 70%),radial-gradient(ellipse 60% 40% at 90% 40%,rgba(228,192,98,.06),transparent 70%),linear-gradient(#0d1540,#080c24 55%,#05081a);
  --ys-gok-tarot:radial-gradient(ellipse 70% 55% at 85% 0%,rgba(60,50,140,.40),transparent 70%),radial-gradient(ellipse 60% 50% at 0% 45%,rgba(228,192,98,.08),transparent 70%),linear-gradient(#0e1236,#080a22 55%,#05071a);
  --ys-html:#070a20;
+}
+/* A · Mor gece: V0.8.6'daki morun incelmiş hâli (daha az doygun, altın vurgu kırmızının yerine) */
+html[data-tema="A"]{
+ --ys-zemin:#14101b;--ys-yuzey:#1e1828;--ys-yuzey2:#110d17;--ys-cizgi:#3a3149;--ys-cizgi-g:#7a6d90;
+ --ys-metin:#f3eef8;--ys-metin2:#c6bdd4;--ys-altin:#e8c36d;--ys-vurgu:#b6a8f6;--ys-uyari:#ff8f76;--ys-olumlu:#93d4a1;--ys-altin-ust:#1a1208;
+ --ys-parlama:0 0 0 1px rgba(232,195,109,.35),0 10px 30px rgba(0,0,0,.45),0 0 28px rgba(232,195,109,.10);
+ --ys-golge:0 8px 24px rgba(0,0,0,.40);
+ --ys-gok:radial-gradient(ellipse 70% 55% at 12% 0%,rgba(122,96,210,.24),transparent 70%),radial-gradient(ellipse 60% 50% at 95% 30%,rgba(70,110,190,.12),transparent 70%),radial-gradient(ellipse 80% 45% at 50% 108%,rgba(232,195,109,.06),transparent 70%),linear-gradient(#171128,#13101b 55%,#0e0b13);
+ --ys-gok-tarot:radial-gradient(ellipse 70% 55% at 85% 0%,rgba(140,60,110,.24),transparent 70%),radial-gradient(ellipse 60% 50% at 0% 45%,rgba(200,150,70,.10),transparent 70%),linear-gradient(#1b111b,#140d14 55%,#0e0a0e);
+ --ys-html:#110d18;
 }
 /* C · Seher (önerim): şafaktan hemen önceki gök: koyu deniz mavisi, ay gümüşü yazı, kehribar vurgu, cam yeşili ikinci vurgu.
    Neden: mor ve lacivert fal uygulamalarında çok kullanılıyor; Seher hem sakin hem ayırt edici, gece okurken gözü yormuyor. */
@@ -903,10 +904,13 @@ button.ys-kart:active{transform:scale(.98);border-color:var(--ys-vurgu)}
 .ykartlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ys-b3)}
 .ykartlar .ys-kart{min-height:118px;display:flex;flex-direction:column;justify-content:space-between;padding:var(--ys-b3) var(--ys-b4)}
 .ykartlar .ys-kt{font-size:16.5px}
+.ykartlar .ys-kt,.ykartlar .ys-ka{overflow-wrap:break-word;hyphens:auto} /* V0.9.1: "Wintersonnenwende" gibi sütundan uzun söz hecelenir (html lang dile göre), gerekirse kırılır; taşmaz */
 .ykartlar .ys-ka{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .ykartlar .yres{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ykartlar .yres svg{flex:none}
 .ykartlar .ytek{grid-column:1/-1;min-height:0}
+/* V0.9.1: dar telefonda (360 px altı, ör. 320) ikili kartlar tek sütun; yazı en az iki sözcük/satır. 360–419 px'te kart resmi ve Ay çizimi küçülür. */
+@media (max-width:359px){.ykartlar{grid-template-columns:minmax(0,1fr)}.ykartlar .ys-kart{min-height:0}}
 .yhome .mdavet{margin:0}
 .yhome .minst,.yhome #quickp{margin:var(--ys-b2) 0 0}
 .yhome .yalt{margin-top:var(--ys-b4)}
@@ -924,15 +928,16 @@ button.ys-kart:active{transform:scale(.98);border-color:var(--ys-vurgu)}
 html.m #ayard{margin:0;padding:var(--ys-b4) var(--ys-b5);background:var(--ys-yuzey);border:1px solid var(--ys-cizgi);border-radius:var(--ys-k-l)}
 html.m #ayard>summary{display:none}
 
-/* ---- 12. Tema dene (Ayarlar'ın en altında, kapalı) ---- */
-.ay-tema{margin-top:var(--ys-b4)}
-.ay-tema summary{color:var(--ys-metin2)}
-.ytemalar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ys-b2);margin-top:var(--ys-b3)}
-.ytemalar button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:var(--ys-dokun);padding:var(--ys-b2);border-radius:var(--ys-k-m);border:1px solid var(--ys-cizgi);background:var(--ys-yuzey2);color:var(--ys-metin);font:600 14px/1.2 var(--ys-metin-yazi);cursor:pointer;text-align:left}
+/* ---- 12. Renk teması (Ayarlar'da kalıcı satır, V0.9.1) ---- */
+/* Her tema bir satır (örnek renk şeridi · ad, altında "varsayılan"): uzun adlar (Фиолетовая ночь, Morgendämmerung) hiçbir genişlikte taşmaz. */
+.ytemalar{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ys-b2);margin-top:var(--ys-b2);max-width:420px}
+.ytemalar button{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:var(--ys-b3);row-gap:2px;align-items:center;align-content:center;min-height:var(--ys-dokun);min-width:0;padding:var(--ys-b2) var(--ys-b3);border-radius:var(--ys-k-m);border:1px solid var(--ys-cizgi);background:var(--ys-yuzey2);color:var(--ys-metin);font:600 15px/1.25 var(--ys-metin-yazi);cursor:pointer;text-align:left;overflow-wrap:anywhere}
 .ytemalar button[aria-pressed=true]{border-color:var(--ys-altin);box-shadow:0 0 0 1px var(--ys-altin)}
-.ytemalar .yornek{display:flex;width:100%;height:28px;border-radius:6px;overflow:hidden}
+.ytemalar .yornek{display:flex;grid-row:1/span 2;width:56px;height:26px;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .ytemalar .yornek i{flex:1}
-.ytemalar small{font-weight:400;color:var(--ys-metin2);font-size:12.5px}
+.ytemalar .yad{min-width:0}
+.ytemalar small{grid-column:2;font-weight:400;color:var(--ys-metin2);font-size:12.5px}
+.ay-tema .pick{margin:var(--ys-b2) 0 0}
 
 /* ---- 13. Karşılama (ilk açılış; en çok 3 adım) ---- */
 html.ykvar,html.ykvar body{overflow:hidden}
@@ -1023,9 +1028,23 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus,h1[tabin
 /* C5: "Ana Ekrana Ekle" ipucu ve taşınma kartı */
 .ytasi{border-color:var(--ys-altin)}
 .ytasi p{margin:6px 0 10px}
+html.m #tasikart{display:none} /* V0.9.1: telefonda taşıma kartı yalnız ana sayfada (mobile.js); masaüstü yeri gizli, kart bir kez görünür */
+
+/* ---- 17. V0.9.1 ---- */
+/* 360–419 px telefonlarda ikili kartın resmi ve başlık yazısı biraz küçülür, yazıya yer kalır (360 altı tek sütun: §6) */
+/* Başlığa resmin yanında 9em'den az yer kalırsa resim başlığın altına (sağa) geçer; böylece "Первая четверть", "Değirmencinin" gibi uzun sözler tek başına satır doldurmaz. */
+@media (min-width:360px) and (max-width:419px){.ykartlar .ys-kart{padding:var(--ys-b3)}.ykartlar .ys-kt{font-size:15px}.ykartlar .yres{gap:6px;flex-wrap:wrap}.ykartlar .yres .ys-kt{flex:1 1 auto;min-width:min(100%,9em)}.ykartlar .yres>:not(.ys-kt){margin-left:auto}.ykartlar .ykartk{width:30px;height:50px}.ykartlar .yres .gmn{width:28px;height:28px}}
+
+/* ── §18 V0.9.1: Ana sayfa üst çubuğu: amblem ve "Yedi Gök"; selam Bugün kartında ─────────────────── */
+.mbar h1.mamb-h{overflow:visible;display:flex;align-items:center;min-width:0}
+.mbar h1 .mamb{display:inline-flex;align-items:center;gap:10px;width:auto;height:46px;max-width:100%;min-width:0;padding:0 10px 0 6px;border-radius:12px;font:inherit;font-size:22px;color:var(--ys-metin);letter-spacing:.01em}
+.mbar h1 .mamb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbar h1 .mamb .mamb-ik{width:32px;height:32px;flex:none}
+.ybugun .ymerhaba{margin:2px 0 0;color:var(--ys-metin2);font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.ybugun .ybh>div:first-child{min-width:0}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#120e19">
+<meta name="theme-color" content="#080c24">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1046,16 +1065,17 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus,h1[tabin
 
 </head>
 <body>
-<script>/* Yedi Gök V0.8.9 (V0.9.0 adres sabitleri) — tema ve adres (sayfanın en başında çalışır, ekran boyanmadan önce)
+<script>/* Yedi Gök V0.8.9 (V0.9.0 adres sabitleri, V0.9.1 kalıcı renk teması) — tema ve adres (sayfanın en başında çalışır, ekran boyanmadan önce)
    YG_ADRES: uygulamanın adresi TEK yerden. Alan adı alınınca yalnız bu satır değişir (paylaşım resimleri, QR, rapor altı hepsi buradan okur).
-   Tema: A (Mor gece, varsayılan) · B (Lacivert–altın) · C (Seher). Ayarlar → "Tema dene" ya da adres sonuna ?tema=B.
-   Seçim yalnız bu telefonda saklanır (gokyuzu_tema). V1.0'da tek tema kalınca TEMALAR tek elemana iner, bu dosya küçülür. */
+   Renk teması (V0.9.1 kararı): üçü de kalır. B (Lacivert ve altın, VARSAYILAN) · A (Mor gece) · C (Seher).
+   Ayarlar → "Renk teması" ya da adres sonuna ?tema=A. Seçim yalnız bu telefonda saklanır (gokyuzu_tema; varsayılan seçilirse kayıt silinir).
+   Manifest, Play (twa-manifest), iPhone başlangıç ekranları ve mağaza görselleri varsayılan temaya (B) göre. */
 /* V0.9.0: adresler build.py'deki sabitlerden yazılır (YAYIN_ADRESI, YENI_ADRES, ILETISIM). Elle değiştirme; build.py'de değiştir.
    YG_YAYIN: bu dosyaların yayınlandığı adres. YG_YENI: doluysa "Yedi Gök yeni adresinde" kartı çıkar ve paylaşım yeni adresi gösterir. */
-var YG_YAYIN="https://sshankssl.github.io/gokyuzu/",YG_YENI="",YG_ILETISIM="[İLETİŞİM]",YG_ADRES=YG_YENI||YG_YAYIN;
+var YG_YAYIN="https://sshankssl.github.io/gokyuzu/",YG_YENI="",YG_ILETISIM="yedigok.app@gmail.com",YG_ADRES=YG_YENI||YG_YAYIN;
 function ygAdresKisa(){return YG_ADRES.replace(/^https?:\/\//,"").replace(/\/+$/,"")}
-var TEMALAR=["A","B","C"],TEMA_VARSAYILAN="A";
-/* tarayıcı çubuğu rengi: tasarim.css'teki --ys-zemin ile aynı (getComputedStyle açılışta stili zorla hesaplatıyordu; testi app.html'de) */
+var TEMALAR=["A","B","C"],TEMA_VARSAYILAN="B",TEMA_SIRA=["B","A","C"];  /* TEMA_SIRA: Ayarlar'daki düğme sırası (varsayılan önce) */
+/* tarayıcı çubuğu rengi (seçili temanın): tasarim.css'teki --ys-zemin ile aynı (getComputedStyle açılışta stili zorla hesaplatıyordu; testi app.html'de) */
 var TEMA_ZEMIN={A:"#14101b",B:"#080c24",C:"#0a1416"};
 function temaAl(){var t=null;try{var q=/[?&]tema=([ABCabc])\b/.exec(location.search);if(q)t=q[1].toUpperCase()}catch(e){}
  if(!t)try{t=localStorage.getItem("gokyuzu_tema")}catch(e){}
@@ -1172,7 +1192,7 @@ if(typeof module!=="undefined")module.exports={acilisGerekli:acilisGerekli,acili
 </script>
 <div class="wrap">
 <h1><!--u:h1--></h1>
-<p class="sub"><span class="ver">V0.9.0</span><!--u:sub--></p>
+<p class="sub"><span class="ver">V0.9.1</span><!--u:sub--></p>
 
 <div id="tasikart"></div>
 <nav class="modes" aria-label="u:nav_label"><button type="button" data-m="gok" aria-pressed="true"><!--u:gok--></button><button type="button" data-m="gun" aria-pressed="false"><!--u:gun--></button><button type="button" data-m="tut" aria-pressed="false"><!--u:tut--></button><button type="button" data-m="kut" aria-pressed="false"><!--u:kut--></button><button type="button" data-m="tarot" aria-pressed="false"><!--u:tarot--></button><button type="button" data-m="rapor" aria-pressed="false"><!--u:rapor--></button></nav>
@@ -4207,7 +4227,7 @@ var EK5_TR={
 };
 if(typeof module!=="undefined")module.exports=EK5_TR;
 </script>
-<script>/* Yedi Gök — V0.9.0 yeni metinleri (Türkçe). DONMADI: okunup onaylanınca dondurulacak.
+<script>/* Yedi Gök — V0.9.0 yeni metinleri (Türkçe). V0.9.1 ile dondu (onaylandı); bundan sonra yalnız hata düzeltmesi.
    Ana sayfa konu kartı, yasal sayfa bağlantısı, adres taşıma kartı. Öbür diller: ek6_en/ru/es/de.js (aynı anahtarlar). */
 var EK6_TR={
  konuT:"Bugünkü yorumun",
@@ -4228,6 +4248,13 @@ var EK6_TR={
   bitti:"Bilgilerin alındı, Yedi Gök yeniden açılıyor."
  }
 };
+</script>
+<script>/* Yedi Gök — V0.9.1 yeni metinleri (Türkçe). DONMADI: okunup onaylanınca dondurulacak.
+   Ayarlar"daki kalıcı "Renk teması" satırı. Tema adları donmuş ek5_*.js"ten (EK5.tema.A/B/C[0]). Öbür diller: ek7_en/ru/es/de.js (aynı anahtarlar). */
+var EK7_TR={
+ renk:{baslik:"Renk teması",not:"Seçimin yalnız bu telefonda saklanır.",varsayilan:"varsayılan"}
+};
+if(typeof module!=="undefined")module.exports=EK7_TR;
 </script>
 <script>/* Yedi Gök V0.9.0 — yayın hazırlığı: iPhone Safari tanıma ve adres taşıma (eski adresten yeni adrese, sunucuya gitmeden).
    Adresler tema.js'te (build.py YAYIN_ADRESI / YENI_ADRES sabitlerinden yazılır). Bu dosyada yalnız saf işler var; düğmeler app.html'de.
@@ -4304,8 +4331,9 @@ var IKON={
 };
 function ikon(ad,sinif){var p=IKON[ad]||IKON.yildiz;return '<svg class="ys-ik'+(sinif?" "+sinif:"")+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+p+'</svg>'}
 /* Yedi Gök amblemi: ortada yeryüzü, çevresinde yedi kat gök (açılış animasyonunun durağan hâli; mağaza simgesiyle aynı çizim) */
-function ikonAmblem(sinif){var s='<svg class="'+(sinif||"ys-amb")+'" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><circle r="4.2" fill="var(--ys-vurgu)"/>';
- for(var i=0;i<7;i++){var r=9+i*5.6,a=(-70+i*52)*Math.PI/180;s+='<circle r="'+r.toFixed(1)+'" fill="none" stroke="var(--ys-altin)" stroke-opacity="'+(0.32+i*0.07).toFixed(2)+'" stroke-width="1.1"/><circle cx="'+(r*Math.cos(a)).toFixed(1)+'" cy="'+(r*Math.sin(a)).toFixed(1)+'" r="1.7" fill="var(--ys-altin)"/>'}
+/* V0.9.1: kucuk=true üst çubuktaki 32 px amblem içindir; halka ve noktalar o boyda görünsün diye kalınlaşır */
+function ikonAmblem(sinif,kucuk){var sw=kucuk?"2.4":"1.1",nr=kucuk?"3":"1.7",s='<svg class="'+(sinif||"ys-amb")+'" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><circle r="'+(kucuk?"6":"4.2")+'" fill="var(--ys-vurgu)"/>';
+ for(var i=0;i<7;i++){var r=9+i*5.6,a=(-70+i*52)*Math.PI/180;s+='<circle r="'+r.toFixed(1)+'" fill="none" stroke="var(--ys-altin)" stroke-opacity="'+(0.32+i*0.07).toFixed(2)+'" stroke-width="'+sw+'"/><circle cx="'+(r*Math.cos(a)).toFixed(1)+'" cy="'+(r*Math.sin(a)).toFixed(1)+'" r="'+nr+'" fill="var(--ys-altin)"/>'}
  return s+'</svg>'}
 if(typeof module!=="undefined")module.exports={IKON:IKON,ikon:ikon,ikonAmblem:ikonAmblem};
 </script>
@@ -4344,8 +4372,8 @@ var KAYNAK_TR={
 };
 if(typeof module!=="undefined")module.exports=KAYNAK_TR;
 </script>
-<script>var DILURL=function(d){return "dil/"+d+".js?v=090"};if(DIL!=="tr")document.write('<script src="'+DILURL(DIL)+'" onerror="DILYOK=DIL;DIL=\'tr\'"><\/script>');</script>
-<script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),UIM=dilPaket("UIM"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT"),EK=dilPaket("EK",false),MASALL=dilPaket("MASAL",false),EK2=dilPaket("EK2",false),EK3=dilPaket("EK3",false)||EK3_TR,EK4=dilPaket("EK4",false)||EK4_TR,EK5=dilPaket("EK5",false)||EK5_TR,EK6=dilPaket("EK6",false)||EK6_TR,KAYNAK=dilPaket("KAYNAK",false)||KAYNAK_TR;uiDoldur(UI);</script>
+<script>var DILURL=function(d){return "dil/"+d+".js?v=091"};if(DIL!=="tr")document.write('<script src="'+DILURL(DIL)+'" onerror="DILYOK=DIL;DIL=\'tr\'"><\/script>');</script>
+<script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),UIM=dilPaket("UIM"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT"),EK=dilPaket("EK",false),MASALL=dilPaket("MASAL",false),EK2=dilPaket("EK2",false),EK3=dilPaket("EK3",false)||EK3_TR,EK4=dilPaket("EK4",false)||EK4_TR,EK5=dilPaket("EK5",false)||EK5_TR,EK6=dilPaket("EK6",false)||EK6_TR,EK7=dilPaket("EK7",false)||EK7_TR,KAYNAK=dilPaket("KAYNAK",false)||KAYNAK_TR;uiDoldur(UI);</script>
 <script>/* Yorum motoru V0.3 — dönem + bakış açısı + konu -> okunabilir yorum (HTML) */
 var Reading=(function(E,X,L){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -4610,7 +4638,18 @@ function brief(tp,score,scope,extra,seed,pt,rl){const B=BRIEF,ks=TK.slice().sort
  if(extra)a.push(extra);
  /* V0.7.6: yarın seçiliyken Kısaca "Yarın …" diye başlar; ilk cümle aynı çeşidin yarın hâli, diğerlerinde "bugün" → "yarın" */
  const E2=rl===1&&scope==="gun"?EK2x():null;if(E2&&E2.yarinMood){const n=(V?V.mood[mi].length:0)+1,i=((z%n)+n)%n;a[0]=i?E2.yarinMood[mi][i-1]:E2.yarinMoodBase[mi];for(let k=1;k<a.length;k++)a[k]=E2.yarin(a[k])}
+ tekBugun(a);
  return `<div class="brief"><b>${B.title}</b><p>${a.join(" ")}</p></div>`}
+/* V0.9.1: Kısaca'da art arda iki cümle "Bugün" (yarın seçiliyken "Yarın") ile başlamaz; ikincisinde söz düşer, ilk harf büyür.
+   Donmuş metinlere dokunulmaz, yalnız birleştirirken uygulanır. Almancada fiil ikinci kalsın diye "Dabei" konur. */
+const TEK_GUN={tr:["Bugün","Yarın"],en:["Today","Tomorrow"],ru:["Сегодня","Завтра"],es:["Hoy","Mañana"],de:["Heute","Morgen"]};
+function gunSozu(s,lc){const W=TEK_GUN[lc];if(!W)return null;s=String(s||"").trimStart();return W.find(w=>s.startsWith(w)&&(s.length===w.length||/[\s,]/.test(s[w.length])))||null}
+function tekBugun(a){const lc=L.LC||"tr";if(!TEK_GUN[lc])return a;
+ for(let k=1;k<a.length;k++){if(typeof a[k]!=="string")continue;const once=String(a[k-1]||"").trim().split(/(?<=[.!?…])\s+/).pop(),w=gunSozu(a[k],lc);
+  if(!w||gunSozu(once,lc)!==w)continue;let r=a[k].trimStart().slice(w.length).replace(/^,?\s+/,"");if(!r)continue;
+  if(lc==="de")r="Dabei "+r;else if(lc==="en"&&/^is\b/.test(r))r="It "+r;
+  a[k]=r.charAt(0).toLocaleUpperCase(lc)+r.slice(1)}
+ return a}
 /* V0.7.6: puanı 3/5 (olağan) olan konuya küçük, olumlu bir öneri; çeşitler sırayla döner, art arda iki gün aynısı gelmez */
 function olg(topic,s,dn){const E2=EK2x();if(!E2||!E2.olagan||lvl(s)!==2)return "";const A=E2.olagan[topic];if(!A||!A.length)return "";const off={genel:0,ask:2,is:5,para:7,sag:3}[topic]||0;return `<p class="olg"><b>${E2.olagan.baslik}</b> ${A[(((dn*4+off)%A.length)+A.length)%A.length]}</p>`}
 function why(r,n=6){const top=r.slice(0,n);return top.length?`<ul class="ev rs">${top.map(([w,t,x])=>`<li class="${w>0?"up":"dn"}"><b>${t}</b>${x?`<span class="x">${x}</span>`:""}</li>`).join("")}</ul>`:`<p>${TX.noMove}</p>`}
@@ -4874,7 +4913,7 @@ function render(c,kind,persp,sel,topic,o){OPT=o||{};try{return render0(c,kind,pe
 function render0(c,kind,persp,sel,topic){if(topic&&topic!=="genel")return focus(c,kind,persp,sel,topic);if(kind==="dogum")return natal(c,persp);if(kind==="gun")return daily(c,sel,persp);if(kind==="hafta")return weekly(c,sel,persp);if(kind==="yil")return yearly(c,sel,persp);return monthly(c,sel,persp)}
 return {context,render,day,lvl,period,months,PERS,MON,WD,TOP,UI,TK,_profection:profection,
  /* Gökyüzü Raporum (report.js) için iç yardımcılar */
- _:{plX,olg,aspectEvents,ingresses,retros,segs,months,yearTp,period,natTopics,profection,sadeSati,satH,batiHouse,fromMoon,aspW,aspTone,lvl,clamp,avg,LET,VOW,fd,fdy,esc,cap,sgn,mod,DAY,ASP,rng}};
+ _:{plX,olg,tekBugun,aspectEvents,ingresses,retros,segs,months,yearTp,period,natTopics,profection,sadeSati,satH,batiHouse,fromMoon,aspW,aspTone,lvl,clamp,avg,LET,VOW,fd,fdy,esc,cap,sgn,mod,DAY,ASP,rng}};
 })(Engine,East,typeof LANG!=="undefined"?LANG:LANG_TR);
 if(typeof module!=="undefined")module.exports=Reading;
 </script>
@@ -6301,16 +6340,20 @@ function ayarCiz(){const o=$("ayar");if(!o)return;const E=typeof EK!=="undefined
  o.innerHTML=`<div class="ay-row"><b>${UA.dilH}</b><div class="chips" id="aydil">${DILLER.map(d=>`<button type="button" class="chip" data-aydil="${d}" aria-pressed="${DIL===d}" lang="${d}">${DILAD[d]}</button>`).join("")}</div></div>
  <div class="ay-row"><b>${Q.soru}</b><div class="chips" id="ayilgi">${Q.secenek.map(([k,b])=>`<button type="button" class="chip" data-ayilgi="${k}" aria-pressed="${a.ilgi===k}">${b}</button>`).join("")}</div></div>
  <div class="ay-row"><b>${A.yazi}</b><div class="ay-yb"><button type="button" class="btn" data-ayyb="-1" aria-label="${A.kucult}">A−</button><span id="aybs">${UA.yuzde(Math.round((a.yazi||1)*100))}</span><button type="button" class="btn" data-ayyb="1" aria-label="${A.buyut}">A+</button></div></div>
+ ${temaSatir()}
  <div class="ay-row"><b>${A.cark}</b>${A.carkB.map(([k,t])=>`<label class="chk"><input type="checkbox" data-aygiz="${k}"${g.includes(k)?"":" checked"}> ${t}</label>`).join("")}</div>
- <p class="pick">${A.not}</p>${yasalBag()}${temaSatir()}`}
+ <p class="pick">${A.not}</p>${yasalBag()}`}
 /* V0.9.0: gizlilik, kullanım koşulları ve iletişim sayfası (yasal.html?dil=xx; build.py yasal_xx.md'den üretir). Ayarlar'da ve Kaynaklar'da. */
 function yasalAdres(d){return (location.protocol==="file:"?YG_YAYIN:"")+"yasal.html?dil="+(d||DIL)}
 function yasalBag(){const Y=E6().yasal;return `<p class="ay-yasal"><a href="${yasalAdres()}" target="_blank" rel="noopener" aria-label="${esc(Y.ac)}">${esc(Y.bag)}</a></p>`}
-/* V0.8.9: gizli "Tema dene" (Ayarlar'ın en altında, kapalı). Ana sayfa kutuları satırı kalktı: yeni ana sayfada kutu yok, kartlar ilgiye göre sıralanır. */
-function temaSatir(){const M=((typeof EK5!=="undefined"&&EK5)||EK5_TR).tema,cur=document.documentElement.getAttribute("data-tema")||"A",ORN={A:["#14101b","#1e1828","#b6a8f6","#e8c36d"],B:["#080c24","#111a3e","#9cbcff","#e4c062"],C:["#0a1416","#122124","#82d4c3","#e8bb76"]};
- return `<details class="ay-tema" id="aytema"${window.__temaAcik?" open":""}><summary>${esc(M.baslik)}</summary><p class="pick">${esc(M.aciklama)}</p><div class="ytemalar">${["A","B","C"].map(k=>`<button type="button" data-aytema="${k}" aria-pressed="${cur===k}"><span class="yornek" aria-hidden="true">${ORN[k].map(c=>`<i style="background:${c}"></i>`).join("")}</span><b>${k} · ${esc(M[k][0])}</b><small>${esc(M[k][1])}</small></button>`).join("")}</div></details>`}
+/* V0.9.1: kalıcı "Renk teması" (karar: üç tema kalır, varsayılan B · Lacivert ve altın). Adlar donmuş EK5.tema'dan, başlık EK7'den.
+   Dokununca bütün ekranlar ve tarayıcı çubuğu (meta theme-color) hemen o temaya geçer. Ana sayfa kutuları satırı V0.8.9'da kalktı (kartlar ilgiye göre). */
+function E7(){return (typeof EK7!=="undefined"&&EK7)||EK7_TR}
+var TEMA_ORNEK={A:["#14101b","#1e1828","#b6a8f6","#e8c36d"],B:["#080c24","#111a3e","#9cbcff","#e4c062"],C:["#0a1416","#122124","#82d4c3","#e8bb76"]};
+function temaSatir(){const M=((typeof EK5!=="undefined"&&EK5)||EK5_TR).tema,R=E7().renk,cur=document.documentElement.getAttribute("data-tema")||TEMA_VARSAYILAN;
+ return `<div class="ay-row ay-tema" id="aytema" role="group" aria-labelledby="aytemah"><b id="aytemah">${esc(R.baslik)}</b><div class="ytemalar">${TEMA_SIRA.map(k=>`<button type="button" data-aytema="${k}" aria-pressed="${cur===k}"><span class="yornek" aria-hidden="true">${TEMA_ORNEK[k].map(c=>`<i style="background:${c}"></i>`).join("")}</span><span class="yad">${esc(M[k][0])}</span>${k===TEMA_VARSAYILAN?`<small>${esc(R.varsayilan)}</small>`:""}</button>`).join("")}</div><p class="pick">${esc(R.not)}</p></div>`}
 $("ayar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=ayarAl();if(b.dataset.aydil){dilSec(b.dataset.aydil);return}
- if(b.dataset.aytema){temaUygula(b.dataset.aytema,true);window.__temaAcik=1;ayarCiz();return}
+ if(b.dataset.aytema){temaUygula(b.dataset.aytema,true);ayarCiz();const n=document.querySelector('#aytema [data-aytema="'+b.dataset.aytema+'"]');if(n)n.focus();return}
  if(b.dataset.ayilgi){a.ilgi=b.dataset.ayilgi;a.ilgiSoruldu=1;ayarYaz(a);ayarUygula(true);try{show(false)}catch(x){}}
  else if(b.dataset.ayyb){const i=Math.max(0,Math.min(YB.length-1,YB.indexOf(a.yazi||1)+(+b.dataset.ayyb)));a.yazi=YB[i];ayarYaz(a);ayarUygula(false)}
  ayarCiz();if(window.MOB_HOME)window.MOB_HOME()});
@@ -6492,7 +6535,7 @@ function tasiIceAl(o){const r=yedekIceAl(JSON.stringify(o.y));if(r.error&&!(o.y.
  else{const z=YGT.ozet(o);d.innerHTML=`<div class="panel"><b class="pt" id="tasigel">${esc(T.gelenB)}</b><p>${esc(T.gelenP(z.p,z.f))}</p><div class="btns"><button class="btn main" type="button" data-ti="al">${esc(T.al)}</button><button class="btn" type="button" data-ti="no">${esc(T.vazgec)}</button></div></div>`}
  document.body.appendChild(d);const ilk=d.querySelector("button");if(ilk)ilk.focus();
  d.addEventListener("click",e=>{const b=e.target.closest("[data-ti]");if(!b)return;if(b.dataset.ti==="no"){d.remove();return}const r=tasiIceAl(o);d.querySelector(".panel").innerHTML=`<b class="pt" role="status">${esc(r&&r.error?T.hata:T.bitti)}</b>`})})();
-if($("tasikart"))$("tasikart").innerHTML=tasiHTML();
+if($("tasikart")&&!document.documentElement.classList.contains("m"))$("tasikart").innerHTML=tasiHTML();/* V0.9.1: telefonda kart yalnız ana sayfada (mobile.js) */
 
 /* ---- mod geçişi ve tarot (V0.3.5.1) ---- */
 const MODEK="gokyuzu_mod",HISTK="gokyuzu_tarot_gecmis";
@@ -6788,6 +6831,8 @@ try{const m=ST.getItem(MODEK);if(m==="tarot"||m==="rapor"||m==="gun"||m==="tut"|
 const MOBIL=(()=>{try{return matchMedia("(pointer:coarse) and (max-width:1000px)").matches||innerWidth<700}catch(x){return innerWidth<700}})();
 if(MOBIL){
  document.documentElement.classList.add("m");
+ /* V0.9.1: taşıma kartı telefonda yalnız ana sayfada (MOB_HOME) çıkar; masaüstü yeri (#tasikart) boşalır. Eskiden ikisi birden görünüyordu. */
+ try{const tk=document.getElementById("tasikart");if(tk){tk.innerHTML="";tk.hidden=true}}catch(x){}
  const UM=UI.mob;
  /* V0.8.9: yeni metinler (Daha fazla, Ayarlar, ana sayfa kartları) EK5 paketinden */
  const E5M=()=>(typeof EK5!=="undefined"&&EK5)||EK5_TR;
@@ -6880,12 +6925,23 @@ if(MOBIL){
   olayC={k:key,v:tx};try{localStorage.setItem("gokyuzu_olay_on",JSON.stringify(olayC))}catch(x){}return tx}
  function olayHazir(t){if(olayC.k===olayKey(t))return true;try{const c=JSON.parse(localStorage.getItem("gokyuzu_olay_on")||"null");if(c&&c.k===olayKey(t)){olayC=c;return true}}catch(x){}return false}
  function hk(o){return `<button type="button" class="ys-kart${o.c?" "+o.c:""}" ${o.a}><span class="ys-kb">${ikon(o.ic)}${esc(o.b)}</span><span class="yres"><span class="ys-kt${o.isk?" ys-iskelet":""}">${esc(o.t)}</span>${o.svg||""}</span>${o.p?`<span class="ys-ka">${esc(o.p)}</span>`:""}</button>`}
+ /* V0.9.1: konu kartında o konunun bugünkü yorumunun ilk cümlesi (kartta en çok 2 satır, CSS line-clamp; uzunsa sonu …).
+    Kaynak: dokununca açılan yorumun kendisi (ILGI[il]: bakış + konu). Sıra: giriş cümlesi (.lead) → Kısaca → ilk paragraf. Aynı gün/profil/dil için bir kez hesaplanır. */
+ let konuC={k:"",v:""};
+ function ilkCumle(x){const s=String(x||"").replace(/\s+/g," ").trim();if(!s)return "";const m=s.match(/^.+?(?<!\d)[.!?…](?=\s+["«“„(¿¡]?\p{Lu}|\s*$)/u);let c=(m?m[0]:s).trim();
+  if(c.length>140){const k=c.slice(0,138),b=k.lastIndexOf(" ");c=(b>60?k.slice(0,b):k).replace(/[\s,;:.\u2013\u2014-]+$/,"")+"…"}return c}
+ function konuIlk(il,t){const I=ILGI[il];if(!I||!ctx)return "";const y=t.getFullYear(),mo=t.getMonth()+1,d=t.getDate(),key=[active||"ornek",y,mo,d,il,DIL].join("|");if(konuC.k===key)return konuC.v;let v="";
+  try{const dv=document.createElement("div");dv.innerHTML=Reading.render(ctx,"gun",I.p||"hepsi",[y,mo,d],I.t);
+   const ps=[...dv.querySelectorAll("p")].filter(p=>!p.closest(".olg,.degisti,.gnot,.tef")&&!p.classList.contains("olg")&&p.textContent.trim().length>15),
+    el=dv.querySelector("p.lead")||dv.querySelector(".brief p")||ps[0];if(el)v=ilkCumle(el.textContent)}catch(x){v=""}
+  konuC={k:key,v};return v}
+ window.MOB_KONU_ILK=konuIlk;window.MOB_ILK_CUMLE=ilkCumle;/* uygulama içi test için */
  function homeKart(k,t){const E=E5M();
   if(k==="kart"){const I=typeof TAROT_IMG!=="undefined"?TAROT_IMG:null,g=bugunKarti(t);
    if(g){const c=g.picks[0];let ad="";try{ad=Tarot.card(c.id).name}catch(x){}if(ad)return hk({a:'data-mact="daily"',ic:"kart",b:E.gunKart,t:ad,svg:kartResim(I&&I.c[c.id],c.rev)})}
    return hk({a:'data-mact="daily"',ic:"kart",b:E.gunKart,t:E.gunKartP,svg:kartResim(I&&I.back,false)})}
   if(k==="konu"){const il=ayarAl().ilgi,Q=((typeof EK!=="undefined"&&EK)||EK_TR).ilgi.secenek.find(x=>x[0]===il);if(!Q||!KONU_IK[il]||!ILGI[il])return "";
-   return hk({a:`data-mkonu="${il}"`,ic:KONU_IK[il],b:Q[1],t:E6M().konuT})}
+   return hk({a:`data-mkonu="${il}"`,ic:KONU_IK[il],b:Q[1],t:E6M().konuT,p:konuIlk(il,t)})}
   if(k==="ay"){let ph=null,sg=0,ang=0;try{ang=Engine.phase(t);ph=Math.floor(((ang+22.5)%360+360)%360/45)%8;sg=Math.floor(((Engine.lon("Ay",t)%360)+360)%360/30)}catch(x){}/* Günün Çarkı'nın Ay takvimiyle aynı hesap */
    if(ph==null)return "";
    return hk({a:'data-mgo="gun"',ic:"ay",b:E.ay,t:E.ayP(LANG.LOC[sg],LANG.PH[ph]),svg:(()=>{try{return Gun.moonSVG(ang,15)}catch(x){return ""}})()})}
@@ -6897,6 +6953,11 @@ if(MOBIL){
   if(k==="masal"){const M=(typeof MASALL!=="undefined"&&MASALL)||(typeof MASAL_TR!=="undefined"?MASAL_TR:null),sun=ctx?ctx.sunSign:null,m=M&&sun!=null&&(M.L||[]).find(x=>x.s===sun);
    return m?hk({a:`data-masal="${m.id}"`,ic:"masal",b:E.masal,t:m.t,p:m.n}):""}
   return ""}
+ /* V0.9.1: ana sayfa üst çubuğu: solda açılıştaki yedi halkalı amblem ve "Yedi Gök"; dokununca Kütüphane'de adın hikâyesi açılır.
+    Selam ("Merhaba, ad") Bugün kartına iner; öteki sekmelerde sayfa başlığı yerinde kalır. */
+ let ambEt=null;
+ function ambAd(){if(ambEt&&ambEt[0]===(LANG.LC||"tr"))return ambEt[1];let et="Yedi Gök";try{const it=Kutuphane.items().find(x=>x[1]==="k_yedigok");if(it&&it[3])et=it[3]}catch(x){}ambEt=[LANG.LC||"tr",et];return et}
+ function baslikYaz(s){const h=$("mtitle");if(!h)return;if(s==="ana"){h.classList.add("mamb-h");h.innerHTML=`<button type="button" class="mamb" data-kgo="k_yedigok" aria-label="${esc(ambAd())}">${typeof ikonAmblem==="function"?ikonAmblem("mamb-ik",true):""}<span>Yedi Gök</span></button>`}else{h.classList.remove("mamb-h");h.textContent=T[s]}}
  function renderHome(){const p=active&&Profiles.get(db,active),t=new Date(),E=E5M(),a=ayarAl(),sira=(a.ilgi&&KSIRA[a.ilgi])||["kart","ay","olay","masal"];
   const dt=`<div class="mdate">${t.toLocaleDateString(UI.LOC,{day:"numeric",month:"long",weekday:"long"})}</div>`;
   if(!p||!ctx){home.className="mhome yhome";home.innerHTML=dt+tasiHTML()+`<div class="ys-kart buyuk mwelcome"><h2>${UM.hosH}</h2><p>${E.hosP}</p><div class="btns"><button class="ys-btn ana" type="button" data-mgo="profil">${UM.profOlustur}</button><button class="ys-btn" type="button" data-mact="ornek">${UM.ornekDene}</button></div></div>`+
@@ -6906,7 +6967,7 @@ if(MOBIL){
   const kel=sc!=null&&EK&&EK.kisa?EK.kisa[sc]:"",puan=sc!=null?`<div class="ypuan" role="img" aria-label="${esc(E.puanEt(sc+1,kel))}"><b>${sc+1}<small>/5</small></b><span>${esc(kel)}</span><div class="ynok">${[0,1,2,3,4].map(i=>`<i class="${i<=sc?"on":""}"></i>`).join("")}</div></div>`:"";
   const kartlar=sira.map(k=>homeKart(k,t)).filter(Boolean).slice(0,4);
   home.className="mhome yhome";
-  home.innerHTML=dt+tasiHTML()+gyNot(t)+`<div class="ys-kart buyuk ybugun"><div class="ybh"><div><h2 tabindex="-1">${esc(E.bugun)}</h2></div>${puan}</div><button type="button" class="mbrief" data-mact="today">${b}<span class="yhep">${esc(E.bugunTum)} ${ikon("ok","k")}</span></button></div>`+
+  home.innerHTML=dt+tasiHTML()+gyNot(t)+`<div class="ys-kart buyuk ybugun"><div class="ybh"><div><h2 tabindex="-1">${esc(E.bugun)}</h2>${p&&p.ad?`<p class="ymerhaba">${esc(UIM.merhaba(p.ad))}</p>`:""}</div>${puan}</div><button type="button" class="mbrief" data-mact="today">${b}<span class="yhep">${esc(E.bugunTum)} ${ikon("ok","k")}</span></button></div>`+
    `<div class="ykartlar" role="group" aria-label="${esc(E.kartlarEt)}">${kartlar.join("")}</div>`+davetHTML(t)+`<div class="yalt">${instHTML()}</div>`;
   home.appendChild(qp)}
  function renderCrumbs(){const kb=$("kinds").querySelector('[aria-pressed="true"]'),pb=$("persps").querySelector('[aria-pressed="true"] b'),tb=$("topics").querySelector('[aria-pressed="true"]');
@@ -6928,8 +6989,9 @@ if(MOBIL){
   if(s==="tdeste"&&!$("tdeckp").hidden)requestAnimationFrame(()=>tLayout(false))}
  function view(s,dir){if(cur){pos[cur]=scrollY;S[cur].classList.remove("on","back")}cur=s;last[TAB[s]]=s;
   S[s].classList.add("on");S[s].classList.toggle("back",dir==="back");
-  const p=active&&Profiles.get(db,active);$("mtitle").textContent=s==="ana"&&p?UIM.merhaba(p.ad):T[s];$("mstp").textContent=STP[s]||"";
-  $("mback").style.visibility=s==="ana"?"hidden":"visible";
+  baslikYaz(s);$("mstp").textContent=STP[s]||"";
+  /* V0.9.1: ana sayfada geri düğmesi yer kaplamaz; amblem solda durur */
+  $("mback").style.visibility=s==="ana"?"hidden":"visible";$("mback").style.display=s==="ana"?"none":"";
   tabs.querySelectorAll("button").forEach(b=>{if(b.dataset.tab===TAB[s])b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   const md=s==="rapor"?"rapor":s==="gun"?"gun":s==="tut"?"tut":s==="kut"?"kut":TAB[s]==="tarot"?"tarot":"gok";if(document.documentElement.dataset.mode!==md)setMode(md);
   enter(s);window.scrollTo(0,dir==="back"&&pos[s]!=null?pos[s]:0)}
@@ -6971,7 +7033,7 @@ if(MOBIL){
  $("kaydet").addEventListener("click",()=>{if($("err").textContent)return;editing=false;renderSum();if(wasNew)go("ana")});
  f.addEventListener("submit",()=>setTimeout(()=>{if(!$("err").textContent&&ctx)go("yorum")},0));
  $("profs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.id){editing=false;renderSum();go("ana")}else{editing=true;renderSum()}});
- const _rp=renderProfs;renderProfs=function(){_rp();if(!active)editing=true;renderSum();if(cur==="ana"){renderHome();const p=active&&Profiles.get(db,active);$("mtitle").textContent=p?UIM.merhaba(p.ad):T.ana}};
+ const _rp=renderProfs;renderProfs=function(){_rp();if(!active)editing=true;renderSum();if(cur==="ana"){renderHome();baslikYaz("ana")}};
 
  /* açılış */
  editing=!active;renderSum();history.replaceState({ms:"ana"},"");view("ana")
