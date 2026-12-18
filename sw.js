@@ -3,7 +3,7 @@
    - Yeni sürüm: tarayıcı bu dosyanın değiştiğini görünce yenisini arka planda indirir; bir sonraki açılışta yeni sürüm açılır.
    - Dil paketleri (dil/xx.js) ve tarot kartları (img/t/) yalnızca gerektiğinde iner ve saklanır; telefon başka dilleri indirmez.
    - Sürüm değişince önceden inmiş dil ve kartlar yeni önbelleğe taşınır (internet yoksa eskisi silinmez). */
-const SV = "0911", C = "gokyuzu-v" + SV;
+const SV = "0912", C = "gokyuzu-v" + SV;
 const CEKIRDEK = ["./manifest.webmanifest", "./manifest_en.webmanifest", "./manifest_ru.webmanifest", "./manifest_es.webmanifest", "./manifest_de.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 const dilUrl = d => new URL("dil/" + d + ".js?v=" + SV, self.registration.scope).href;
 self.addEventListener("install", e => {

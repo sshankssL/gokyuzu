@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.1.1 · ru dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.1.2 · ru dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök V0.8.1 — daily reading variants (Russian). Second and third phrasings of texts that come round in cycles
    (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character, weekday, topic summaries, "Коротко").
    The main text is in lang_ru.js; here there are two more options for each. Same keys and order as cesit_tr.js.
@@ -346,6 +346,13 @@ var EK7_RU={
  renk:{baslik:"Цветовая тема",not:"Выбор хранится только на этом телефоне.",varsayilan:"по умолчанию"}
 };
 if(typeof module!=="undefined")module.exports=EK7_RU;
+/* Yedi Gök — V0.9.1.2 new texts (Russian). Not frozen yet: frozen after review. Same keys as ek8_tr.js. */
+var EK8_RU={
+ selam:{sabah:"Доброе утро",ogle:"Добрый день",aksam:"Добрый вечер",gece:"Доброй ночи"},
+ selamAd:(s,ad)=>`${s}, ${ad}`,
+ masal:{etiket:"Сказка на ночь на главном экране",not:"Если включено, на главном экране появляются сказка этой ночи и приглашение в особые ночи. Сказки всегда есть в Библиотеке."}
+};
+if(typeof module!=="undefined")module.exports=EK8_RU;
 /* Yedi Gök V0.8.1 — Russian texts of the V0.7.5 "30-day release" additions (V0.7.4 tone: «ты», short, warm, no false promises).
    Daily reading "what changed today", background influences, topic tips, first-launch question, settings, tarot journal, sky events.
    Same keys as ek_tr.js. Planet names that arrive as Turkish keys are rendered through PN; house numbers as «5-й дом». */
