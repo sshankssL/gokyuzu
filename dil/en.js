@@ -1,4 +1,4 @@
-/* Yedi Gök 0.8.5 · en dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.8.6 · en dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök V0.8 — daily reading variants (English). Second and third phrasings of texts that come round in cycles
    (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character, weekday, topic summaries, "In short").
    The main text is in lang_en.js; here there are two more options for each. Same keys and order as cesit_tr.js. */
@@ -1922,7 +1922,7 @@ app:{
  eklendi:k=>`Added: ${k}`,
  /* profile backup */
  profYok:"No saved profiles yet.",
- yedekBaslik:"Sky Chart backup",
+ yedekBaslik:"Yedi Gök backup",
  yedekPaylasildi:"Backup shared. On the other device, open it with Profile → Profile backup → Import.",
  disaOk:n=>`${n} ${n===1?"profile":"profiles"} exported to a file (Downloads folder).`,
  iceOk:(a,u,s,f)=>`${a} ${a===1?"profile":"profiles"} added, ${u} updated${s?`, ${s} skipped (details missing or damaged)`:""}${f?`, ${f} ${f===1?"reading":"readings"} added`:""}.`,

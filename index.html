@@ -111,7 +111,7 @@ details.gen{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}de
 .modes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 textarea{width:100%;font:16px Literata,serif;color:var(--ink);background:var(--well);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
 textarea:focus{outline:2px solid var(--coral);outline-offset:1px}
-.tqs .chip{font-size:14px;min-height:40px;text-align:left}
+.tqs .chip{font-size:14px;min-height:44px;text-align:left}
 .tsp .pc{min-height:58px}
 .tdeckp{margin-bottom:16px}.tdh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tdh b{font:700 20px "Cormorant Garamond",serif}
 .tdeck{position:relative;margin-top:10px;user-select:none}
@@ -123,7 +123,7 @@ textarea:focus{outline:2px solid var(--coral);outline-offset:1px}
 .cimg{display:block;width:100%;height:auto;aspect-ratio:3/5;border-radius:6px;box-shadow:0 3px 10px #000a}.cyedek{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;aspect-ratio:3/5;padding:8%;box-sizing:border-box;border-radius:6px;border:1px solid #e3c27a88;background:radial-gradient(circle at 50% 35%,#3a2a4a,#1b1424);color:#f1dca8;font:600 clamp(9px,2.6vw,15px)/1.2 "Cormorant Garamond",serif;overflow:hidden}.cyedek.rev{transform:none}/* V0.8.5: yedek kart yüzü (internetsiz, görsel inmemişse) */.rev{transform:rotate(180deg)}
 .tspread{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:6px 0 10px}
 .tc{width:132px;margin:0;perspective:900px;cursor:pointer}.tc:focus-visible{outline:2px solid var(--coral);outline-offset:4px;border-radius:8px}
-.tspread.n13 .tc{width:104px}.tc figcaption{text-align:center;font-size:13px;line-height:1.35;margin-top:6px}.tc figcaption b{display:block;color:var(--coral);font-weight:600}.tc figcaption i{color:var(--lilac);font-style:normal}
+.tspread.n13 .tc{width:104px}.tc .tcap{text-align:center;font-size:13px;line-height:1.35;margin-top:6px}.tc .tcap b{display:block;color:var(--coral);font-weight:600}.tc .tcap i{color:var(--lilac);font-style:normal}
 .tc:not(.on) .cn{visibility:hidden}
 .tflip{position:relative;aspect-ratio:3/5;transition:transform .8s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
 .tface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.tf{transform:rotateY(180deg)}
@@ -147,7 +147,7 @@ textarea:focus{outline:2px solid var(--coral);outline-offset:1px}
 .als.on{border-style:solid;padding:0;cursor:pointer;background:none}.als .alimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:7px}.als .alimg.rev{transform:rotate(180deg)}
 .als.on .ald{position:relative;background:rgba(10,8,16,.78);width:100%;text-align:center;padding:2px 0;border-radius:0 0 7px 7px}
 .als.now{border:1px solid var(--coral);color:var(--ink);cursor:pointer;justify-content:center;text-align:center}
-.als .alq{flex:1;display:grid;place-items:center;font-size:20px}.als.miss{opacity:.55}.als.fut{opacity:.35}
+.als .alq{flex:1;display:grid;place-items:center;font-size:20px}.als.miss{opacity:.55}.als.fut{opacity:.65}
 .ald{font-size:11.5px;line-height:1.25}
 .alsum{background:var(--well);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:16px;max-width:760px}
 .alold{margin:0;padding-left:18px;color:var(--mute)}
@@ -249,7 +249,7 @@ html{scroll-behavior:smooth}
 @media(hover:hover){.totop:hover{border-color:var(--lilac)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}html{scroll-behavior:auto}}
 /* V0.4.3 paylaş, QR, profil aktarımı */
-.shr h3{margin:16px 0 4px}.shr h3:first-child{margin-top:4px}
+.shr h2{font-size:22px;margin:16px 0 4px}.shr h2:first-child{margin-top:4px}
 .qrbox{width:min(240px,72vw);margin:12px auto;padding:10px;background:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35)}.qrbox svg{display:block;width:100%;height:auto}
 .kodrow{display:flex;gap:8px;margin-top:12px}.kodrow input{flex:1}
 .pimp{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,6,12,.74);animation:rise .25s ease both}
@@ -278,7 +278,7 @@ html.m .ms>.panel{margin-bottom:12px}
 .mnext{width:100%;min-height:54px;margin-top:4px;font-size:17px}
 .mneed p{margin:0 0 4px}
 .mcrumbs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.mcrumbs button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--well);color:var(--ink);font:15px Literata,serif;cursor:pointer}
+.mcrumbs button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--well);color:var(--ink);font:15px Literata,serif;cursor:pointer}
 .mcrumbs button::after{content:" ✎";color:var(--mute);font-size:12px}
 .mdate{color:var(--mute);font-size:15px;margin:0 2px 10px}
 .mbrief{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
@@ -330,6 +330,7 @@ body::after{opacity:.25}html[data-mode=tarot] body::after{opacity:.12}
 .ilgis{display:grid;gap:8px;margin:10px 0}.ilgis button{text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer}.ilgis button b{display:block}.ilgis button span{color:var(--mute);font-size:14.5px}
 #ayar .ay-row{margin:10px 0}#ayar .ay-yb{display:flex;align-items:center;gap:10px}#ayar .ay-yb button{min-width:52px}#ayar label.chk{display:block;margin:4px 0}
 html.gz-melek .gang,html.gz-aytakvim .gcals,html.gz-menzil .gmz,html.gz-renk .gcolr{display:none !important}</style>
+<style>/* V0.8.6 erişilebilirlik: her dokunma alanı en az 44 × 44 px (onay kutularında etiketin tamamı dokunma alanıdır; albümde sütun sayısı genişliğe ve yazı boyuna (--zm, A+ yakınlaştırması) göre 7, 6 ya da 5) */label.chk{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.lnk{min-width:44px}.chip{min-width:44px}@media(max-width:420px){.algr{gap:4px}}@media(max-width:520px){.algr{gap:3px;margin-left:-6px;margin-right:-6px;grid-template-columns:repeat(auto-fill,minmax(max(calc(44.5px / var(--zm,1)),calc((100% - 18px)/7)),1fr))}}</style>
 <style id="rpcss">/* Gökyüzü Raporum V0.6 — uygulamada ve tek başına açılan rapor dosyasında aynı stil */
 .rp{--fire:#ff7b5c;--earth:#a9c46f;--air:#b4a7f5;--water:#56c6cc;--ok:#8fd19e;font-size:17px;line-height:1.62}
 .rp h1,.rp h2,.rp h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
@@ -642,7 +643,7 @@ html.mread-on,html.mread-on body{overflow:hidden}
 <body>
 <div class="wrap">
 <h1><!--u:h1--></h1>
-<p class="sub"><span class="ver">V0.8.5</span><!--u:sub--></p>
+<p class="sub"><span class="ver">V0.8.6</span><!--u:sub--></p>
 
 <nav class="modes" aria-label="u:nav_label"><button type="button" data-m="gok" aria-pressed="true"><!--u:gok--></button><button type="button" data-m="gun" aria-pressed="false"><!--u:gun--></button><button type="button" data-m="tut" aria-pressed="false"><!--u:tut--></button><button type="button" data-m="kut" aria-pressed="false"><!--u:kut--></button><button type="button" data-m="tarot" aria-pressed="false"><!--u:tarot--></button><button type="button" data-m="rapor" aria-pressed="false"><!--u:rapor--></button></nav>
 <div id="m-tarot" hidden="">
@@ -2179,7 +2180,7 @@ T.MZ={
  note:"Menzil adları Marifetname'nin Ay bölümünden; ne için uygun olduğu aynı geleneğin eski kaynaklarından derlendi. Her menzil yaklaşık 12°51′, Koç'un başından eşit dilimlerle sayılır.",
  /* V0.7.5 (A6): sayımın dürüst açıklaması */
  sayimBas:"Menziller nasıl sayılıyor?",
- sayim:"Burada menziller, Arap ve Avrupa astrolojisinin eski kitaplarındaki (Gâyetü'l-Hakîm gibi) usulle sayılır: Koç'un 0. derecesinden başlayan 28 eşit dilim. Menzillere adını veren yıldızlar ise, gökyüzünün binlerce yılda yavaşça kayması (presesyon) yüzünden bugün yaklaşık 24° ileride durur; örneğin Şerateyn'in iki yıldızı şimdi Boğa'nın 4. derecesi civarında. Yani Ay \"Şerateyn menzilinde\" iken o yıldızların yanında olmayabilir; menzil bir gök bölgesi değil, Ay'ın yolundaki bir dilimdir. Hint geleneğindeki nakşatralar ise yıldızlara sabitlenmiş sayımla (yıldızsal zodyak) hesaplanır.",
+ sayim:"Burada menziller, Arap ve Avrupa astrolojisinin eski kitaplarındaki (Gâyetü'l-Hakîm gibi) usulle sayılır: Koç'un 0. derecesinden başlayan 28 eşit dilim. Menzillere adını veren yıldızlar ise, gökyüzünün binlerce yılda yavaşça kayması (presesyon) yüzünden bugün yaklaşık 24° ileride durur; örneğin Şerateyn'in iki yıldızı şimdi Boğa'nın 4. derecesi civarında. Yani Ay \"Şerateyn menzilinde\" iken o yıldızların yanında olmayabilir; menzil bir gök bölgesi değil, Ay'ın yolundaki bir dilimdir. Hint geleneğindeki nakshatralar ise yıldızlara sabitlenmiş sayımla (yıldızsal zodyak) hesaplanır.",
  adVeren:y=>`adını veren yıldızlar: ${y}`,
  nasil:"Nasıl okunur?",
  newOne:"Bu menzille ilk kez karşılaşıyorsun:",
@@ -2705,7 +2706,7 @@ app:{
  eklendi:k=>`Eklendi: ${k}`,
  /* profil yedekleme */
  profYok:"Henüz kayıtlı profil yok.",
- yedekBaslik:"Gökyüzü Haritası yedeği",
+ yedekBaslik:"Yedi Gök yedeği",
  yedekPaylasildi:"Yedek paylaşıldı. Diğer cihazda Profil → Profil yedekleme → İçe aktar ile aç.",
  disaOk:n=>`${n} profil dosyaya aktarıldı (İndirilenler klasörü).`,
  iceOk:(a,u,s,f)=>`${a} profil eklendi, ${u} güncellendi${s?`, ${s} atlandı (bilgisi eksik ya da bozuk)`:""}${f?`, ${f} fal eklendi`:""}.`,
@@ -3522,7 +3523,7 @@ var EK3_TR={
 };
 if(typeof module!=="undefined")module.exports=EK3_TR;
 </script>
-<script>var DILURL=function(d){return "dil/"+d+".js?v=085"};if(DIL!=="tr")document.write('<script src="'+DILURL(DIL)+'" onerror="DILYOK=DIL;DIL=\'tr\'"><\/script>');</script>
+<script>var DILURL=function(d){return "dil/"+d+".js?v=086"};if(DIL!=="tr")document.write('<script src="'+DILURL(DIL)+'" onerror="DILYOK=DIL;DIL=\'tr\'"><\/script>');</script>
 <script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),UIM=dilPaket("UIM"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT"),EK=dilPaket("EK",false),MASALL=dilPaket("MASAL",false),EK2=dilPaket("EK2",false),EK3=dilPaket("EK3",false)||EK3_TR;uiDoldur(UI);</script>
 <script>/* Yorum motoru V0.3 — dönem + bakış açısı + konu -> okunabilir yorum (HTML) */
 var Reading=(function(E,X,L){
@@ -3576,7 +3577,9 @@ const KRV={gen:0.8,same:0.5,drain:-0.1,ctrlByMe:0,ctrlMe:-0.8};
 const TK=["ask","is","para","sag"];
 const HW={
  /* V0.7.5: Ay'ın evlerine para ve sağlık için de küçük ağırlıklar (önce çoğu ev 0'dı; para ve sağlık puanı günlerce aynı kalıyordu) */
- "Ay":[{sag:.5,ask:.2,para:.1},{para:.6,sag:.1},{is:.3,para:.15,sag:.2},{is:-.3,sag:.2,para:-.2},{ask:.8,sag:.3,para:-.2},{is:.6,sag:.4,para:.2},{ask:.7,is:.2,para:.2,sag:-.1},{sag:-.6,para:-.4,ask:-.2},{is:.2,sag:.2,para:-.1},{is:.8,para:.3,sag:-.2},{para:.5,ask:.3,sag:.2},{sag:-.5,is:-.4,ask:-.2,para:-.4}],
+ /* V0.8.6 puan son ayarı: Ay'ın aşk ve iş ağırlığı olmayan evleri vardı (aşk 6 evde, iş 5 evde 0); arka plan V0.8.3'ten beri sınırlı olduğu için
+    bu günlerin yarısında aşk puanı zorunlu 3'tü. Boş evlere küçük, evin anlamına uygun ağırlıklar verildi. V0.7.5 kuralı korunur: aşkta 6. ve 10. ev 0 (puan 3). */
+ "Ay":[{sag:.5,ask:.2,para:.1,is:.15},{para:.6,sag:.1,ask:.15,is:.15},{is:.3,para:.15,sag:.2,ask:.25},{is:-.3,sag:.2,para:-.2,ask:.2},{ask:.8,sag:.3,para:-.2,is:-.15},{is:.6,sag:.4,para:.2},{ask:.7,is:.2,para:.2,sag:-.1},{sag:-.6,para:-.4,ask:-.2,is:-.2},{is:.2,sag:.2,para:-.1,ask:.15},{is:.8,para:.3,sag:-.2},{para:.5,ask:.3,sag:.2,is:.2},{sag:-.5,is:-.4,ask:-.2,para:-.4}],
  "Güneş":[{sag:.5},{para:.4},{is:.2},{is:-.2,sag:.1},{ask:.5},{is:.3,sag:.3},{ask:.4},{sag:-.4,para:-.1},{is:.2},{is:.6},{para:.3},{sag:-.4}],
  "Venüs":[{ask:.4,sag:.2},{para:.6},{ask:.2},{ask:.2,sag:.2},{ask:.8},{is:.2},{ask:.8},{ask:.3,para:.3},{ask:.2},{is:.4},{para:.4,ask:.3},{ask:-.1}],
  "Mars":[{sag:.3,ask:-.1},{para:-.4},{is:-.1},{sag:-.2},{ask:.3},{is:.4,sag:-.3},{ask:-.5},{sag:-.5,para:-.2},{is:.2},{is:.5},{is:.2},{sag:-.5}],
@@ -3676,7 +3679,7 @@ function period(c,persp,d){const key=persp+"|"+d.getTime();if(c._p.has(key))retu
 
 /* V0.7.5 puan ayarı: CAL[bakış:konu] = ham puanın %2, %9,5, %33, %67, %90,5, %98'lik değerleri (tools/kalibre.js üretir).
    Ham puan bu noktalardan -1, -0.75, -0.25, 0.25, 0.75, 1'e doğrusal eşlenir: iyi gün yine iyi, ama 1→5 dağılımı dengeli olur. */
-const CAL=/*CAL<*/{"ay:genel":[-0.7519,-0.4562,0.0735,0.4125,0.6075,0.6142],"ay:ask":[-0.2,-0.165,0.035,0.2,0.735,0.835],"ay:is":[-0.4,-0.3,0.035,0.235,0.635,0.835],"ay:para":[-0.435,-0.365,-0.165,0.235,0.535,0.635],"ay:sag":[-0.635,-0.535,-0.065,0.235,0.435,0.535],"yuk:genel":[-0.7519,-0.4562,0.0704,0.4094,0.6049,0.6136],"yuk:ask":[-0.2,-0.165,0.035,0.165,0.735,0.835],"yuk:is":[-0.4,-0.3,0.035,0.235,0.635,0.835],"yuk:para":[-0.435,-0.365,-0.165,0.214,0.535,0.635],"yuk:sag":[-0.635,-0.535,-0.065,0.235,0.435,0.535],"bati:genel":[-0.7036,-0.3997,0.0365,0.3735,0.6845,0.8855],"bati:ask":[-0.52,-0.192,0.096,0.454,0.892,1],"bati:is":[-0.586,-0.252,0.084,0.454,0.865,1],"bati:para":[-0.572,-0.32,-0.016,0.328,0.672,0.996],"bati:sag":[-0.791,-0.484,-0.095,0.226,0.517,0.797],"vedik:genel":[-0.7883,-0.5151,-0.2422,0.1919,0.5069,0.6491],"vedik:ask":[-0.55,-0.35,0.05,0.35,0.75,1],"vedik:is":[-0.95,-0.7,-0.3,0.15,0.65,1],"vedik:para":[-0.5,-0.3,0,0.3,0.8,1],"vedik:sag":[-1,-0.925,-0.425,-0.125,0.475,0.825],"cin:genel":[-0.7489,-0.4635,0.0473,0.5863,0.8311,0.8819],"cin:ask":[-0.6,-0.3,0,0.5,0.9,1],"cin:is":[-0.5,-0.11,0.2,0.54,1,1],"cin:para":[-0.7,-0.4,0,0.24,0.8,1],"cin:sag":[-0.78,-0.45,0,0.2,0.6,0.72],"japon:genel":[-0.632,-0.6005,-0.0799,0.4064,0.7186,0.7466],"japon:ask":[-0.25,-0.11,0.09,0.4,0.65,0.81],"japon:is":[-0.3,-0.1,0.15,0.4,0.68,0.88],"japon:para":[-0.3,-0.26,-0.05,0.21,0.56,0.71],"japon:sag":[-0.78,-0.65,-0.4,0.24,0.44,0.5],"num:genel":[-0.1948,-0.1545,0.0542,0.3758,0.4545,0.4808],"num:ask":[-0.2,-0.1,0.08,0.46,0.76,0.9],"num:is":[-0.38,-0.26,-0.02,0.44,0.76,0.92],"num:para":[-0.38,-0.28,-0.1,0.08,0.72,0.92],"num:sag":[-0.24,-0.12,0.04,0.24,0.42,0.54],"hepsi:genel":[-0.4207,-0.2561,-0.0591,0.1378,0.3287,0.4816],"hepsi:ask":[-0.6621,-0.394,-0.0815,0.2327,0.5408,0.8016],"hepsi:is":[-0.6483,-0.3925,-0.0882,0.2278,0.5318,0.7843],"hepsi:para":[-0.7888,-0.5073,-0.1664,0.1825,0.5182,0.8047],"hepsi:sag":[-0.7883,-0.4977,-0.1448,0.1946,0.5149,0.773]}/*>CAL*/;
+const CAL=/*CAL<*/{"ay:genel":[-0.7694,-0.4562,0.0997,0.34609,0.5948,0.6317],"ay:ask":[-0.2,-0.165,0.035,0.1999,0.735,0.835],"ay:is":[-0.4,-0.3,-0.115,0.235,0.635,0.835],"ay:para":[-0.435,-0.365,-0.165,0.1849,0.535,0.635],"ay:sag":[-0.635,-0.535,-0.065,0.235,0.435,0.535],"yuk:genel":[-0.7694,-0.4562,0.0967,0.34609,0.5948,0.6311],"yuk:ask":[-0.2,-0.165,0.035,0.235,0.735,0.835],"yuk:is":[-0.4,-0.3,-0.115,0.235,0.635,0.835],"yuk:para":[-0.435,-0.365,-0.165,0.1849,0.535,0.635],"yuk:sag":[-0.635,-0.535,-0.065,0.235,0.435,0.535],"bati:genel":[-0.7139,-0.3906,0.0393,0.3779,0.6913,0.8905],"bati:ask":[-0.484,-0.16,0.16,0.37499,0.922,1],"bati:is":[-0.598,-0.264,0.109,0.41499,0.879,1],"bati:para":[-0.572,-0.32,-0.016,0.328,0.672,0.996],"bati:sag":[-0.791,-0.484,-0.095,0.226,0.517,0.797],"vedik:genel":[-0.8167,-0.5044,-0.2229,0.2174,0.4877,0.6186],"vedik:ask":[-0.55,-0.35,0.05,0.35,0.75,1],"vedik:is":[-0.95,-0.7,-0.3,0.15,0.65,1],"vedik:para":[-0.5,-0.3,0,0.3,0.8,1],"vedik:sag":[-1,-0.925,-0.3249,-0.125,0.475,0.825],"cin:genel":[-0.7489,-0.4635,0.0473,0.48265,0.8311,0.8819],"cin:ask":[-0.6,-0.3,0,0.2999,0.9,1],"cin:is":[-0.5,-0.11,0.2,0.3899,1,1],"cin:para":[-0.7,-0.4,0,0.24,0.8,1],"cin:sag":[-0.78,-0.45,0,0.1499,0.6,0.72],"japon:genel":[-0.632,-0.6005,-0.0799,0.4064,0.7186,0.7466],"japon:ask":[-0.25,-0.11,0.09,0.33999,0.65,0.81],"japon:is":[-0.3,-0.1,0.15,0.2399,0.68,0.88],"japon:para":[-0.3,-0.26,-0.05,0.21,0.56,0.71],"japon:sag":[-0.78,-0.65,-0.4,0.24,0.44,0.5],"num:genel":[-0.1948,-0.1545,0.0542,0.0804,0.4545,0.4808],"num:ask":[-0.2,-0.1,0.08,0.2399,0.76,0.9],"num:is":[-0.38,-0.26,-0.02,0.44,0.76,0.92],"num:para":[-0.38,-0.28,-0.1,0.08,0.72,0.92],"num:sag":[-0.24,-0.12,0.04,0.1599,0.42,0.54],"hepsi:genel":[-0.391,-0.217,-0.0113,0.193,0.3849,0.5362],"hepsi:ask":[-0.5813,-0.2894,0.0386,0.3581,0.6589,0.9096],"hepsi:is":[-0.614,-0.3377,-0.0186,0.2998,0.6049,0.8451],"hepsi:para":[-0.7858,-0.5038,-0.158,0.1902,0.5269,0.8134],"hepsi:sag":[-0.7816,-0.4903,-0.1331,0.2106,0.5304,0.7877]}/*>CAL*/;
 /* V0.7.5 (düzeltme): ham puan 0 her zaman orta puan (3) olsun; 2 ya da 4 için en az bir gerçek etken gerekir (puan ile yazı çelişmesin) */
 const CALD=0.04;
 function cal(p,t,x){const q0=(typeof YG_KALIBRE_YOK!=="undefined"&&YG_KALIBRE_YOK)?null:CAL[p+":"+t];if(!q0)return x;const q=q0.slice();if(q[2]>-CALD)q[2]=-CALD;if(q[3]<CALD)q[3]=CALD;if(q[1]>=q[2])q[1]=q[2]-1e-3;if(q[0]>=q[1])q[0]=q[1]-1e-3;if(q[4]<=q[3])q[4]=q[3]+1e-3;if(q[5]<=q[4])q[5]=q[4]+1e-3;const Y=[-1,-0.75,-0.25,0.25,0.75,1];
@@ -3715,7 +3718,8 @@ function day(c,y,m,d){
  /* V0.7.6: ay boyu sabit kalan etkenler (Jüpiter, Satürn evi, antardasha) yarı ağırlıkta; iyi tara ile iyi Ay evi aynı güne denk gelince küçük bir ek.
     Önce sabit eksi dasha en iyi günleri 4'te tutuyordu (Kerem 30 günde hiç 5 görmüyordu); şimdi en iyi günler gün gün değişen etkenlerle belirlenir. */
  const vGood=X.GOOD["Ay"].includes(vh),vSlow=(X.GOOD["Jüpiter"].includes(mod(Math.floor(X.sid(E.lon("Jüpiter",noon),noon)/30)-c.sidMoonSign,12)+1)?0.1:-0.07)+(X.GOOD["Satürn"].includes(satH(c,noon))?0.08:-0.08)+(da?(DLORD[da.antar.lord]||0)*0.06:0);
- const vRaw=TARAV[ta]*0.45+(vGood?0.25:-0.2)+vSlow*0.5+(da?(DLORD[da.prat.lord]||0)*0.05:0)+(chandra?-0.45:0)+(TARAV[ta]>=0.8&&vGood?0.04:0);
+ /* V0.8.6 puan son ayarı: yavaş etkenler 0,5 → 0,3 (bir kişinin bütün ayı aynı yöne kaymasın; her 30 günde 5 de görülsün) */
+ const vRaw=TARAV[ta]*0.45+(vGood?0.25:-0.2)+vSlow*0.3+(da?(DLORD[da.prat.lord]||0)*0.05:0)+(chandra?-0.45:0)+(TARAV[ta]>=0.8&&vGood?0.04:0);
  R.vedik={score:vRaw,head:TX.vedHead(X.TARA[ta],TARATR[ta],chandra),body:vb,ta,chandra,tp:fin(TV)};
  /* Çin */
  const dp=X.P(X.dayIdx(y,m,d)),tg=X.tenGod(c.dm,dp.s);let cs=TGV[tg];const cb=[`${TX.cinDay(X.ST[dp.s]+X.BR[dp.b],stn(dp.s),ani(dp.b),tgn(tg),X.TGZ[tg])} ${CV?vv(TGT[tg],CV.TGT[tg],Math.floor(dn/10)):TGT[tg]}`];
@@ -4063,6 +4067,8 @@ var Profiles=(function(){
  const sameQ=(a,b)=>a.k===b.k&&a.o===b.o&&a.p===b.p&&a.t===b.t;
  const validQ=q=>q&&typeof q.k==="string"&&typeof q.p==="string"&&typeof q.t==="string"&&Number.isFinite(+q.o);
  function load(st){let db=empty();try{const v=JSON.parse(st.getItem(KEY)||"null");if(v&&Array.isArray(v.list))db=v}catch(x){}
+  /* V0.8.6: bozuk ya da eski kayıt açılışı durdurmasın (kısayolu olmayan profil uygulamayı açılışta düşürüyordu) */
+  db.list=db.list.filter(p=>p&&typeof p==="object"&&typeof p.id==="string");db.list.forEach(p=>{p.quick=Array.isArray(p.quick)?p.quick.filter(q=>q&&validQ(q)):DEF_QUICK.map(q=>({...q}))});
   if(!db.list.length){try{const o=JSON.parse(st.getItem(OLD)||"null");if(o&&o.ad&&o.date){const p=add(db,o);db.active=p.id}}catch(x){}}
   if(db.active&&!db.list.some(p=>p.id===db.active))db.active=db.list.length?db.list[0].id:null;return db}
  function save(st,db){try{st.setItem(KEY,JSON.stringify(db));return true}catch(x){return false}}
@@ -4139,7 +4145,7 @@ const tadv=(c,topic)=>{const a=advOf(c);return topic==="ask"&&TK&&ISW.test(a)?TK
 function read(o){RSALT=hashStr(String(o.date||""))%997;const S=T.SPREADS[o.spread],topic=o.topic||"genel",P=positions(o.spread,o.date),n=P.length,U=T.UI,Y=T.SYN,open=!!o.open;
  const cs=o.picks.slice(0,n).map((p,i)=>({...card(p.id),rev:!!p.rev,pos:P[i],dyn:!!S.dyn})),nm=c=>`${c.name}${c.rev?TT().revTag:""}`,MC=new Map(),B=c=>{MC.set(c.id,(MC.get(c.id)||0)+1);return `<b>${esc(nm(c))}</b>`},B2=c=>(MC.get(c.id)||0)<2,mean=c=>tmean(c,topic),saglik=isHealth(o.question),lock=open?"":" lock";
  let h=`<div class="rhd"><div class="rk">${TT().rk(esc(S.name))}${topic!=="genel"?" · "+U.topicLbl[topic]:""}</div><h2>${o.question?QT(esc(o.question)):esc(S.name)}</h2><div class="sc">${o.question?"":U.noQ+" "}${open?"":U.tapHint}</div></div>`;
- h+=`<div class="tspread sp-${o.spread} n${n}">${cs.map((c,i)=>`<figure class="tc${open?" on":""}" data-i="${i}" tabindex="0" role="button" aria-label="${TT().cardAria(i+1,esc(c.pos[0]))}"><div class="tflip"><div class="tface tb">${back()}</div><div class="tface tf">${img(c.id,c.rev)}</div></div><figcaption><b>${n>1?(i+1)+". ":""}${esc(c.pos[0])}</b><span class="cn">${esc(c.name)}${c.rev?` <i>· ${U.rev}</i>`:""}</span></figcaption></figure>`).join("")}</div>`;
+ h+=`<div class="tspread sp-${o.spread} n${n}">${cs.map((c,i)=>`<div class="tc${open?" on":""}" data-i="${i}" tabindex="0" role="button"><div class="tflip" aria-hidden="true"><div class="tface tb">${back()}</div><div class="tface tf">${img(c.id,c.rev)}</div></div><div class="tcap"><b>${n>1?(i+1)+". ":""}${esc(c.pos[0])}</b><span class="cn">${esc(c.name)}${c.rev?` <i>· ${U.rev}</i>`:""}</span></div></div>`).join("")}</div>`;
  if(!open&&n>1)h+=`<div class="btns" style="justify-content:center;margin-top:0"><button class="btn" type="button" data-act="openall">${U.openAll}</button></div>`;
  const W=[];let ynBlock="";
  if(saglik&&TK){const c0=cs.reduce((a,c)=>ynv(c.d[7],c.rev)>ynv(a.d[7],a.rev)?c:a,cs[0]);ynBlock=`<div class="yn yn0 saglik"><b>${TK.saglikBas}</b><span>${TK.saglik}</span></div>`;W.push(TK.saglikIyi(`<b>${esc(c0.name)}</b>`,c0.d[0]))}
@@ -5264,7 +5270,7 @@ const AYK="gokyuzu_ayar";function ayarAl(){try{return JSON.parse(ST.getItem(AYK)
 function ayarYaz(a){try{ST.setItem(AYK,JSON.stringify(a))}catch(x){}}
 const ILGI={ask:{p:"hepsi",t:"ask",ilk:["tsoru","daily"]},is:{p:"hepsi",t:"is",ilk:["zaman","rapor"]},tarot:{p:null,t:"genel",ilk:["daily","tsoru"]},gok:{p:"bati",t:"genel",ilk:["tut","gun"]},dogu:{p:"cin",t:"genel",ilk:["gun","rapor"]}};
 const YB=[0.9,1,1.1,1.2,1.35];
-function ayarUygula(bas){const a=ayarAl(),h=document.documentElement;h.style.zoom=a.yazi&&a.yazi!==1?String(a.yazi):"";
+function ayarUygula(bas){const a=ayarAl(),h=document.documentElement;h.style.zoom=a.yazi&&a.yazi!==1?String(a.yazi):"";h.style.setProperty("--zm",String(a.yazi||1));
  ["melek","aytakvim","menzil","renk"].forEach(k=>h.classList.toggle("gz-"+k,(a.gizle||[]).includes(k)));
  if(bas&&a.ilgi&&ILGI[a.ilgi]){const I=ILGI[a.ilgi];if(I.p){const b=$("persps").querySelector(`[data-p="${I.p}"]`);if(b){press($("persps"),b);persp=I.p}}const tb=$("topics").querySelector(`[data-t="${I.t}"]`);if(tb){press($("topics"),tb);topic=I.t}}}
 function ilgiSor(){const a=ayarAl();if(a.ilgi||a.ilgiSoruldu)return false;const E=typeof EK!=="undefined"&&EK?EK:EK_TR,Q=E.ilgi;
@@ -5371,12 +5377,12 @@ async function copyText(t){try{await navigator.clipboard.writeText(t);return tru
 async function shareLink(url,title,text){if(navigator.share){try{await navigator.share({title,text,url});return "p"}catch(x){if(x&&x.name==="AbortError")return ""}}return (await copyText(url))?"k":""}
 function fmtProf(p){const [y,m,d]=p.date.split("-").map(Number);return `${esc(p.ad)}${p.soyad?" "+esc(p.soyad):""} · ${tarihY(y,m,d)}${p.noTime?"":" · "+esc(p.time)}${p.place?" · "+esc(p.place):""}`}
 function renderShare(){const p=active&&Profiles.get(db,active),el=$("paylas"),SR=UA.shr;
- el.innerHTML=`<div class="shr"><h3>${SR.appH}</h3><p class="pick">${SR.appP}</p>
- <div class="qrbox" aria-label="${SR.qrApp}">${qrSVG(APP_URL)}</div><div class="btns"><button class="btn main" type="button" data-sh="app">${SR.gonder}</button><button class="btn" type="button" data-sh="copyapp">${SR.kopyala}</button></div>
- <h3>${SR.profH}</h3>${p?`<p class="pick"><b>${fmtProf(p)}</b><br>${SR.profP}</p>
+ el.innerHTML=`<div class="shr"><h2>${SR.appH}</h2><p class="pick">${SR.appP}</p>
+ <div class="qrbox" role="img" aria-label="${SR.qrApp}">${qrSVG(APP_URL)}</div><div class="btns"><button class="btn main" type="button" data-sh="app">${SR.gonder}</button><button class="btn" type="button" data-sh="copyapp">${SR.kopyala}</button></div>
+ <h2>${SR.profH}</h2>${p?`<p class="pick"><b>${fmtProf(p)}</b><br>${SR.profP}</p>
  <div class="btns"><button class="btn" type="button" data-sh="qrp">${SR.qrGoster}</button></div><div class="qrbox" id="qrp" hidden></div>
  <div class="btns"><button class="btn" type="button" data-sh="sendp">${SR.profGonder}</button><button class="btn" type="button" data-sh="copyp">${SR.kodKopyala}</button></div>`:`<p class="pick">${SR.profOnce}</p>`}
- <h3>${GUNL.SH.head}</h3><p class="pick">${GUNL.SH.headP}</p><div class="shcards"><button type="button" data-sk="kimlik"><b>${GUNL.SH.kimlik}</b><span>${GUNL.SH.kimlikP}</span></button><button type="button" data-sk="gun"><b>${GUNL.SH.gun}</b><span>${GUNL.SH.gunP}</span></button><button type="button" data-sk="tarot"><b>${GUNL.SH.tarot}</b><span>${GUNL.SH.tarotP}</span></button></div>
+ <h2>${GUNL.SH.head}</h2><p class="pick">${GUNL.SH.headP}</p><div class="shcards"><button type="button" data-sk="kimlik"><b>${GUNL.SH.kimlik}</b><span>${GUNL.SH.kimlikP}</span></button><button type="button" data-sk="gun"><b>${GUNL.SH.gun}</b><span>${GUNL.SH.gunP}</span></button><button type="button" data-sk="tarot"><b>${GUNL.SH.tarot}</b><span>${GUNL.SH.tarotP}</span></button></div>
  <div class="okmsg" id="shmsg" role="status"></div></div>`}
 $("paylas").addEventListener("click",e=>{const b=e.target.closest("[data-sk]");if(!b)return;const k=b.dataset.sk;if(k==="tarot"){const p=active&&Profiles.get(db,active);skOpen("tarot",Tarot.dailyPick(p?p.id:"misafir",new Date(),$("trev").checked))}else skOpen(k)});
 $("paylas").addEventListener("click",async e=>{const b=e.target.closest("[data-sh]");if(!b)return;const a=b.dataset.sh,p=active&&Profiles.get(db,active),SR=UA.shr;
@@ -5481,7 +5487,7 @@ const SF=["all","maj","kupa","asa","kilic","tilsim"].map((k,i)=>[k,UA.sf[i]]);
 $("tsf").innerHTML=SF.map(([k,n])=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${k==="all"}">${n}</button>`).join("");
 const tnorm=s=>norm(s).replace(/[^a-z0-9а-я ]/g,"");
 function tSozluk(){const q=tnorm($("tss").value.trim()),ids=[...Array(78).keys()].filter(id=>{const c=Tarot.card(id);return (tSF==="all"||c.suit===tSF)&&(!q||tnorm(c.name+" "+c.en).includes(q))});
- $("tsg").innerHTML=ids.map(id=>`<button type="button" data-id="${id}">${Tarot.img(id)}${esc(Tarot.card(id).name)}</button>`).join("")||`<p class="pd">${UA.kartYok}</p>`}
+ $("tsg").innerHTML=ids.map(id=>`<button type="button" data-id="${id}">${Tarot.img(id).replace(/ alt="[^"]*"/,' alt=""')}${esc(Tarot.card(id).name)}</button>`).join("")||`<p class="pd">${UA.kartYok}</p>`}
 function tDetail(id){$("tsd").innerHTML=Tarot.detail(id)+`<div class="btns" style="margin:0 0 10px"><button class="btn" type="button" data-n="${(id+77)%78}">${UA.onceki}</button><button class="btn" type="button" data-n="${(id+1)%78}">${UA.sonraki}</button></div>`;$("tsd").querySelectorAll("[data-n]").forEach(b=>b.addEventListener("click",()=>tDetail(+b.dataset.n)));$("tsd").scrollIntoView({behavior:"smooth",block:"start"})}
 $("tsf").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tSF=b.dataset.f;press($("tsf"),b);tSozluk()});
 $("tss").addEventListener("input",tSozluk);$("tsg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)tDetail(+b.dataset.id)});
@@ -5557,7 +5563,7 @@ function tAlbum(){const p=active&&Profiles.get(db,active),who=p?p.id:"misafir",a
  h+=`<div class="alp"><b>${GA.prog(n,st)}</b><span class="alb"><i style="width:${Math.round(n/21*100)}%"></i></span></div>`;
  h+=`<div class="algr">`;const s0=start||today;
  for(let i=0;i<21;i++){const d=dAdd(s0,i),c=cur[d],lab=`<span class="ald"><span class="aln">${GA.day(i+1)}</span>${fd(d)}</span>`;
-  if(c)h+=`<button type="button" class="als on" data-alc="${c[0]}" aria-label="${esc(Tarot.card(c[0]).name)}">${Tarot.img(c[0],!!c[1],"alimg")}${lab}</button>`;
+  if(c)h+=`<button type="button" class="als on" data-alc="${c[0]}">${Tarot.img(c[0],!!c[1],"alimg")}${lab}</button>`;
   else if(d===today)h+=`<button type="button" class="als now" data-aldraw="1"><span class="alq">✦</span><span class="ald"><span class="aln">${GA.draw}</span><span class="als2">${GA.drawS}</span></span></button>`;
   else h+=`<div class="als ${dDiff(d,today)>0?"miss":"fut"}"><span class="alq">${dDiff(d,today)>0?"—":"?"}</span>${lab}</div>`}
  h+=`</div>`;
@@ -5851,6 +5857,7 @@ if(MOBIL){
  isaret();try{mq.addEventListener("change",isaret)}catch(x){try{mq.addListener(isaret)}catch(y){}}
 })();
 </script>
+<script>/* V0.8.6 erişilebilirlik: bilgisayar görünümünde sayfanın ana bölgesi (telefonda mobile.js kendi <main>'ini kurar); alt bilgi ana bölgenin içinde kaldığı için ayrı bölge sayılmaz */(()=>{if(!document.querySelector("main")){const w=document.querySelector(".wrap");if(w){w.setAttribute("role","main");const f=w.querySelector("footer");if(f)f.setAttribute("role","none")}}})();</script>
 <script>/* V0.8.5 telefona kurulum (yalnız yayın sürümü): servis çalışanı sayfa açıldıktan sonra kaydedilir, ilk çizimi yavaşlatmaz.
  Seçili dilin paketi ve tarot kartları ilk kez açıldığında önbelleğe alınır; sonra internetsiz de açılır. */
 (function(){if(!("serviceWorker" in navigator)||!(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"))return;
