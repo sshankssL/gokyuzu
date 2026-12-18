@@ -8,7 +8,9 @@ Yedi bakış açısıyla gökyüzü haritası: doğum haritası, günlük–haft
 
 ## Dosyalar
 
-- `index.html` — uygulamanın kendisi (tek dosya)
+- `index.html` — uygulamanın kendisi (Türkçe metinler içinde)
+- `dil/en.js`, `dil/ru.js`, `dil/es.js`, `dil/de.js` — öteki dillerin paketleri; telefon yalnızca seçilen dili indirir ve saklar
+- `img/t/` — tarot kartlarının görselleri (webp); kart açılınca iner ve saklanır
 - `manifest.webmanifest`, `icons/` — telefona kurulum bilgisi ve simgeler
 - `sw.js` — internetsiz çalışma için önbellek
 
