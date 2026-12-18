@@ -1,4 +1,4 @@
-/* Yedi Gök 0.8.8 · es dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.8.9 · es dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök (Siete cielos) — daily reading variants, Spanish (V0.8.2). Same keys as cesit_tr.js; translated from the Turkish, «tú», gender-neutral.
    Second and third wordings of the texts that repeat in cycles (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character,
    weekday, topic summaries, «En resumen»). The main text is in lang_es.js; here there are two more options for each.
@@ -271,6 +271,55 @@ return {
 };
 })();
 if(typeof module!=="undefined")module.exports=EK4_ES;
+/* Yedi Gök — V0.8.9: textos del repaso visual (español). No congelados. Mismas claves que ek5_tr.js. */
+var EK5_ES={
+ daha:"Más",
+ ayarlar:"Ajustes",
+ ayarlarP:"Idioma, intereses, tamaño de letra y aspecto",
+ ayarlaraGit:"Ajustes",
+ bugun:"Hoy",
+ puanEt:(n,k)=>`Puntuación del día ${n} de 5: ${k}`,
+ bugunTum:"Todo el día de hoy",
+ kartlarEt:"Un vistazo rápido a hoy",
+ gunKart:"Carta del día",
+ gunKartP:"Saca una carta; se mantiene todo el día",
+ ay:"Luna",
+ ayP:(loc,faz)=>`${faz} ${loc}`,
+ olay:"Próximo en el cielo",
+ masal:"El cuento de esta noche",
+ hosP:"Escribe tus datos de nacimiento una vez y cada mañana te esperará tu propia lectura.",
+ kar:{
+  adim:(i,n)=>`Paso ${i} de ${n}`,
+  ilerleme:"Progreso",
+  dilSoru:"¿En qué idioma hablamos?",
+  deger:[["Gratis","Sin videntes de pago, sin créditos, sin suscripción."],["Sin cuenta","No pide registro ni correo."],["Sin internet","Todo se calcula en este teléfono; tus datos no salen de aquí."],["Cinco sistemas en uno","Astrología occidental, védica, china y japonesa, numerología, y además tarot."]],
+  dogumSoru:"¿Cuándo y dónde naciste?",
+  dogumP:"Tu carta se traza con estos datos. Solo el nombre y la fecha de nacimiento son obligatorios.",
+  saatYok:"¿No sabes tu hora de nacimiento? Marca la casilla; todo funciona salvo el ascendente y las casas.",
+  ilgiSoru:"¿Qué te interesa más?",
+  ilgiP:"Tu primera lectura y la pantalla de inicio se abren con esto. Luego puedes cambiarlo en Ajustes.",
+  ileri:"Siguiente",
+  geri:"Atrás",
+  ornek:"Ver primero un ejemplo",
+  gec:"Ahora no",
+  dilIndiriliyor:"Descargando el paquete de idioma…",
+  dilHata:"El paquete de idioma no se descargó. Revisa tu conexión a internet e inténtalo de nuevo.",
+  yeniden:"Intentar de nuevo"
+ },
+ durum:{
+  hataB:"Esta sección no se pudo abrir",
+  hataP:"Tus datos siguen ahí; no se borró nada. Casi siempre basta con recargar la página.",
+  yenile:"Recargar la página"
+ },
+ tema:{
+  baslik:"Probar un tema",
+  aciklama:"Tres aspectos de prueba. Toca uno y todas las pantallas cambian al instante. La elección se guarda solo en este teléfono.",
+  A:["Noche violeta","El violeta de hoy, más fino"],
+  B:["Azul marino y oro","Los colores de la pantalla de apertura"],
+  C:["Alba","El azul de mar antes del amanecer"]
+ }
+};
+if(typeof module!=="undefined")module.exports=EK5_ES;
 /* Yedi Gök (Siete cielos) — Spanish texts of the V0.7.5 "30-day release" additions (V0.8.2; V0.7.4 tone: «tú», short, warm, no false promises).
    Daily reading "what changed today", background influences, topic tips, first-launch question, settings, tarot journal, sky events.
    Same keys as ek_tr.js. Planet names that arrive as Turkish keys are rendered through PN. Every sentence to the reader is gender-neutral.
@@ -515,7 +564,7 @@ return {LC:"es",PN,
  dayLine:(ph,l,pc)=>`${ph}, la Luna ${l} (iluminada al ${pc} %).`,
  /* números angelicales */
  angHead:"Números angelicales",
- angNote:"En numerología, ver el mismo número una y otra vez (en un reloj, una matrícula o un recibo) se toma como un mensaje. Escribe el número que ves.",
+ angNote:"En la creencia popular, ver el mismo número una y otra vez (en un reloj, una matrícula o un recibo) se toma como un mensaje. Escribe el número que ves.",
  angPh:"p. ej., 444 u 11:11",angBtn:"¿Qué dice?",angToday:"El número de hoy",
  angTodayWhy:(n)=>`Tu número del día personal es el ${n}; si hoy ves este número, el mensaje es para ti.`,
  angBad:"Escribe un número de hasta seis cifras (por ejemplo, 222, 1212 u 11:11).",
@@ -613,7 +662,7 @@ var KAYNAK_ES={
   "China: BaZi (cuatro pilares); el año y el mes cambian en Lichun y en los términos solares, y el pilar de la hora usa la hora solar verdadera. Los diez dioses y las estrellas siguen las tablas de la tradición Ziping.",
   "Japonesa: Kigaku (Nueve Estrellas Ki); el año cambia en Risshun.",
   "Numerología: el método pitagórico; se conservan los números maestros 11 y 22. Los significados de los números compuestos para el día del mes coinciden con el Book of Numbers de Cheiro.",
-  "Matriz del Destino: el método moderno de Natalia Ladini, con los 22 arcanos mayores en el orden de Marsella.",
+  "Matriz del Destino: el método moderno de Natalia Ladini, con los 22 Arcanos Mayores en el orden de Marsella.",
   "La rueda del día: horas planetarias en orden caldeo, horas desiguales de la salida a la puesta del sol (como en la tabla de Lilly). Los colores tailandeses de los días y las costumbres populares se señalan como tales.",
   "Tarot: la baraja Rider–Waite–Smith (1909). Los relatos de la Biblioteca se recontaron a partir de Arato, Higino y el Marifetname de Erzurumlu İbrahim Hakkı (1757)."]},
  {h:"Dónde simplificamos",p:[
@@ -1158,7 +1207,7 @@ const yrs=a=>a===1?"a 1 año":`a los ${a} años`;
    dasha lords, rulers and similar arrive already as Spanish names (pn), A() accepts both. */
 const TX={
  yukAsc:"tu signo ascendente",yukSun:"tu signo solar",lblMoon:"tu signo lunar",
- loveE:"Estrella de la riqueza (la estrella de la pareja en la carta de un hombre)",loveK:"Estrella de autoridad (la estrella de la pareja en la carta de una mujer)",
+ loveE:"Estrella de la riqueza (la estrella de la pareja en la carta de un hombre)",loveK:"Estrella de autoridad (según la regla antigua, la estrella de la pareja en la carta de una mujer)",
  annM:a=>` (mes ${de(artA(a))})`,annY:a=>` (año ${de(artA(a))})`,
  moonIng:(t,to,h2,mhs)=>`La Luna pasa ${DAT[to]} a las ${t}; en la segunda mitad del día destaca el tema de la casa ${h2} (${mhs}).`,
  own1Moon:"La Luna recorre tu propio signo lunar: un día de renovación emocional; escucha tu voz interior.",own1Sun:"La Luna recorre tu signo: un día para volver a ti y renovarte.",

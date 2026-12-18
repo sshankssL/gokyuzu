@@ -1,4 +1,4 @@
-/* Yedi Gök 0.8.8 · ru dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.8.9 · ru dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök V0.8.1 — daily reading variants (Russian). Second and third phrasings of texts that come round in cycles
    (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character, weekday, topic summaries, "Коротко").
    The main text is in lang_ru.js; here there are two more options for each. Same keys and order as cesit_tr.js.
@@ -271,6 +271,55 @@ return {
 };
 })();
 if(typeof module!=="undefined")module.exports=EK4_RU;
+/* Yedi Gök — V0.8.9: тексты визуального обновления (русский). Не заморожены. Те же ключи, что в ek5_tr.js. */
+var EK5_RU={
+ daha:"Ещё",
+ ayarlar:"Настройки",
+ ayarlarP:"Язык, интересы, размер текста и вид",
+ ayarlaraGit:"Настройки",
+ bugun:"Сегодня",
+ puanEt:(n,k)=>`Оценка дня ${n} из 5: ${k}`,
+ bugunTum:"Весь день целиком",
+ kartlarEt:"Коротко о сегодняшнем дне",
+ gunKart:"Карта дня",
+ gunKartP:"Вытяни карту: она не меняется весь день",
+ ay:"Луна",
+ ayP:(loc,faz)=>`${faz} ${loc}`,
+ olay:"Скоро на небе",
+ masal:"Сказка на эту ночь",
+ hosP:"Введи данные рождения один раз, и каждое утро тебя будет ждать твоё толкование.",
+ kar:{
+  adim:(i,n)=>`Шаг ${i} из ${n}`,
+  ilerleme:"Ход заполнения",
+  dilSoru:"На каком языке будем говорить?",
+  deger:[["Бесплатно","Ни платных гадалок, ни кредитов, ни подписки."],["Без аккаунта","Не нужны регистрация и почта."],["Без интернета","Всё считается на этом телефоне; твои данные никуда не уходят."],["Пять систем сразу","Западная, ведическая, китайская и японская астрология, нумерология и ещё таро."]],
+  dogumSoru:"Когда и где ты родился(-ась)?",
+  dogumP:"По этим данным строится твоя карта. Обязательны только имя и дата рождения.",
+  saatYok:"Не знаешь время рождения? Отметь галочку: всё, кроме асцендента и домов, будет работать.",
+  ilgiSoru:"Что тебе интереснее всего?",
+  ilgiP:"С этого откроются первое толкование и главный экран. Потом можно поменять в настройках.",
+  ileri:"Далее",
+  geri:"Назад",
+  ornek:"Сначала посмотреть пример",
+  gec:"Пока пропустить",
+  dilIndiriliyor:"Загружается языковой пакет…",
+  dilHata:"Языковой пакет не загрузился. Проверь подключение к интернету и попробуй ещё раз.",
+  yeniden:"Попробовать ещё раз"
+ },
+ durum:{
+  hataB:"Этот раздел не открылся",
+  hataP:"Твои данные на месте, ничего не удалено. Обычно помогает перезагрузить страницу.",
+  yenile:"Перезагрузить страницу"
+ },
+ tema:{
+  baslik:"Попробовать тему",
+  aciklama:"Три черновых вида. Нажми на один, и все экраны сразу перейдут на него. Выбор хранится только на этом телефоне.",
+  A:["Фиолетовая ночь","Нынешний фиолетовый, тоньше"],
+  B:["Синее с золотом","Цвета заставки"],
+  C:["Рассвет","Морская синь перед восходом"]
+ }
+};
+if(typeof module!=="undefined")module.exports=EK5_RU;
 /* Yedi Gök V0.8.1 — Russian texts of the V0.7.5 "30-day release" additions (V0.7.4 tone: «ты», short, warm, no false promises).
    Daily reading "what changed today", background influences, topic tips, first-launch question, settings, tarot journal, sky events.
    Same keys as ek_tr.js. Planet names that arrive as Turkish keys are rendered through PN; house numbers as «5-й дом». */
@@ -509,7 +558,7 @@ return {LC:"ru",PN,
  dayLine:(ph,l,pc)=>`${ph}, Луна ${l} (освещена на ${pc}%).`,
  /* angel numbers; each D[i] has exactly one colon: gun.js uses the part after it */
  angHead:"Ангельские числа",
- angNote:"В нумерологии считается, что если одно и то же число снова и снова попадается на глаза (на часах, на номере машины, в чеке), это послание. Введи число, которое ты видишь.",
+ angNote:"В народе считается, что если одно и то же число снова и снова попадается на глаза (на часах, на номере машины, в чеке), это послание. Введи число, которое ты видишь.",
  angPh:"например, 444 или 11:11",angBtn:"Что оно говорит?",angToday:"Число дня",
  angTodayWhy:(n)=>`Твоё число личного дня — ${n}; если сегодня тебе попадётся это число, послание для тебя.`,
  angBad:"Введи число не длиннее шести цифр (например, 222, 1212 или 11:11).",
@@ -1167,7 +1216,7 @@ const SYS={"Placidus":"Плацидус","Porphyry":"Порфирий"};
 /* V0.8: sentence templates used inside the reading engine (reading.js). Planet and sign names arrive as Turkish keys. */
 const TX={
  yukAsc:"твоего восходящего знака",yukSun:"твоего солнечного знака",lblMoon:"твоего знака Луны",
- loveE:"Звезда богатства (в мужской карте — звезда партнёра)",loveK:"Звезда власти (в женской карте — звезда партнёра)",
+ loveE:"Звезда богатства (в мужской карте — звезда партнёра)",loveK:"Звезда власти (по старому правилу в женской карте — звезда партнёра)",
  annM:a=>` (месяц ${aG(a)})`,annY:a=>` (год ${aG(a)})`,
  moonIng:(t,to,h2,mhs)=>`В ${t} Луна переходит ${DAT[to]}; во второй половине дня на первый план выходит тема ${h2}-го дома (${mhs}).`,
  own1Moon:"Луна проходит по твоему собственному знаку Луны: день эмоционального обновления, прислушайся к внутреннему голосу.",own1Sun:"Луна проходит по твоему знаку: день, чтобы вернуться к себе и обновиться.",

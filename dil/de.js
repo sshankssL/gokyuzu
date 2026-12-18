@@ -1,4 +1,4 @@
-/* Yedi Gök 0.8.8 · de dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.8.9 · de dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök (Sieben Himmel) — tägliche Varianten, Deutsch (V0.8.4). Gleiche Schlüssel und Reihenfolge wie cesit_tr.js; aus dem Türkischen übertragen, „du“, geschlechtsneutral.
    Zweite und dritte Fassungen der Texte, die in Zyklen wiederkehren (Haus des Mondes, Mondphase, Tara, persönlicher Tag, Neun-Sterne-Ki,
    BaZi-Tagescharakter, Wochentag, Themen-Zusammenfassungen, „Kurz gesagt“). Der Haupttext steht in lang_de.js; hier gibt es je zwei weitere Fassungen.
@@ -275,6 +275,55 @@ return {
 };
 })();
 if(typeof module!=="undefined")module.exports=EK4_DE;
+/* Yedi Gök — V0.8.9: Texte der visuellen Überarbeitung (Deutsch). Nicht eingefroren. Gleiche Schlüssel wie ek5_tr.js. */
+var EK5_DE={
+ daha:"Mehr",
+ ayarlar:"Einstellungen",
+ ayarlarP:"Sprache, Interessen, Schriftgröße und Aussehen",
+ ayarlaraGit:"Einstellungen",
+ bugun:"Heute",
+ puanEt:(n,k)=>`Tageswert ${n} von 5: ${k}`,
+ bugunTum:"Der ganze Tag",
+ kartlarEt:"Ein kurzer Blick auf heute",
+ gunKart:"Tageskarte",
+ gunKartP:"Zieh eine Karte; sie bleibt den ganzen Tag gleich",
+ ay:"Mond",
+ ayP:(loc,faz)=>`${faz} ${loc}`,
+ olay:"Demnächst am Himmel",
+ masal:"Die Geschichte für heute Nacht",
+ hosP:"Gib deine Geburtsdaten einmal ein, dann wartet jeden Morgen deine eigene Deutung auf dich.",
+ kar:{
+  adim:(i,n)=>`Schritt ${i} von ${n}`,
+  ilerleme:"Fortschritt",
+  dilSoru:"In welcher Sprache sprechen wir?",
+  deger:[["Kostenlos","Keine bezahlten Wahrsager, keine Credits, kein Abo."],["Ohne Konto","Keine Anmeldung, keine E-Mail."],["Ohne Internet","Alles wird auf diesem Handy berechnet; deine Daten gehen nirgendwohin."],["Fünf Systeme in einem","Westliche, vedische, chinesische und japanische Astrologie, Numerologie, dazu Tarot."]],
+  dogumSoru:"Wann und wo bist du geboren?",
+  dogumP:"Dein Horoskop wird aus diesen Angaben berechnet. Nur Name und Geburtsdatum sind Pflicht.",
+  saatYok:"Du kennst deine Geburtszeit nicht? Setz das Häkchen; alles außer Aszendent und Häusern funktioniert.",
+  ilgiSoru:"Was interessiert dich am meisten?",
+  ilgiP:"Danach richten sich deine erste Deutung und die Startseite. Später kannst du es in den Einstellungen ändern.",
+  ileri:"Weiter",
+  geri:"Zurück",
+  ornek:"Erst ein Beispiel ansehen",
+  gec:"Jetzt nicht",
+  dilIndiriliyor:"Sprachpaket wird geladen…",
+  dilHata:"Das Sprachpaket wurde nicht geladen. Prüfe deine Internetverbindung und versuch es noch einmal.",
+  yeniden:"Noch einmal versuchen"
+ },
+ durum:{
+  hataB:"Dieser Bereich ließ sich nicht öffnen",
+  hataP:"Deine Daten sind noch da; nichts wurde gelöscht. Meist hilft es, die Seite neu zu laden.",
+  yenile:"Seite neu laden"
+ },
+ tema:{
+  baslik:"Thema ausprobieren",
+  aciklama:"Drei Entwürfe. Tipp einen an, und alle Bildschirme wechseln sofort. Die Wahl bleibt nur auf diesem Handy.",
+  A:["Violette Nacht","Das heutige Violett, verfeinert"],
+  B:["Nachtblau und Gold","Die Farben des Startbildschirms"],
+  C:["Morgendämmerung","Meeresblau vor Sonnenaufgang"]
+ }
+};
+if(typeof module!=="undefined")module.exports=EK5_DE;
 /* Yedi Gök (Sieben Himmel) — German texts of the V0.7.5 "30-day release" additions (V0.8.4; V0.7.4 tone: "du", short, warm, no false promises).
    Daily reading "what changed today", background influences, topic tips, first-launch question, settings, tarot journal, sky events.
    Same keys as ek_tr.js. Planet names that arrive as Turkish keys are rendered through PN. Every sentence to the reader is gender-neutral.
@@ -517,7 +566,7 @@ return {LC:"de",PN,
  dayLine:(ph,l,pc)=>`${ph}, Mond ${l} (${pc}\u00a0% beleuchtet).`,
  /* angel numbers */
  angHead:"Engelszahlen",
- angNote:"In der Numerologie gilt es als Botschaft, wenn du immer wieder dieselbe Zahl siehst, auf der Uhr, einem Nummernschild oder einem Kassenzettel. Gib die Zahl ein, die du siehst.",
+ angNote:"Im Volksglauben gilt es als Botschaft, wenn du immer wieder dieselbe Zahl siehst, auf der Uhr, einem Nummernschild oder einem Kassenzettel. Gib die Zahl ein, die du siehst.",
  angPh:"z. B. 444 oder 11:11",angBtn:"Was sagt sie?",angToday:"Zahl des Tages",
  angTodayWhy:(n)=>`Deine persönliche Tageszahl ist die ${n}; wenn du diese Zahl heute siehst, ist die Botschaft für dich.`,
  angBad:"Gib eine Zahl mit höchstens sechs Ziffern ein (zum Beispiel 222, 1212 oder 11:11).",
@@ -1154,7 +1203,7 @@ const nlA=n=>Array.isArray(n)?nl(n.map(artA)):artA(n);
    Dasha-Herrscher, Horoskopherrscher u. Ä. kommen schon deutsch (pn), pA() nimmt beides. */
 const TX={
  yukAsc:"deinem Aszendenten",yukSun:"deinem Sonnenzeichen",lblMoon:"deinem Mondzeichen",/* dative: always after "ab" */
- loveE:"Reichtumsstern (der Partnerstern im Horoskop eines Mannes)",loveK:"Autoritätsstern (der Partnerstern im Horoskop einer Frau)",
+ loveE:"Reichtumsstern (der Partnerstern im Horoskop eines Mannes)",loveK:"Autoritätsstern (nach alter Regel der Partnerstern im Horoskop einer Frau)",
  annM:a=>` (${a}-Monat)`,annY:a=>` (${a}-Jahr)`,
  moonIng:(t,to,h2,mhs)=>`Um ${t} Uhr wechselt der Mond ${DAT[to]}; in der zweiten Tageshälfte rückt das Thema des ${H(h2)} Hauses (${mhs}) nach vorn.`,
  own1Moon:"Der Mond läuft durch dein eigenes Mondzeichen: ein Tag der emotionalen Erneuerung; hör auf deine innere Stimme.",own1Sun:"Der Mond läuft durch dein Zeichen: ein Tag, um zu dir zurückzukehren und neue Kraft zu schöpfen.",

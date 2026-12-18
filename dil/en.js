@@ -1,4 +1,4 @@
-/* Yedi Gök 0.8.8 · en dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.8.9 · en dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök V0.8 — daily reading variants (English). Second and third phrasings of texts that come round in cycles
    (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character, weekday, topic summaries, "In short").
    The main text is in lang_en.js; here there are two more options for each. Same keys and order as cesit_tr.js. */
@@ -229,7 +229,7 @@ return {
    kendi:({P,S})=>`${cap(P)} in its own sign (${S})`,
    yucelim:({P,S})=>`${cap(P)} exalted (${S})`,
    karsilikli:({A,B})=>`${cap(A)} and ${B} in each other's signs (mutual reception)`,
-   yukselende:({P})=>`${cap(P)} on the rising point`,
+   yukselende:({P})=>`${cap(P)} on the Ascendant`,
    tepede:({P})=>`${cap(P)} at the top of the sky (MC)`,
    element:({E,n})=>`Strongest element: ${E} (${n} planets)`
   },
@@ -262,6 +262,55 @@ return {
 };
 })();
 if(typeof module!=="undefined")module.exports=EK4_EN;
+/* Yedi Gök — V0.8.9 visual pass texts (English). Not frozen. Same keys as ek5_tr.js. */
+var EK5_EN={
+ daha:"More",
+ ayarlar:"Settings",
+ ayarlarP:"Language, interests, text size and look",
+ ayarlaraGit:"Settings",
+ bugun:"Today",
+ puanEt:(n,k)=>`Today's score ${n} out of 5: ${k}`,
+ bugunTum:"All of today",
+ kartlarEt:"A quick look at today",
+ gunKart:"Card of the day",
+ gunKartP:"Draw a card; it stays the same all day",
+ ay:"Moon",
+ ayP:(loc,faz)=>`${faz} ${loc}`,
+ olay:"Coming up in the sky",
+ masal:"Tonight's story",
+ hosP:"Enter your birth details once, and every morning your own reading will be waiting.",
+ kar:{
+  adim:(i,n)=>`Step ${i} of ${n}`,
+  ilerleme:"Progress",
+  dilSoru:"Which language shall we use?",
+  deger:[["Free","No paid readers, no credits, no subscription."],["No account","No sign-up, no email."],["Works offline","Everything is calculated on this phone; your details go nowhere."],["Five systems in one","Western, Vedic, Chinese and Japanese astrology and numerology, plus tarot."]],
+  dogumSoru:"When and where were you born?",
+  dogumP:"Your chart is drawn from these details. Only your name and birth date are required.",
+  saatYok:"Don't know your birth time? Tick the box; everything except the rising sign and houses still works.",
+  ilgiSoru:"What interests you most?",
+  ilgiP:"Your first reading and home screen open with this. You can change it later in Settings.",
+  ileri:"Next",
+  geri:"Back",
+  ornek:"Try an example first",
+  gec:"Skip for now",
+  dilIndiriliyor:"Downloading the language pack…",
+  dilHata:"The language pack didn't download. Check your internet connection and try again.",
+  yeniden:"Try again"
+ },
+ durum:{
+  hataB:"This section couldn't open",
+  hataP:"Your details are safe; nothing was deleted. Reloading the page usually fixes it.",
+  yenile:"Reload the page"
+ },
+ tema:{
+  baslik:"Try a theme",
+  aciklama:"Three draft looks. Tap one and every screen switches to it at once. The choice is kept only on this phone.",
+  A:["Purple night","Today's purple, refined"],
+  B:["Navy and gold","The colours of the opening screen"],
+  C:["Dawn","The sea blue before daybreak"]
+ }
+};
+if(typeof module!=="undefined")module.exports=EK5_EN;
 /* Yedi Gök V0.8 — English texts of the V0.7.5 "30-day release" additions (in the V0.7.4 tone: speaking to "you", short, warm, no false promises).
    Daily reading "what changed today", background influences, topic tips, first-launch question, settings, tarot journal, sky events.
    Same keys as ek_tr.js. Planet names that arrive as Turkish keys are rendered through PN. */
@@ -491,7 +540,7 @@ return {LC:"en",PN,
  dayLine:(ph,l,pc)=>`${ph}, Moon ${l} (${pc}% lit).`,
  /* angel numbers */
  angHead:"Angel numbers",
- angNote:"In numerology, seeing the same number again and again (on a clock, a number plate or a receipt) is taken as a message. Type the number you see.",
+ angNote:"In popular belief, seeing the same number again and again (on a clock, a number plate or a receipt) is taken as a message. Type the number you see.",
  angPh:"e.g. 444 or 11:11",angBtn:"What does it say?",angToday:"Today's number",
  angTodayWhy:(n)=>`Your personal day number is ${n}; if you see this number today, the message is for you.`,
  angBad:"Type a number of up to six digits (for example 222, 1212 or 11:11).",
@@ -589,7 +638,7 @@ var KAYNAK_EN={
   "Chinese: BaZi (four pillars); the year and month change at Lichun and the solar terms, and the hour pillar uses true solar time. The ten gods and stars follow the tables of the Ziping tradition.",
   "Japanese: Kigaku (Nine Star Ki); the year changes at Risshun.",
   "Numerology: the Pythagorean method; master numbers 11 and 22 are kept. Compound number meanings for the day of the month agree with Cheiro's Book of Numbers.",
-  "Destiny Matrix: Natalia Ladini's modern method, with the 22 major arcana in Marseille order.",
+  "Destiny Matrix: Natalia Ladini's modern method, with the 22 Major Arcana in Marseille order.",
   "Wheel of the Day: planetary hours in Chaldean order, unequal hours from sunrise to sunset (as in Lilly's table). Thai day colours and folk customs are labelled as such.",
   "Tarot: the Rider–Waite–Smith deck (1909). The stories in the Library are retold from Aratus, Hyginus and Erzurumlu İbrahim Hakkı's Marifetname (1757)."]},
  {h:"Where we simplify",p:[
@@ -1099,7 +1148,7 @@ const nl=l=>l.length>1?l.slice(0,-1).join(", ")+" and "+l[l.length-1]:l.join("")
 /* V0.8: sentence templates used inside the reading engine (reading.js). Planet and sign names arrive as Turkish keys. */
 const TX={
  yukAsc:"your rising sign",yukSun:"your Sun sign",lblMoon:"your Moon sign",
- loveE:"Wealth star (the partner star in a man's chart)",loveK:"Authority star (the partner star in a woman's chart)",
+ loveE:"Wealth star (the partner star in a man's chart)",loveK:"Authority star (by the old rule, the partner star in a woman's chart)",
  annM:a=>` (${a} month)`,annY:a=>` (${a} year)`,
  moonIng:(t,to,h2,mhs)=>`The Moon moves ${DAT[to]} at ${t}; in the second half of the day, the theme of the ${H(h2)} house (${mhs}) comes forward.`,
  own1Moon:"The Moon is passing through your own Moon sign: a day of emotional renewal; listen to your inner voice.",own1Sun:"The Moon is passing through your sign: a day to come back to yourself and renew.",
