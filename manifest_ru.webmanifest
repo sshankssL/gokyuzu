@@ -3,9 +3,9 @@
   "short_name": "Yedi Gök",
   "description": "Семь небес: твоё небо с семи сторон. Натальная карта, прогнозы на день и на год, таро. Всё считается на твоём устройстве.",
   "lang": "ru",
-  "id": "./",
-  "start_url": "./",
-  "scope": "./",
+  "id": "/gokyuzu/",
+  "start_url": "/gokyuzu/",
+  "scope": "/gokyuzu/",
   "display": "standalone",
   "background_color": "#120e19",
   "theme_color": "#120e19",
@@ -23,10 +23,89 @@
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "categories": [
+    "lifestyle",
+    "entertainment",
+    "books"
+  ],
+  "shortcuts": [
+    {
+      "name": "Сегодня",
+      "short_name": "Сегодня",
+      "description": "Прогноз на сегодня",
+      "url": "/gokyuzu/?git=bugun",
+      "icons": [
+        {
+          "src": "icons/k-bugun.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Карта дня",
+      "short_name": "Карта дня",
+      "description": "Таро: карта на сегодня",
+      "url": "/gokyuzu/?git=kart",
+      "icons": [
+        {
+          "src": "icons/k-kart.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Расклад",
+      "short_name": "Расклад",
+      "description": "Таро: задай вопрос и вытяни карты",
+      "url": "/gokyuzu/?git=fal",
+      "icons": [
+        {
+          "src": "icons/k-fal.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "img/ekran/ru_2.webp",
+      "sizes": "540x960",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Сегодня"
+    },
+    {
+      "src": "img/ekran/ru_3.webp",
+      "sizes": "540x960",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Карта дня"
+    },
+    {
+      "src": "img/ekran/ru_4.webp",
+      "sizes": "540x960",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Расклад"
+    }
+  ],
+  "display_override": [
+    "standalone"
+  ],
+  "orientation": "portrait"
 }

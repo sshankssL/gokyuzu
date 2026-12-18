@@ -1,4 +1,4 @@
-/* Yedi Gök 0.8.9 · en dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.0 · en dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök V0.8 — daily reading variants (English). Second and third phrasings of texts that come round in cycles
    (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character, weekday, topic summaries, "In short").
    The main text is in lang_en.js; here there are two more options for each. Same keys and order as cesit_tr.js. */
@@ -262,7 +262,7 @@ return {
 };
 })();
 if(typeof module!=="undefined")module.exports=EK4_EN;
-/* Yedi Gök — V0.8.9 visual pass texts (English). Not frozen. Same keys as ek5_tr.js. */
+/* Yedi Gök — V0.8.9 visual pass texts (English). Frozen with V0.9.0. Same keys as ek5_tr.js. */
 var EK5_EN={
  daha:"More",
  ayarlar:"Settings",
@@ -283,7 +283,8 @@ var EK5_EN={
   adim:(i,n)=>`Step ${i} of ${n}`,
   ilerleme:"Progress",
   dilSoru:"Which language shall we use?",
-  deger:[["Free","No paid readers, no credits, no subscription."],["No account","No sign-up, no email."],["Works offline","Everything is calculated on this phone; your details go nowhere."],["Five systems in one","Western, Vedic, Chinese and Japanese astrology and numerology, plus tarot."]],
+  deger:[["Free","No paid readers, no credits, no subscription."],["No sign-up","No membership, no email."],["Works offline","After the first launch it works without internet too."],["Five systems in one","Western, Vedic, Chinese and Japanese astrology and numerology, plus tarot."]],
+  gizli:"Everything is calculated on this phone; your details go nowhere.",
   dogumSoru:"When and where were you born?",
   dogumP:"Your chart is drawn from these details. Only your name and birth date are required.",
   saatYok:"Don't know your birth time? Tick the box; everything except the rising sign and houses still works.",
@@ -311,6 +312,26 @@ var EK5_EN={
  }
 };
 if(typeof module!=="undefined")module.exports=EK5_EN;
+/* Yedi Gök — V0.9.0 new texts (English). Not frozen yet. Same keys as ek6_tr.js. */
+var EK6_EN={
+ konuT:"Your reading for today",
+ yasal:{bag:"Privacy and terms",ac:"Privacy, terms of use and contact (opens in a new tab)"},
+ tasi:{
+  baslik:"Yedi Gök has a new address",
+  metin:a=>`Yedi Gök now lives at ${a}. Your profiles, readings and notes are stored on this phone and don't move to the new address by themselves. You can move them with one tap; nothing goes to a server.`,
+  dugme:"Move my data",
+  buyuk:"Your data was too large for a link, so it was saved as a moving file. At the new address, go to Profile → Profile backup → Import and choose this file.",
+  git:a=>`Open ${a}`,
+  hataB:"Couldn't open the move",
+  hata:"The data couldn't be read. Tap \"Move my data\" again at the old address.",
+  gelenB:"Your data has arrived",
+  gelenP:(p,f)=>`${p} ${p===1?"profile":"profiles"}${f?`, ${f} ${f===1?"reading":"readings"}`:""} came from the old address. Add them to this phone?`,
+  al:"Import",
+  vazgec:"Cancel",
+  tamam:"OK",
+  bitti:"Your data is in. Yedi Gök is reopening."
+ }
+};
 /* Yedi Gök V0.8 — English texts of the V0.7.5 "30-day release" additions (in the V0.7.4 tone: speaking to "you", short, warm, no false promises).
    Daily reading "what changed today", background influences, topic tips, first-launch question, settings, tarot journal, sky events.
    Same keys as ek_tr.js. Planet names that arrive as Turkish keys are rendered through PN. */

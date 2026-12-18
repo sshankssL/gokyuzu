@@ -3,9 +3,9 @@
   "short_name": "Yedi Gök",
   "description": "Seven Heavens: your sky from seven angles. Birth chart, daily and yearly readings, tarot. Everything is calculated on your device.",
   "lang": "en",
-  "id": "./",
-  "start_url": "./",
-  "scope": "./",
+  "id": "/gokyuzu/",
+  "start_url": "/gokyuzu/",
+  "scope": "/gokyuzu/",
   "display": "standalone",
   "background_color": "#120e19",
   "theme_color": "#120e19",
@@ -23,10 +23,89 @@
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "categories": [
+    "lifestyle",
+    "entertainment",
+    "books"
+  ],
+  "shortcuts": [
+    {
+      "name": "Today",
+      "short_name": "Today",
+      "description": "Today's reading",
+      "url": "/gokyuzu/?git=bugun",
+      "icons": [
+        {
+          "src": "icons/k-bugun.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Card of the day",
+      "short_name": "Card of the day",
+      "description": "Tarot: today's card",
+      "url": "/gokyuzu/?git=kart",
+      "icons": [
+        {
+          "src": "icons/k-kart.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Tarot reading",
+      "short_name": "Tarot reading",
+      "description": "Tarot: ask and draw cards",
+      "url": "/gokyuzu/?git=fal",
+      "icons": [
+        {
+          "src": "icons/k-fal.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "img/ekran/en_2.webp",
+      "sizes": "540x960",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Today"
+    },
+    {
+      "src": "img/ekran/en_3.webp",
+      "sizes": "540x960",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Card of the day"
+    },
+    {
+      "src": "img/ekran/en_4.webp",
+      "sizes": "540x960",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Tarot reading"
+    }
+  ],
+  "display_override": [
+    "standalone"
+  ],
+  "orientation": "portrait"
 }

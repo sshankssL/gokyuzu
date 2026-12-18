@@ -1,4 +1,4 @@
-/* Yedi Gök 0.8.9 · de dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.0 · de dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök (Sieben Himmel) — tägliche Varianten, Deutsch (V0.8.4). Gleiche Schlüssel und Reihenfolge wie cesit_tr.js; aus dem Türkischen übertragen, „du“, geschlechtsneutral.
    Zweite und dritte Fassungen der Texte, die in Zyklen wiederkehren (Haus des Mondes, Mondphase, Tara, persönlicher Tag, Neun-Sterne-Ki,
    BaZi-Tagescharakter, Wochentag, Themen-Zusammenfassungen, „Kurz gesagt“). Der Haupttext steht in lang_de.js; hier gibt es je zwei weitere Fassungen.
@@ -275,7 +275,7 @@ return {
 };
 })();
 if(typeof module!=="undefined")module.exports=EK4_DE;
-/* Yedi Gök — V0.8.9: Texte der visuellen Überarbeitung (Deutsch). Nicht eingefroren. Gleiche Schlüssel wie ek5_tr.js. */
+/* Yedi Gök — V0.8.9: Texte der visuellen Überarbeitung (Deutsch). Seit V0.9.0 eingefroren. Gleiche Schlüssel wie ek5_tr.js. */
 var EK5_DE={
  daha:"Mehr",
  ayarlar:"Einstellungen",
@@ -296,7 +296,8 @@ var EK5_DE={
   adim:(i,n)=>`Schritt ${i} von ${n}`,
   ilerleme:"Fortschritt",
   dilSoru:"In welcher Sprache sprechen wir?",
-  deger:[["Kostenlos","Keine bezahlten Wahrsager, keine Credits, kein Abo."],["Ohne Konto","Keine Anmeldung, keine E-Mail."],["Ohne Internet","Alles wird auf diesem Handy berechnet; deine Daten gehen nirgendwohin."],["Fünf Systeme in einem","Westliche, vedische, chinesische und japanische Astrologie, Numerologie, dazu Tarot."]],
+  deger:[["Kostenlos","Keine bezahlten Wahrsager, keine Credits, kein Abo."],["Ohne Anmeldung","Keine Mitgliedschaft, keine E-Mail."],["Ohne Internet","Nach dem ersten Start funktioniert es auch ohne Internet."],["Fünf Systeme in einem","Westliche, vedische, chinesische und japanische Astrologie, Numerologie, dazu Tarot."]],
+  gizli:"Alles wird auf diesem Handy berechnet; deine Daten gehen nirgendwohin.",
   dogumSoru:"Wann und wo bist du geboren?",
   dogumP:"Dein Horoskop wird aus diesen Angaben berechnet. Nur Name und Geburtsdatum sind Pflicht.",
   saatYok:"Du kennst deine Geburtszeit nicht? Setz das Häkchen; alles außer Aszendent und Häusern funktioniert.",
@@ -324,6 +325,26 @@ var EK5_DE={
  }
 };
 if(typeof module!=="undefined")module.exports=EK5_DE;
+/* Yedi Gök — neue Texte V0.9.0 (Deutsch). Noch nicht eingefroren. Gleiche Schlüssel wie ek6_tr.js. */
+var EK6_DE={
+ konuT:"Deine Deutung für heute",
+ yasal:{bag:"Datenschutz und Bedingungen",ac:"Datenschutz, Nutzungsbedingungen und Kontakt (öffnet in neuem Tab)"},
+ tasi:{
+  baslik:"Yedi Gök hat eine neue Adresse",
+  metin:a=>`Yedi Gök ist jetzt unter ${a} zu finden. Deine Profile, Legungen und Notizen liegen auf diesem Handy und ziehen nicht von selbst um. Mit einem Tippen nimmst du sie mit; nichts geht an einen Server.`,
+  dugme:"Meine Daten mitnehmen",
+  buyuk:"Deine Daten waren zu groß für einen Link und wurden als Umzugsdatei gespeichert. Öffne unter der neuen Adresse Profil → Profil-Sicherung → Importieren und wähle diese Datei.",
+  git:a=>`${a} öffnen`,
+  hataB:"Umzug ließ sich nicht öffnen",
+  hata:"Die Daten konnten nicht gelesen werden. Tippe unter der alten Adresse noch einmal auf „Meine Daten mitnehmen“.",
+  gelenB:"Deine Daten sind da",
+  gelenP:(p,f)=>`Von der alten Adresse: ${p} ${p===1?"Profil":"Profile"}${f?`, ${f} ${f===1?"Legung":"Legungen"}`:""}. Auf dieses Handy übernehmen?`,
+  al:"Übernehmen",
+  vazgec:"Abbrechen",
+  tamam:"OK",
+  bitti:"Deine Daten sind übernommen, Yedi Gök startet neu."
+ }
+};
 /* Yedi Gök (Sieben Himmel) — German texts of the V0.7.5 "30-day release" additions (V0.8.4; V0.7.4 tone: "du", short, warm, no false promises).
    Daily reading "what changed today", background influences, topic tips, first-launch question, settings, tarot journal, sky events.
    Same keys as ek_tr.js. Planet names that arrive as Turkish keys are rendered through PN. Every sentence to the reader is gender-neutral.

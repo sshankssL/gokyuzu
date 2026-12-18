@@ -1,4 +1,4 @@
-/* Yedi Gök 0.8.9 · ru dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.0 · ru dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök V0.8.1 — daily reading variants (Russian). Second and third phrasings of texts that come round in cycles
    (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character, weekday, topic summaries, "Коротко").
    The main text is in lang_ru.js; here there are two more options for each. Same keys and order as cesit_tr.js.
@@ -271,7 +271,7 @@ return {
 };
 })();
 if(typeof module!=="undefined")module.exports=EK4_RU;
-/* Yedi Gök — V0.8.9: тексты визуального обновления (русский). Не заморожены. Те же ключи, что в ek5_tr.js. */
+/* Yedi Gök — V0.8.9: тексты визуального обновления (русский). Заморожены с V0.9.0. Те же ключи, что в ek5_tr.js. */
 var EK5_RU={
  daha:"Ещё",
  ayarlar:"Настройки",
@@ -292,7 +292,8 @@ var EK5_RU={
   adim:(i,n)=>`Шаг ${i} из ${n}`,
   ilerleme:"Ход заполнения",
   dilSoru:"На каком языке будем говорить?",
-  deger:[["Бесплатно","Ни платных гадалок, ни кредитов, ни подписки."],["Без аккаунта","Не нужны регистрация и почта."],["Без интернета","Всё считается на этом телефоне; твои данные никуда не уходят."],["Пять систем сразу","Западная, ведическая, китайская и японская астрология, нумерология и ещё таро."]],
+  deger:[["Бесплатно","Ни платных гадалок, ни кредитов, ни подписки."],["Без регистрации","Не нужны членство и почта."],["Без интернета","После первого запуска работает и без интернета."],["Пять систем сразу","Западная, ведическая, китайская и японская астрология, нумерология и ещё таро."]],
+  gizli:"Всё считается на этом телефоне; твои данные никуда не уходят.",
   dogumSoru:"Когда и где ты родился(-ась)?",
   dogumP:"По этим данным строится твоя карта. Обязательны только имя и дата рождения.",
   saatYok:"Не знаешь время рождения? Отметь галочку: всё, кроме асцендента и домов, будет работать.",
@@ -320,6 +321,26 @@ var EK5_RU={
  }
 };
 if(typeof module!=="undefined")module.exports=EK5_RU;
+/* Yedi Gök — новые тексты V0.9.0 (русский). Ещё не заморожены. Те же ключи, что в ek6_tr.js. */
+var EK6_RU={
+ konuT:"Твой прогноз на сегодня",
+ yasal:{bag:"Конфиденциальность и условия",ac:"Конфиденциальность, условия использования и контакты (откроется в новой вкладке)"},
+ tasi:{
+  baslik:"У Yedi Gök новый адрес",
+  metin:a=>`Теперь Yedi Gök находится по адресу ${a}. Твои профили, расклады и заметки хранятся на этом телефоне и сами на новый адрес не переходят. Их можно перенести одним нажатием, ничего не отправляется на сервер.`,
+  dugme:"Перенести данные",
+  buyuk:"Данные не поместились в ссылку и сохранены как файл переноса. По новому адресу открой Профиль → Резервная копия профилей → Импорт и выбери этот файл.",
+  git:a=>`Открыть ${a}`,
+  hataB:"Не удалось открыть перенос",
+  hata:"Данные не прочитались. Нажми «Перенести данные» ещё раз по старому адресу.",
+  gelenB:"Твои данные пришли",
+  gelenP:(p,f)=>`Со старого адреса пришло: профилей: ${p}${f?`, раскладов: ${f}`:""}. Добавить их на этот телефон?`,
+  al:"Импортировать",
+  vazgec:"Отмена",
+  tamam:"ОК",
+  bitti:"Данные добавлены, Yedi Gök открывается заново."
+ }
+};
 /* Yedi Gök V0.8.1 — Russian texts of the V0.7.5 "30-day release" additions (V0.7.4 tone: «ты», short, warm, no false promises).
    Daily reading "what changed today", background influences, topic tips, first-launch question, settings, tarot journal, sky events.
    Same keys as ek_tr.js. Planet names that arrive as Turkish keys are rendered through PN; house numbers as «5-й дом». */
