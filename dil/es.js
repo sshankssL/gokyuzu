@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.1 · es dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.1.1 · es dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök (Siete cielos) — daily reading variants, Spanish (V0.8.2). Same keys as cesit_tr.js; translated from the Turkish, «tú», gender-neutral.
    Second and third wordings of the texts that repeat in cycles (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character,
    weekday, topic summaries, «En resumen»). The main text is in lang_es.js; here there are two more options for each.
@@ -341,7 +341,7 @@ var EK6_ES={
   bitti:"Tus datos ya están. Yedi Gök se vuelve a abrir."
  }
 };
-/* Yedi Gök — V0.9.1 new texts (Spanish). Not frozen yet. Same keys as ek7_tr.js. */
+/* Yedi Gök — V0.9.1 new texts (Spanish). Frozen with V0.9.1.1. Same keys as ek7_tr.js. */
 var EK7_ES={
  renk:{baslik:"Tema de color",not:"Tu elección se guarda solo en este teléfono.",varsayilan:"predeterminado"}
 };

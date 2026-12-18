@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.1 · ru dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.1.1 · ru dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök V0.8.1 — daily reading variants (Russian). Second and third phrasings of texts that come round in cycles
    (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character, weekday, topic summaries, "Коротко").
    The main text is in lang_ru.js; here there are two more options for each. Same keys and order as cesit_tr.js.
@@ -341,7 +341,7 @@ var EK6_RU={
   bitti:"Данные добавлены, Yedi Gök открывается заново."
  }
 };
-/* Yedi Gök — V0.9.1 new texts (Russian). Not frozen yet. Same keys as ek7_tr.js. */
+/* Yedi Gök — V0.9.1 new texts (Russian). Frozen with V0.9.1.1. Same keys as ek7_tr.js. */
 var EK7_RU={
  renk:{baslik:"Цветовая тема",not:"Выбор хранится только на этом телефоне.",varsayilan:"по умолчанию"}
 };
