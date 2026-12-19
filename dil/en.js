@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.1.2 · en dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.1.3 · en dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök V0.8 — daily reading variants (English). Second and third phrasings of texts that come round in cycles
    (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character, weekday, topic summaries, "In short").
    The main text is in lang_en.js; here there are two more options for each. Same keys and order as cesit_tr.js. */
@@ -337,13 +337,19 @@ var EK7_EN={
  renk:{baslik:"Colour theme",not:"Your choice is kept only on this phone.",varsayilan:"default"}
 };
 if(typeof module!=="undefined")module.exports=EK7_EN;
-/* Yedi Gök — V0.9.1.2 new texts (English). Not frozen yet: frozen after review. Same keys as ek8_tr.js. */
+/* Yedi Gök — V0.9.1.2 new texts (English). Frozen in V0.9.1.3 (approved); the night greeting (22–05) is the evening one. Same keys as ek8_tr.js. */
 var EK8_EN={
- selam:{sabah:"Good morning",ogle:"Good afternoon",aksam:"Good evening",gece:"Good night"},
+ selam:{sabah:"Good morning",ogle:"Good afternoon",aksam:"Good evening",gece:"Good evening"},
  selamAd:(s,ad)=>`${s}, ${ad}`,
  masal:{etiket:"Bedtime story on the home screen",not:"When on, tonight's story and the invitation on special nights appear on the home screen. The stories are always in the Library."}
 };
 if(typeof module!=="undefined")module.exports=EK8_EN;
+/* Yedi Gök — V0.9.1.3 new texts (English). Not frozen yet: frozen after review. Same keys as ek9_tr.js. */
+var EK9_EN={
+ benim:"This is me",
+ kaydedildi:ad=>`Saved ${ad}.`
+};
+if(typeof module!=="undefined")module.exports=EK9_EN;
 /* Yedi Gök V0.8 — English texts of the V0.7.5 "30-day release" additions (in the V0.7.4 tone: speaking to "you", short, warm, no false promises).
    Daily reading "what changed today", background influences, topic tips, first-launch question, settings, tarot journal, sky events.
    Same keys as ek_tr.js. Planet names that arrive as Turkish keys are rendered through PN. */

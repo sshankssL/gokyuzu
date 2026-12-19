@@ -7,8 +7,8 @@
   "start_url": "/gokyuzu/",
   "scope": "/gokyuzu/",
   "display": "standalone",
-  "background_color": "#080c24",
-  "theme_color": "#080c24",
+  "background_color": "#14101b",
+  "theme_color": "#14101b",
   "icons": [
     {
       "src": "icons/icon-48.png",
@@ -103,29 +103,6 @@
           "type": "image/png"
         }
       ]
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "img/ekran/de_2.webp",
-      "sizes": "540x960",
-      "type": "image/webp",
-      "form_factor": "narrow",
-      "label": "Heute"
-    },
-    {
-      "src": "img/ekran/de_3.webp",
-      "sizes": "540x960",
-      "type": "image/webp",
-      "form_factor": "narrow",
-      "label": "Tageskarte"
-    },
-    {
-      "src": "img/ekran/de_4.webp",
-      "sizes": "540x960",
-      "type": "image/webp",
-      "form_factor": "narrow",
-      "label": "Tarot legen"
     }
   ],
   "display_override": [

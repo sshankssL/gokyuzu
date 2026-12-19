@@ -313,6 +313,10 @@ html.m .tdeck.tum{overflow:visible;margin:10px 0 0}
 .mgun{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 0;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:15px/1.45 Literata,serif;text-align:left;cursor:pointer}
 .mgun .gtd{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.25)}
 .mgun span:not(.more){flex:1;min-width:0}.mgun .more{color:var(--lilac);font-size:18px}
+/* V0.9.1.3 (1): "Bu benim" düğmesi (telefonda özet kartında; masaüstündeki #benim telefonda gizli) */
+html.m #benim{display:none}
+#benim[aria-pressed="true"],.msum .mben[aria-pressed="true"]{border-color:var(--ys-altin,#e4c062);color:var(--ys-altin,#e4c062)}
+#benim[aria-pressed="true"]::before,.msum .mben[aria-pressed="true"]::before{content:"✓ ";content:"✓ "/""}
 
 </style>
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
@@ -631,31 +635,29 @@ html.mread-on,html.mread-on body{overflow:hidden}
 .olg b{color:var(--ok);font-weight:600}
 @media(max-width:600px){.kmasal{grid-template-columns:28px minmax(0,1fr)}.kmasal .kok{grid-column:2}.mrtxt p{font-size:18.5px;line-height:1.85}.mrin{padding:16px 18px 56px}}
 </style>
-<style id="ykcss">/* Yedi Gök — V0.8.7: açılış animasyonu, Yıldız Kartın, Gece ışığı.
+<style id="ykcss">/* Yedi Gök — V0.8.7: açılış animasyonu (V0.9.1.3: hilal ve yıldız), Yıldız Kartın, Gece ışığı.
    Lacivert–altın yalnız kartta ve açılışta; uygulamanın geri kalanı kendi temasında. */
 :root{--yk-lac:#0d1640;--yk-gece:#070a24;--yk-alt:#d9b45a;--yk-alt2:#f4dc95;--yk-ink:#f3ead2;--yk-mute:#c9bd9c}
 
-/* ---------- açılış ---------- */
+/* ---------- açılış (V0.9.1.3: hilal ve yıldız, en çok 2 sn; renk seçili temadan: A mor, B lacivert, C seher) ---------- */
 html.acvar,html.acvar body{overflow:hidden}
-.acilis{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
- background:radial-gradient(circle at 50% 42%,#14205a,var(--yk-gece) 72%);color:var(--yk-ink);
- animation:acSon .4s ease-in 2.1s forwards;contain:strict}
+.acilis{--ac-zemin:#14101b;--ac-isik:#4a1f55;--ac-altin:#e8c36d;
+ position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+ background:radial-gradient(circle at 50% 44%,var(--ac-isik),var(--ac-zemin) 70%);color:var(--yk-ink);
+ animation:acSon .4s ease-in 1.6s forwards;contain:strict}
+html[data-tema="B"] .acilis{--ac-zemin:#080c24;--ac-isik:#14205a;--ac-altin:#e4c062}
+html[data-tema="C"] .acilis{--ac-zemin:#0a1416;--ac-isik:#16393d;--ac-altin:#e8bb76}
 .acilis.acbitti{opacity:0;transition:opacity .25s;pointer-events:none}
-.acsv{width:min(86vw,62vh,420px);height:auto;overflow:visible}
-.acyer{fill:#3a7bd5;opacity:.95}
-.ach{opacity:.12;animation:acYan .35s ease-out calc(.15s + var(--i)*.17s) forwards}
-.achl{fill:none;stroke:var(--yk-alt);stroke-width:1.1}
-.acgz{fill:var(--yk-alt2)}
-.acis{fill:var(--yk-alt2);font:17px Georgia,"Times New Roman",serif;text-anchor:middle}
-.acad{fill:var(--yk-alt2);font:11.5px system-ui,sans-serif;text-anchor:middle;opacity:0;animation:acAd .7s ease calc(.15s + var(--i)*.17s) forwards}
-.acbas{text-align:center;opacity:0;animation:acYan .4s ease-out 1.45s forwards}
-.acbas b{display:block;font:600 clamp(28px,8vw,38px) Georgia,"Times New Roman",serif;letter-spacing:.12em;color:var(--yk-alt2)}
-.acbas span{display:block;color:var(--yk-mute);font:14px system-ui,sans-serif;margin-top:4px}
+.acsv{width:min(48vw,30vh,200px);height:auto;overflow:visible}
+.acisik{opacity:0;animation:acYan .6s ease-out .05s forwards}
+.achilal{fill:var(--ac-altin);opacity:0;transform:scale(.86);transform-origin:0 0;animation:acHilal .55s cubic-bezier(.2,.7,.2,1) .05s forwards}
+.acbas{text-align:center;opacity:0;animation:acYan .4s ease-out .55s forwards}
+.acbas b{display:block;font:600 clamp(28px,8vw,38px) Georgia,"Times New Roman",serif;letter-spacing:.12em;color:var(--ac-altin)}
 .acgec{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;min-height:44px;min-width:44px;padding:8px 16px;border-radius:22px;
- background:#0009;color:var(--yk-ink);border:1px solid #d9b45a88;font:15px system-ui,sans-serif;cursor:pointer}
-.acgec:focus-visible{outline:2px solid var(--yk-alt2);outline-offset:2px}
+ background:#0009;color:var(--yk-ink);border:1px solid color-mix(in srgb,var(--ac-altin) 55%,transparent);font:15px system-ui,sans-serif;cursor:pointer}
+.acgec:focus-visible{outline:2px solid var(--ac-altin);outline-offset:2px}
 @keyframes acYan{to{opacity:1}}
-@keyframes acAd{0%{opacity:0}30%{opacity:1}80%{opacity:1}100%{opacity:0}}
+@keyframes acHilal{to{opacity:1;transform:scale(1)}}
 @keyframes acSon{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.acilis{display:none!important}}
 
@@ -728,7 +730,7 @@ html.acvar,html.acvar body{overflow:hidden}
 <style id="tasarim">/* ===== Yedi Gök V0.8.9 · TASARIM SİSTEMİ (tek değişken dosyası) =====
    Bütün renkler, yazı ölçeği, boşluklar, köşeler ve parlama burada. Uygulamanın geri kalanı yalnız bu değişkenleri kullanır.
    Eski değişken adları (--bg, --panel, --ink, --mute, --coral, --lilac …) aşağıda bu değişkenlere bağlanır; eski kurallar değişmeden yeni temayı alır.
-   Üç tema: html[data-tema=A|B|C]; V0.9.1'den beri üçü de Ayarlar'da kalıcı "Renk teması". Varsayılan B (:root onun bloğunda).
+   Üç tema: html[data-tema=A|B|C]; V0.9.1'den beri üçü de Ayarlar'da kalıcı "Renk teması". Varsayılan A (V0.9.1.3; :root onun bloğunda).
    Kontrast: tools/kontrast.js bu dosyayı okur; her temada metin/yüzey çiftleri WCAG AA (4,5:1; büyük yazı ve çizgi 3:1). */
 
 /* ---- 1. Sabit ölçüler (temadan bağımsız) ---- */
@@ -763,19 +765,8 @@ html.acvar,html.acvar body{overflow:hidden}
    Her tema aynı 12 rol: zemin, yüzey, yüzey-2 (çukur: giriş kutusu), çizgi, güçlü çizgi (giriş kenarı, 3:1),
    metin, ikincil metin, altın vurgu, ikinci vurgu (tek), uyarı, olumlu, altın üstündeki yazı. Gökyüzü katmanı (--ys-gok) temanın gece rengini verir. */
 
-/* B · Lacivert ve altın (VARSAYILAN, V0.9.1): V0.8.7 açılışının ve Yıldız Kartın'ın renkleri.
-   :root'ta olduğu için A ve C'den ÖNCE durur; seçili tema (aynı ya da yüksek seçicilikle) sonra gelip ezer. */
-:root,html[data-tema="B"]{
- --ys-zemin:#080c24;--ys-yuzey:#111a3e;--ys-yuzey2:#060919;--ys-cizgi:#2a3768;--ys-cizgi-g:#6d7bb0;
- --ys-metin:#f4eedc;--ys-metin2:#c9c1a6;--ys-altin:#e4c062;--ys-vurgu:#9cbcff;--ys-uyari:#ff967d;--ys-olumlu:#9fd8a8;--ys-altin-ust:#14100a;
- --ys-parlama:0 0 0 1px rgba(228,192,98,.40),0 10px 30px rgba(0,0,0,.50),0 0 32px rgba(228,192,98,.12);
- --ys-golge:0 8px 24px rgba(0,0,0,.45);
- --ys-gok:radial-gradient(ellipse 70% 55% at 50% -5%,rgba(40,60,150,.45),transparent 70%),radial-gradient(ellipse 60% 40% at 90% 40%,rgba(228,192,98,.06),transparent 70%),linear-gradient(#0d1540,#080c24 55%,#05081a);
- --ys-gok-tarot:radial-gradient(ellipse 70% 55% at 85% 0%,rgba(60,50,140,.40),transparent 70%),radial-gradient(ellipse 60% 50% at 0% 45%,rgba(228,192,98,.08),transparent 70%),linear-gradient(#0e1236,#080a22 55%,#05071a);
- --ys-html:#070a20;
-}
-/* A · Mor gece: V0.8.6'daki morun incelmiş hâli (daha az doygun, altın vurgu kırmızının yerine) */
-html[data-tema="A"]{
+/* A · Mor gece (VARSAYILAN, V0.9.1.3): V0.8.6'daki morun incelmiş hâli (daha az doygun, altın vurgu kırmızının yerine) */
+:root,html[data-tema="A"]{
  --ys-zemin:#14101b;--ys-yuzey:#1e1828;--ys-yuzey2:#110d17;--ys-cizgi:#3a3149;--ys-cizgi-g:#7a6d90;
  --ys-metin:#f3eef8;--ys-metin2:#c6bdd4;--ys-altin:#e8c36d;--ys-vurgu:#b6a8f6;--ys-uyari:#ff8f76;--ys-olumlu:#93d4a1;--ys-altin-ust:#1a1208;
  --ys-parlama:0 0 0 1px rgba(232,195,109,.35),0 10px 30px rgba(0,0,0,.45),0 0 28px rgba(232,195,109,.10);
@@ -783,6 +774,17 @@ html[data-tema="A"]{
  --ys-gok:radial-gradient(ellipse 70% 55% at 12% 0%,rgba(122,96,210,.24),transparent 70%),radial-gradient(ellipse 60% 50% at 95% 30%,rgba(70,110,190,.12),transparent 70%),radial-gradient(ellipse 80% 45% at 50% 108%,rgba(232,195,109,.06),transparent 70%),linear-gradient(#171128,#13101b 55%,#0e0b13);
  --ys-gok-tarot:radial-gradient(ellipse 70% 55% at 85% 0%,rgba(140,60,110,.24),transparent 70%),radial-gradient(ellipse 60% 50% at 0% 45%,rgba(200,150,70,.10),transparent 70%),linear-gradient(#1b111b,#140d14 55%,#0e0a0e);
  --ys-html:#110d18;
+}
+/* B · Lacivert ve altın (V0.9.1–V0.9.1.2 varsayılanı; V0.9.1.3'ten beri seçenek): V0.8.7 açılışının ve Yıldız Kartın'ın renkleri.
+   V0.9.1.3: varsayılan A (Mor gece, uygulama simgesiyle aynı renk); :root A'nın bloğunda ve A, B'den ÖNCE durur (seçili tema sonra gelip ezer). */
+html[data-tema="B"]{
+ --ys-zemin:#080c24;--ys-yuzey:#111a3e;--ys-yuzey2:#060919;--ys-cizgi:#2a3768;--ys-cizgi-g:#6d7bb0;
+ --ys-metin:#f4eedc;--ys-metin2:#c9c1a6;--ys-altin:#e4c062;--ys-vurgu:#9cbcff;--ys-uyari:#ff967d;--ys-olumlu:#9fd8a8;--ys-altin-ust:#14100a;
+ --ys-parlama:0 0 0 1px rgba(228,192,98,.40),0 10px 30px rgba(0,0,0,.50),0 0 32px rgba(228,192,98,.12);
+ --ys-golge:0 8px 24px rgba(0,0,0,.45);
+ --ys-gok:radial-gradient(ellipse 70% 55% at 50% -5%,rgba(40,60,150,.45),transparent 70%),radial-gradient(ellipse 60% 40% at 90% 40%,rgba(228,192,98,.06),transparent 70%),linear-gradient(#0d1540,#080c24 55%,#05081a);
+ --ys-gok-tarot:radial-gradient(ellipse 70% 55% at 85% 0%,rgba(60,50,140,.40),transparent 70%),radial-gradient(ellipse 60% 50% at 0% 45%,rgba(228,192,98,.08),transparent 70%),linear-gradient(#0e1236,#080a22 55%,#05071a);
+ --ys-html:#070a20;
 }
 /* C · Seher (önerim): şafaktan hemen önceki gök: koyu deniz mavisi, ay gümüşü yazı, kehribar vurgu, cam yeşili ikinci vurgu.
    Neden: mor ve lacivert fal uygulamalarında çok kullanılıyor; Seher hem sakin hem ayırt edici, gece okurken gözü yormuyor. */
@@ -1049,9 +1051,50 @@ html.m #tasikart{display:none} /* V0.9.1: telefonda taşıma kartı yalnız ana 
 .ybugun .ybh h2.yselam{line-height:1.12;overflow-wrap:anywhere;hyphens:manual}
 @media (max-width:374px){.ybugun .ybh h2.yselam{font-size:26px}}
 .ay-masal .pick{margin-top:4px}
+
+/* ── §20 V0.9.1.3: yıllık yorum hesaplanırken (dokununca hemen) ─────────── */
+.ys-durum.yhesap{margin:var(--ys-b4) 0;border-style:solid}
+.yspin{width:28px;height:28px;border-radius:50%;border:3px solid color-mix(in srgb,var(--ys-altin) 22%,transparent);border-top-color:var(--ys-altin);animation:yspin 1s linear infinite}
+@keyframes yspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.yspin{animation:none}}
+
+/* ── §21 V0.9.1.3: Yazı boyu Ayarlar'ın en üstünde; büyük yazıda (A+, zoom) dar ekran kuralları ─────────── */
+#ayar .ay-yazi{margin:0 0 var(--ys-b4);padding:var(--ys-b3) var(--ys-b4);background:var(--ys-yuzey);border:1px solid color-mix(in srgb,var(--ys-altin) 40%,var(--ys-cizgi));border-radius:var(--ys-k-l)}
+#ayar .ay-yazi>b{display:block;font-size:var(--ys-y-l)}
+#ayar .ay-yazi .ay-yb{justify-content:space-between;margin-top:var(--ys-b2);gap:var(--ys-b3)}
+#ayar .ay-yazi .ay-yb button{min-width:64px;min-height:48px;font-size:18px;font-weight:600}
+#ayar .ay-yazi .ay-yb button[disabled]{opacity:.45}
+#ayar .ay-yazi .ayk{font-size:.78em}#ayar .ay-yazi .ayb{font-size:1.3em}
+#ayar .ay-yazi #aybs{font-size:18px;font-weight:600;min-width:4.5ch;text-align:center;color:var(--ys-metin)}
+/* yakınlaştırılmış (A+) sayfada etkin genişlik küçülür: ekran genişliğine bakan §6/§19 kuralları sınıfla da çalışır (yzSinif, app.html) */
+html.yz359 .ykartlar{grid-template-columns:minmax(0,1fr)}html.yz359 .ykartlar .ys-kart{min-height:0}
+html.yz374 .ybugun .ybh h2.yselam{font-size:26px}
+html.yz330 .ybugun .ybh{flex-wrap:wrap}html.yz330 .ybugun .ybh .ypuan{margin-left:auto}
+/* alt sekme yazıları büyük yazıda büyümez (beş sekme dar ekrana sığsın); simgeler büyür */
+html.yzb .mtabs button{font-size:calc(12px / var(--zm,1));white-space:nowrap;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis}
+html.yzb[lang=ru] .mtabs button{font-size:calc(11px / var(--zm,1))}
+/* uzun sözler (Almanca, Rusça) kart ve düğmede kırılır, taşmaz */
+html.yzb .ys-kart,html.yzb .panel,html.yzb .chip,html.yzb .ys-btn,html.yzb .btn{overflow-wrap:anywhere;min-width:0}
+html.yzb .chips{flex-wrap:wrap}
+/* V0.9.1.3 (madde 6): karşılamada yedi halka yerine uygulama simgesindeki hilal ve yıldız */
+.ykmarka svg.ykhilal{width:52px;height:52px;flex:none;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--ys-altin) 35%,transparent))}
+/* yazı boyu satırı dar ekranda büyük yazıyla da sığar (320 px × %135 ≈ 237 px): düğmeler 44 px, ara 6 */
+html.yz359 #ayard{padding:var(--ys-b3) var(--ys-b3)}
+html.yz359 #ayar .ay-yazi{padding:var(--ys-b2) var(--ys-b3)}
+html.yz359 #ayar .ay-yazi .ay-yb{gap:6px}
+html.yz359 #ayar .ay-yazi .ay-yb button{min-width:44px;padding:0 8px}
+html.yz359 #ayar .ay-yazi #aybs{min-width:3.6ch;font-size:16px}
+@media(max-width:350px){html.yzb .mtabs button{font-size:calc(11px / var(--zm,1))}html.yzb[lang=ru] .mtabs button{font-size:calc(10.5px / var(--zm,1))}}
+/* büyük yazıda Renk teması düğmeleri: renk şeridi adın üstüne çıkar, ad tam genişlik (Almanca/Rusça uzun adlar sığar, gerekirse hecelenir) */
+html.yzb .ytemalar button{grid-template-columns:minmax(0,1fr)}
+html.yzb .ytemalar .yornek{grid-row:auto}
+html.yzb .ytemalar small{grid-column:1}
+html.yzb .ytemalar .yad,html.yzb #ayar label.chk{overflow-wrap:anywhere;hyphens:auto}
+/* büyük yazıda dar ekran: ana sayfa kartlarında §17'deki küçültme (resim yer kalmazsa başlığın altına) */
+html.yz359 .ykartlar .ys-kart{padding:var(--ys-b3)}html.yz359 .ykartlar .ys-kt{font-size:15px}html.yz359 .ykartlar .yres{gap:6px;flex-wrap:wrap}html.yz359 .ykartlar .yres .ys-kt{flex:1 1 auto;min-width:min(100%,9em)}html.yz359 .ykartlar .yres>:not(.ys-kt){margin-left:auto}html.yz359 .ykartlar .ykartk{width:30px;height:50px}html.yz359 .ykartlar .yres .gmn{width:28px;height:28px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#080c24">
+<meta name="theme-color" content="#14101b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1074,21 +1117,23 @@ html.m #tasikart{display:none} /* V0.9.1: telefonda taşıma kartı yalnız ana 
 <body>
 <script>/* Yedi Gök V0.8.9 (V0.9.0 adres sabitleri, V0.9.1 kalıcı renk teması) — tema ve adres (sayfanın en başında çalışır, ekran boyanmadan önce)
    YG_ADRES: uygulamanın adresi TEK yerden. Alan adı alınınca yalnız bu satır değişir (paylaşım resimleri, QR, rapor altı hepsi buradan okur).
-   Renk teması (V0.9.1 kararı): üçü de kalır. B (Lacivert ve altın, VARSAYILAN) · A (Mor gece) · C (Seher).
-   Ayarlar → "Renk teması" ya da adres sonuna ?tema=A. Seçim yalnız bu telefonda saklanır (gokyuzu_tema; varsayılan seçilirse kayıt silinir).
-   Manifest, Play (twa-manifest), iPhone başlangıç ekranları ve mağaza görselleri varsayılan temaya (B) göre. */
+   Renk teması (V0.9.1 kararı): üçü de kalır. V0.9.1.3: A (Mor gece, VARSAYILAN; uygulama simgesiyle aynı renk) · B (Lacivert ve altın) · C (Seher).
+   Ayarlar → "Renk teması" ya da adres sonuna ?tema=B. Seçim yalnız bu telefonda saklanır (gokyuzu_tema; V0.9.1.3'ten beri her seçim yazılır).
+   Eski sürümler varsayılanı (B) seçince kaydı siliyordu: o kişiler ile hiç seçmemiş olanlar ayırt edilemez, ikisi de yeni varsayılanı (A) görür; A ya da C seçmiş olanların seçimi aynen kalır.
+   Manifest, Play (twa-manifest), iPhone başlangıç ekranları ve Play tanıtım görseli varsayılan temaya (A) göre. */
 /* V0.9.0: adresler build.py'deki sabitlerden yazılır (YAYIN_ADRESI, YENI_ADRES, ILETISIM). Elle değiştirme; build.py'de değiştir.
    YG_YAYIN: bu dosyaların yayınlandığı adres. YG_YENI: doluysa "Yedi Gök yeni adresinde" kartı çıkar ve paylaşım yeni adresi gösterir. */
 var YG_YAYIN="https://sshankssl.github.io/gokyuzu/",YG_YENI="",YG_ILETISIM="yedigok.app@gmail.com",YG_ADRES=YG_YENI||YG_YAYIN;
 function ygAdresKisa(){return YG_ADRES.replace(/^https?:\/\//,"").replace(/\/+$/,"")}
-var TEMALAR=["A","B","C"],TEMA_VARSAYILAN="B",TEMA_SIRA=["B","A","C"];  /* TEMA_SIRA: Ayarlar'daki düğme sırası (varsayılan önce) */
+var TEMALAR=["A","B","C"],TEMA_VARSAYILAN="A",TEMA_SIRA=["A","B","C"];  /* TEMA_SIRA: Ayarlar'daki düğme sırası (varsayılan önce) */
 /* tarayıcı çubuğu rengi (seçili temanın): tasarim.css'teki --ys-zemin ile aynı (getComputedStyle açılışta stili zorla hesaplatıyordu; testi app.html'de) */
 var TEMA_ZEMIN={A:"#14101b",B:"#080c24",C:"#0a1416"};
 function temaAl(){var t=null;try{var q=/[?&]tema=([ABCabc])\b/.exec(location.search);if(q)t=q[1].toUpperCase()}catch(e){}
  if(!t)try{t=localStorage.getItem("gokyuzu_tema")}catch(e){}
  return TEMALAR.indexOf(t)>=0?t:TEMA_VARSAYILAN}
 function temaUygula(t,kaydet){if(TEMALAR.indexOf(t)<0)t=TEMA_VARSAYILAN;var h=document.documentElement;h.setAttribute("data-tema",t);
- if(kaydet)try{if(t===TEMA_VARSAYILAN)localStorage.removeItem("gokyuzu_tema");else localStorage.setItem("gokyuzu_tema",t)}catch(e){}
+ /* V0.9.1.3: seçim her zaman yazılır (varsayılan seçilse de); böylece varsayılan bir gün yine değişirse seçen kişinin rengi değişmez */
+ if(kaydet)try{localStorage.setItem("gokyuzu_tema",t)}catch(e){}
   try{var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",TEMA_ZEMIN[t])}catch(e){}
  return t}
 temaUygula(temaAl(),false);
@@ -1130,20 +1175,19 @@ function uiDoldur(U,kok){var D=U&&U.dom;if(!D||typeof document==="undefined")ret
  var A=["placeholder","aria-label","title","alt"],E=[kok].concat([].slice.call(kok.querySelectorAll?kok.querySelectorAll("[placeholder],[aria-label],[title],[alt]"):[]));
  E.forEach(function(el){A.forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&v.slice(0,2)==="u:"){var k=v.slice(2);el.setAttribute(a,D[k]!=null?D[k]:k)}})})}
 </script>
-<script>/* Yedi Gök — V0.8.7 açılış animasyonu (görselsiz, SVG + CSS).
-   Günün ilk açılışında yedi halka içten dışa yanar: Ay, Merkür, Venüs, Güneş, Mars, Jüpiter, Satürn; sonra "Yedi Gök".
-   - Toplam en çok 2,5 sn (CSS: halkalar 0,15 sn'den başlar, başlık 1,45 sn, karartma 2,1–2,5 sn); "Geç" düğmesi.
+<script>/* Yedi Gök — açılış animasyonu (görselsiz, SVG + CSS). V0.8.7'de yedi halka; V0.9.1.3'ten beri uygulama simgesindeki hilal ve yıldız.
+   Günün ilk açılışında: altın hilal ve yıldız belirir, ardından "Yedi Gök" yazısı gelir; hepsi en çok 2 sn (CSS: hilal 0,05–0,6 sn, yazı 0,55–0,95 sn, kararma 1,6–2,0 sn); "Geç" düğmesi.
    - "Hareketi azalt" açıksa hiç oynamaz. Test sayfasında (#test) ve otomatik tarayıcıda oynamaz. #acilis adresiyle her zaman oynar (ekran görüntüsü için).
    - Bu betik sayfanın en başında, <body>'nin hemen ardından çalışır; ağır betikler arkada yüklenmeye devam eder (açılışı bekletmez).
      Zamanlama CSS animasyonuyla yapılır, betik zamanlayıcısı gerekmez: ana iş parçacığı meşgulken de akar.
-   - Dil paketleri bu noktada henüz yüklenmediği için açılışın birkaç kelimesi beş dilde burada durur (dil.js'teki DIL ile seçilir). */
+   - Dil paketleri bu noktada henüz yüklenmediği için birkaç kelime beş dilde burada durur (dil.js'teki DIL ile seçilir). alt: karşılamada adın altındaki satır ve ekran okuyucu etiketi. */
 var ACILIS_ANAHTAR="gokyuzu_acilis";
 var ACILIS_YAZI={
- tr:{p:["Ay","Merkür","Venüs","Güneş","Mars","Jüpiter","Satürn"],alt:"Ay'dan Satürn'e yedi kat gök",gec:"Geç"},
- en:{p:["Moon","Mercury","Venus","Sun","Mars","Jupiter","Saturn"],alt:"Seven heavens, from the Moon to Saturn",gec:"Skip"},
- ru:{p:["Луна","Меркурий","Венера","Солнце","Марс","Юпитер","Сатурн"],alt:"Семь небес, от Луны до Сатурна",gec:"Пропустить"},
- es:{p:["Luna","Mercurio","Venus","Sol","Marte","Júpiter","Saturno"],alt:"Siete cielos, de la Luna a Saturno",gec:"Saltar"},
- de:{p:["Mond","Merkur","Venus","Sonne","Mars","Jupiter","Saturn"],alt:"Sieben Himmel, vom Mond bis zum Saturn",gec:"Überspringen"}
+ tr:{alt:"Ay'dan Satürn'e yedi kat gök",gec:"Geç"},
+ en:{alt:"Seven heavens, from the Moon to Saturn",gec:"Skip"},
+ ru:{alt:"Семь небес, от Луны до Сатурна",gec:"Пропустить"},
+ es:{alt:"Siete cielos, de la Luna a Saturno",gec:"Saltar"},
+ de:{alt:"Sieben Himmel, vom Mond bis zum Saturn",gec:"Überspringen"}
 };
 /* oynamalı mı? (gün: cihazın yerel takvim günü) */
 function acilisGerekli(simdi){
@@ -1157,18 +1201,14 @@ function acilisGerekli(simdi){
  }catch(x){return false}
 }
 function acilisGun(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
-/* SVG: ortada küçük mavi yeryüzü, çevresinde yedi ince halka; her halkada gezegenin işareti ve adı */
-var ACILIS_ISARET=["☽","☿","♀","☉","♂","♃","♄"];
-function acilisSVG(T){var s='<svg class="acsv" viewBox="-180 -180 360 360" aria-hidden="true" focusable="false"><circle r="9" class="acyer"/>';
- for(var i=0;i<7;i++){var r=34+i*21,a=(-72+i*52)*Math.PI/180,x=(r*Math.cos(a)).toFixed(1),y=(r*Math.sin(a)).toFixed(1);
-  s+='<g class="ach" style="--i:'+i+'"><circle r="'+r+'" class="achl"/><circle cx="'+x+'" cy="'+y+'" r="3.2" class="acgz"/>'+
-   '<text x="'+x+'" y="'+(+y-7).toFixed(1)+'" class="acis">'+ACILIS_ISARET[i]+'\uFE0E</text>'+
-   '<text x="'+x+'" y="'+(+y+15).toFixed(1)+'" class="acad">'+acilisKac(T.p[i])+'</text></g>'}
- return s+'</svg>'}
+/* SVG: uygulama simgesindeki altın hilal ve sekiz kollu yıldız, arkasında yumuşak ışık. Yol ikon.js'teki HILAL_YOL ile aynı (ikon.js sayfada daha sonra yüklenir; uygulama içi test eşitliği denetler). */
+var ACILIS_HILAL="M14.1-120.2A121 121 0 1 0 116.4 32.6A98.1 98.1 0 1 1 14.1-120.2ZM76-22L49.7-15.3L61.2 5.7L40.2-5.8L33.5 20.5L26.8-5.8L5.8 5.7L17.3-15.3L-9-22L17.3-28.7L5.8-49.7L26.8-38.2L33.5-64.5L40.2-38.2L61.2-49.7L49.7-28.7Z";
+function acilisSVG(){return '<svg class="acsv" viewBox="-170 -170 340 340" aria-hidden="true" focusable="false"><defs><radialGradient id="acisikg"><stop offset="0" stop-color="var(--ac-altin)" stop-opacity=".30"/><stop offset="1" stop-color="var(--ac-altin)" stop-opacity="0"/></radialGradient></defs>'+
+ '<circle r="168" class="acisik" fill="url(#acisikg)"/><path class="achilal" d="'+ACILIS_HILAL+'"/></svg>'}
 function acilisKac(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function acilisKur(dil){var T=ACILIS_YAZI[dil]||ACILIS_YAZI.en;
  var k=document.createElement("div");k.id="acilis";k.className="acilis";k.setAttribute("role","dialog");k.setAttribute("aria-modal","true");k.setAttribute("aria-label",T.alt?("Yedi Gök · "+T.alt):"Yedi Gök");k.setAttribute("dir","ltr");
- k.innerHTML=acilisSVG(T)+'<div class="acbas"><b>Yedi Gök</b><span>'+T.alt+'</span></div>'+
+ k.innerHTML=acilisSVG()+'<div class="acbas"><b>Yedi Gök</b></div>'+
   '<button type="button" class="acgec" id="acgec">'+T.gec+'</button>';
  return k}
 function acilisBitir(){var k=document.getElementById("acilis");if(!k)return;k.classList.add("acbitti");
@@ -1189,17 +1229,17 @@ function acilisOyna(zorla){
  document.documentElement.classList.add("acvar");
  (document.body||document.documentElement).insertBefore(k,(document.body||document.documentElement).firstChild);
  k.querySelector(".acgec").addEventListener("click",acilisBitir);
- /* güvenlik: CSS animasyonu bitince (2,5 sn) kaldır; animasyon olayı gelmese de 2,6 sn'de kaldır */
+ /* güvenlik: CSS animasyonu bitince (2,0 sn) kaldır; animasyon olayı gelmese de 2,05 sn'de kaldır (en çok 2 sn kuralı) */
  k.addEventListener("animationend",function(e){if(e.target===k)acilisBitir()});
- setTimeout(acilisBitir,2600);
+ setTimeout(acilisBitir,2050);
  if(typeof window!=="undefined")window.ACILIS_MS=((typeof performance!=="undefined"&&performance.now)?performance.now():0)-t0;
  return true}
 if(typeof document!=="undefined")acilisOyna(false);
-if(typeof module!=="undefined")module.exports={acilisGerekli:acilisGerekli,acilisKarsilamaBekliyor:acilisKarsilamaBekliyor,acilisGun:acilisGun,acilisSVG:acilisSVG,ACILIS_YAZI:ACILIS_YAZI};
+if(typeof module!=="undefined")module.exports={acilisGerekli:acilisGerekli,acilisKarsilamaBekliyor:acilisKarsilamaBekliyor,acilisGun:acilisGun,acilisSVG:acilisSVG,ACILIS_YAZI:ACILIS_YAZI,ACILIS_HILAL:ACILIS_HILAL};
 </script>
 <div class="wrap">
 <h1><!--u:h1--></h1>
-<p class="sub"><span class="ver">V0.9.1.2</span><!--u:sub--></p>
+<p class="sub"><span class="ver">V0.9.1.3</span><!--u:sub--></p>
 
 <div id="tasikart"></div>
 <nav class="modes" aria-label="u:nav_label"><button type="button" data-m="gok" aria-pressed="true"><!--u:gok--></button><button type="button" data-m="gun" aria-pressed="false"><!--u:gun--></button><button type="button" data-m="tut" aria-pressed="false"><!--u:tut--></button><button type="button" data-m="kut" aria-pressed="false"><!--u:kut--></button><button type="button" data-m="tarot" aria-pressed="false"><!--u:tarot--></button><button type="button" data-m="rapor" aria-pressed="false"><!--u:rapor--></button></nav>
@@ -1268,7 +1308,7 @@ if(typeof module!=="undefined")module.exports={acilisGerekli:acilisGerekli,acili
   <select id="cins"><option value=""><!--u:cins_bos--></option><option value="K"><!--u:cins_K--></option><option value="E"><!--u:cins_E--></option></select>
   <div class="pick"><!--u:cins_not--></div>
   <div class="btns"><button class="btn main" type="submit"><!--u:submit--></button><button class="btn" type="button" id="kaydet"><!--u:kaydet--></button></div>
-  <div class="btns" style="margin-top:8px"><button class="btn" type="button" id="ornek"><!--u:ornek--></button><button class="btn warn" type="button" id="sil" hidden=""><!--u:sil--></button></div>
+  <div class="btns" style="margin-top:8px"><button class="btn" type="button" id="ornek"><!--u:ornek--></button><button class="btn" type="button" id="benim" hidden="" aria-pressed="false"></button><button class="btn warn" type="button" id="sil" hidden=""><!--u:sil--></button></div>
   <div class="okmsg" id="msg" role="status"></div>
   <div class="err" id="err" role="alert"></div>
   <details id="yedek"><summary><!--u:yedek_sum--></summary><p class="pick"><!--u:yedek_p--></p>
@@ -4263,15 +4303,23 @@ var EK7_TR={
 };
 if(typeof module!=="undefined")module.exports=EK7_TR;
 </script>
-<script>/* Yedi Gök — V0.9.1.2 yeni metinleri (Türkçe). Donmuş değil: okunup onaylanınca dondurulacak.
+<script>/* Yedi Gök — V0.9.1.2 yeni metinleri (Türkçe). V0.9.1.3: onaylandı, dondu; gece (22–05) selamı da "İyi akşamlar".
    Ana sayfa Bugün kartında saate göre selam (05–12 sabah, 12–18 öğle, 18–22 akşam, 22–05 gece) ve Ayarlar'daki "Ana sayfada gece masalı" seçeneği.
    Bugün etiketi ("Bugün · 18 Aralık Cuma") donmuş EK5.bugun'u kullanır. */
 var EK8_TR={
- selam:{sabah:"Günaydın",ogle:"İyi günler",aksam:"İyi akşamlar",gece:"İyi geceler"},
+ selam:{sabah:"Günaydın",ogle:"İyi günler",aksam:"İyi akşamlar",gece:"İyi akşamlar"},
  selamAd:(s,ad)=>`${s}, ${ad}`,
  masal:{etiket:"Ana sayfada gece masalı",not:"Açıksa ana sayfada bu gecenin masalı ve özel gecelerde masal daveti görünür. Masallar her zaman Kütüphane'de."}
 };
 if(typeof module!=="undefined")module.exports=EK8_TR;
+</script>
+<script>/* Yedi Gök — V0.9.1.3 yeni metinleri (Türkçe). Donmuş değil: okunup onaylanınca dondurulacak.
+   "Ben" profili: Profil'deki "Bu benim" düğmesi (ana sayfa bu kişinin) ve ana sayfa sahibi olmayan biri kaydedilince kısa ileti. */
+var EK9_TR={
+ benim:"Bu benim",
+ kaydedildi:ad=>`${ad} kaydedildi.`
+};
+if(typeof module!=="undefined")module.exports=EK9_TR;
 </script>
 <script>/* Yedi Gök V0.9.0 — yayın hazırlığı: iPhone Safari tanıma ve adres taşıma (eski adresten yeni adrese, sunucuya gitmeden).
    Adresler tema.js'te (build.py YAYIN_ADRESI / YENI_ADRES sabitlerinden yazılır). Bu dosyada yalnız saf işler var; düğmeler app.html'de.
@@ -4280,7 +4328,7 @@ if(typeof module!=="undefined")module.exports=EK8_TR;
 /* "Ana Ekrana Ekle" ipucu yalnız iPhone'daki Safari'de: iPad, iPhone'da Chrome/Firefox/Edge/Opera, Google uygulaması ve uygulama içi tarayıcılar (Instagram, Facebook) değil */
 function YG_IPHONE_SAFARI(ua){ua=String(ua||"");return /iPhone|iPod/.test(ua)&&/Safari\//.test(ua)&&/Version\//.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|Instagram|FBAN|FBAV|FB_IAB|Line\/|Twitter|TikTok|Snapchat|YaBrowser/.test(ua)}
 var YGT=(function(){
- var ON="gokyuzu_",DIS={"gokyuzu_olay_on":1,"gokyuzu_kurulum_gizle":1},AYRI={"gokyuzu_profiller":1,"gokyuzu_tarot_gecmis":1,"gokyuzu_tarot_arsiv":1};
+ var ON="gokyuzu_",DIS={"gokyuzu_olay_on":1,"gokyuzu_kurulum_gizle":1,"gokyuzu_yil_onbellek":1},AYRI={"gokyuzu_profiller":1,"gokyuzu_tarot_gecmis":1,"gokyuzu_tarot_arsiv":1};
  var SINIR=60000;/* adresin # kısmı için güvenli üst sınır (karakter); üstü dosya yoluna */
  function norm(a){return String(a||"").replace(/[?#].*$/,"").replace(/\/+$/,"")+"/"}
  /* yeni adres yazılmışsa ve şu an orada değilsek taşınma kartı gösterilir */
@@ -4301,8 +4349,27 @@ var YGT=(function(){
  function gecerli(o){return !!o&&o.v===1&&o.y&&typeof o.y==="object"&&(!o.k||typeof o.k==="object")}
  /* öbür anahtarlar: yalnız yeni adreste henüz yoksa yazılır (yeni adreste yapılmış seçim ezilmez) */
  function anahtarYaz(ST,k){var n=0;for(var a in k)if(a.indexOf(ON)===0&&!DIS[a]&&!AYRI[a]&&typeof k[a]==="string"&&ST.getItem(a)==null){try{ST.setItem(a,k[a]);n++}catch(e){}}return n}
+ /* V0.9.1.3 (madde 4): yedek dosyası da taşımadaki anahtarları taşır (o.depo). Geri yüklerken:
+    kart albümü, okunan hikâyeler ve Tefviz sırası BİRLEŞİR (telefondakiler silinmez); dil, karşılama, açılış ve ilk gün kaydı bu telefonda varsa KORUNUR;
+    öbür ayarlar (ilgi, yazı boyu, renk teması, masal ayarı, gizlenen bölümler…) yedektekiyle yazılır. Yedekte depo yoksa (eski dosya) hiçbiri değişmez. */
+ var BIRLES={"gokyuzu_album":1,"gokyuzu_hikaye":1,"gokyuzu_tefviz":1},KORU={"gokyuzu_dil":1,"gokyuzu_karsilama":1,"gokyuzu_acilis":1,"gokyuzu_gun_ilk":1};
+ function birles(a,cur,yeni){try{var x=JSON.parse(cur),y=JSON.parse(yeni);
+  if(a==="gokyuzu_hikaye"){if(!Array.isArray(x))return yeni;if(!Array.isArray(y))return cur;var g={},o=[];x.concat(y).forEach(function(i){if(typeof i==="string"&&!g[i]){g[i]=1;o.push(i)}});return JSON.stringify(o)}
+  if(!x||typeof x!=="object"||Array.isArray(x))return yeni;if(!y||typeof y!=="object"||Array.isArray(y))return cur;
+  if(a==="gokyuzu_tefviz"){for(var k in y)if(!(k in x))x[k]=y[k];return JSON.stringify(x)}
+  /* albüm: {kişi: {start, c:{gün:[kart,ters]}, done:[{start,c}]}} */
+  for(var w in y){var A=x[w],B=y[w];if(!B||typeof B!=="object"||!B.c||typeof B.c!=="object")continue;
+   if(!A||typeof A!=="object"||!A.c||typeof A.c!=="object"||!Object.keys(A.c).length&&!(A.done&&A.done.length)){x[w]=B;continue}
+   if(A.start===B.start){for(var d in B.c)if(!(d in A.c))A.c[d]=B.c[d]}
+   else if(Object.keys(B.c).length){A.done=Array.isArray(A.done)?A.done:[];if(!A.done.some(function(z){return z&&z.start===B.start}))A.done.push({start:B.start,c:B.c})}
+   (Array.isArray(B.done)?B.done:[]).forEach(function(z){if(z&&z.start&&z.c&&z.start!==A.start&&!A.done.some(function(q){return q&&q.start===z.start}))A.done.push(z)});
+   if(Array.isArray(A.done)){A.done.sort(function(p,q){return p.start<q.start?1:p.start>q.start?-1:0});A.done=A.done.slice(0,6)}}
+  return JSON.stringify(x)}catch(e){return cur}}
+ function yedekYaz(ST,k){var n=0;if(!k||typeof k!=="object")return 0;for(var a in k){if(a.indexOf(ON)!==0||DIS[a]||AYRI[a]||typeof k[a]!=="string")continue;
+  var cur=ST.getItem(a),v=k[a];if(cur!=null){if(KORU[a])continue;if(BIRLES[a])v=birles(a,cur,v)}
+  try{ST.setItem(a,v);n++}catch(e){}}return n}
  function ozet(o){var y=o.y||{},p=Array.isArray(y.profiles)?y.profiles.length:(Array.isArray(y.list)?y.list.length:0),f=Array.isArray(y.tarot)?y.tarot.length:0;return {p:p,f:f}}
- return {SINIR:SINIR,norm:norm,kartGerekli:kartGerekli,anahtarlar:anahtarlar,kodla:kodla,coz:coz,gecerli:gecerli,anahtarYaz:anahtarYaz,ozet:ozet,b64:b64}})();
+ return {BIRLES:BIRLES,KORU:KORU,birles:birles,yedekYaz:yedekYaz,SINIR:SINIR,norm:norm,kartGerekli:kartGerekli,anahtarlar:anahtarlar,kodla:kodla,coz:coz,gecerli:gecerli,anahtarYaz:anahtarYaz,ozet:ozet,b64:b64}})();
 </script>
 <script>/* Yedi Gök V0.8.9 — tek elden SVG ikon seti (emoji ve yazı işareti yerine).
    24 × 24 ızgara, 1,6 px çizgi, yuvarlak uç; renk currentColor (temadan gelir). Hepsi aria-hidden: anlamı yanındaki yazı taşır.
@@ -4394,8 +4461,8 @@ var KAYNAK_TR={
 };
 if(typeof module!=="undefined")module.exports=KAYNAK_TR;
 </script>
-<script>var DILURL=function(d){return "dil/"+d+".js?v=0912"};if(DIL!=="tr")document.write('<script src="'+DILURL(DIL)+'" onerror="DILYOK=DIL;DIL=\'tr\'"><\/script>');</script>
-<script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),UIM=dilPaket("UIM"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT"),EK=dilPaket("EK",false),MASALL=dilPaket("MASAL",false),EK2=dilPaket("EK2",false),EK3=dilPaket("EK3",false)||EK3_TR,EK4=dilPaket("EK4",false)||EK4_TR,EK5=dilPaket("EK5",false)||EK5_TR,EK6=dilPaket("EK6",false)||EK6_TR,EK7=dilPaket("EK7",false)||EK7_TR,EK8=dilPaket("EK8",false)||EK8_TR,KAYNAK=dilPaket("KAYNAK",false)||KAYNAK_TR;uiDoldur(UI);</script>
+<script>var DILURL=function(d){return "dil/"+d+".js?v=0913"};if(DIL!=="tr")document.write('<script src="'+DILURL(DIL)+'" onerror="DILYOK=DIL;DIL=\'tr\'"><\/script>');</script>
+<script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),UIM=dilPaket("UIM"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT"),EK=dilPaket("EK",false),MASALL=dilPaket("MASAL",false),EK2=dilPaket("EK2",false),EK3=dilPaket("EK3",false)||EK3_TR,EK4=dilPaket("EK4",false)||EK4_TR,EK5=dilPaket("EK5",false)||EK5_TR,EK6=dilPaket("EK6",false)||EK6_TR,EK7=dilPaket("EK7",false)||EK7_TR,EK8=dilPaket("EK8",false)||EK8_TR,EK9=dilPaket("EK9",false)||EK9_TR,KAYNAK=dilPaket("KAYNAK",false)||KAYNAK_TR;uiDoldur(UI);</script>
 <script>/* Yorum motoru V0.3 — dönem + bakış açısı + konu -> okunabilir yorum (HTML) */
 var Reading=(function(E,X,L){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -4774,7 +4841,9 @@ function retros(p,t0,t1){const out=[];let cur=null;for(let t=t0.getTime();t<=t1.
 function months(c,persp,y){const key=persp+"|"+y;if(c._y.has(key))return c._y.get(key);
  const out=[];for(let m=1;m<=12;m++){const tp=period(c,persp,new Date(y,m-1,15,12));out.push({key:m,m,tp,g:clamp(avg(TK.map(k=>tp[k].s))*1.6)})}c._y.set(key,out);return out}
 function sadeSati(sh){return sh===12?TX.ss12:sh===1?TX.ss1:sh===2?TX.ss2:sh===4?TX.ss4:sh===8?TX.ss8:TX.ssNo(sh)}
-function profection(c,y){const bday=new Date(y,c.bm-1,c.bd),f=a=>{const h=mod(a,12)+1,s=mod(c.ascSign+a,12);return {a,h,s,lord:X.RULER[s]}},A1=f(y-c.by-1),A2=f(y-c.by);
+/* V0.9.1.3 (madde 3): 29 Şubat doğumlularda artık yıl değilse doğum günü 28 Şubat (new Date(y,1,29) 1 Mart'a kayıyordu) */
+function dgGun(y,bm,bd){return bm===2&&bd===29&&!(y%4===0&&(y%100!==0||y%400===0))?28:bd}
+function profection(c,y){const bday=new Date(y,c.bm-1,dgGun(y,c.bm,c.bd)),f=a=>{const h=mod(a,12)+1,s=mod(c.ascSign+a,12);return {a,h,s,lord:X.RULER[s]}},A1=f(y-c.by-1),A2=f(y-c.by);
  const t=x=>TX.prof(x.h,SIGNS[x.s],x.a,DOM[x.h-1],pn(x.lord));
  return [TX.before(fd(bday))+t(A1),TX.after(fd(bday))+t(A2)]}
 function solarMonths(y){const out=[];for(let k=0;k<12;k++){const t=E.sunReturn(mod(315+30*k,360),new Date(Date.UTC(y,1,4)+(k*30.44-12)*DAY),25);if(t)out.push(t)}return out.sort((a,b)=>a-b)}
@@ -4935,15 +5004,18 @@ function render(c,kind,persp,sel,topic,o){OPT=o||{};try{return render0(c,kind,pe
 function render0(c,kind,persp,sel,topic){if(topic&&topic!=="genel")return focus(c,kind,persp,sel,topic);if(kind==="dogum")return natal(c,persp);if(kind==="gun")return daily(c,sel,persp);if(kind==="hafta")return weekly(c,sel,persp);if(kind==="yil")return yearly(c,sel,persp);return monthly(c,sel,persp)}
 return {context,render,day,lvl,period,months,PERS,MON,WD,TOP,UI,TK,_profection:profection,
  /* Gökyüzü Raporum (report.js) için iç yardımcılar */
- _:{plX,olg,tekBugun,aspectEvents,ingresses,retros,segs,months,yearTp,period,natTopics,profection,sadeSati,satH,batiHouse,fromMoon,aspW,aspTone,lvl,clamp,avg,LET,VOW,fd,fdy,esc,cap,sgn,mod,DAY,ASP,rng}};
+ _:{dgGun,plX,olg,tekBugun,aspectEvents,ingresses,retros,segs,months,yearTp,period,natTopics,profection,sadeSati,satH,batiHouse,fromMoon,aspW,aspTone,lvl,clamp,avg,LET,VOW,fd,fdy,esc,cap,sgn,mod,DAY,ASP,rng}};
 })(Engine,East,typeof LANG!=="undefined"?LANG:LANG_TR);
 if(typeof module!=="undefined")module.exports=Reading;
 </script>
 <script>/* Profiller ve hızlı menü V0.3.1 — tarayıcıda (localStorage) saklanır, dosyaya aktarılabilir */
 var Profiles=(function(){
  const KEY="gokyuzu_profiller",OLD="gokyuzu_kisi",FIELDS=["ad","soyad","date","time","noTime","lat","lon","tz","place","city","sex"];
- const DEF_QUICK=[{k:"gun",o:0,p:"ay",t:"genel"},{k:"hafta",o:0,p:"yuk",t:"genel"},{k:"ay",o:0,p:"hepsi",t:"genel"},{k:"yil",o:1,p:"hepsi",t:"genel"}];
- const empty=()=>({v:1,active:null,list:[]});
+ /* V0.9.1.3 (madde 5): "Gelecek yıl · Hepsi bir arada" hazır kısayollardan çıktı (en uzun hesap). Hazır listeyi hiç değiştirmemiş profillerde de çıkar (ESKI_QUICK). */
+ const DEF_QUICK=[{k:"gun",o:0,p:"ay",t:"genel"},{k:"hafta",o:0,p:"yuk",t:"genel"},{k:"ay",o:0,p:"hepsi",t:"genel"}];
+ const ESKI_QUICK=[...DEF_QUICK,{k:"yil",o:1,p:"hepsi",t:"genel"}];
+ /* V0.9.1.3 (madde 1): owner = ana sayfanın sahibi ("ben"). İlk kaydedilen kişi; Profil'de "Bu benim" ile değişir. Eski kayıtlarda ilk profil. */
+ const empty=()=>({v:1,active:null,owner:null,list:[]});
  /* V0.8: görünen yazılar seçilen dilin arayüz paketinden (UI.prof); paket yoksa (Node) Türkçe paket */
  const U=()=>(typeof UI!=="undefined"&&UI&&UI.prof?UI:typeof UI_TR!=="undefined"?UI_TR:require("./ui_tr.js")).prof;
  /* Dışarıdan gelen (yedek dosyası, QR kodu) profil verisini doğrula: bozuk saat dilimi ya da saat uygulamayı çökertmesin */
@@ -4955,20 +5027,22 @@ var Profiles=(function(){
  const validQ=q=>q&&typeof q.k==="string"&&typeof q.p==="string"&&typeof q.t==="string"&&Number.isFinite(+q.o);
  function load(st){let db=empty();try{const v=JSON.parse(st.getItem(KEY)||"null");if(v&&Array.isArray(v.list))db=v}catch(x){}
   /* V0.8.6: bozuk ya da eski kayıt açılışı durdurmasın (kısayolu olmayan profil uygulamayı açılışta düşürüyordu) */
-  db.list=db.list.filter(p=>p&&typeof p==="object"&&typeof p.id==="string");db.list.forEach(p=>{p.quick=Array.isArray(p.quick)?p.quick.filter(q=>q&&validQ(q)):DEF_QUICK.map(q=>({...q}))});
+  db.list=db.list.filter(p=>p&&typeof p==="object"&&typeof p.id==="string");db.list.forEach(p=>{p.quick=Array.isArray(p.quick)?p.quick.filter(q=>q&&validQ(q)):DEF_QUICK.map(q=>({...q}));if(p.quick.length===ESKI_QUICK.length&&p.quick.every((q,i)=>sameQ(q,ESKI_QUICK[i])))p.quick=DEF_QUICK.map(q=>({...q}))});
   if(!db.list.length){try{const o=JSON.parse(st.getItem(OLD)||"null");if(o&&o.ad&&o.date){const p=add(db,o);db.active=p.id}}catch(x){}}
-  if(db.active&&!db.list.some(p=>p.id===db.active))db.active=db.list.length?db.list[0].id:null;return db}
+  if(db.active&&!db.list.some(p=>p.id===db.active))db.active=db.list.length?db.list[0].id:null;sahipDuzelt(db);return db}
+ function sahipDuzelt(db){if(!db.owner||!db.list.some(p=>p.id===db.owner))db.owner=db.list.length?db.list[0].id:null;return db.owner}
+ function setOwner(db,id){if(!get(db,id))return false;db.owner=id;return true}
  function save(st,db){try{st.setItem(KEY,JSON.stringify(db));return true}catch(x){return false}}
  const get=(db,id)=>db.list.find(p=>p.id===id)||null;
- function add(db,data){const p={id:uid(),...clean(data),quick:DEF_QUICK.map(q=>({...q})),created:new Date().toISOString()};db.list.push(p);return p}
+ function add(db,data){const p={id:uid(),...clean(data),quick:DEF_QUICK.map(q=>({...q})),created:new Date().toISOString()};db.list.push(p);if(!db.owner||!get(db,db.owner))db.owner=p.id;return p}
  function update(db,id,data){const p=get(db,id);if(!p)return null;Object.assign(p,clean(data));p.updated=new Date().toISOString();return p}
- function remove(db,id){const i=db.list.findIndex(p=>p.id===id);if(i<0)return false;db.list.splice(i,1);if(db.active===id)db.active=null;return true}
+ function remove(db,id){const i=db.list.findIndex(p=>p.id===id);if(i<0)return false;db.list.splice(i,1);if(db.active===id)db.active=null;if(db.owner===id)db.owner=null;sahipDuzelt(db);return true}
  function differs(p,data){const a=clean(p),b=clean(data);return ["ad","soyad","date","time","noTime","tz","sex"].some(f=>String(a[f]??"")!==String(b[f]??""))||Math.abs((+a.lat)-(+b.lat))>1e-6||Math.abs((+a.lon)-(+b.lon))>1e-6}
  function addQuick(db,id,q){const p=get(db,id);if(!p||!validQ(q))return false;q={k:q.k,o:+q.o,p:q.p,t:q.t};if(p.quick.some(x=>sameQ(x,q)))return false;if(p.quick.length>=12)return false;p.quick.push(q);return true}
  function removeQuick(db,id,i){const p=get(db,id);if(!p||i<0||i>=p.quick.length)return false;p.quick.splice(i,1);return true}
  function label(q,L){const kc=U().kc[q.k+q.o]||q.k;
   return `${kc} · ${L.PERS[q.p]||q.p}${q.t&&q.t!=="genel"?" · "+(L.TOPS[q.t]||q.t):""}`}
- function exportJSON(db){return JSON.stringify({app:"Yedi Gok",v:1,exported:new Date().toISOString(),profiles:db.list},null,2)}
+ function exportJSON(db){return JSON.stringify({app:"Yedi Gok",v:1,exported:new Date().toISOString(),owner:db.owner||null,profiles:db.list},null,2)}
  function importJSON(db,text){let o;try{o=JSON.parse(text)}catch(x){return {error:U().errJson}}
   const arr=Array.isArray(o)?o:(o&&Array.isArray(o.profiles)?o.profiles:null);if(!arr||!arr.length)return {error:U().errBos};
   let added=0,updated=0,skipped=0;
@@ -4976,8 +5050,10 @@ var Profiles=(function(){
    const quick=Array.isArray(r.quick)?r.quick.filter(validQ).map(q=>({k:q.k,o:+q.o,p:q.p,t:q.t})).slice(0,12):DEF_QUICK.map(q=>({...q}));
    let p=(r.id&&get(db,r.id))||db.list.find(x=>x.ad===r.ad&&(x.soyad||"")===(r.soyad||"")&&x.date===r.date&&x.time===r.time);
    if(p){Object.assign(p,clean(r));p.quick=quick;updated++}else{p={id:(typeof r.id==="string"&&/^[\w-]{3,40}$/.test(r.id))?r.id:uid(),...clean(r),quick,created:r.created||new Date().toISOString()};db.list.push(p);added++}}
-  if(!db.active&&db.list.length)db.active=db.list[0].id;return {added,updated,skipped}}
- return {KEY,OLD,DEF_QUICK,okTz,okRec,empty,load,save,get,add,update,remove,differs,addQuick,removeQuick,label,exportJSON,importJSON,sameQ};
+  /* V0.9.1.3: telefonda sahip yoksa yedekteki sahip (yedek dosyasında "owner"), o da yoksa ilk profil */
+  if((!db.owner||!get(db,db.owner))&&o&&typeof o.owner==="string"&&get(db,o.owner))db.owner=o.owner;sahipDuzelt(db);
+  if(!db.active&&db.list.length)db.active=db.owner||db.list[0].id;return {added,updated,skipped}}
+ return {KEY,OLD,DEF_QUICK,ESKI_QUICK,setOwner,sahipDuzelt,okTz,okRec,empty,load,save,get,add,update,remove,differs,addQuick,removeQuick,label,exportJSON,importJSON,sameQ};
 })();
 if(typeof module!=="undefined")module.exports=Profiles;
 </script>
@@ -5000,7 +5076,16 @@ function seeded(seed){let a=seed>>>0;return ()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=
 const isoDay=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 function dailyPick(who,date,allowRev){const r=seeded(hashStr(`gunun|${who||"misafir"}|${isoDay(date||new Date())}`)),deck=shuffle(r);return {id:deck[0],rev:allowRev!==false&&r()<0.3}}/* V0.7.5: günün kartı %30 ters (önce %50) */
 const ynv=(yn,rev)=>rev?({1:0,0:-0.5,"-1":0})[yn]:yn;
-function yesNo(p){const c=card(p.id),v=ynv(c.d[7],p.rev);return v>=0.5?1:v<=-0.5?-1:0}
+/* V0.9.1.3 (madde 8): Evet/Hayır kart eşlemesi: [düz, ters] (1 evet, 0 belirsiz, -1 hayır). Gerekçeli tablo: belgeler/V0_9_1_3/tarot_evet_hayir.md.
+ Tek kartta (ters kart açıkken %50 ters) evet ~%38,5, hayır ~%37,2, belirsiz ~%24,4 (önce %30,8 / %19,2 / %50). Ters kartlar kapalıyken düz değerler: %61,5 / %17,9 / %20,5.
+ Kartların metinlerindeki (d[7]) eski değer yalnız eski kayıtlarla karşılaştırma için durur; evet/hayır cevabı bu tablodan. */
+const YN_TABLO=[
+ /* Büyük Arkana 0–21 */ [1,-1],[1,-1],[0,-1],[1,-1],[1,-1],[1,-1],[1,-1],[1,-1],[1,-1],[0,-1],[1,-1],[0,-1],[0,-1],[-1,0],[1,-1],[-1,1],[-1,0],[1,0],[0,1],[1,1],[1,-1],[1,0],
+ /* Kupa 22–35 */ [1,-1],[1,-1],[1,-1],[0,1],[-1,1],[1,-1],[0,1],[-1,0],[1,-1],[1,-1],[1,-1],[1,-1],[1,0],[1,0],
+ /* Asa 36–49 */ [1,-1],[0,0],[1,-1],[1,0],[-1,1],[1,-1],[1,-1],[1,-1],[0,-1],[-1,0],[1,-1],[1,-1],[1,0],[1,0],
+ /* Kılıç 50–63 */ [1,-1],[0,0],[-1,1],[0,1],[-1,0],[1,0],[-1,0],[-1,1],[-1,0],[-1,1],[0,-1],[1,-1],[0,-1],[1,-1],
+ /* Tılsım 64–77 */ [1,-1],[0,-1],[1,0],[0,-1],[-1,1],[1,-1],[0,-1],[1,0],[1,0],[1,-1],[1,0],[1,-1],[1,0],[1,-1]];
+function yesNo(p){const t=YN_TABLO[p.id];if(t)return t[p.rev?1:0];const c=card(p.id),v=ynv(c.d[7],p.rev);return v>=0.5?1:v<=-0.5?-1:0}
 const dsum=n=>String(n).split("").reduce((a,c)=>a+(+c),0);
 function birthCards(y,m,d){let n=dsum(y+m+d);while(n>22)n=dsum(n);const out=[n===22?0:n];let k=n;while(k>=10){k=dsum(k);out.push(k)}return out}
 /* ---------- görseller ---------- */
@@ -5102,7 +5187,7 @@ function takvim(L,y,m){const G=TK&&TK.gunluk;if(!G)return "";const by=new Map();
  const n=new Date(y,m+1,0).getDate(),bos=(new Date(y,m,1).getDay()+6)%7,c=[];for(let i=0;i<bos;i++)c.push(`<div class="tkg e"></div>`);
  for(let d=1;d<=n;d++){const k=by.get(d);c.push(`<div class="tkg${k?" v":""}"><span>${d}</span>${k?img(k.id,k.rev,"tkim")+`<small>${esc(card(k.id).name)}${k.rev?" ↓":""}</small>`:""}</div>`)}
  return `<div class="tkal"><div class="tdh"><button class="lnk" type="button" data-tk="-1">${G.onceki}</button><b>${monY(m,y)}</b><button class="lnk" type="button" data-tk="1">${G.sonraki}</button></div><div class="tkgr">${UM().WDS.map(x=>`<div class="tkh">${x}</div>`).join("")}${c.join("")}</div>${by.size?"":`<p class="pd">${G.takvimBos}</p>`}</div>`}
-return {yedek,ozetSec,ozet,takvim,card,shuffle,secureRand,seeded,hashStr,dailyPick,yesNo,birthCards,img,back,read,detail,yourCards,positions,count,ynv,isoDay,SPREADS:T.SPREADS,CATS:T.CATS,QS:T.QS,UI:T.UI};
+return {YN_TABLO,yedek,ozetSec,ozet,takvim,card,shuffle,secureRand,seeded,hashStr,dailyPick,yesNo,birthCards,img,back,read,detail,yourCards,positions,count,ynv,isoDay,SPREADS:T.SPREADS,CATS:T.CATS,QS:T.QS,UI:T.UI};
 })(typeof TAROT!=="undefined"?TAROT:TAROT_TR,typeof TAROT_IMG!=="undefined"?TAROT_IMG:{back:"",c:[]});
 if(typeof module!=="undefined")module.exports=Tarot;
 </script>
@@ -6041,10 +6126,15 @@ function olaylar(from,o){o=o||{};const end=new Date(from.getTime()+(o.ay||12)*30
  return out.sort((a,b)=>a.date-b.date)}
 function olayLon(x){return x.kind==="geri"?E.lon(x.p,x.s):x.kind==="mevsim"?{ilkbahar:0,yaz:90,sonbahar:180,kis:270}[x.m]:x.kind==="tutulma"?(x.ev.kind==="Güneş"?E.lon("Güneş",x.date):E.lon("Ay",x.date)):E.lon("Ay",x.date)}
 function olayEv(c,x){if(!c)return null;const lo=olayLon(x);return c.has?E.houseOf(lo,c.ch.cusps):mod(sgn(lo)-c.sunSign,12)+1}
-function olayAd(x){const G=GK();if(x.kind==="geri")return G.geri(x.p);if(x.kind==="mevsim")return G.mevsim[x.m];if(x.kind==="tutulma")return T.KIND[x.ev.kind][x.ev.type];return G[x.kind]}
+/* V0.9.1.3 (madde 2): güney yarım kürede (enlem 0'ın altında) mevsim adları yer değiştirir: Haziran gündönümü "kış", Aralık "yaz", Mart ekinoksu "sonbahar", Eylül "ilkbahar".
+   Gökteki nokta (0°, 90°, 180°, 270°) ve ev satırı aynı kalır; yalnız ad. Enlem: o.lat verilirse o, yoksa uygulamanın YG_ENLEM()'i (Günün Çarkı'nda seçilen yer, yoksa ana sayfa sahibinin doğum yeri). */
+const GUNEY_MEVSIM={ilkbahar:"sonbahar",yaz:"kis",sonbahar:"ilkbahar",kis:"yaz"};
+function guneyMi(lat){if(lat==null)try{lat=typeof YG_ENLEM==="function"?YG_ENLEM():null}catch(x){lat=null}return lat!=null&&lat!==""&&Number.isFinite(+lat)&&+lat<0}
+function mevsimKey(m,g){return g?GUNEY_MEVSIM[m]||m:m}
+function olayAd(x,g){const G=GK();if(x.kind==="geri")return G.geri(x.p);if(x.kind==="mevsim")return G.mevsim[mevsimKey(x.m,g===undefined?guneyMi():g)];if(x.kind==="tutulma")return T.KIND[x.ev.kind][x.ev.type];return G[x.kind]}
 const OIC={geri:"℞",dolunay:"○",yeniay:"●",mevsim:"✺",tutulma:"◐"};
-function olayHTML(c,o){const G=GK();if(!G)return {html:"",shown:[]};const now=o.now||new Date(),seen=o.seen||new Set(),shown=[],X=olaylar(now,{ay:o.ay||12});
- const rows=X.map(x=>{const h=olayEv(c,x),sg=L.LOC[sgn(olayLon(x))];let t=`<li class="gko gko-${x.kind}"><span class="tic">${OIC[x.kind]}</span><div><b>${olayAd(x)}</b>`;
+function olayHTML(c,o){const G=GK();if(!G)return {html:"",shown:[]};const now=o.now||new Date(),seen=o.seen||new Set(),shown=[],X=olaylar(now,{ay:o.ay||12}),gy=guneyMi(o.lat);
+ const rows=X.map(x=>{const h=olayEv(c,x),sg=L.LOC[sgn(olayLon(x))];let t=`<li class="gko gko-${x.kind}"><span class="tic">${OIC[x.kind]}</span><div><b>${olayAd(x,gy)}</b>`;
   if(x.kind==="geri")t+=` · ${x.now?G.geriNow(fd(x.e||x.s)):G.geriAra(fd(x.s),x.e?fd(x.e):"?")}<br><span class="tsm">${G.geriNe[x.p]}</span>`;
   else if(x.kind==="dolunay"||x.kind==="yeniay")t+=` · ${fd(x.date)} ${ft(x.date)} · ${G.burcta(sg)}`;
   else t+=` · ${fd(x.date)} ${ft(x.date)}`;
@@ -6054,9 +6144,9 @@ function olayHTML(c,o){const G=GK();if(!G)return {html:"",shown:[]};const now=o.
   t+=`<div class="tcd tsm" data-tcd="${(x.kind==="geri"&&x.now?(x.e||x.s):x.date).getTime()}">${left(now,x.kind==="geri"&&x.now?(x.e||x.s):x.date)}</div></div></li>`;return t}).join("");
  return {html:`<section class="tsec gkol"><h3>${G.baslik}</h3><p class="tsm">${G.giris}</p><ul class="tlist gkl">${rows}</ul>${c?(c.has?"":`<p class="tsm">${T.houseNoTime}</p>`):`<p class="tsm">${G.evYok}</p>`}<p class="tsm">${G.not}</p></section>`,shown}}
 /* ana sayfa satırı: en yakın gök olayı (bugün ya da sonrası) */
-function olayTeaser(now){const G=GK();if(!G)return teaser(now);const x=olaylar(new Date(now.getTime()-6*H),{ay:2}).find(x=>x.date>=new Date(now.getFullYear(),now.getMonth(),now.getDate()))||olaylar(now,{ay:12})[0];
+function olayTeaser(now,lat){const G=GK();if(!G)return teaser(now);const gy=guneyMi(lat);const x=olaylar(new Date(now.getTime()-6*H),{ay:2}).find(x=>x.date>=new Date(now.getFullYear(),now.getMonth(),now.getDate()))||olaylar(now,{ay:12})[0];
  const a=new Date(now.getFullYear(),now.getMonth(),now.getDate()),d=x.kind==="geri"&&x.now?(x.e||x.s):x.date,b=new Date(d.getFullYear(),d.getMonth(),d.getDate()),n=Math.round((b-a)/DAY);
- const nm=x.kind==="dolunay"||x.kind==="yeniay"?TU().nameIn(olayAd(x),L.LOC[sgn(olayLon(x))]):olayAd(x);
+ const nm=x.kind==="dolunay"||x.kind==="yeniay"?TU().nameIn(olayAd(x,gy),L.LOC[sgn(olayLon(x))]):olayAd(x,gy);
  return `<i class="ttd">${OIC[x.kind]}</i><span><b>${G.baslik}</b> · ${x.kind==="geri"&&x.now?G.teaserNow(nm,n):G.teaser(nm,n)}</span><span class="more">→</span>`}
 /* ---------- Ay menzilleri ---------- */
 const MW=360/28,mzOf=t=>Math.floor(mod(E.lon("Ay",t),360)/MW)%28;
@@ -6074,7 +6164,7 @@ function menzilHTML(o){const now=o.now||new Date(),seen=o.seen||new Set(),Z=T.MZ
  h+=`<p class="tsm">${Z.since(wd(r.since))} ${Z.until(wd(r.until))}</p>${o.yeni===false&&Z.nasil?`<details class="gnas"><summary class="tsm">${Z.nasil}</summary><p class="tsm">${Z.note}</p>${Z.sayim?`<p class="tsm">${Z.sayim}</p>`:""}</details>`:`<p class="tsm">${Z.note}</p>${Z.sayim?`<details class="gnas"><summary class="tsm">${Z.sayimBas}</summary><p class="tsm">${Z.sayim}</p></details>`:""}`}</section>`;
  return {html:h,shown}}
 
-return {retro,phases,seasons,olaylar,olayHTML,olayTeaser,pcA,tmL,render,tick,teaser,todayHTML,menzil,menzilHTML,nextSolar,nextLunar,list,localSolar,localLunar,centralPath,partialZone,moonZone,mapSVG,house,nearest};
+return {retro,phases,seasons,olaylar,olayAd,guneyMi,mevsimKey,olayHTML,olayTeaser,pcA,tmL,render,tick,teaser,todayHTML,menzil,menzilHTML,nextSolar,nextLunar,list,localSolar,localLunar,centralPath,partialZone,moonZone,mapSVG,house,nearest};
 })(typeof Astronomy!=="undefined"?Astronomy:require("astronomy-engine"),Engine,typeof LANG!=="undefined"?LANG:LANG_TR,typeof TUTL!=="undefined"&&TUTL?TUTL:TUT_TR,typeof DUNYA!=="undefined"?DUNYA:"");
 if(typeof module!=="undefined")module.exports=Tutulma;
 </script>
@@ -6157,9 +6247,11 @@ const isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${St
 function geceAyi(nd){/* nd gecesi: o günün 12:00'sinden ertesi günün 12:00'sine */
  if(typeof Astronomy==="undefined")return null;const [y,m,d]=nd.split("-").map(Number),a=new Date(y,m-1,d,12),b=new Date(y,m-1,d+1,12);
  for(const [deg,k] of [[180,"dolunay"],[0,"yeniay"]]){try{const t=Astronomy.SearchMoonPhase(deg,a,1.2);if(t&&t.date>=a&&t.date<b)return k}catch(x){}}return null}
+/* V0.9.1.3 (madde 3): doğum gününün o yıldaki "AA-GG"si; 29 Şubat doğumlularda artık yıl değilse 02-28 */
+function dgAyGun(dogum,y){const md=String(dogum).slice(5,10);return md==="02-29"&&!(y%4===0&&(y%100!==0||y%400===0))?"02-28":md}
 function ozelGece(now,dogum,ST,kaydet){const h=now.getHours();if(!(h>=21||h<3))return null;
  const n=new Date(now.getFullYear(),now.getMonth(),now.getDate()-(h<3?1:0)),nd=isoD(n);
- if(dogum&&String(dogum).slice(5,10)===nd.slice(5,10))return {why:"dogum",nd};
+ if(dogum&&dgAyGun(dogum,+nd.slice(0,4))===nd.slice(5,10))return {why:"dogum",nd};
  const ay=geceAyi(nd);if(ay)return {why:ay,nd};
  let r={};try{r=JSON.parse(ST&&ST.getItem(MSK)||"{}")||{}}catch(x){r={}}
  if(!r.ilk&&kaydet!==false){r.ilk=nd;try{ST.setItem(MSK,JSON.stringify(r))}catch(x){}}
@@ -6213,7 +6305,7 @@ function gezegen(html,seen,today,ST,blocked){const out={html,shown:[]};if(blocke
  else{c=L.find(x=>x.id&&!(seen&&seen.has(x.id)));if(!c)return out;try{ST.setItem(GEZK,JSON.stringify({d:today,id:c.id}))}catch(x){}}
  out.html=html.slice(0,c.at)+gezBox(c.id)+html.slice(c.at);out.shown=[c.id];return out}
 
-return {render,items,reader,masal,davet,ozelGece,davetSec,geceAyi,MSK,gokHTML,tefviz,tefvizPick,tefvizBox,gezegen,gezFind,gezBox,SIGNS,HARD,TEFK,GEZK}})();
+return {render,items,reader,masal,davet,ozelGece,dgAyGun,davetSec,geceAyi,MSK,gokHTML,tefviz,tefvizPick,tefvizBox,gezegen,gezFind,gezBox,SIGNS,HARD,TEFK,GEZK}})();
 if(typeof module!=="undefined")module.exports=Kutuphane;
 </script>
 <script>// Copyright (c) 2009 Kazuhiko Arase
@@ -6354,7 +6446,12 @@ function masalAnaAcik(){return ayarAl().anaMasal===1}
 function E8(){return (typeof EK8!=="undefined"&&EK8)||EK8_TR}
 const ILGI={ask:{p:"hepsi",t:"ask",ilk:["tsoru","daily"]},is:{p:"hepsi",t:"is",ilk:["zaman","rapor"]},tarot:{p:null,t:"genel",ilk:["daily","tsoru"]},gok:{p:"bati",t:"genel",ilk:["tut","gun"]},dogu:{p:"cin",t:"genel",ilk:["gun","rapor"]}};
 const YB=[0.9,1,1.1,1.2,1.35];
-function ayarUygula(bas){const a=ayarAl(),h=document.documentElement;h.style.zoom=a.yazi&&a.yazi!==1?String(a.yazi):"";h.style.setProperty("--zm",String(a.yazi||1));
+/* V0.9.1.3 (madde 7): A+ sayfayı yakınlaştırır (zoom); ekran genişliğine bakan kurallar (360 px altı tek sütun vb.) yakınlaştırmayı görmez.
+   Bu yüzden "etkin genişlik" (ekran / yazı boyu) için sınıflar: yzb (büyük yazı), yz374 (<375), yz359 (<360), yz330 (<330). CSS: tasarim.css §21. */
+function yzSinif(){const a=ayarAl(),h=document.documentElement,z=+(a.yazi||1)||1,w=(window.innerWidth||document.documentElement.clientWidth||1024)/z;
+ h.classList.toggle("yzb",z>1);h.classList.toggle("yz374",z>1&&w<375);h.classList.toggle("yz359",z>1&&w<360);h.classList.toggle("yz330",z>1&&w<330)}
+window.addEventListener("resize",()=>{try{yzSinif()}catch(x){}});
+function ayarUygula(bas){const a=ayarAl(),h=document.documentElement;h.style.zoom=a.yazi&&a.yazi!==1?String(a.yazi):"";h.style.setProperty("--zm",String(a.yazi||1));yzSinif();
  ["melek","aytakvim","menzil","renk"].forEach(k=>h.classList.toggle("gz-"+k,(a.gizle||[]).includes(k)));
  if(bas&&a.ilgi&&ILGI[a.ilgi]){const I=ILGI[a.ilgi];if(I.p){const b=$("persps").querySelector(`[data-p="${I.p}"]`);if(b){press($("persps"),b);persp=I.p}}const tb=$("topics").querySelector(`[data-t="${I.t}"]`);if(tb){press($("topics"),tb);topic=I.t}}}
 function ilgiSor(){const a=ayarAl();if(a.ilgi||a.ilgiSoruldu||window.KARSILAMA_AKTIF)return false;/* V0.8.9: karşılamada ilgi 3. adımda sorulur */const E=typeof EK!=="undefined"&&EK?EK:EK_TR,Q=E.ilgi;
@@ -6362,9 +6459,10 @@ function ilgiSor(){const a=ayarAl();if(a.ilgi||a.ilgiSoruldu||window.KARSILAMA_A
 $("ilgi").addEventListener("click",e=>{const b=e.target.closest("[data-ilgi]");if(!b)return;const a=ayarAl(),k=b.dataset.ilgi;a.ilgiSoruldu=1;if(k!=="gec")a.ilgi=k;ayarYaz(a);$("ilgi").hidden=true;
  if(k!=="gec"){ayarUygula(true);try{show(false)}catch(x){}}ayarCiz();if(typeof MOBIL!=="undefined"&&MOBIL&&window.MOB_HOME)window.MOB_HOME()});
 function ayarCiz(){const o=$("ayar");if(!o)return;const E=typeof EK!=="undefined"&&EK?EK:EK_TR,Q=E.ilgi,A=E.ayar,a=ayarAl(),g=a.gizle||[];
- o.innerHTML=`<div class="ay-row"><b>${UA.dilH}</b><div class="chips" id="aydil">${DILLER.map(d=>`<button type="button" class="chip" data-aydil="${d}" aria-pressed="${DIL===d}" lang="${d}">${DILAD[d]}</button>`).join("")}</div></div>
+ /* V0.9.1.3 (madde 7): Yazı boyu en üstte, büyük düğmelerle (önce dil ve ilgi alanının altındaydı, zor bulunuyordu) */
+ o.innerHTML=`<div class="ay-row ay-yazi"><b id="ayyazih">${A.yazi}</b><div class="ay-yb" role="group" aria-labelledby="ayyazih"><button type="button" class="btn" data-ayyb="-1" aria-label="${A.kucult}"${YB.indexOf(a.yazi||1)<=0?" disabled":""}><span class="ayk">A</span>−</button><span id="aybs" aria-live="polite">${UA.yuzde(Math.round((a.yazi||1)*100))}</span><button type="button" class="btn" data-ayyb="1" aria-label="${A.buyut}"${YB.indexOf(a.yazi||1)>=YB.length-1?" disabled":""}><span class="ayb">A</span>+</button></div></div>
+ <div class="ay-row"><b>${UA.dilH}</b><div class="chips" id="aydil">${DILLER.map(d=>`<button type="button" class="chip" data-aydil="${d}" aria-pressed="${DIL===d}" lang="${d}">${DILAD[d]}</button>`).join("")}</div></div>
  <div class="ay-row"><b>${Q.soru}</b><div class="chips" id="ayilgi">${Q.secenek.map(([k,b])=>`<button type="button" class="chip" data-ayilgi="${k}" aria-pressed="${a.ilgi===k}">${b}</button>`).join("")}</div></div>
- <div class="ay-row"><b>${A.yazi}</b><div class="ay-yb"><button type="button" class="btn" data-ayyb="-1" aria-label="${A.kucult}">A−</button><span id="aybs">${UA.yuzde(Math.round((a.yazi||1)*100))}</span><button type="button" class="btn" data-ayyb="1" aria-label="${A.buyut}">A+</button></div></div>
  ${temaSatir()}
  <div class="ay-row ay-masal"><label class="chk"><input type="checkbox" id="aymasal" data-aymasal${a.anaMasal===1?" checked":""}> ${esc(E8().masal.etiket)}</label><p class="pick">${esc(E8().masal.not)}</p></div>
  <div class="ay-row"><b>${A.cark}</b>${A.carkB.map(([k,t])=>`<label class="chk"><input type="checkbox" data-aygiz="${k}"${g.includes(k)?"":" checked"}> ${t}</label>`).join("")}</div>
@@ -6381,13 +6479,22 @@ function temaSatir(){const M=((typeof EK5!=="undefined"&&EK5)||EK5_TR).tema,R=E7
 $("ayar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=ayarAl();if(b.dataset.aydil){dilSec(b.dataset.aydil);return}
  if(b.dataset.aytema){temaUygula(b.dataset.aytema,true);ayarCiz();const n=document.querySelector('#aytema [data-aytema="'+b.dataset.aytema+'"]');if(n)n.focus();return}
  if(b.dataset.ayilgi){a.ilgi=b.dataset.ayilgi;a.ilgiSoruldu=1;ayarYaz(a);ayarUygula(true);try{show(false)}catch(x){}}
- else if(b.dataset.ayyb){const i=Math.max(0,Math.min(YB.length-1,YB.indexOf(a.yazi||1)+(+b.dataset.ayyb)));a.yazi=YB[i];ayarYaz(a);ayarUygula(false)}
+ else if(b.dataset.ayyb){const i=Math.max(0,Math.min(YB.length-1,YB.indexOf(a.yazi||1)+(+b.dataset.ayyb)));a.yazi=YB[i];ayarYaz(a);ayarUygula(false);
+  ayarCiz();if(window.MOB_HOME)window.MOB_HOME();const n=$("ayar").querySelector(`[data-ayyb="${b.dataset.ayyb}"]:not([disabled])`)||$("ayar").querySelector("[data-ayyb]:not([disabled])");if(n)n.focus();return}
  ayarCiz();if(window.MOB_HOME)window.MOB_HOME()});
 $("ayar").addEventListener("change",e=>{const m=e.target.closest("[data-aymasal]");if(m){const a=ayarAl();if(m.checked)a.anaMasal=1;else delete a.anaMasal;ayarYaz(a);if(window.MOB_HOME)window.MOB_HOME();return}
  const c=e.target.closest("[data-aygiz]");if(!c)return;const a=ayarAl(),k=c.dataset.aygiz,g=new Set(a.gizle||[]);if(c.checked)g.delete(k);else g.add(k);a.gizle=[...g];ayarYaz(a);ayarUygula(false);if(window.MOB_HOME)window.MOB_HOME()});
 function show(scroll){
  if(!ctx)return;let [y,m,d]=$("seldate").value.split("-").map(Number);
  if(!(y>=1900&&y<=2099&&m>=1&&d>=1)){const t=new Date(Math.min(Math.max(y>0?y:new Date().getFullYear(),1900),2099),(m||1)-1,d||1);y=t.getFullYear();m=t.getMonth()+1;d=t.getDate();$("seldate").value=iso(t)}
+ /* V0.9.1.3 (madde 5): yıllık yorum uzun sürer; dokununca önce "Hesaplanıyor…" görünür, hesap ondan sonra başlar. Sonuç (profil, bakış, konu, yıl) o gün saklanır. */
+ if(kind==="yil"){const k=yilAnahtar(y,m,d),hz=yilKesAl(k),sira=++yilSira;if(hz!=null){yorumKoy(hz,scroll);return}
+  $("out").innerHTML=`<div class="ys-durum yhesap" role="status" aria-live="polite"><span class="yspin" aria-hidden="true"></span><b>${esc((typeof RAPOR!=="undefined"&&RAPOR&&RAPOR.UI&&RAPOR.UI.making)||"…")}</b></div>`;
+  let basla=false;const hesap=()=>{if(basla||sira!==yilSira)return;basla=true;let h;try{h=Reading.render(ctx,kind,persp,[y,m,d],topic)}catch(x){$("out").innerHTML="";$("err").textContent=UA.yorumHata(x.message);return}
+   if(sira!==yilSira)return;yilKesKoy(k,h);yorumKoy(h,scroll)};
+  /* iki kare bekle: yazı önce ekrana çizilsin (requestAnimationFrame + setTimeout); sekme arkadaysa (kare gelmez) 150 ms sonra yine başlar */
+  try{requestAnimationFrame(()=>setTimeout(hesap,0))}catch(x){}setTimeout(hesap,150);return}
+ yilSira++;
  let html;try{html=Reading.render(ctx,kind,persp,[y,m,d],topic,arkaOpt(kind,y,m,d));if(kind==="dogum"&&topic==="genel"&&(persp==="bati"||persp==="hepsi"))html+=chartHTML(chartR)}catch(x){$("err").textContent=UA.yorumHata(x.message);return}
  /* V0.7.3: zor günde, yorumun sonunda Tefviz-name'den bir dize (profil başına en fazla 7 günde bir) */
  let tef="";if(kind==="gun")try{const td=iso(new Date());if(iso(new Date(y,m-1,d))===td){const R=Reading.day(ctx,y,m,d),ts=tefSkor(R[persp]||R.hepsi,topic);if(ts!==null)tef=Kutuphane.tefviz(ts,active||"ornek|"+ctx.p.date+"|"+ctx.p.time,td,ST);html+=tef}}catch(x){}
@@ -6395,9 +6502,17 @@ function show(scroll){
  if(kind==="gun")try{const td=iso(new Date());if(iso(new Date(y,m-1,d))===td){const g=Kutuphane.gezegen(html,hAll(),td,ST,!!tef);html=g.html;hMark(g.shown)}}catch(x){}
  /* V0.7.6: gece yarısı notu (00:00–05:00, bugünün yorumu) ve masaüstünde gece masalı daveti (yalnızca özel gecelerde) */
  if(kind==="gun")try{const n=new Date();if(iso(new Date(y,m-1,d))===iso(n)){html=gyNot(n)+(window.mGo?"":davetHTML(n))+html}}catch(x){}
- $("out").innerHTML=html;ro.disconnect();const w=wbox();if(w)ro.observe(w);
- if(scroll&&window.innerWidth<860)document.querySelector(".selp").scrollIntoView({behavior:"smooth",block:"start"});
+ yorumKoy(html,scroll);
 }
+function yorumKoy(html,scroll){$("out").innerHTML=html;ro.disconnect();const w=wbox();if(w)ro.observe(w);
+ if(scroll&&window.innerWidth<860)document.querySelector(".selp").scrollIntoView({behavior:"smooth",block:"start"})}
+/* yıllık sonuç saklama: bellekte ve telefonda (gokyuzu_yil_onbellek, yalnız bugünün en çok 4 sonucu; yedeğe ve taşımaya girmez). Anahtarda gün, dil, kişinin doğum bilgisi, bakış, konu ve seçilen tarih var. */
+let yilSira=0;const yilKes=new Map(),YILK="gokyuzu_yil_onbellek";
+function yilAnahtar(y,m,d){const p=ctx.p||{};return [iso(new Date()),DIL,p.ad||"",p.soyad||"",p.date,p.time,p.noTime?1:0,p.lat,p.lon,p.tz,p.sex||"",persp,topic,y,m,d].join("|")}
+function yilKesAl(k){if(yilKes.has(k))return yilKes.get(k);try{const o=JSON.parse(ST.getItem(YILK)||"null");if(o&&o.g===iso(new Date())&&o.v&&typeof o.v[k]==="string"){yilKes.set(k,o.v[k]);return o.v[k]}}catch(x){}return null}
+function yilKesKoy(k,h){yilKes.set(k,h);if(yilKes.size>16)yilKes.delete(yilKes.keys().next().value);
+ try{const g=iso(new Date());let o=null;try{o=JSON.parse(ST.getItem(YILK)||"null")}catch(x){}if(!o||o.g!==g||!o.v)o={g,v:{},s:[]};if(!Array.isArray(o.s))o.s=Object.keys(o.v);
+  o.v[k]=h;o.s=o.s.filter(x=>x!==k).concat(k);while(o.s.length>4){delete o.v[o.s.shift()]}ST.setItem(YILK,JSON.stringify(o))}catch(x){try{ST.removeItem(YILK)}catch(y){}}}
 $("kinds").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;press($("kinds"),b);kind=b.dataset.k;kindO=+b.dataset.o;const t=new Date();if(kind==="yil")t.setFullYear(t.getFullYear()+(+b.dataset.o));else t.setDate(t.getDate()+(+b.dataset.o));$("seldate").value=iso(t);show(false)});
 $("topics").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;press($("topics"),b);topic=b.dataset.t;show(false)});
 $("seldate").addEventListener("change",()=>{if(!$("seldate").value)return;kindO=0;if(kind==="dogum"){kind="gun";press($("kinds"),$("kinds").querySelector('[data-k="gun"][data-o="0"]'))}show(false)});
@@ -6409,8 +6524,19 @@ const msg=(t,id="msg")=>{$(id).textContent=t;clearTimeout(msg["_"+id]);msg["_"+i
 function fillForm(v){$("ad").value=v.ad||"";$("soyad").value=v.soyad||"";$("tarih").value=v.date||"";$("saatyok").checked=!!v.noTime;$("saat").disabled=!!v.noTime;$("saat").value=v.noTime?"":(v.time||"");$("cins").value=v.sex||"";
  const c=v.city&&cities.find(x=>x.name===v.city);if(c)choose(c);else if(v.lat!==undefined&&v.lat!==""){chosen=null;$("yer").value=v.place||"";$("lat").value=v.lat;$("lon").value=v.lon;$("tz").value=v.tz;$("yerinfo").textContent=`${v.lat}°, ${v.lon}° · ${v.tz}`}else{chosen=null;$("yer").value="";$("lat").value="";$("lon").value="";$("yerinfo").textContent=UA.secilmedi}}
 function renderProfs(){try{if(tView==="senin")tSenin()}catch(x){}$("profs").innerHTML=db.list.map(p=>`<button type="button" class="chip" data-id="${esc(p.id)}" aria-pressed="${p.id===active}">${esc(p.ad)}${p.soyad?" "+esc(p.soyad.charAt(0).toLocaleUpperCase(UI.LC))+".":""}</button>`).join("")+`<button type="button" class="chip add" data-id="" aria-pressed="${!active}">${UA.yeniKisi}</button>`;
- $("sil").hidden=!active;$("sil").textContent=UA.profSil;silArm=0;$("kaydet").textContent=active?UA.kaydetDegis:UA.kaydetProf;renderQuick()}
-function renderQuick(){const p=active&&Profiles.get(db,active);$("quickp").hidden=!p;if(!p)return;$("qname").textContent=p.ad+(p.soyad?" "+p.soyad:"");
+ $("sil").hidden=!active;$("sil").textContent=UA.profSil;silArm=0;$("kaydet").textContent=active?UA.kaydetDegis:UA.kaydetProf;benimCiz();renderQuick()}
+/* V0.9.1.3 (madde 1): "ben" profili. Ana sayfa her zaman sahibin (db.owner: ilk kaydedilen kişi ya da "Bu benim" denen); eş, çocuk eklemek onu değiştirmez.
+   Masaüstünde Sil'in yanında, telefonda Profil özet kartında "Bu benim" düğmesi (birden çok kişi varken). Açılışta sahibin profili açılır. */
+function E9(){return (typeof EK9!=="undefined"&&EK9)||EK9_TR}
+function sahipP(){return db.owner?Profiles.get(db,db.owner):null}
+function benimCiz(){const b=$("benim");if(!b)return;const g=!!active&&db.list.length>1;b.hidden=!g;if(!g)return;const on=active===db.owner;b.textContent=E9().benim;b.setAttribute("aria-pressed",String(on))}
+function benimYap(){if(!active||active===db.owner)return false;Profiles.setOwner(db,active);persist();renderProfs();return true}
+$("benim").addEventListener("click",()=>{benimYap()});
+/* V0.9.1.3 (madde 2): mevsim adları için enlem: Günün Çarkı'nda seçilen yer, yoksa ana sayfa sahibinin doğum yeri, yoksa açık yorumun kişisi */
+function YG_ENLEM(){try{const v=JSON.parse(ST.getItem("gokyuzu_konum")||"null");if(v&&isFinite(v.lat)&&v.lat!==null&&v.lat!=="")return +v.lat}catch(x){}
+ try{const p=sahipP();if(p&&isFinite(p.lat)&&p.lat!==""&&p.lat!==null)return +p.lat}catch(x){}try{if(ctx&&ctx.p&&isFinite(ctx.p.lat))return +ctx.p.lat}catch(x){}return null}
+/* V0.9.1.3 (madde 10): Hızlı menü kutusu o an sayfada yoksa (telefon ana sayfası yeniden çizilirken) sessizce geç */
+function renderQuick(){const p=active&&Profiles.get(db,active),qpk=$("quickp");if(!qpk||!$("quick"))return;qpk.hidden=!p;if(!p)return;$("qname").textContent=p.ad+(p.soyad?" "+p.soyad:"");
  $("quick").innerHTML=p.quick.length?p.quick.map((q,i)=>`<button type="button" class="chip q" data-i="${i}">${esc(Profiles.label(q,LT))}${qEdit?'<span class="x" aria-hidden="true">×</span>':""}</button>`).join(""):`<span class="pick">${UA.kisayolYok}</span>`;
  $("qedit").textContent=qEdit?UA.bitti:UA.duzenle;$("quickp").classList.toggle("editing",qEdit);$("qadd").hidden=qEdit}
 function runFor(i){ctx=Reading.context(i);chartR=compute(i);ykGoster()}
@@ -6447,7 +6573,7 @@ $("yk").addEventListener("click",e=>{const b=e.target.closest("[data-yk],[data-y
 $("yk").addEventListener("toggle",e=>{if(e.target.id==="ykalb"&&e.target.open)ykAlbum()},true);
 $("profs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.id)selectProfile(b.dataset.id);else newPerson()});
 $("kaydet").addEventListener("click",()=>{const i=readForm();$("err").textContent=i.err||"";if(i.err)return;
- if(active){Profiles.update(db,active,i);msg(UA.degisKaydedildi)}else{const p=Profiles.add(db,i);active=p.id;msg(UA.kaydedildi(p.ad));yeniKayit=1}
+ if(active){Profiles.update(db,active,i);msg(UA.degisKaydedildi)}else{const p=Profiles.add(db,i);active=p.id;msg(p.id===db.owner?UA.kaydedildi(p.ad):E9().kaydedildi(p.ad));yeniKayit=1}
  db.active=active;persist();renderProfs();try{runFor(i);show(false)}catch(x){$("err").textContent=UA.hesapHata(x.message)}if(yeniKayit){yeniKayit=0;ilgiSor()}});
 $("sil").addEventListener("click",()=>{if(!active)return;if(!silArm){silArm=1;$("sil").textContent=UA.silTekrar;setTimeout(()=>{if(silArm){silArm=0;$("sil").textContent=UA.profSil}},4000);return}
  const p=Profiles.get(db,active),nm=p?p.ad:"";Profiles.remove(db,active);persist();newPerson();msg(UA.silindi(nm))});
@@ -6464,7 +6590,8 @@ $("qadd").addEventListener("click",()=>{if(!active)return;const q={k:kind,o:kind
  if(p.quick.some(x=>Profiles.sameQ(x,q))){msg(UA.kisaVar,"qmsg");return}if(p.quick.length>=12){msg(UA.kisaMax,"qmsg");return}
  Profiles.addQuick(db,active,q);persist();renderQuick();msg(UA.eklendi(Profiles.label(q,LT)),"qmsg")});
 /* yedekleme */
-function yedekNesne(){const o=JSON.parse(Profiles.exportJSON(db));o.tarot=histLoad();const A=arsivLoad();if(A.not.length||Object.keys(A.n).length)o.tarotArsiv=A;return o}
+/* V0.9.1.3 (madde 4): yedek dosyası her şeyi taşır: profiller (ve ana sayfanın sahibi), fallar, özet + depodaki öbür anahtarlar (taşımayla aynı liste: kart albümü, ayarlar, renk teması, masal ayarı, yazı boyu, okunan hikâyeler, Tefviz sırası). Taşımada depo ayrıca gider (paket.k). */
+function yedekNesne(depoYok){const o=JSON.parse(Profiles.exportJSON(db));o.tarot=histLoad();const A=arsivLoad();if(A.not.length||Object.keys(A.n).length)o.tarotArsiv=A;if(!depoYok){const k=YGT.anahtarlar(ST);if(Object.keys(k).length)o.depo=k}return o}
 /* dosyayı telefonda paylaşma penceresiyle, bilgisayarda indirerek verir; paylaşıldıysa "p", indirildiyse "i" */
 async function dosyaVer(bl,nm,baslik){if(document.documentElement.classList.contains("m")&&navigator.canShare){try{const fl=new File([bl],nm,{type:"application/json"});if(navigator.canShare({files:[fl]})){try{await navigator.share({files:[fl],title:baslik});return "p"}catch(x){return ""}}}catch(x){}}
  const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return "i"}
@@ -6479,11 +6606,13 @@ $("ice").addEventListener("change",async e=>{const f=e.target.files[0];e.target.
 /* yedek dosyasındaki profiller, tarot geçmişi ve özet (notlar) birleşir; V0.9.0'da taşıma da bunu kullanır */
 function yedekIceAl(txt){let r={added:0,updated:0,skipped:0};let o0=null;try{o0=JSON.parse(txt)}catch(x){return Profiles.importJSON(db,txt)}
  const prf=o0&&(Array.isArray(o0)?o0:o0.profiles);if(Array.isArray(prf)&&prf.length){r=Profiles.importJSON(db,txt);if(r.error)return r}
- else if(!(o0&&(Array.isArray(o0.tarot)||o0.tarotArsiv)))return Profiles.importJSON(db,txt);
+ else if(!(o0&&(Array.isArray(o0.tarot)||o0.tarotArsiv||o0.depo)))return Profiles.importJSON(db,txt);
  let tf=0;try{const o=o0;if(Array.isArray(o.tarot)){const l=histLoad(),seen=new Set(l.map(x=>x.t));for(const x of o.tarot)if(x&&Number.isFinite(x.t)&&Array.isArray(x.picks)&&x.spread&&!seen.has(x.t)){l.push(x);seen.add(x.t);tf++}l.sort((a,b)=>b.t-a.t);histSave(l)}
   /* V0.8.5: yedekteki özet (eski fallar): günün kartları ve notlar birleşir */if(o.tarotArsiv&&o.tarotArsiv.v===1){const A=arsivLoad(),B=o.tarotArsiv;if(B.g&&typeof B.g==="object")for(const k in B.g)if(!(k in A.g)&&/^[^|]*\|\d{4}-\d\d-\d\d$/.test(k)&&/^\d{1,2}r?$/.test(String(B.g[k])))A.g[k]=String(B.g[k]);if(B.n&&typeof B.n==="object")for(const k in B.n)if(/^[^|]*\|\d{4}-\d\d$/.test(k))A.n[k]=Math.max(A.n[k]||0,+B.n[k]||0);if(Array.isArray(B.not))for(const x of B.not)if(Array.isArray(x)&&Number.isFinite(+x[0])&&typeof x[4]==="string"&&!A.not.some(y=>y[0]===+x[0]))A.not.push([+x[0],String(x[1]),String(x[2]),String(x[3]),x[4].slice(0,300),String(x[5]||"")]);arsivle([],A)}}catch(x){}
- return {...r,tf}}
-ayarUygula(true);ayarCiz();renderProfs();if(db.active)selectProfile(db.active,true);
+ /* V0.9.1.3: depodaki anahtarlar (eski yedeklerde yok); yazıldıysa tema ve ayarlar hemen uygulanır */
+ let dk=0;try{if(o0&&o0.depo&&typeof o0.depo==="object"&&!Array.isArray(o0.depo)){dk=YGT.yedekYaz(ST,o0.depo);if(dk){try{temaUygula(temaAl(),false)}catch(x){}try{ayarUygula(true);ayarCiz()}catch(x){}}}}catch(x){}
+ return {...r,tf,dk}}
+ayarUygula(true);ayarCiz();renderProfs();{const ilk=sahipP()?db.owner:db.active;if(ilk)selectProfile(ilk,true)}/* V0.9.1.3: açılışta ana sayfanın sahibi */
 
 /* ---- paylaş ve QR ile profil aktarımı (V0.4.3) ----
    Profil kısa bir koda çevrilir ve adresin # kısmında taşınır (#p=…); bu kısım sunucuya gönderilmez. */
@@ -6548,13 +6677,13 @@ function E6(){return (typeof EK6!=="undefined"&&EK6)||EK6_TR}
 function ygYeniKisa(){return String(YG_YENI||"").replace(/^https?:\/\//,"").replace(/\/+$/,"")}
 function tasiHTML(){if(!YGT.kartGerekli(YG_YENI,location.href))return "";const T=E6().tasi;
  return `<div class="ys-kart ytasi" role="region" aria-labelledby="tasibas"><h2 class="ys-kt" id="tasibas">${esc(T.baslik)}</h2><p>${esc(T.metin(ygYeniKisa()))}</p><div class="btns"><button class="ys-btn ana" type="button" data-tasi="git">${esc(T.dugme)}</button></div><p class="okmsg" role="status" data-tasimsg></p></div>`}
-async function tasiBaslat(btn){const T=E6().tasi,m=btn.closest(".ytasi").querySelector("[data-tasimsg]"),paket={v:1,y:yedekNesne(),k:YGT.anahtarlar(ST)};let kod="";
+async function tasiBaslat(btn){const T=E6().tasi,m=btn.closest(".ytasi").querySelector("[data-tasimsg]"),paket={v:1,y:yedekNesne(true),k:YGT.anahtarlar(ST)};let kod="";
  try{kod=await YGT.kodla(paket)}catch(x){m.textContent=T.hata;return}
  if(kod.length<=YGT.SINIR){location.href=YGT.norm(YG_YENI)+"#tasi="+kod;return}
  const bl=new Blob([JSON.stringify({app:"Yedi Gok tasima",v:1,paket})],{type:"application/json"}),r=await dosyaVer(bl,`yedigok_tasima_${iso(new Date())}.json`,T.baslik);
  if(r)m.innerHTML=esc(T.buyuk)+` <a href="${esc(YGT.norm(YG_YENI))}" rel="noopener">${esc(T.git(ygYeniKisa()))}</a>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-tasi]");if(b){e.preventDefault();tasiBaslat(b)}});
-function tasiIceAl(o){const r=yedekIceAl(JSON.stringify(o.y));if(r.error&&!(o.y.tarot||[]).length)return r;const n=YGT.anahtarYaz(ST,o.k||{});
+function tasiIceAl(o){const y0={...o.y};delete y0.depo;/* taşımada depo ayrı (o.k) ve yeni adreste varsa ezilmez */const r=yedekIceAl(JSON.stringify(y0));if(r.error&&!(o.y.tarot||[]).length)return r;const n=YGT.anahtarYaz(ST,o.k||{});
  if(!r.error)persist();try{ST.setItem("gokyuzu_karsilama","bitti")}catch(x){}setTimeout(()=>location.reload(),60);return {...r,k:n}}
 (async()=>{if(!location.hash.startsWith("#tasi="))return;window.YG_TASI_GELDI=true;const raw=location.hash;try{history.replaceState(null,"",location.pathname+location.search)}catch(x){}
  const T=E6().tasi;let o=null;try{o=await YGT.coz(raw)}catch(x){}const d=document.createElement("div");d.className="pimp";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","tasigel");
@@ -6915,7 +7044,9 @@ if(MOBIL){
  let editing=false;
  function renderSum(){const p=active&&Profiles.get(db,active);f.classList.toggle("mcol",!!p&&!editing);
   if(p&&!editing){const [y,m,d]=p.date.split("-").map(Number);
-   sum.innerHTML=`<div class="mpn">${esc(p.ad)}${p.soyad?" "+esc(p.soyad):""}</div><div class="mpd">${UI.app.tarih(d,Reading.MON[m-1],y)}${p.noTime?" · "+UI.app.saatBilinmiyor:" · "+esc(p.time)} · ${esc(p.place||"")}</div><div class="btns"><button class="btn" type="button" data-mact="edit">${UM.duzenle}</button></div>`}
+   /* V0.9.1.3 (1): birden çok kişi varken "Bu benim" (basılıysa bu profil ana sayfanın sahibi) */
+   const ben=db.list.length>1?`<button class="btn mben" type="button" data-mact="benim" aria-pressed="${p.id===db.owner}">${esc(E9().benim)}</button>`:"";
+   sum.innerHTML=`<div class="mpn">${esc(p.ad)}${p.soyad?" "+esc(p.soyad):""}</div><div class="mpd">${UI.app.tarih(d,Reading.MON[m-1],y)}${p.noTime?" · "+UI.app.saatBilinmiyor:" · "+esc(p.time)} · ${esc(p.place||"")}</div><div class="btns"><button class="btn" type="button" data-mact="edit">${UM.duzenle}</button>${ben}</div>`}
   else if(p)sum.innerHTML=`<div class="mpd">${UM.duzenliyorsun(esc(p.ad))}</div><div class="btns"><button class="btn" type="button" data-mact="noedit">${UM.vazgec}</button></div>`;
   else sum.innerHTML=`<div class="mpn">${UM.yeniKisi}</div><div class="mpd">${UM.yeniKisiP}</div>`}
 
@@ -6947,7 +7078,7 @@ if(MOBIL){
  function bugunKarti(t){try{const d=t.toDateString();return histLoad().find(x=>x&&x.spread==="gunun"&&(x.pid||null)===(active||null)&&new Date(x.t).toDateString()===d&&x.picks&&x.picks[0])||null}catch(x){return null}}
  function kartResim(src,rev){return src?`<img class="ykartk${rev?" ters":""}" src="${src}" alt="" width="40" height="66" decoding="async">`:""}
  let olayC={k:"",v:""};
- function olayKey(t){return `${t.getFullYear()}-${t.getMonth()}-${t.getDate()}-${t.getHours()}|${UI.LOC}`}
+ function olayKey(t){let g="k";try{g=Tutulma.guneyMi()?"g":"k"}catch(x){}return `${t.getFullYear()}-${t.getMonth()}-${t.getDate()}-${t.getHours()}|${UI.LOC}|${g}`}/* V0.9.1.3: yarım küre de anahtarda (güneyde mevsim adları başka) */
  function olayMetin(t){const key=olayKey(t);if(olayC.k===key)return olayC.v;try{const c=JSON.parse(localStorage.getItem("gokyuzu_olay_on")||"null");if(c&&c.k===key){olayC=c;return c.v}}catch(x){}let tx="";try{const d=document.createElement("div");d.innerHTML=Tutulma.olayTeaser(t);const sp=d.querySelectorAll("span")[0];if(sp){const b=sp.querySelector("b");if(b)b.remove();tx=sp.textContent.replace(/^\s*·\s*/,"").trim()}}catch(x){}
   olayC={k:key,v:tx};try{localStorage.setItem("gokyuzu_olay_on",JSON.stringify(olayC))}catch(x){}return tx}
  function olayHazir(t){if(olayC.k===olayKey(t))return true;try{const c=JSON.parse(localStorage.getItem("gokyuzu_olay_on")||"null");if(c&&c.k===olayKey(t)){olayC=c;return true}}catch(x){}return false}
@@ -6992,10 +7123,14 @@ if(MOBIL){
  function selamYaz(t,ad){const X=E8M(),s=X.selam[selamDilim(t.getHours())];ad=String(ad||"").trim();return ad?X.selamAd(s,ad):s}
  function bugunEtiket(t){return E5M().bugun+" · "+t.toLocaleDateString(UI.LOC,{day:"numeric",month:"long",weekday:"long"})}
  window.MOB_SELAM={dilim:selamDilim,yaz:selamYaz,etiket:bugunEtiket};/* uygulama içi test için */
- function renderHome(){const p=active&&Profiles.get(db,active),t=new Date(),E=E5M(),a=ayarAl(),sira=(a.ilgi&&KSIRA[a.ilgi])||["kart","ay","olay","masal"];
+ /* V0.9.1.3 (1): ana sayfa her zaman sahibin ("ben"). Başka biri seçiliyken ana sayfaya gelinince sahibin profili açılır (yorum da onun olur).
+    Yalnız ana sayfa ekrandayken; yeni kişi formu doluyorken (active boş, editing) değişmez: yoksa kaydet sahibin üstüne yazardı. */
+ let sahipGecis=false;
+ function renderHome(){const sp=sahipP();if(sp&&cur==="ana"&&active!==sp.id&&!(active===null&&editing)&&!sahipGecis){sahipGecis=true;try{selectProfile(sp.id,true)}finally{sahipGecis=false}if(cur==="ana"&&active===sp.id)return}
+  const p=active&&Profiles.get(db,active),t=new Date(),E=E5M(),a=ayarAl(),sira=(a.ilgi&&KSIRA[a.ilgi])||["kart","ay","olay","masal"];
   const dt=`<div class="mdate">${t.toLocaleDateString(UI.LOC,{day:"numeric",month:"long",weekday:"long"})}</div>`;
   if(!p||!ctx){home.className="mhome yhome";home.innerHTML=dt+tasiHTML()+`<div class="ys-kart buyuk mwelcome"><h2>${UM.hosH}</h2><p>${E.hosP}</p><div class="btns"><button class="ys-btn ana" type="button" data-mgo="profil">${UM.profOlustur}</button><button class="ys-btn" type="button" data-mact="ornek">${UM.ornekDene}</button></div></div>`+
-   `<div class="ykartlar" role="group" aria-label="${esc(E.kartlarEt)}">${["kart","ay","olay"].map(k=>homeKart(k,t)).join("")}</div>`+instHTML();return}
+   `<div class="ykartlar" role="group" aria-label="${esc(E.kartlarEt)}">${["kart","ay","olay"].map(k=>homeKart(k,t)).join("")}</div>`+instHTML();home.appendChild(qp);return}/* V0.9.1.3 (10): Hızlı menü kutusu profil yokken de sayfada kalır (gizli) */
   let b="",sc=null;try{const h=Reading.render(ctx,"gun","hepsi",[t.getFullYear(),t.getMonth()+1,t.getDate()],"genel"),mm=h.match(/<div class="brief">[\s\S]*?<\/div>/);b=mm?mm[0]:""}catch(x){}
   try{const r=Reading.day(ctx,t.getFullYear(),t.getMonth()+1,t.getDate());sc=Reading.lvl(r.hepsi.score)}catch(x){sc=null}
   const kel=sc!=null&&EK&&EK.kisa?EK.kisa[sc]:"",puan=sc!=null?`<div class="ypuan" role="img" aria-label="${esc(E.puanEt(sc+1,kel))}"><b>${sc+1}<small>/5</small></b><span>${esc(kel)}</span><div class="ynok">${[0,1,2,3,4].map(i=>`<i class="${i<=sc?"on":""}"></i>`).join("")}</div></div>`:"";
@@ -7048,6 +7183,7 @@ if(MOBIL){
   else if(act==="today"){applyQ({k:"gun",o:0,p:"hepsi",t:"genel"});go("yorum")}
   else if(act==="daily"){tSet("gunun",null);$("tshuf").click()}
   else if(act==="edit"){editing=true;renderSum()}
+  else if(act==="benim"){if(benimYap()){const b=sum.querySelector('[data-mact="benim"]');if(b)b.focus()}}
   else if(act==="install"&&bip){bip.prompt();(bip.userChoice||Promise.resolve()).then(()=>{bip=null;renderHome()})}
   else if(act==="insthide"){try{ST.setItem("gokyuzu_kurulum_gizle","1")}catch(x){}renderHome()}
   else if(act==="noedit"){editing=false;const p=active&&Profiles.get(db,active);if(p)fillForm(p);$("err").textContent="";renderSum()}});
@@ -7065,9 +7201,9 @@ if(MOBIL){
  const _ts=tShow;tShow=function(){_ts();go("tfal")};
  const _sv=tSetView;tSetView=function(v){_sv(v);const to={senin:"tsenin",sozluk:"tsozluk",gecmis:"tgecmis",album:"talbum"}[v];if(to&&TAB[cur]==="tarot")go(to)};
  let wasNew=false;f.addEventListener("click",e=>{if(e.target.closest("#kaydet"))wasNew=!active},true);
- $("kaydet").addEventListener("click",()=>{if($("err").textContent)return;editing=false;renderSum();if(wasNew)go("ana")});
+ $("kaydet").addEventListener("click",()=>{if($("err").textContent)return;editing=false;renderSum();if(wasNew)go(active===db.owner?"ana":"yorum")});/* V0.9.1.3: yakın (eş, çocuk) kaydedilince ana sayfa değil onun yorumu */
  f.addEventListener("submit",()=>setTimeout(()=>{if(!$("err").textContent&&ctx)go("yorum")},0));
- $("profs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.id){editing=false;renderSum();go("ana")}else{editing=true;renderSum()}});
+ $("profs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.id){editing=false;renderSum();go(b.dataset.id===db.owner?"ana":"yorum")}else{editing=true;renderSum()}});/* V0.9.1.3: sahip değilse onun yorumuna */
  const _rp=renderProfs;renderProfs=function(){_rp();if(!active)editing=true;renderSum();if(cur==="ana"){renderHome();baslikYaz("ana")}};
 
  /* açılış */
@@ -7094,7 +7230,7 @@ function karCiz(){const K=E5().kar,a=karS.adim,kok=karS.kok,N=3;
  const ust=`<div class="ykilerle"><button type="button" class="ykgeri" data-kar="geri" aria-label="${karKac(K.geri)}"${a>1?"":" hidden"}>${ikon("geri")}</button><ol aria-label="${karKac(K.ilerleme)}">${[1,2,3].map(i=>`<li class="${i<=a?"on":""}"></li>`).join("")}</ol><span>${karKac(K.adim(a,N))}</span></div>`;
  let govde="";
  if(a===1){const Y=(typeof ACILIS_YAZI!=="undefined"&&(ACILIS_YAZI[DIL]||ACILIS_YAZI.en))||{alt:""},sec=karS.dil||DIL,IK=["hediye","kalkan","cevrimdisi","katman"];
-  govde=`<div class="ykmarka">${ikonAmblem()}<div><b>Yedi Gök</b><p class="ykaltp">${karKac(Y.alt)}</p></div></div>
+  govde=`<div class="ykmarka">${ikonHilal("ykhilal")}<div><b>Yedi Gök</b><p class="ykaltp">${karKac(Y.alt)}</p></div></div>
 <ul class="ykdeger">${K.deger.map(([b,t],i)=>`<li>${ikon(IK[i])}<span><b>${karKac(b)}</b>${karKac(t)}</span></li>`).join("")}</ul>
 <h2 id="karbas" tabindex="-1">${karKac(K.dilSoru)}</h2>
 <div class="ykdiller" role="group" aria-labelledby="karbas">${DILLER.map(d=>`<button type="button" data-kardil="${d}" lang="${d}" aria-pressed="${d===sec}"><span>${karKac(DILAD[d])}</span>${ikon("tik")}</button>`).join("")}</div>

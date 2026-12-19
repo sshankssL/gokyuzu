@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.1.2 · de dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.1.3 · de dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök (Sieben Himmel) — tägliche Varianten, Deutsch (V0.8.4). Gleiche Schlüssel und Reihenfolge wie cesit_tr.js; aus dem Türkischen übertragen, „du“, geschlechtsneutral.
    Zweite und dritte Fassungen der Texte, die in Zyklen wiederkehren (Haus des Mondes, Mondphase, Tara, persönlicher Tag, Neun-Sterne-Ki,
    BaZi-Tagescharakter, Wochentag, Themen-Zusammenfassungen, „Kurz gesagt“). Der Haupttext steht in lang_de.js; hier gibt es je zwei weitere Fassungen.
@@ -350,13 +350,19 @@ var EK7_DE={
  renk:{baslik:"Farbthema",not:"Deine Wahl bleibt nur auf diesem Handy.",varsayilan:"Standard"}
 };
 if(typeof module!=="undefined")module.exports=EK7_DE;
-/* Yedi Gök — V0.9.1.2 new texts (German). Not frozen yet: frozen after review. Same keys as ek8_tr.js. */
+/* Yedi Gök — V0.9.1.2 new texts (German). Frozen in V0.9.1.3 (approved); the night greeting (22–05) is the evening one. Same keys as ek8_tr.js. */
 var EK8_DE={
- selam:{sabah:"Guten Morgen",ogle:"Guten Tag",aksam:"Guten Abend",gece:"Gute Nacht"},
+ selam:{sabah:"Guten Morgen",ogle:"Guten Tag",aksam:"Guten Abend",gece:"Guten Abend"},
  selamAd:(s,ad)=>`${s}, ${ad}`,
  masal:{etiket:"Gutenachtgeschichte auf dem Startbildschirm",not:"Wenn an, erscheinen auf dem Startbildschirm die Geschichte dieser Nacht und an besonderen Nächten die Einladung. Die Geschichten sind immer in der Bibliothek."}
 };
 if(typeof module!=="undefined")module.exports=EK8_DE;
+/* Yedi Gök — V0.9.1.3 new texts (German). Not frozen yet: frozen after review. Same keys as ek9_tr.js. */
+var EK9_DE={
+ benim:"Das bin ich",
+ kaydedildi:ad=>`Profil von ${ad} gespeichert.`
+};
+if(typeof module!=="undefined")module.exports=EK9_DE;
 /* Yedi Gök (Sieben Himmel) — German texts of the V0.7.5 "30-day release" additions (V0.8.4; V0.7.4 tone: "du", short, warm, no false promises).
    Daily reading "what changed today", background influences, topic tips, first-launch question, settings, tarot journal, sky events.
    Same keys as ek_tr.js. Planet names that arrive as Turkish keys are rendered through PN. Every sentence to the reader is gender-neutral.
