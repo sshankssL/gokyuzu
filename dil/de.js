@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.1.3 · de dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.2 · de dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök (Sieben Himmel) — tägliche Varianten, Deutsch (V0.8.4). Gleiche Schlüssel und Reihenfolge wie cesit_tr.js; aus dem Türkischen übertragen, „du“, geschlechtsneutral.
    Zweite und dritte Fassungen der Texte, die in Zyklen wiederkehren (Haus des Mondes, Mondphase, Tara, persönlicher Tag, Neun-Sterne-Ki,
    BaZi-Tagescharakter, Wochentag, Themen-Zusammenfassungen, „Kurz gesagt“). Der Haupttext steht in lang_de.js; hier gibt es je zwei weitere Fassungen.

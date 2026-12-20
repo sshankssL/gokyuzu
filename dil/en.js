@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.1.3 · en dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.2 · en dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök V0.8 — daily reading variants (English). Second and third phrasings of texts that come round in cycles
    (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character, weekday, topic summaries, "In short").
    The main text is in lang_en.js; here there are two more options for each. Same keys and order as cesit_tr.js. */
