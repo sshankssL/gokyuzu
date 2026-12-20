@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.2 · es dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.2.1 · es dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök (Siete cielos) — daily reading variants, Spanish (V0.8.2). Same keys as cesit_tr.js; translated from the Turkish, «tú», gender-neutral.
    Second and third wordings of the texts that repeat in cycles (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character,
    weekday, topic summaries, «En resumen»). The main text is in lang_es.js; here there are two more options for each.
@@ -131,6 +131,44 @@ for(const k in NUM1C)if(NUM1[k])NUM1[k].push(NUM1C[k]);
 return {MH,PHT,TARAT,NUM1,KRT,TGT,VARA,TLD,BRIEF,UI,JPD,JDIR,DATEN};
 })();
 if(typeof module!=="undefined")module.exports=CESIT_ES;
+/* Yedi Gök — V0.9.2.1 textos nuevos (español): cumpleaños. BORRADOR, no congelado. Mismas claves que ek10_tr.js. Tuteo, español neutro. */
+var EK10_ES={
+ kutla:"Feliz cumpleaños",
+ kutlaAd:ad=>`Feliz cumpleaños, ${ad}`,
+ dilek:["Que tu nuevo año te traiga paz y alegría.","Que este año se cumpla lo que deseas de corazón.","Que este año tengas siempre cerca a la gente que quieres.","Date más tiempo este año; te lo mereces.","Que tu nuevo año venga lleno de salud y de buenas sorpresas.","Hoy es tu día; disfrútalo."],
+ sahne:d=>`El escenario de este año: ${d}.`,
+ davet:"La carta de tu nuevo año ya está lista.",
+ harita:"La carta de tu nuevo año",
+ gunun:"La lectura de hoy",
+ paylas:"Compartir la tarjeta de cumpleaños",
+ donusGecti:t=>`El Sol volvió al lugar donde estaba cuando naciste: ${t}. La carta de tu nuevo año es la carta de ese momento.`,
+ donusGelecek:t=>`El Sol vuelve al lugar donde estaba cuando naciste: ${t}. La carta de tu nuevo año es la carta de ese momento.`,
+ yer:"Calculada para tu lugar de nacimiento.",
+ yukBas:"Ascendente del año",
+ YUK:["Este año te muestras más valiente; eres quien da el primer paso.","Este año destaca tu lado tranquilo y confiable; no tienes prisa.","Este año hay curiosidad y conversación; llegan personas e ideas nuevas.","Este año tu hogar y tu gente van primero; tus emociones se notan.","Este año tu luz brilla; no tengas reparo en mostrarte.","Este año es para poner orden; cuidas los detalles y tu salud.","Este año buscas armonía; destacan las relaciones y lo bello.","Este año vas más a fondo; hablas menos y sientes más.","Este año se amplía tu horizonte; te llaman los viajes y el aprendizaje.","Este año hay determinación; lo que construyas va a durar.","Este año eliges lo diferente; importan las amistades y las ideas nuevas.","Este año tu intuición es fuerte; date tiempo para soñar y descansar."],
+ ayBas:"Signo lunar",
+ AY:["Tus emociones son rápidas y vivas; dices enseguida lo que sientes.","Tus emociones están en calma; encuentras paz en los pequeños placeres.","Tu mente está activa; hablar y escribir te ayudan a relajarte.","Tus emociones están ligadas al hogar; tu fuerza viene de casa y de la familia.","Tu corazón es cálido; sentir cariño te hace mucho bien.","El orden te calma; terminar tareas pequeñas te hace bien.","Buscas el equilibrio en tus relaciones; no quieres estar a solas.","Tus emociones son profundas; crece el lazo con las pocas personas en quienes confías.","Hay esperanza en ti; los lugares y las ideas nuevas te levantan el ánimo.","Guardas tus emociones; te alegra ver que tu esfuerzo da frutos.","Necesitas sentirte libre; tus amistades te hacen bien.","Tu corazón es suave; la música, el arte y el descanso te nutren."],
+ temaBas:"Tres temas del año",
+ tema:[d=>`Escenario: ${d}. Aquí pasa la mayor parte de tu año.`,d=>`Suerte: ${d}. Aquí las puertas se abren con más facilidad.`,d=>`Esfuerzo: ${d}. Aquí hace falta paciencia, y termina bien.`],
+ temaKisa:["Escenario","Suerte","Esfuerzo"],
+ saatsiz:"Tu hora de nacimiento no está guardada, así que no se calcularon el ascendente ni los temas.",
+ numBas:"Numerología",
+ numYil:(n,t)=>`Tu nuevo año personal es el ${n}: ${t}`,
+ kisiselYil:"Tu año personal empieza en tu cumpleaños y dura hasta el siguiente.",
+ resimTema:"Temas de tu nuevo año",
+ yaklas:n=>n===7?"Falta una semana para tu cumpleaños":n===1?"Mañana es tu cumpleaños":`Faltan ${n} días para tu cumpleaños`,
+ yaklasNot:"Esa mañana, la carta de tu nuevo año estará aquí.",
+ ayarYaklas:"Avisarme en el inicio cuando se acerque mi cumpleaños",
+ ayarYaklasNot:"Siete días antes de tu cumpleaños aparece una nota breve en el inicio. Tu teléfono no recibe notificaciones.",
+ yakin:ad=>`Hoy es el cumpleaños de ${ad}`,
+ yakinDilek:["Que su nuevo año le traiga paz y alegría.","Que este año se cumpla lo que desea de corazón.","Que este año tenga cerca a la gente que quiere.","Que su nuevo año venga lleno de salud y de buenas sorpresas."],
+ yakinUyum:"Entre ustedes:",
+ yakinMesaj:(ad,dilek)=>`¡Feliz cumpleaños, ${ad}! ${dilek}`,
+ paylasKisa:"Compartir",
+ kopyalandi:"Mensaje copiado; puedes pegarlo donde quieras.",
+ yilDegisir:(tarih,a,b)=>`Tu año personal cambia en tu cumpleaños: antes del ${tarih}, el ${a}; desde entonces, el ${b}.`
+};
+if(typeof module!=="undefined")module.exports=EK10_ES;
 /* Yedi Gök (Siete cielos) — V0.7.6 extra texts, Spanish (V0.8.2). Same keys as ek2_tr.js; translated from the Turkish, «tú», gender-neutral.
    1) Tomorrow's «En resumen»: when tomorrow is selected, «En resumen» starts with «Mañana …».
    2) Midnight note: between 00:00 and 05:00 a short note beside the date and «Mostrar el día de ayer».

@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.2 · en dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.2.1 · en dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök V0.8 — daily reading variants (English). Second and third phrasings of texts that come round in cycles
    (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character, weekday, topic summaries, "In short").
    The main text is in lang_en.js; here there are two more options for each. Same keys and order as cesit_tr.js. */
@@ -128,6 +128,44 @@ for(const k in NUM1C)if(NUM1[k])NUM1[k].push(NUM1C[k]);
 return {MH,PHT,TARAT,NUM1,KRT,TGT,VARA,TLD,BRIEF,UI,JPD,JDIR,DATEN};
 })();
 if(typeof module!=="undefined")module.exports=CESIT_EN;
+/* Yedi Gök — V0.9.2.1 new texts (English): birthday. DRAFT, not frozen. Same keys as ek10_tr.js. */
+var EK10_EN={
+ kutla:"Happy birthday",
+ kutlaAd:ad=>`Happy birthday, ${ad}`,
+ dilek:["May your new year bring you peace and joy.","May the wishes in your heart come true this year.","May the people you love be by your side all year.","Give yourself more time this year; you deserve it.","May your new year be full of health and good surprises.","Today is your day; enjoy it."],
+ sahne:d=>`The stage of this year: ${d}.`,
+ davet:"The chart of your new year is ready.",
+ harita:"The chart of your new year",
+ gunun:"Today's reading",
+ paylas:"Share the birthday card",
+ donusGecti:t=>`The Sun came back to where it was when you were born on ${t}. The chart of your new year is the chart of that moment.`,
+ donusGelecek:t=>`The Sun comes back to where it was when you were born on ${t}. The chart of your new year is the chart of that moment.`,
+ yer:"Calculated for your place of birth.",
+ yukBas:"Rising sign of the year",
+ YUK:["This year you come across as braver; you are the one who takes the first step.","This year your calm, steady side stands out; you don't rush.","This year you are curious and chatty; new people and new ideas come along.","This year home and loved ones come first; your feelings show on your face.","This year your light is bright; don't be shy about being seen.","This year is for getting organised; you take care of details and your health.","This year you look for harmony; relationships and beautiful things stand out.","This year you go deeper; you talk less and feel more.","This year your horizon widens; travel and learning call you.","This year you are determined; what you work on will last.","This year you choose what is different; friends and new ideas matter.","This year your intuition is strong; make time to dream and rest."],
+ ayBas:"Moon sign",
+ AY:["Your feelings are quick and lively; you say what you feel straight away.","Your feelings are calm; you find peace in small pleasures.","Your mind is busy; talking and writing help you relax.","Your feelings are tied to home; you get your strength from home and family.","Your heart is warm; feeling loved does you a lot of good.","Order calms you; finishing small tasks feels good.","You look for balance in your relationships; you don't want to be alone.","Your feelings run deep; your bond with the few you trust grows stronger.","You feel hopeful; new places and new ideas lift your spirits.","You keep your feelings inside; seeing your effort pay off makes you happy.","You want to feel free; your friends do you good.","Your heart is soft; music, art and rest feed you."],
+ temaBas:"Three themes of the year",
+ tema:[d=>`Stage: ${d}. This is where most of your year happens.`,d=>`Luck: ${d}. Doors open most easily here.`,d=>`Effort: ${d}. It takes patience here, and it ends well.`],
+ temaKisa:["Stage","Luck","Effort"],
+ saatsiz:"Your birth time isn't saved, so the rising sign and the themes weren't calculated.",
+ numBas:"Numerology",
+ numYil:(n,t)=>`Your new personal year is ${n}: ${t}`,
+ kisiselYil:"Your personal year starts on your birthday and lasts until your next birthday.",
+ resimTema:"Themes of your new year",
+ yaklas:n=>n===7?"Your birthday is a week away":n===1?"Your birthday is tomorrow":`Your birthday is in ${n} days`,
+ yaklasNot:"That morning, the chart of your new year will be here.",
+ ayarYaklas:"Tell me on the home screen when my birthday is near",
+ ayarYaklasNot:"A small note appears on the home screen 7 days before your birthday. Your phone gets no notification.",
+ yakin:ad=>`It's ${ad}'s birthday today`,
+ yakinDilek:["May their new year bring them peace and joy.","May the wishes in their heart come true this year.","May the people they love be by their side all year.","May their new year be full of health and good surprises."],
+ yakinUyum:"The two of you:",
+ yakinMesaj:(ad,dilek)=>`Happy birthday, ${ad}! ${dilek}`,
+ paylasKisa:"Share",
+ kopyalandi:"Message copied; you can paste it anywhere.",
+ yilDegisir:(tarih,a,b)=>`Your personal year changes on your birthday: ${a} before ${tarih}, ${b} from then on.`
+};
+if(typeof module!=="undefined")module.exports=EK10_EN;
 /* Yedi Gök V0.8 — English texts of the V0.7.6 additions. Same keys as ek2_tr.js.
    1) Tomorrow's "In short": when tomorrow is selected, "In short" starts with "Tomorrow …".
    2) Midnight note: between 00:00 and 05:00 a short note next to the date and "Show yesterday".

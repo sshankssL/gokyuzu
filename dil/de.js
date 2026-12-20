@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.2 · de dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.2.1 · de dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök (Sieben Himmel) — tägliche Varianten, Deutsch (V0.8.4). Gleiche Schlüssel und Reihenfolge wie cesit_tr.js; aus dem Türkischen übertragen, „du“, geschlechtsneutral.
    Zweite und dritte Fassungen der Texte, die in Zyklen wiederkehren (Haus des Mondes, Mondphase, Tara, persönlicher Tag, Neun-Sterne-Ki,
    BaZi-Tagescharakter, Wochentag, Themen-Zusammenfassungen, „Kurz gesagt“). Der Haupttext steht in lang_de.js; hier gibt es je zwei weitere Fassungen.
@@ -130,6 +130,44 @@ for(const k in NUM1C)if(NUM1[k])NUM1[k].push(NUM1C[k]);
 return {MH,PHT,TARAT,NUM1,KRT,TGT,VARA,TLD,BRIEF,UI,JPD,JDIR,DATEN};
 })();
 if(typeof module!=="undefined")module.exports=CESIT_DE;
+/* Yedi Gök — V0.9.2.1 neue Texte (Deutsch): Geburtstag. ENTWURF, nicht eingefroren. Gleiche Schlüssel wie ek10_tr.js. Anrede „du“. */
+var EK10_DE={
+ kutla:"Alles Gute zum Geburtstag",
+ kutlaAd:ad=>`Alles Gute zum Geburtstag, ${ad}`,
+ dilek:["Möge dein neues Lebensjahr dir Ruhe und Freude bringen.","Mögen in diesem Jahr deine Herzenswünsche wahr werden.","Mögen die Menschen, die du liebst, das ganze Jahr bei dir sein.","Nimm dir dieses Jahr mehr Zeit für dich; du hast es verdient.","Möge dein neues Lebensjahr voller Gesundheit und schöner Überraschungen sein.","Heute ist dein Tag; genieß ihn."],
+ sahne:d=>`Die Bühne dieses Jahres: ${d}.`,
+ davet:"Die Karte deines neuen Lebensjahres ist fertig.",
+ harita:"Die Karte deines neuen Lebensjahres",
+ gunun:"Die Deutung für heute",
+ paylas:"Geburtstagskarte teilen",
+ donusGecti:t=>`Am ${t} ist die Sonne an ihren Platz bei deiner Geburt zurückgekehrt. Die Karte deines neuen Lebensjahres ist die Karte dieses Moments.`,
+ donusGelecek:t=>`Am ${t} kehrt die Sonne an ihren Platz bei deiner Geburt zurück. Die Karte deines neuen Lebensjahres ist die Karte dieses Moments.`,
+ yer:"Berechnet für deinen Geburtsort.",
+ yukBas:"Aszendent des Jahres",
+ YUK:["In diesem Jahr wirkst du mutiger; du machst den ersten Schritt.","In diesem Jahr fällt deine ruhige, verlässliche Art auf; du hast keine Eile.","In diesem Jahr bist du neugierig und gesprächig; neue Menschen und Ideen kommen.","In diesem Jahr stehen Zuhause und deine Lieben vorn; man sieht dir deine Gefühle an.","In diesem Jahr strahlst du; zeig dich ruhig.","Dieses Jahr ist zum Ordnen da; du achtest auf Details und auf deine Gesundheit.","In diesem Jahr suchst du Harmonie; Beziehungen und Schönes stehen vorn.","In diesem Jahr gehst du in die Tiefe; du redest weniger und fühlst mehr.","In diesem Jahr weitet sich dein Horizont; Reisen und Lernen rufen dich.","In diesem Jahr bist du entschlossen; woran du arbeitest, hat Bestand.","In diesem Jahr wählst du das Andere; Freunde und neue Ideen zählen.","In diesem Jahr ist deine Intuition stark; nimm dir Zeit zum Träumen und Ausruhen."],
+ ayBas:"Mondzeichen",
+ AY:["Deine Gefühle sind schnell und lebhaft; du sagst sofort, was du fühlst.","Deine Gefühle sind ruhig; Frieden findest du in kleinen Freuden.","In dir ist viel Bewegung; Reden und Schreiben entspannen dich.","Deine Gefühle hängen am Zuhause; Kraft holst du dir bei der Familie.","Dein Herz ist warm; dich geliebt zu fühlen, tut dir sehr gut.","Ordnung beruhigt dich; kleine Dinge zu erledigen, tut gut.","Ausgleich suchst du in deinen Beziehungen; allein sein magst du nicht.","Deine Gefühle sind tief; die Bindung zu wenigen Vertrauten wird stärker.","Du bist voller Hoffnung; neue Orte und Ideen heben deine Stimmung.","Du behältst Gefühle für dich; es freut dich, wenn sich deine Mühe lohnt.","Du willst dich frei fühlen; deine Freunde tun dir gut.","Dein Herz ist weich; Musik, Kunst und Ruhe nähren dich."],
+ temaBas:"Drei Themen des Jahres",
+ tema:[d=>`Bühne: ${d}. Hier spielt sich das meiste ab.`,d=>`Glück: ${d}. Hier gehen Türen am leichtesten auf.`,d=>`Mühe: ${d}. Hier braucht es Geduld, am Ende lohnt es sich.`],
+ temaKisa:["Bühne","Glück","Mühe"],
+ saatsiz:"Deine Geburtszeit ist nicht gespeichert, deshalb wurden Aszendent und Themen nicht berechnet.",
+ numBas:"Numerologie",
+ numYil:(n,t)=>`Dein neues persönliches Jahr ist die ${n}: ${t}`,
+ kisiselYil:"Dein persönliches Jahr beginnt an deinem Geburtstag und dauert bis zum nächsten.",
+ resimTema:"Themen deines neuen Lebensjahres",
+ yaklas:n=>n===7?"Noch eine Woche bis zu deinem Geburtstag":n===1?"Morgen ist dein Geburtstag":`Noch ${n} Tage bis zu deinem Geburtstag`,
+ yaklasNot:"An diesem Morgen findest du hier die Karte deines neuen Lebensjahres.",
+ ayarYaklas:"Auf der Startseite Bescheid geben, wenn mein Geburtstag naht",
+ ayarYaklasNot:"7 Tage vor deinem Geburtstag erscheint auf der Startseite eine kleine Notiz. Dein Handy bekommt keine Benachrichtigung.",
+ yakin:ad=>`Heute hat ${ad} Geburtstag`,
+ yakinDilek:["Möge das neue Lebensjahr Ruhe und Freude bringen.","Mögen in diesem Jahr die Herzenswünsche wahr werden.","Mögen die liebsten Menschen das ganze Jahr nah sein.","Möge das neue Lebensjahr voller Gesundheit und schöner Überraschungen sein."],
+ yakinUyum:"Ihr zwei:",
+ yakinMesaj:(ad,dilek)=>`Alles Gute zum Geburtstag, ${ad}! ${dilek}`,
+ paylasKisa:"Teilen",
+ kopyalandi:"Nachricht kopiert; du kannst sie überall einfügen.",
+ yilDegisir:(tarih,a,b)=>`Dein persönliches Jahr wechselt an deinem Geburtstag: vor dem ${tarih} die ${a}, danach die ${b}.`
+};
+if(typeof module!=="undefined")module.exports=EK10_DE;
 /* Yedi Gök (Sieben Himmel) — V0.7.6 extra texts, German (V0.8.4). Same keys as ek2_tr.js; translated from the Turkish, "du", gender-neutral.
    1) Tomorrow's "Kurz gesagt": when tomorrow is selected, it starts with "Morgen …".
    2) Midnight note: between 00:00 and 05:00 a short note beside the date and "Gestern zeigen".

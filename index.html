@@ -1092,6 +1092,41 @@ html.yzb .ytemalar small{grid-column:1}
 html.yzb .ytemalar .yad,html.yzb #ayar label.chk{overflow-wrap:anywhere;hyphens:auto}
 /* büyük yazıda dar ekran: ana sayfa kartlarında §17'deki küçültme (resim yer kalmazsa başlığın altına) */
 html.yz359 .ykartlar .ys-kart{padding:var(--ys-b3)}html.yz359 .ykartlar .ys-kt{font-size:15px}html.yz359 .ykartlar .yres{gap:6px;flex-wrap:wrap}html.yz359 .ykartlar .yres .ys-kt{flex:1 1 auto;min-width:min(100%,9em)}html.yz359 .ykartlar .yres>:not(.ys-kt){margin-left:auto}html.yz359 .ykartlar .ykartk{width:30px;height:50px}html.yz359 .ykartlar .yres .gmn{width:28px;height:28px}
+/* ── §22 V0.9.2.1: doğum günü (kutlama kartı Bugün kartının yerinde, Yeni yaşının haritası, 7 gün notu, yakının kartı) ─────────── */
+.ydg .ybh .ydg-ik{flex:0 0 auto;width:44px;height:44px}
+.ydg .ydg-p{margin:0 0 var(--ys-b3);font-size:var(--ys-y-m);line-height:1.6;color:var(--ys-metin)}
+.ydg details.ydgh{border-top:1px solid var(--ys-cizgi);margin:0 0 var(--ys-b3);padding-top:var(--ys-b2)}
+.ydg details.ydgh>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;color:var(--ys-vurgu);font-weight:600;font-size:15px;list-style:none}
+.ydg details.ydgh>summary::-webkit-details-marker{display:none}
+.ydg details.ydgh>summary::after{content:"›";margin-left:auto;transition:transform var(--ys-sure-k)}
+.ydg details.ydgh[open]>summary::after{transform:rotate(90deg)}
+.ydg .ydg-not{color:var(--ys-metin2);font-size:var(--ys-y-s);line-height:1.5;margin:var(--ys-b2) 0}
+.ydg dl.ydg-l{margin:var(--ys-b2) 0}
+.ydg dl.ydg-l dt{color:var(--ys-metin2);font-size:var(--ys-y-s);margin-top:var(--ys-b2)}
+.ydg dl.ydg-l dt b{color:var(--ys-altin);font-weight:600}
+.ydg dl.ydg-l dd{margin:2px 0 0;line-height:1.5;color:var(--ys-metin)}
+.ydg h4{margin:var(--ys-b3) 0 var(--ys-b1,4px);font-size:var(--ys-y-s);color:var(--ys-metin2);font-weight:600;letter-spacing:.02em}
+.ydg ul.ydg-tema{margin:0;padding-left:1.1em;line-height:1.5}
+.ydg ul.ydg-tema li{margin:4px 0}
+.ydg .ydg-btn{display:flex;flex-wrap:wrap;gap:var(--ys-b2)}
+.ydg .ydg-btn .ys-btn{flex:1 1 auto;min-height:44px}
+.ydgyak{display:flex;align-items:center;gap:var(--ys-b2);margin:0 0 var(--ys-b3);padding:var(--ys-b2) var(--ys-b3);border:1px solid var(--ys-cizgi-g,var(--ys-cizgi));border-radius:var(--ys-k-m,14px);background:var(--ys-yuzey);color:var(--ys-metin);font-size:var(--ys-y-s);line-height:1.45;overflow-wrap:anywhere}
+.ydgyak .ydg-ik{flex:0 0 auto;width:26px;height:26px}
+.ydgyak b{color:var(--ys-altin);font-weight:600}
+.ydgyakin{display:block;margin:0 0 var(--ys-b3);padding:0}
+.ydgyakin .ydgy-b{display:flex;align-items:center;gap:var(--ys-b2);width:100%;min-height:48px;padding:var(--ys-b2) var(--ys-b3);background:none;border:0;color:var(--ys-metin);font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.ydgyakin .ydgy-b .ydg-ik{flex:0 0 auto;width:26px;height:26px}
+.ydgyakin .ydgy-ic{padding:0 var(--ys-b3) var(--ys-b3);line-height:1.5}
+.ydgyakin .ydgy-ic p{margin:0 0 var(--ys-b2)}
+.ydgyakin .ydgy-ic .ys-btn{min-height:44px}
+#out .ydg,#out .ydgyak,#out .ydgyakin{margin-bottom:var(--ys-b4)}
+@media (max-width:374px){.ydg .ydg-btn .ys-btn{flex-basis:100%}.ydg .ybh .ydg-ik{width:36px;height:36px}}
+html.yz374 .ydg .ydg-btn .ys-btn{flex-basis:100%}
+/* V0.9.2.1: büyük yazıda çok dar ekran (etkin genişlik 330 altı): başlıktaki hilal gizlenir, başlık 24 px, düğme iç boşluğu azalır; uzun söz hecelenir */
+html.yz374 .ydg .ybh .ydg-ik{width:36px;height:36px}
+html.yz330 .ydg .ybh .ydg-ik{display:none}
+html.yz330 .ydg .ybh h2.yselam{font-size:24px;hyphens:auto}
+html.yz330 .ydg .ydg-btn .ys-btn{padding:0 var(--ys-b3);overflow-wrap:anywhere;hyphens:auto}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#14101b">
@@ -1239,7 +1274,7 @@ if(typeof module!=="undefined")module.exports={acilisGerekli:acilisGerekli,acili
 </script>
 <div class="wrap">
 <h1><!--u:h1--></h1>
-<p class="sub"><span class="ver">V0.9.2</span><!--u:sub--></p>
+<p class="sub"><span class="ver">V0.9.2.1</span><!--u:sub--></p>
 
 <div id="tasikart"></div>
 <nav class="modes" aria-label="u:nav_label"><button type="button" data-m="gok" aria-pressed="true"><!--u:gok--></button><button type="button" data-m="gun" aria-pressed="false"><!--u:gun--></button><button type="button" data-m="tut" aria-pressed="false"><!--u:tut--></button><button type="button" data-m="kut" aria-pressed="false"><!--u:kut--></button><button type="button" data-m="tarot" aria-pressed="false"><!--u:tarot--></button><button type="button" data-m="rapor" aria-pressed="false"><!--u:rapor--></button></nav>
@@ -1788,12 +1823,16 @@ var East=(function(A){
  function red(n,keep=true){while(n>9&&!(keep&&(n===11||n===22)))n=digits(n);return n}
  const lifePath=(y,m,d)=>red(digits(y)+digits(m)+digits(d));
  const pYear=(bm,bd,y)=>red(digits(bm)+digits(bd)+digits(y));
+ /* V0.9.2.1 (tek "yıl" kuralı): kişisel yıl doğum gününden doğum gününe. t tarihinde süren kişisel yıl, o yılın doğum günü gelmediyse bir önceki yılınkidir.
+    pYear(bm,bd,y) = y yılındaki doğum gününde BAŞLAYAN kişisel yıl. 29 Şubat: artık yıl değilse 28 Şubat. */
+ const pYearBas=(bm,bd,t)=>{const y=t.getFullYear(),leap=y%4===0&&(y%100!==0||y%400===0),d0=bm===2&&bd===29&&!leap?28:bd,m=t.getMonth()+1;return (m<bm||(m===bm&&t.getDate()<d0))?y-1:y};
+ const pYearAt=(bm,bd,t)=>pYear(bm,bd,pYearBas(bm,bd,t));
  const pMonth=(py,m)=>red(red(py,false)+m,false);
  const pDay=(pm,d)=>red(pm+digits(d),false);
  return {ayanamsa,sid,meanNode,nak,dashas,dashaAt,TARA,tara,GOOD,RULER,NAK,DL,
   ST,BR,STN,ANI,EL,ELB,MAINQI,HID,TG,TGZ,tenGod,dayIdx,P,yearP,monthP,bazi,rel,PEACH,HORSE,NOBLE,ACAD,solarYear,lichun,luck,
   KS,KN,KE,yearStar,monthStar,PAL,palace,dayStar,kRel,
-  red,lifePath,pYear,pMonth,pDay,jdn,sunLon,sunSearch};
+  red,lifePath,pYear,pYearAt,pYearBas,pMonth,pDay,jdn,sunLon,sunSearch};
 })(typeof Astronomy!=="undefined"?Astronomy:require("astronomy-engine"));
 if(typeof module!=="undefined")module.exports=East;
 </script>
@@ -4490,6 +4529,121 @@ var Samimi=(function(){
  return {KEY:KEY,iso:iso,oku:oku,say:say,gun:gun,birles:birles,tarz:tarz,oran:oran,sec:sec,hs:hs,derle:derle,uygula:uygula,eslesen:eslesen}})();
 if(typeof module!=="undefined")module.exports=Samimi;
 </script>
+<script>/* Yedi Gök — V0.9.2.1 yeni metinleri (Türkçe): doğum günü. TASLAK, donmuş değil: uygulamanın sahibi okuyup onaylayınca dondurulacak.
+   Dil kılavuzuyla yazıldı (belgeler/V0_9_2/dil_kilavuzu.md): kısa cümle, günlük kelime, abartı yok.
+   Ev konuları (DOM), burç adları (SIGNS) ve sayıların yıl anlamı (NUM[n][3]) var olan donmuş metinlerden gelir. */
+var EK10_TR={
+ /* ana sayfa kutlama kartı (Bugün kartının yerinde) */
+ kutla:"Doğum günün kutlu olsun",
+ kutlaAd:ad=>`Doğum günün kutlu olsun, ${ad}`,
+ dilek:["Yeni yaşın sana huzur ve neşe getirsin.","Bu yıl kalbinden geçenler bir bir gerçek olsun.","Yeni yaşında yanında hep sevdiğin insanlar olsun.","Bu yıl kendine daha çok vakit ayır; bunu hak ediyorsun.","Yeni yaşın sağlıkla ve güzel sürprizlerle dolsun.","Bugün senin günün; tadını çıkar."],
+ sahne:d=>`Bu yaşın sahnesi: ${d}.`,
+ davet:"Yeni yaşının haritası hazır.",
+ harita:"Yeni yaşının haritası",
+ gunun:"Bugünün yorumu",
+ paylas:"Kutlama resmini paylaş",
+ /* Yeni yaşının haritası (Güneş dönüşü) */
+ donusGecti:t=>`Güneş, doğduğun andaki yerine döndü (${t}). Yeni yaşının haritası o anın haritası.`,
+ donusGelecek:t=>`Güneş, doğduğun andaki yerine dönüyor (${t}). Yeni yaşının haritası o anın haritası.`,
+ yer:"Doğum yerine göre hesaplandı.",
+ yukBas:"Yılın yükseleni",
+ YUK:["Bu yıl daha cesur görünürsün; ilk adımı atan sen olursun.","Bu yıl sakin ve güvenilir duruşun öne çıkar; acele etmezsin.","Bu yıl meraklı ve konuşkansın; yeni insanlar, yeni fikirler gelir.","Bu yıl evin ve sevdiklerin önde; duyguların yüzüne yansır.","Bu yıl ışığın parlak; kendini göstermekten çekinme.","Bu yıl düzen kurma yılı; ayrıntılara ve sağlığına özen gösterirsin.","Bu yıl uyum ararsın; ilişkiler ve güzel şeyler öne çıkar.","Bu yıl derinleşirsin; az konuşur, çok hissedersin.","Bu yıl ufkun genişler; yolculuk ve öğrenmek seni çağırır.","Bu yıl kararlısın; emek verdiğin şey kalıcı olur.","Bu yıl farklı olanı seçersin; arkadaşlar ve yeni fikirler önemli.","Bu yıl sezgilerin güçlü; hayal kurmaya ve dinlenmeye vakit ayır."],
+ ayBas:"Ay burcu",
+ AY:["Duyguların hızlı ve canlı; içinden geleni çabuk söylersin.","Duyguların sakin; huzuru küçük keyiflerde bulursun.","İçin hareketli; konuşmak ve yazmak seni rahatlatır.","Duyguların yuvana bağlı; evde ve ailende güç toplarsın.","Kalbin sıcak; sevildiğini hissetmek sana çok iyi gelir.","Düzen içini rahatlatır; küçük işleri bitirmek iyi gelir.","Dengeyi ilişkilerinde ararsın; yalnız kalmak istemezsin.","Duyguların derin; güvendiğin az kişiyle bağın güçlenir.","İçin umutlu; yeni yerler ve yeni fikirler moral verir.","Duygularını içinde tutarsın; emeğinin karşılığı seni mutlu eder.","İçin özgür kalmak ister; arkadaşların sana iyi gelir.","Kalbin yumuşak; müzik, sanat ve dinlenme seni besler."],
+ temaBas:"Öne çıkan üç tema",
+ tema:[d=>`Sahne: ${d}. Bu yıl en çok burada yaşayacaksın.`,d=>`Şans: ${d}. Kapılar en kolay burada açılır.`,d=>`Emek: ${d}. Burada sabır gerekir, sonu güzel olur.`],
+ temaKisa:["Sahne","Şans","Emek"],
+ saatsiz:"Doğum saatin kayıtlı olmadığı için yükselen ve temalar hesaplanmadı.",
+ numBas:"Numeroloji",
+ numYil:(n,t)=>`Yeni kişisel yılın ${n}: ${t}`,
+ kisiselYil:"Kişisel yıl doğum gününden başlar, bir sonraki doğum gününe kadar sürer.",
+ /* paylaşım resmi (doğum tarihi, saati ve yaş yok) */
+ resimTema:"Yeni yaşının temaları",
+ /* yaklaşırken (doğum gününe 7 gün kala ana sayfada) */
+ yaklas:n=>n===7?"Doğum gününe bir hafta var":n===1?"Doğum günün yarın":`Doğum gününe ${n} gün var`,
+ yaklasNot:"O sabah yeni yaşının haritası burada olacak.",
+ ayarYaklas:"Doğum günüm yaklaşınca ana sayfada haber ver",
+ ayarYaklasNot:"Doğum gününe 7 gün kala ana sayfada küçük bir not çıkar. Telefonuna bildirim gelmez.",
+ /* yakınların doğum günü */
+ yakin:ad=>`Bugün ${ad}${trIn(ad)} doğum günü`,
+ yakinDilek:["Yeni yaşı ona huzur ve neşe getirsin.","Bu yıl kalbinden geçenler bir bir gerçek olsun.","Yeni yaşında yanında hep sevdikleri olsun.","Yeni yaşı sağlıkla ve güzel sürprizlerle dolsun."],
+ yakinUyum:"İkinizin uyumu:",
+ yakinMesaj:(ad,dilek)=>`Doğum günün kutlu olsun, ${ad}. ${dilek}`,
+ paylasKisa:"Paylaş",
+ kopyalandi:"Mesaj kopyalandı; istediğin yere yapıştırabilirsin.",
+ /* tek "yıl" kuralı */
+ yilDegisir:(tarih,a,b)=>`Kişisel yıl doğum gününde değişir: ${tarih} öncesi ${a}, sonrası ${b}.`
+};
+/* Türkçe tamlayan eki: Can'ın, Elif'in, Ayşe'nin, Doğu'nun, Gül'ün */
+function trIn(ad){const s=String(ad||"").trim().toLocaleLowerCase("tr"),v=(s.match(/[aeıioöuü](?=[^aeıioöuü]*$)/)||[])[0]||"e",u={a:"ın",ı:"ın",e:"in",i:"in",o:"un",u:"un",ö:"ün",ü:"ün"}[v],son=/[aeıioöuü]$/.test(s);return "'"+(son?"n":"")+u}
+if(typeof module!=="undefined")module.exports=EK10_TR;
+</script>
+<script>/* Yedi Gök V0.9.2.1 — doğum günü.
+   Kullanıcının kendi saatine göre (telefonun yerel tarihi, 00:00'dan itibaren): doğum günü sabahı ana sayfada Bugün kartının yerine kutlama kartı,
+   "Yeni yaşının haritası" (Güneş dönüşü: Güneş'in doğumdaki boylamına döndüğü an, doğum yerine göre; yılın yükseleni, Ay burcu, üç tema, yeni kişisel yıl),
+   paylaşılabilir kutlama resmi (share.js "dg"; doğum tarihi, saati ve yaş yok). Kart gün boyu kalır; ertesi gün normal ana sayfa.
+   Doğum gününe 7 gün kala küçük not (Ayarlar: gokyuzu_ayar.dgYakin=0 kapatır). Kayıtlı öteki profillerin doğum gününde küçük kart.
+   29 Şubat doğumlular: artık yıl değilse 28 Şubat (V0.9.1.3 kuralı, Kutuphane.dgAyGun ile aynı).
+   Kayıt: gokyuzu_dogumgunu = {"<profil>|<yıl>": {g:1 görüldü, p:1 paylaşıldı}} (yedek ve taşımada birleşir). Metinler EK10 (taslak). */
+var DG=(function(){
+ var KEY="gokyuzu_dogumgunu";
+ function artik(y){return y%4===0&&(y%100!==0||y%400===0)}
+ function pad(n){return String(n).padStart(2,"0")}
+ function iso(t){return t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())}
+ function gecerli(d){return typeof d==="string"&&/^\d{4}-\d\d-\d\d$/.test(d)}
+ function ayGun(dogum,y){var md=String(dogum).slice(5,10);return md==="02-29"&&!artik(y)?"02-28":md}
+ function bugunMu(dogum,t){t=t||new Date();return gecerli(dogum)&&ayGun(dogum,t.getFullYear())===iso(t).slice(5)}
+ /* bir sonraki doğum gününe kalan gün (bugünse 0); yerel takvim günüyle, yaz saatinden etkilenmez */
+ function kalan(dogum,t){t=t||new Date();if(!gecerli(dogum))return 999;var a=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate());
+  for(var y=t.getFullYear();y<=t.getFullYear()+1;y++){var md=ayGun(dogum,y).split("-").map(Number),b=Date.UTC(y,md[0]-1,md[1]);if(b>=a)return Math.round((b-a)/864e5)}return 999}
+ function yas(dogum,t){return (t||new Date()).getFullYear()-(+String(dogum).slice(0,4))}
+ function E(){return (typeof EK10!=="undefined"&&EK10)||(typeof EK10_TR!=="undefined"?EK10_TR:null)}
+ function L(){return (typeof LANG!=="undefined"&&LANG)||(typeof LANG_TR!=="undefined"?LANG_TR:null)}
+ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+ function hs(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
+ function sec(a,k){return a[hs(k)%a.length]}
+ /* ---- kayıt ---- */
+ function oku(ST){try{var o=JSON.parse(ST.getItem(KEY)||"{}");return o&&typeof o==="object"&&!Array.isArray(o)?o:{}}catch(e){return {}}}
+ function isaretle(ST,pid,y,alan){if(!ST)return;var o=oku(ST),k=(pid||"ornek")+"|"+y;if(o[k]&&o[k][alan])return;o[k]=o[k]&&typeof o[k]==="object"?o[k]:{};o[k][alan]=1;
+  var ks=Object.keys(o);if(ks.length>40)ks.sort(function(a,b){return a.split("|")[1]<b.split("|")[1]?-1:1}).slice(0,ks.length-40).forEach(function(x){delete o[x]});try{ST.setItem(KEY,JSON.stringify(o))}catch(e){}}
+ /* ---- Yeni yaşının haritası (Güneş dönüşü) ---- */
+ var kes={};
+ function harita(c,y){var k=[c.p.date,c.p.time,c.p.noTime,c.p.lat,c.p.lon,y].join("|");if(kes[k])return kes[k];
+  var t=null;try{t=Engine.sunReturn(c.sunT,new Date(y,c.bm-1,c.bd-4),10)}catch(e){}if(!t)return null;
+  var ch=Engine.chart(t,c.p.lat,c.p.lon),pl=function(n){return ch.planets.find(function(q){return q.name===n})},bur=function(l){return Math.floor(Engine.n360(l)/30)};
+  var o={t:t,asc:c.has?bur(ch.asc):null,ay:bur(pl("Ay").lon),ev:c.has?{gunes:pl("Güneş").house,jup:pl("Jüpiter").house,sat:pl("Satürn").house}:null,py:East.pYear(c.bm,c.bd,y)};
+  kes[k]=o;return o}
+ function anSaat(t,loc){var s="";try{s=t.toLocaleDateString(loc,{day:"numeric",month:"long"})+", "+pad(t.getHours())+":"+pad(t.getMinutes())}catch(e){s=iso(t)}return s}
+ function haritaHTML(c,y,loc,simdi){var X=E(),LL=L(),h=harita(c,y);if(!X||!LL||!h)return "";simdi=simdi||new Date();
+  var a='<p class="ydg-not">'+esc((h.t<=simdi?X.donusGecti:X.donusGelecek)(anSaat(h.t,loc)))+" "+esc(X.yer)+"</p><dl class=\"ydg-l\">";
+  if(h.asc!=null)a+="<dt>"+esc(X.yukBas)+": <b>"+esc(LL.SIGNS[h.asc])+"</b></dt><dd>"+esc(X.YUK[h.asc])+"</dd>";
+  a+="<dt>"+esc(X.ayBas)+": <b>"+esc(LL.SIGNS[h.ay])+"</b></dt><dd>"+esc(X.AY[h.ay])+"</dd></dl>";
+  if(h.ev){var ev=[h.ev.gunes,h.ev.jup,h.ev.sat];a+="<h4>"+esc(X.temaBas)+"</h4><ul class=\"ydg-tema\">"+ev.map(function(e,i){return "<li>"+esc(X.tema[i](LL.DOM[e-1]))+"</li>"}).join("")+"</ul>"}
+  else a+='<p class="ydg-not">'+esc(X.saatsiz)+"</p>";
+  var N=LL.NUM&&LL.NUM[h.py];a+="<h4>"+esc(X.numBas)+"</h4><p>"+esc(X.numYil(h.py,N?N[3]:""))+" "+esc(X.kisiselYil)+"</p>";return a}
+ /* kart altındaki 2–3 kısa cümle: dilek, bu yaşın sahnesi (saat yoksa yeni kişisel yıl), davet */
+ function cumleler(c,y,pid){var X=E(),LL=L(),h=harita(c,y),a=[sec(X.dilek,(pid||"")+"|"+y)];
+  if(h&&h.ev)a.push(X.sahne(LL.DOM[h.ev.gunes-1]));else if(h){var N=LL.NUM&&LL.NUM[h.py];if(N)a.push(X.numYil(h.py,N[3]))}a.push(X.davet);return a}
+ function ikonH(){return typeof ikonHilal==="function"?ikonHilal("ydg-ik"):""}
+ /* o: {p: profil, c: bağlam, t: Date, etiket, loc, masaustu} */
+ function kartHTML(o){var X=E(),y=o.t.getFullYear(),ad=String(o.p.ad||"").trim(),bas=ad?X.kutlaAd(ad):X.kutla;
+  return '<div class="ys-kart buyuk ybugun ydg" data-dgkart="'+esc(o.p.id||"")+'"><div class="ybh"><div>'+(o.etiket?'<p class="yetiket">'+esc(o.etiket)+"</p>":"")+'<h2 tabindex="-1" class="yselam">'+esc(bas)+"</h2></div>"+ikonH()+"</div>"+
+   '<p class="ydg-p">'+cumleler(o.c,y,o.p.id).map(esc).join(" ")+"</p>"+
+   '<details class="ydgh"><summary>'+esc(X.harita)+"</summary>"+haritaHTML(o.c,y,o.loc,o.t)+"</details>"+
+   '<div class="ydg-btn"><button type="button" class="ys-btn ana" data-dgpaylas="1">'+esc(X.paylas)+"</button>"+(o.masaustu?"":'<button type="button" class="ys-btn" data-mact="today">'+esc(X.gunun)+"</button>")+"</div></div>"}
+ function yaklasHTML(n){var X=E();return '<div class="ydgyak" role="note">'+ikonH()+'<span><b>'+esc(X.yaklas(n))+".</b> "+esc(X.yaklasNot)+"</span></div>"}
+ /* yakının kartı: o: {p, uyum (tek cümle ya da ""), t} */
+ function yakinHTML(o){var X=E(),id=esc(o.p.id||""),dl=sec(X.yakinDilek,(o.p.id||"")+"|"+o.t.getFullYear());
+  return '<div class="ys-kart ydgyakin" data-dgyakin="'+id+'"><button type="button" class="ydgy-b" aria-expanded="false" aria-controls="ydgy-'+id+'">'+ikonH()+"<b>"+esc(X.yakin(String(o.p.ad||"").trim()))+"</b></button>"+
+   '<div class="ydgy-ic" id="ydgy-'+id+'" hidden><p>'+esc(dl)+"</p>"+(o.uyum?"<p><b>"+esc(X.yakinUyum)+"</b> "+esc(o.uyum)+"</p>":"")+'<button type="button" class="ys-btn" data-dgyakinpay="'+id+'">'+esc(X.paylasKisa)+"</button></div></div>"}
+ function yakinMesaj(p,t){var X=E();return X.yakinMesaj(String(p.ad||"").trim(),sec(X.dilek,(p.id||"")+"|m|"+t.getFullYear()))}
+ /* paylaşım resmi verisi: doğum tarihi, saati, yaş ve doğum yılı YOK; yalnız ad (isteğe bağlı), dilek ve yılın temaları */
+ function resimVeri(c,p,t,adGoster){var X=E(),LL=L(),y=t.getFullYear(),h=harita(c,y),tm=[];
+  if(h&&h.ev)tm=[h.ev.gunes,h.ev.jup,h.ev.sat].map(function(e,i){return X.temaKisa[i]+" · "+LL.DOM[e-1]});else if(h&&LL.NUM&&LL.NUM[h.py])tm=[String(LL.NUM[h.py][3]).replace(/\.$/,"")];
+  return {seed:hs((p.id||"")+"|"+y)%100000+11,baslik:X.kutla,ad:adGoster?String(p.ad||"").trim():"",dilek:sec(X.dilek,(p.id||"")+"|"+y),temaEt:X.resimTema,temalar:tm}}
+ return {KEY:KEY,artik:artik,ayGun:ayGun,bugunMu:bugunMu,kalan:kalan,yas:yas,iso:iso,oku:oku,isaretle:isaretle,harita:harita,haritaHTML:haritaHTML,cumleler:cumleler,kartHTML:kartHTML,yaklasHTML:yaklasHTML,yakinHTML:yakinHTML,yakinMesaj:yakinMesaj,resimVeri:resimVeri}})();
+if(typeof module!=="undefined")module.exports=DG;
+</script>
 <script>/* Yedi Gök V0.9.0 — yayın hazırlığı: iPhone Safari tanıma ve adres taşıma (eski adresten yeni adrese, sunucuya gitmeden).
    Adresler tema.js'te (build.py YAYIN_ADRESI / YENI_ADRES sabitlerinden yazılır). Bu dosyada yalnız saf işler var; düğmeler app.html'de.
    Taşıma paketi: {v:1,y:<yedek dosyasıyla aynı biçim: profiller + tarot + tarotArsiv>,k:{öbür gokyuzu_* anahtarları}}
@@ -4635,8 +4789,8 @@ var KAYNAK_TR={
 };
 if(typeof module!=="undefined")module.exports=KAYNAK_TR;
 </script>
-<script>var DILURL=function(d){return "dil/"+d+".js?v=092"};if(DIL!=="tr")document.write('<script src="'+DILURL(DIL)+'" onerror="DILYOK=DIL;DIL=\'tr\'"><\/script>');</script>
-<script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),UIM=dilPaket("UIM"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT"),EK=dilPaket("EK",false),MASALL=dilPaket("MASAL",false),EK2=dilPaket("EK2",false),EK3=dilPaket("EK3",false)||EK3_TR,EK4=dilPaket("EK4",false)||EK4_TR,EK5=dilPaket("EK5",false)||EK5_TR,EK6=dilPaket("EK6",false)||EK6_TR,EK7=dilPaket("EK7",false)||EK7_TR,EK8=dilPaket("EK8",false)||EK8_TR,EK9=dilPaket("EK9",false)||EK9_TR,KAYNAK=dilPaket("KAYNAK",false)||KAYNAK_TR;uiDoldur(UI);</script>
+<script>var DILURL=function(d){return "dil/"+d+".js?v=0921"};if(DIL!=="tr")document.write('<script src="'+DILURL(DIL)+'" onerror="DILYOK=DIL;DIL=\'tr\'"><\/script>');</script>
+<script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),UIM=dilPaket("UIM"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT"),EK=dilPaket("EK",false),MASALL=dilPaket("MASAL",false),EK2=dilPaket("EK2",false),EK3=dilPaket("EK3",false)||EK3_TR,EK4=dilPaket("EK4",false)||EK4_TR,EK5=dilPaket("EK5",false)||EK5_TR,EK6=dilPaket("EK6",false)||EK6_TR,EK7=dilPaket("EK7",false)||EK7_TR,EK8=dilPaket("EK8",false)||EK8_TR,EK9=dilPaket("EK9",false)||EK9_TR,EK10=dilPaket("EK10",false)||EK10_TR,KAYNAK=dilPaket("KAYNAK",false)||KAYNAK_TR;uiDoldur(UI);</script>
 <script>/* Yorum motoru V0.3 — dönem + bakış açısı + konu -> okunabilir yorum (HTML) */
 var Reading=(function(E,X,L){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -4790,7 +4944,7 @@ function period(c,persp,d){const key=persp+"|"+d.getTime();if(c._p.has(key))retu
   else if(persp==="vedik")vedBg(T,c,d,1);
   else if(persp==="cin"){const mp=X.monthP(d),tg=X.tenGod(c.dm,mp.s);add(T,TGTOP[tg],R_.tg(tgn(tg),X.TGZ[tg])+TX.annM(ani(mp.b)),1,TGT[tg]);love(T,c,tg,1);X.rel(mp.b,c.dayB).forEach(r=>add(T,RELTOP[r],R_.rel(r,0)+TX.annM(ani(mp.b)),0.7,RELT[r][0]));const yp=X.yearP(d),ty=X.tenGod(c.dm,yp.s);add(T,TGTOP[ty],R_.tg(tgn(ty),X.TGZ[ty])+TX.annY(ani(yp.b)),0.4,TGT[ty]);love(T,c,ty,0.4)}
   else if(persp==="japon"){const mp=X.palace(c.honmei,X.monthStar(d)),yp=X.palace(c.honmei,X.yearStar(X.solarYear(d)));add(T,PALTOP[mp],R_.pal(pal(mp),0),1,PALT[mp]);add(T,PALTOP[yp],R_.pal(pal(yp),1),0.4,PALT[yp])}
-  else if(persp==="num"){const py=X.pYear(c.bm,c.bd,d.getFullYear()),pm=X.pMonth(py,d.getMonth()+1);add(T,NTOP[pm],R_.num("ay",pm),1,numX(pm,NUM[pm][2]));add(T,NTOP[py],R_.num("yıl",py),0.4,numX(py,NUMY[py]||NUM[py][3]))}
+  else if(persp==="num"){const py=X.pYearAt(c.bm,c.bd,d),pm=X.pMonth(py,d.getMonth()+1);add(T,NTOP[pm],R_.num("ay",pm),1,numX(pm,NUM[pm][2]));add(T,NTOP[py],R_.num("yıl",py),0.4,numX(py,NUMY[py]||NUM[py][3]))}
   o=fin(T,persp==="vedik"?0.8:1)}
  c._p.set(key,o);return o}
 
@@ -4854,7 +5008,7 @@ function day(c,y,m,d){
  jb.push(TX.thisMonth(PALT[mp]));
  R.japon={score:KRV[kr],head:TX.jpHead(X.KS[ds],KRT[kr][0]),body:jb,kr,tp:fin(TJ)};
  /* Numeroloji */
- const py=X.pYear(c.bm,c.bd,y),pm=X.pMonth(py,m),pd=X.pDay(pm,d);
+ const py=X.pYearAt(c.bm,c.bd,new Date(y,m-1,d)),pm=X.pMonth(py,m),pd=X.pDay(pm,d);/* V0.9.2.1: kişisel yıl doğum gününden */
  const TN=TA();add(TN,NTOP[pd],R_.num("gün",pd),1,numX(pd,CV?vv(NUM[pd][1],CV.NUM1[pd],Math.floor(dn/9)):NUM[pd][1]));add(TN,NTOP[pm],markS(R_.num("ay",pm),"m"),0.4,numX(pm,NUM[pm][2]));add(TN,NTOP[py],markS(R_.num("yıl",py),"m"),0.2,numX(py,NUMY[py]||NUM[py][3]));
  R.num={score:NUMV[pd]||0,head:TX.numHead(pd,NUM[pd][0]),body:[`${TX.numDay(pd)} ${CV?vv(NUM[pd][1],CV.NUM1[pd],Math.floor(dn/9)):NUM[pd][1]}`,...(CV&&CV.DATEN?[CV.DATEN[d]]:[]),TX.numPMY(pm,NUM[pm][0],py,NUM[py][0])],pd,tp:fin(TN)};
  /* V0.7.5 puan dengesi: her bakışın genel puanı günün kendi göstergesiyle konu puanlarının ortalamasından; sonra bakış ve konu başına ayarlanır (sıra korunur, 1→5 dağılımı dengelenir) */
@@ -4959,7 +5113,7 @@ function weekly(c,sel,persp){
  if(persp==="vedik"){const ch=days.filter(r=>r.vedik.chandra);if(ch.length)hl.push(TX.chDays(ch.map(r=>fd(r.date)).join(", ")));const da=X.dashaAt(c.dashas,days[3].date);hl.push(TX.dashaW(pn(da.maha.lord),pn(da.antar.lord),pn(da.prat.lord),cap(DTH[da.antar.lord])))}
  if(persp==="cin"){const cl=days.filter(r=>r.cin.flags.includes("clash")),nb=days.filter(r=>r.cin.st.includes("noble"));if(cl.length)hl.push(TX.clashDays(cl.map(r=>fd(r.date)).join(", ")));if(nb.length)hl.push(TX.nobleDays(nb.map(r=>fd(r.date)).join(", ")))}
  if(persp==="japon"){const g=days.filter(r=>r.japon.kr==="gen"||r.japon.kr==="same");if(g.length)hl.push(TX.jpDays(g.map(r=>fd(r.date)).join(", ")))}
- if(persp==="num"){const py=X.pYear(c.bm,c.bd,sel[0]),pm=X.pMonth(py,sel[1]);hl.push(TX.numWeek(pm,NUM[pm][2]))}
+ if(persp==="num"){const py=X.pYearAt(c.bm,c.bd,new Date(sel[0],sel[1]-1,sel[2])),pm=X.pMonth(py,sel[1]);hl.push(TX.numWeek(pm,NUM[pm][2]))}
  const it=days.map(r=>({key:r.date,tp:r[k].tp})),A=agg(it,dlist),ex={};TK.forEach(t=>ex[t]=`${UI.best}: ${dlist(tBest(it,t,2))}`);
  return h+sec(UI.topics,tpGrid(A,ex))+sec(TX.wkHl,list(hl));
 }
@@ -5000,7 +5154,7 @@ function monthly(c,sel,persp){
   const a=[TX.moJp(X.KS[mc],X.KS[c.honmei],pal(mp),PALT[mp]),TX.yrJp(pal(ypl),PALT[ypl])];
   const g=days.filter(r=>r.japon.kr==="gen").map(r=>fd(r.date)),bad=days.filter(r=>r.japon.kr==="ctrlMe").map(r=>fd(r.date));
   if(persp==="japon"){S.push(sec(TX.moPalace,P(a)));S.push(sec(TX.days,P([TX.jpFed(g.join(", ")),TX.careDays(bad.join(", "))])))}else S.push(sec(TX.secJp,`<p>${a[0]}</p>`))}
- if(persp==="num"||persp==="hepsi"){const py=X.pYear(c.bm,c.bd,y),pm=X.pMonth(py,m);const a=[TX.pmT(pm,NUM[pm][2]),TX.pyT(py,NUM[py][3])];
+ if(persp==="num"||persp==="hepsi"){const py=X.pYearAt(c.bm,c.bd,new Date(y,m-1,15)),pm=X.pMonth(py,m);/* V0.9.2.1: ayın ortasında süren kişisel yıl */const a=[TX.pmT(pm,NUM[pm][2]),TX.pyT(py,NUM[py][3])];
   const d1=days.filter(r=>r.num.pd===1).map(r=>fd(r.date)),d8=days.filter(r=>r.num.pd===8).map(r=>fd(r.date));
   if(persp==="num"){S.push(sec(TX.moNum,P(a)));S.push(sec(TX.days,P([TX.d1(d1.join(", ")),TX.d8(d8.join(", "))])))}else S.push(sec(TX.secNum,`<p>${a[0]}</p>`))}
  if(persp==="hepsi")S.push(sec(TX.secAll,`<p>${bestTxt}</p>`));
@@ -5055,8 +5209,10 @@ function yearFx(c,persp,y,t0,t1){const S=[];let sum="";
   S.push(sec(UI.palYear,P([TX.yrJpC(y,X.KS[ys],kn(ys),X.KS[c.honmei],pal(pl),PALT[pl]),`${y+1}: ${PALT[ny]}`,UI.calNote])));sum=TX.jpSum(pal(pl),PALT[pl].split(":").slice(1).join(":"));
   S.push(sec(UI.palMonths,list(solarMonths(y).map(d=>{const mp=X.palace(c.honmei,X.monthStar(new Date(d.getTime()+DAY)));return `${fd(d)}: ${TX.palM(pal(mp),PALT[mp].split(":").slice(1).join(":"))}`}))))}
  if(persp==="num"){const py=X.pYear(c.bm,c.bd,y),uy=X.red(String(y).split("").reduce((a,ch)=>a+(+ch),0));
-  S.push(sec(`${UI.pYear}: ${py}`,P([NUMY[py]||NUM[py][3],TX.uniY(uy,NUM[uy]?NUM[uy][0]:"")])));sum=TX.pyS(py,NUM[py][3]);
-  S.push(sec(UI.pMonths,list(Array.from({length:12},(_,i)=>{const pm=X.pMonth(py,i+1);return `${MONN[i]}: ${TX.pmL(pm,NUM[pm][2])}`}))))}
+  /* V0.9.2.1: kişisel yıl doğum gününde değişir; o takvim yılında iki kişisel yıl var: doğum gününe kadar bir öncekinin, sonra bu yılınki */
+  const E10x=typeof EK10!=="undefined"&&EK10?EK10:typeof EK10_TR!=="undefined"?EK10_TR:null,py0=X.pYear(c.bm,c.bd,y-1),dgT=new Date(y,c.bm-1,dgGun(y,c.bm,c.bd));
+  S.push(sec(`${UI.pYear}: ${py}`,P([NUMY[py]||NUM[py][3],...(E10x?[E10x.yilDegisir(fd(dgT),py0,py)+" "+E10x.kisiselYil]:[]),TX.uniY(uy,NUM[uy]?NUM[uy][0]:"")])));sum=TX.pyS(py,NUM[py][3]);
+  S.push(sec(UI.pMonths,list(Array.from({length:12},(_,i)=>{const pm=X.pMonth(X.pYearAt(c.bm,c.bd,new Date(y,i,15)),i+1);return `${MONN[i]}: ${TX.pmL(pm,NUM[pm][2])}`}))))}
  return {S,sum}}
 function monthTable(ms){return `<div class="scroll"><table class="grid7 mt"><thead><tr><th>${TX.thMonth}</th><th>${TX.thAll}</th>${TK.map(k=>`<th>${TOPS[k]}</th>`).join("")}</tr></thead><tbody>${ms.map(m=>`<tr><td>${MONN[m.m-1]}</td><td>${dots(m.g)}</td>${TK.map(k=>`<td>${dots(m.tp[k].s)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
 function yearTp(ms){const A=agg(ms,mlist),ex={};TK.forEach(t=>{const w=tWorst(ms,t,3);ex[t]=`${UI.bestMonths}: ${mlist(tBest(ms,t,3))}${w.length?` · ${UI.hard}: ${mlist(w)}`:""}`});return {A,ex}}
@@ -5113,7 +5269,9 @@ function natal(c,persp){
   const ex=X.red(sum(()=>true)),su=X.red(sum(ch=>VOW.includes(ch))),pe=X.red(sum(ch=>!VOW.includes(ch))),yy=new Date().getFullYear();
   S.push(sec(TX.nnLP(lp),P([NUM[lp]?NUM[lp][4]:"",TX.nnBD(bdn,NUM[bdn]?NUM[bdn][0]:"")])));
   if(nmU)S.push(sec(TX.nnName,P([TX.nnEx(ex,NUM[ex]?NUM[ex][4]:""),TX.nnSu(su,NUM[su]?NUM[su][0]:""),TX.nnPe(pe,NUM[pe]?NUM[pe][0]:"")])));
-  S.push(sec(TX.nnPY,list([0,1,2].map(i=>{const py=X.pYear(c.bm,c.bd,yy+i);return `${yy+i}: ${py} · ${NUM[py][3]}`}))))}
+  /* V0.9.2.1: kişisel yıllar doğum gününden doğum gününe: "2026–27" (şu an süren yıldan başlar) */
+  {const y0=X.pYearBas(c.bm,c.bd,new Date()),E10x=typeof EK10!=="undefined"&&EK10?EK10:typeof EK10_TR!=="undefined"?EK10_TR:null;
+   S.push(sec(TX.nnPY,list([0,1,2].map(i=>{const py=X.pYear(c.bm,c.bd,y0+i);return `${y0+i}–${String(y0+i+1).slice(2)}: ${py} · ${NUM[py][3]}`}))+(E10x?`<p>${E10x.kisiselYil}</p>`:"")))}}
  if(persp==="hepsi"){const da=X.dashaAt(c.dashas,new Date()),b=c.bz;S.push(sec(TX.nhHead,list([TX.nhW(SIGNS[c.sunSign],SIGNS[c.moonSign],c.has?SIGNS[sgn(c.ch.asc)]:null),TX.nhV(c.nk.name,pn(da.maha.lord),pn(da.antar.lord)),TX.nhC(X.ST[c.dm],stn(c.dm),eln(Math.floor(b.year.s/2)),ani(b.year.b)),TX.nhJ(X.KS[c.honmei],kn(c.honmei)),TX.nhN(X.lifePath(c.by,c.bm,c.bd))])));S.push(sec(TX.threeLayers,P(big())))}
  const nt=natTopics(c,persp);if(nt)S.splice(persp==="cin"?2:1,0,sec(UI.topics,natGrid(nt)));
  return head(TX.kNatal,persp,nm||TX.kNatal,null,"")+S.join("");
@@ -5501,8 +5659,9 @@ function secSayilar(c){
  let h=`<h2>${T().pinH(cur)}</h2><p class="mute lead2">${T().pinLead(Pn[cur],RT.PIN[Pn[cur]]||nt(Pn[cur],0))}</p>
  <div class="bandwrap"><div class="seg">${ages.map(([a,b],i)=>`<div style="width:${wid[i].toFixed(2)}%;background:color-mix(in srgb,var(--${col[i]}) ${i===cur?50:28}%,var(--panel))"><div class="big">${Pn[i]}</div><span>${b===null?T().ageFrom(a):T().ageRng(a,b)}</span></div>`).join("")}</div><div class="mark" style="left:${Math.min(99,age/span*100).toFixed(1)}%"><span>${T().todayAge(Math.floor(age))}</span></div></div>
  <div class="scroll" style="margin-top:18px"><table><thead><tr><th>${T().thPin}</th><th>${T().thYears}</th><th class="n">${T().thNum}</th><th class="n">${T().thChl}</th><th>${T().thRead}</th></tr></thead><tbody>${ages.map(([a,b],i)=>`<tr${i===cur?' class="cur"':""}><td>${i+1}.</td><td>${b===null?T().yrAfter(c.by+a):`${c.by+a}–${c.by+b}`}</td><td class="n">${Pn[i]}</td><td class="n">${Cn[i]}</td><td>${cap(RT.PIN[Pn[i]]||nt(Pn[i],0))}. ${T().chl(RT.CHL[Cn[i]])}${i===cur?` <b>${T().hereNow}</b>`:""}</td></tr>`).join("")}</tbody></table></div>`;
- const Y=now.getFullYear(),pys=[];for(let y=Y-1;y<=Y+7;y++)pys.push([y,X.pYear(c.bm,c.bd,y)]);
- h+=`<h2>${T().pyH}</h2><div class="py">${pys.map(([y,v])=>`<div${y===Y?' class="cur"':""}><div class="y">${y}</div><div class="v">${v}</div><div class="w">${nt(v,0)}</div></div>`).join("")}</div><p class="mute small">${T().pyNote}</p>`;
+ /* V0.9.2.1: kişisel yıl doğum gününden doğum gününe; "şu an" işareti bugün süren kişisel yılda, etiket "2026–27" */
+ const Y=X.pYearBas(c.bm,c.bd,now),pys=[],E10x=typeof EK10!=="undefined"&&EK10?EK10:typeof EK10_TR!=="undefined"?EK10_TR:null;for(let y=Y-1;y<=Y+7;y++)pys.push([y,X.pYear(c.bm,c.bd,y)]);
+ h+=`<h2>${T().pyH}</h2><div class="py">${pys.map(([y,v])=>`<div${y===Y?' class="cur"':""}><div class="y">${y}–${String(y+1).slice(2)}</div><div class="v">${v}</div><div class="w">${nt(v,0)}</div></div>`).join("")}</div><p class="mute small">${T().pyNote}${E10x?" "+E10x.kisiselYil:""}</p>`;
  const raw=dsum(`${c.by}${String(c.bm).padStart(2,"0")}${String(c.bd).padStart(2,"0")}`),N=nameNums(c.p),ex=X.red(N.ex),su=X.red(N.su),pe=X.red(N.pe),ma=X.red(r1(lp)+r1(ex));
  const tt=n=>nt(n,4).split(":")[0],af=n=>nt(n,4).split(":").slice(1).join(":").trim();
  const items=[[big(raw,lp),RT.NUMH.lp,nt(lp,4)],[`${c.bd}`,RT.NUMH.bd,nt(X.red(c.bd),4)]];
@@ -5648,7 +5807,8 @@ function kigaku(c,Y){const rows=[0,1,2,3,4,5,6].map(i=>{const y=Y+i,p=X.palace(c
  return `<div class="two" style="margin-top:34px"><div><h2>${T().kigH}</h2><p>${T().kigLead}</p>
  <p><b>${T().honB(X.KS[c.honmei],kn(c.honmei))}</b> ${KT[c.honmei]}</p><p><b>${T().getB(X.KS[c.getsumei],kn(c.getsumei))}</b> ${T().getP} ${KT[c.getsumei]}</p></div>
  <div class="scroll"><table><thead><tr><th>${T().thYear}</th><th>${T().thPalace}</th><th>${T().thAir}</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></div>`}
-function tarot(c,Y){const bc=TA.birthCards(c.by,c.bm,c.bd).map(i=>TA.card(i)),ys=[0,1,2,3,4].map(i=>{const y=Y+i,k=TA.card(TA.birthCards(y,c.bm,c.bd)[0]);return `<div${i===0?' class="cur"':""}><b>${k.roman}</b>${y}<br>${k.name}</div>`});
+/* V0.9.2.1: yıl kartı notuyla aynı kural: doğum gününde yenisine geçer. "Şu an" işareti bugün süren yılın kartında (doğum günü gelmediyse geçen yılınki); etiket "2026–27" */
+function tarot(c,Y){const bc=TA.birthCards(c.by,c.bm,c.bd).map(i=>TA.card(i)),yc=X.pYearBas(c.bm,c.bd,new Date()),y1=Math.min(Y,yc),ys=[0,1,2,3,4].map(i=>{const y=y1+i,k=TA.card(TA.birthCards(y,c.bm,c.bd)[0]);return `<div${y===yc?' class="cur"':""}><b>${k.roman}</b>${y}–${String(y+1).slice(2)}<br>${k.name}</div>`});
  return `<div class="two" style="margin-top:34px"><div><h2>${T().tarH(bc[0].name)}</h2><p>${T().tarP(bc.map(k=>`${k.roman} · ${k.name}`).join(", "))} ${Array.isArray(bc[0].d)?esc(bc[0].d[2]):""}</p></div>
  <div><h3>${T().tarYH}</h3><div class="tarot">${ys.join("")}</div><p class="mute small" style="margin-top:8px">${T().tarYNote}</p></div></div>`}
 
@@ -5803,7 +5963,7 @@ function angel(str){const s=String(str||"").replace(/\D/g,"");if(!s||s.length>6)
  const t=[G.mix(ds,r),G.D[top[0][1]]];if(top[1]&&top[1][0]===top[0][0])t.push(G.D[top[1][1]]);if(r!==top[0][1]&&!(top[1]&&r===top[1][1]))t.push(GU().sumDigit(DN(r),G.D[r].split(":").slice(1).join(":").trim()));
  if(s.length===4&&s[0]===s[3]&&s[1]===s[2])t.unshift(G.mirror);
  return {ok:true,n:s,t:t.join(" ")}}
-function todayAngel(c,y,m,d){const pd=X.pDay(X.pMonth(X.pYear(c.bm,c.bd,y),m),d),n=pd===11?"1111":pd===22?"2222":String(pd).repeat(3);return {pd,n,t:angel(n).t}}
+function todayAngel(c,y,m,d){const pd=X.pDay(X.pMonth(X.pYearAt(c.bm,c.bd,new Date(y,m-1,d)),m),d),n=pd===11?"1111":pd===22?"2222":String(pd).repeat(3);return {pd,n,t:angel(n).t}}
 
 /* ---------- ekran ---------- */
 /* çark ve "şu an" satırı: dakikada bir yalnızca bunlar yenilenir */
@@ -5968,7 +6128,18 @@ function ykart(c,w,h,d){const P=h<1500;ykBg(c,w,h,d.seed||7,P?420:560);ykCerceve
  ykYerlesim(c,w,h,d,z,true,P,yuk);
  /* V0.8.9: "toplam 36" yazısı paylaşım resminden kalktı */txt(c,ADRES(),w/2,h-(P?76:86),`600 ${P?24:27}px ${BODY}`,YKG);
  c.__yk={z,yuk}}
-const DRAW={gun,tarot,kimlik,uyum,ykart};
+/* V0.9.2.1: doğum günü kutlama resmi. Doğum tarihi, saati, yaş ve doğum yılı yazılmaz; yalnız kutlama, (isteğe bağlı) ad, dilek ve yeni yaşın temaları. */
+function dg(c,w,h,d){const P=h<1500;bg(c,w,h,"#f3d27a",d.seed||7,P?420:560);frame(c,w,h);head(c,w,P?118:150);
+ const cy=P?330:470,r=P?112:150;c.save();c.translate(w/2,cy);const sk=r/123;c.scale(sk,sk);c.fillStyle=GLD;
+ try{if(typeof Path2D!=="undefined"&&typeof HILAL_YOL!=="undefined")c.fill(new Path2D(HILAL_YOL));else{c.beginPath();c.arc(0,0,110,0,7);c.fill()}}catch(x){}c.restore();
+ let y=cy+r+(P?96:140);c.font=fit(c,d.baslik,w-220,P?76:92,SER,"700");c.fillStyle=INK;c.textAlign="center";c.textBaseline="alphabetic";c.fillText(d.baslik,w/2,y);y+=P?66:88;
+ if(d.ad){c.font=fit(c,d.ad,w-260,P?60:74,SER,"600");c.fillStyle=GLD;c.fillText(d.ad,w/2,y);y+=P?62:84}
+ y=wrap(c,d.dilek,w/2,y+(P?8:14),w-260,P?46:54,`400 ${P?34:40}px ${BODY}`,INK,"center",3)+(P?34:64);
+ if(d.temalar&&d.temalar.length){c.strokeStyle=LINE;c.lineWidth=2;c.beginPath();c.moveTo(w/2-150,y-(P?20:28));c.lineTo(w/2+150,y-(P?20:28));c.stroke();
+  spaced(c,String(d.temaEt).toLocaleUpperCase(U().LC),w/2,y+(P?16:24),6,`600 ${P?23:26}px ${BODY}`,GLD);y+=P?62:84;
+  d.temalar.forEach(tm=>{y=wrap(c,tm,w/2,y,w-280,P?36:44,`400 ${P?27:31}px ${BODY}`,MUTE,"center",2)+(P?10:18)})}
+ txt(c,ADRES(),w/2,h-(P?76:86),`600 ${P?24:27}px ${BODY}`,GLD)}
+const DRAW={gun,tarot,kimlik,uyum,ykart,dg};
 async function make(type,fmt,d){if(type==="ykart")try{if(document.fonts&&document.fonts.load)await Promise.all(['400 30px Literata','italic 400 30px Literata','700 44px "Cormorant Garamond"'].map(f=>document.fonts.load(f)))}catch(x){}await fonts();const [w,h]=SIZES[fmt]||SIZES.story,cv=document.createElement("canvas");cv.width=w;cv.height=h;const c=cv.getContext("2d");await DRAW[type](c,w,h,d);return cv}
 function blob(cv){return new Promise(ok=>cv.toBlob(b=>ok(b),"image/png"))}
 return {make,blob,SIZES,SG};
@@ -6641,6 +6812,7 @@ function ayarCiz(){const o=$("ayar");if(!o)return;const E=typeof EK!=="undefined
  ${temaSatir()}
  ${konusmaSatir(a)}
  <div class="ay-row ay-masal"><label class="chk"><input type="checkbox" id="aymasal" data-aymasal${a.anaMasal===1?" checked":""}> ${esc(E8().masal.etiket)}</label><p class="pick">${esc(E8().masal.not)}</p></div>
+ <div class="ay-row ay-dg"><label class="chk"><input type="checkbox" id="aydg" data-aydg${a.dgYakin===0?"":" checked"}> ${esc(E10().ayarYaklas)}</label><p class="pick">${esc(E10().ayarYaklasNot)}</p></div>
  <div class="ay-row"><b>${A.cark}</b>${A.carkB.map(([k,t])=>`<label class="chk"><input type="checkbox" data-aygiz="${k}"${g.includes(k)?"":" checked"}> ${t}</label>`).join("")}</div>
  <p class="pick">${A.not}</p>${yasalBag()}`}
 /* V0.9.2: "Konuşma tarzı" (yalnız Türkçede görünür): Kendiliğinden (gokyuzu_ayar.konusma yok) / Hep resmi / Hep samimi. Metinler samimi_tr.js (taslak). */
@@ -6663,6 +6835,7 @@ $("ayar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
   ayarCiz();if(window.MOB_HOME)window.MOB_HOME();const n=$("ayar").querySelector(`[data-ayyb="${b.dataset.ayyb}"]:not([disabled])`)||$("ayar").querySelector("[data-ayyb]:not([disabled])");if(n)n.focus();return}
  ayarCiz();if(window.MOB_HOME)window.MOB_HOME()});
 $("ayar").addEventListener("change",e=>{const m=e.target.closest("[data-aymasal]");if(m){const a=ayarAl();if(m.checked)a.anaMasal=1;else delete a.anaMasal;ayarYaz(a);if(window.MOB_HOME)window.MOB_HOME();return}
+ const dg=e.target.closest("[data-aydg]");if(dg){const a=ayarAl();if(dg.checked)delete a.dgYakin;else a.dgYakin=0;ayarYaz(a);if(window.MOB_HOME)window.MOB_HOME();try{show(false)}catch(x){}return}
  const c=e.target.closest("[data-aygiz]");if(!c)return;const a=ayarAl(),k=c.dataset.aygiz,g=new Set(a.gizle||[]);if(c.checked)g.delete(k);else g.add(k);a.gizle=[...g];ayarYaz(a);ayarUygula(false);if(window.MOB_HOME)window.MOB_HOME()});
 function show(scroll){
  if(!ctx)return;let [y,m,d]=$("seldate").value.split("-").map(Number);
@@ -6681,7 +6854,7 @@ function show(scroll){
  /* V0.7.4: bugünün yorumunda öne çıkan gezegenin hikâyesi (cihazda her gezegen bir kez, günde en fazla bir; Tefviz günü yok) */
  if(kind==="gun")try{const td=iso(new Date());if(iso(new Date(y,m-1,d))===td){const g=Kutuphane.gezegen(html,hAll(),td,ST,!!tef);html=g.html;hMark(g.shown)}}catch(x){}
  /* V0.7.6: gece yarısı notu (00:00–05:00, bugünün yorumu) ve masaüstünde gece masalı daveti (yalnızca özel gecelerde) */
- if(kind==="gun")try{const n=new Date();if(iso(new Date(y,m-1,d))===iso(n)){html=gyNot(n)+(window.mGo?"":davetHTML(n))+html}}catch(x){}
+ if(kind==="gun")try{const n=new Date();if(iso(new Date(y,m-1,d))===iso(n)){html=gyNot(n)+(window.mGo?"":davetHTML(n)+dgMasaustu(n))+html}}catch(x){}
  yorumKoy(html,scroll);
 }
 function yorumKoy(html,scroll){$("out").innerHTML=html;ro.disconnect();const w=wbox();if(w)ro.observe(w);
@@ -7052,6 +7225,8 @@ function skData(type,arg,showN){const p=active&&Profiles.get(db,active),nm=showN
  const dstr=UA.gunAy(d,Reading.MON[m-1]);
  if(type==="tarot"){const pk=arg||Tarot.dailyPick(p?p.id:"misafir",t,true),c=Tarot.card(pk.id),src=(Tarot.img(pk.id).match(/src="([^"]+)"/)||[])[1];
   return {seed,img:src,rev:!!pk.rev,title:c.name+(pk.rev?SH.rev:""),roman:c.roman||"",key:capT(c.d[pk.rev?1:0]),text:String(c.d[pk.rev?3:2]||"").split(/(?<=[.!?])\s/)[0],kicker:SH.tarotK(dstr,nm)}}
+ /* V0.9.2.1: kutlama resmi: sahibin (yoksa açık profilin) verisi; doğum tarihi, saati ve yaş yok */
+ if(type==="dg"){const sp=sahipP()||p;if(!sp)return null;return DG.resimVeri(Reading.context(sp),sp,t,!!showN)}
  if(!ctx)return null;
  if(type==="ykart")return YKart.paylasVeri(YKT(),YKart.hesap(ctx),nm);
  if(type==="gun"){const pl=gPlace(),F=Gun.fit(ctx,y,m,d),col=Gun.color(ctx,y,m,d),sg=Gun.segs(y,m,d,pl.lat,pl.lon),G=GUNL;
@@ -7071,13 +7246,14 @@ async function skRender(){$("skv").innerHTML=`<p class="pick">${SH.making}</p>`;
   let can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[new File([skB],"yedigok.png",{type:"image/png"})]}))}catch(x){}$("sks").hidden=!can}catch(x){$("skv").innerHTML=`<p class="err">${SH.fail}${esc(x.message)}</p>`}}
 function skOpen(type,arg){skT=type;skA=arg||(type==="uyum"?rUy:null);$("skt").textContent=SH.title;$("skm").hidden=false;document.documentElement.classList.add("skopen");$("skh").textContent=SH.hint;skRender();$("skx").focus()}
 function skClose(){$("skm").hidden=true;document.documentElement.classList.remove("skopen");if(skU){URL.revokeObjectURL(skU);skU=null}}
-const skName=()=>`yedigok_${skT}_${iso(new Date())}.png`;
+const skName=()=>skT==="dg"?"yedigok_kutlama.png":`yedigok_${skT}_${iso(new Date())}.png`;/* V0.9.2.1: kutlama resminin adında tarih yok (doğum gününü ele verirdi) */
+function skKayit(){if(skT!=="dg")return;try{const sp=sahipP()||(active&&Profiles.get(db,active));if(sp)DG.isaretle(ST,sp.id,new Date().getFullYear(),"p")}catch(x){}}
 $("skx").addEventListener("click",skClose);$("skm").addEventListener("click",e=>{if(e.target===$("skm"))skClose()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("skm").hidden)skClose()});
 $("skf").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b||b.dataset.f===skF)return;skF=b.dataset.f;press($("skf"),b);skRender()});
 $("skn").addEventListener("change",skRender);
-$("sks").addEventListener("click",async()=>{if(!skB)return;try{await navigator.share({files:[new File([skB],skName(),{type:"image/png"})],title:UA.shr.appTitle})}catch(x){}});
-$("skd").addEventListener("click",()=>{if(!skU)return;const a=document.createElement("a");a.href=skU;a.download=skName();document.body.appendChild(a);a.click();a.remove();msg(SH.saved,"skmsg")});
+$("sks").addEventListener("click",async()=>{if(!skB)return;try{await navigator.share({files:[new File([skB],skName(),{type:"image/png"})],title:UA.shr.appTitle});skKayit()}catch(x){}});
+$("skd").addEventListener("click",()=>{if(!skU)return;skKayit();const a=document.createElement("a");a.href=skU;a.download=skName();document.body.appendChild(a);a.click();a.remove();msg(SH.saved,"skmsg")});
 $("rshare").addEventListener("click",()=>{if(rUy)skOpen("uyum",rUy)});
 /* ---- Günün Çarkı (V0.7) ---- */
 const GPK="gokyuzu_konum";let gCal=null,gKey="",gHits=[];
@@ -7150,6 +7326,26 @@ function masalKapat(sessiz){const r=document.querySelector(".mread");if(!r)retur
  const id=mrOdak;if(document.documentElement.dataset.mode==="kut")kutShow();else if(window.mGo)mGo("kut");else setMode("kut");
  try{const b=$("kutout").querySelector(`[data-masal="${id}"]`);if(b){b.scrollIntoView({block:"center"});b.focus({preventScroll:true})}}catch(x){}
  if(window.MOB_HOME)try{MOB_HOME()}catch(x){}}
+/* V0.9.2.1: doğum günü (dogumgunu.js). Masaüstünde ana sayfa yok: bugünün günlük yorumunun başında, sahibin profili açıkken. */
+function E10(){return (typeof EK10!=="undefined"&&EK10)||EK10_TR}
+function dgUyum(a,b){try{const ca=Reading.context(a),cb=Reading.context(b),u=YKart.uyum(ca,YKart.hesap(ca),cb,YKart.hesap(cb));return YKart.uyumYaz(YKT(),u,String(a.ad||"").trim(),String(b.ad||"").trim())[0]||""}catch(x){return ""}}
+function dgYakinlar(sp,n){try{return db.list.filter(q=>q&&q.id!==sp.id&&DG.bugunMu(q.date,n)).slice(0,3).map(q=>DG.yakinHTML({p:q,uyum:dgUyum(sp,q),t:n})).join("")}catch(x){return ""}}
+/* ana sayfa için (telefon): p bugünün profili (sahip). bug: kutlama kartı; not: 1–7 gün kala not (Ayarlar'da kapalı değilse); yakin: öteki profillerin bugünkü doğum günleri */
+function dgAna(p,t){const r={bug:false,not:"",yakin:""};if(!p)return r;try{const sp=sahipP();r.bug=(!sp||sp.id===p.id)&&DG.bugunMu(p.date,t);
+ if(!r.bug&&ayarAl().dgYakin!==0){const k=DG.kalan(p.date,t);if(k>=1&&k<=7)r.not=DG.yaklasHTML(k)}r.yakin=dgYakinlar(p,t)}catch(x){}return r}
+/* kartın haritası her zaman kartın sahibinin: açık bağlam başka birinin kalmışsa (ör. ana sayfadayken yakın kaydedilince) yeniden hesaplanır */
+function dgBaglam(p){const c=ctx;return c&&c.p&&c.p.date===p.date&&c.p.time===p.time&&+c.p.lat===+p.lat&&+c.p.lon===+p.lon&&!!c.p.noTime===!!p.noTime?c:Reading.context(p)}
+function dgMasaustu(n){try{const sp=sahipP();if(!ctx||!sp||active!==sp.id)return "";let h="";
+ if(DG.bugunMu(sp.date,n)){DG.isaretle(ST,sp.id,n.getFullYear(),"g");h+=DG.kartHTML({p:sp,c:dgBaglam(sp),t:n,etiket:"",loc:UI.LOC,masaustu:1})}
+ else if(ayarAl().dgYakin!==0){const k=DG.kalan(sp.date,n);if(k>=1&&k<=7)h+=DG.yaklasHTML(k)}
+ return h+dgYakinlar(sp,n)}catch(x){return ""}}
+/* yakına mesaj: telefonun kendi paylaşım menüsü (uygulama kendisi hiçbir yere göndermez); menü yoksa panoya kopyalar */
+async function dgMesajPaylas(m,btn){let ok=false;try{if(navigator.share){await navigator.share({text:m});ok=true}}catch(x){if(x&&x.name==="AbortError")return}
+ if(!ok)try{await navigator.clipboard.writeText(m);const p=document.createElement("p");p.className="pick";p.setAttribute("role","status");p.textContent=E10().kopyalandi;btn.insertAdjacentElement("afterend",p);setTimeout(()=>p.remove(),4000)}catch(x){}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dgpaylas],.ydgy-b,[data-dgyakinpay]");if(!b)return;
+ if(b.dataset.dgpaylas){skOpen("dg");return}
+ if(b.classList.contains("ydgy-b")){const ic=document.getElementById(b.getAttribute("aria-controls")),ac=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",String(!ac));if(ic)ic.hidden=ac;return}
+ if(b.dataset.dgyakinpay){const q=Profiles.get(db,b.dataset.dgyakinpay);if(q)dgMesajPaylas(DG.yakinMesaj(q,new Date()),b)}});
 function davetHTML(now){if(!ctx||!masalAnaAcik())return "";try{const d=Kutuphane.davet({now:now||new Date(),sun:ctx.sunSign,dogum:ctx.p&&ctx.p.date,seen:hAll(),ST});return d?d.html:""}catch(x){return ""}}
 const E2=()=>(typeof EK2!=="undefined"&&EK2)||EK2_TR;
 function gyNot(n){n=n||new Date();if(n.getHours()>=5)return "";const G=E2().gece;return `<div class="gynot" data-gynot="1">${esc(G.not(n.toLocaleDateString(UI.LOC,{day:"numeric",month:"long",weekday:"long"})))} <button type="button" class="lnk" data-dun="1">${esc(G.dun)}</button></div>`}
@@ -7319,7 +7515,11 @@ if(MOBIL){
   const kartlar=sira.map(k=>homeKart(k,t)).filter(Boolean).slice(0,4);
   home.className="mhome yhome";
   /* V0.9.1.2: Bugün kartının büyük satırı günün saatine göre selam ("Günaydın, ad"); üstünde küçük etiket "Bugün · 18 Aralık Cuma" (tarih buraya geçti, ayrı tarih satırı yok) */
-  home.innerHTML=tasiHTML()+gyNot(t)+`<div class="ys-kart buyuk ybugun"><div class="ybh"><div><p class="yetiket">${esc(bugunEtiket(t))}</p><h2 tabindex="-1" class="yselam">${esc(selamYaz(t,p&&p.ad))}</h2></div>${puan}</div><button type="button" class="mbrief" data-mact="today">${b}<span class="yhep">${esc(E.bugunTum)} ${ikon("ok","k")}</span></button></div>`+
+  /* V0.9.2.1: doğum günü sabahı (telefonun yerel günüyle, 00:00'dan itibaren) Bugün kartının yerine kutlama kartı; gün boyu kalır, ertesi gün normal kart.
+     Doğum gününe 1–7 gün kala küçük not (Ayarlar'dan kapanır). Kayıtlı öteki profillerin doğum gününde küçük kart. */
+  const D=dgAna(p,t),dgBug=D.bug,dgNot=D.not;if(dgBug)DG.isaretle(ST,p.id,t.getFullYear(),"g");
+  const bugunK=dgBug?DG.kartHTML({p,c:dgBaglam(p),t,etiket:bugunEtiket(t),loc:UI.LOC}):`<div class="ys-kart buyuk ybugun"><div class="ybh"><div><p class="yetiket">${esc(bugunEtiket(t))}</p><h2 tabindex="-1" class="yselam">${esc(selamYaz(t,p&&p.ad))}</h2></div>${puan}</div><button type="button" class="mbrief" data-mact="today">${b}<span class="yhep">${esc(E.bugunTum)} ${ikon("ok","k")}</span></button></div>`;
+  home.innerHTML=tasiHTML()+gyNot(t)+dgNot+bugunK+D.yakin+
    `<div class="ykartlar" role="group" aria-label="${esc(E.kartlarEt)}">${kartlar.join("")}</div>`+davetHTML(t)+`<div class="yalt">${instHTML()}</div>`;
   home.appendChild(qp)}
  function renderCrumbs(){const kb=$("kinds").querySelector('[aria-pressed="true"]'),pb=$("persps").querySelector('[aria-pressed="true"] b'),tb=$("topics").querySelector('[aria-pressed="true"]');
