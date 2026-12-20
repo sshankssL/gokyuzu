@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.2.1 · ru dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.2.2 · ru dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök V0.8.1 — daily reading variants (Russian). Second and third phrasings of texts that come round in cycles
    (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character, weekday, topic summaries, "Коротко").
    The main text is in lang_ru.js; here there are two more options for each. Same keys and order as cesit_tr.js.
@@ -295,7 +295,7 @@ return {
    "Первое впечатление от тебя мягкое и мечтательное; чужие чувства ты угадываешь сразу."
   ],
   uyum:{
-   el:{ayni:"Ваши Солнца в одной стихии: вы смотрите на мир в похожем темпе.",tamam:"Ваши Солнца в стихиях, которые питают друг друга: один легко приводит другого в движение.",farkli:"Ваши Солнца в разных стихиях: вы приносите друг другу свежий взгляд."},
+   el:{ayni:"Ваши Солнца в одной стихии: вы смотрите на мир похожими глазами.",tamam:"Ваши Солнца в стихиях, которые питают друг друга: один легко приводит другого в движение.",farkli:"Ваши Солнца в разных стихиях: вы приносите друг другу свежий взгляд."},
    ay:{ayni:"Ваши Луны в одной стихии: эмоциональные потребности похожи.",tamam:"Ваши Луны в совместимых стихиях: вам легко успокоить друг друга.",farkli:"Ваши Луны в разных стихиях: проговаривать чувства словами будет полезно."},
    enler:(a,da,va,b,db,vb)=>`${a}: самое сильное значение ${da} (${va}). ${b}: самое сильное значение ${db} (${vb}).`,
    ortak:d=>`У обоих высокое значение «${d}»: здесь вы говорите на одном языке.`,

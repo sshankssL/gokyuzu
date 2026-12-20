@@ -1122,10 +1122,21 @@ html.yz359 .ykartlar .ys-kart{padding:var(--ys-b3)}html.yz359 .ykartlar .ys-kt{f
 #out .ydg,#out .ydgyak,#out .ydgyakin{margin-bottom:var(--ys-b4)}
 @media (max-width:374px){.ydg .ydg-btn .ys-btn{flex-basis:100%}.ydg .ybh .ydg-ik{width:36px;height:36px}}
 html.yz374 .ydg .ydg-btn .ys-btn{flex-basis:100%}
-/* V0.9.2.1: büyük yazıda çok dar ekran (etkin genişlik 330 altı): başlıktaki hilal gizlenir, başlık 24 px, düğme iç boşluğu azalır; uzun söz hecelenir */
-html.yz374 .ydg .ybh .ydg-ik{width:36px;height:36px}
-html.yz330 .ydg .ybh .ydg-ik{display:none}
+/* V0.9.2.1: büyük yazıda çok dar ekran (etkin genişlik 330 altı): düğme iç boşluğu azalır; uzun söz hecelenir.
+   V0.9.2.2 (uygulamanın sahibinin isteği): 320 px'te en büyük yazıda başlık neredeyse her satıra bir söz düşüyordu. Büyük yazıda dar ekranda (etkin genişlik 375 altı) ya da kartın içi
+   250 px'ten darsa hilal küçülüp (28 px) başlığın ÜSTÜNE çıkar; başlık kartın bütün genişliğini kullanır, satırlar dengelenir (text-wrap:balance). */
+.ydg{container-type:inline-size;container-name:ydg}
+html.yz374 .ydg .ybh{flex-direction:column-reverse;align-items:flex-start;gap:var(--ys-b2)}
+html.yz374 .ydg .ybh>div:first-child{width:100%}
+html.yz374 .ydg .ybh .ydg-ik{width:28px;height:28px}
+html.yz374 .ydg .ybh h2.yselam{text-wrap:balance}
 html.yz330 .ydg .ybh h2.yselam{font-size:24px;hyphens:auto}
+@container ydg (max-width:249px){
+ .ydg .ybh{flex-direction:column-reverse;align-items:flex-start;gap:var(--ys-b2)}
+ .ydg .ybh>div:first-child{width:100%}
+ .ydg .ybh .ydg-ik{width:28px;height:28px}
+ .ydg .ybh h2.yselam{font-size:24px;text-wrap:balance;hyphens:auto}
+}
 html.yz330 .ydg .ydg-btn .ys-btn{padding:0 var(--ys-b3);overflow-wrap:anywhere;hyphens:auto}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1274,7 +1285,7 @@ if(typeof module!=="undefined")module.exports={acilisGerekli:acilisGerekli,acili
 </script>
 <div class="wrap">
 <h1><!--u:h1--></h1>
-<p class="sub"><span class="ver">V0.9.2.1</span><!--u:sub--></p>
+<p class="sub"><span class="ver">V0.9.2.2</span><!--u:sub--></p>
 
 <div id="tasikart"></div>
 <nav class="modes" aria-label="u:nav_label"><button type="button" data-m="gok" aria-pressed="true"><!--u:gok--></button><button type="button" data-m="gun" aria-pressed="false"><!--u:gun--></button><button type="button" data-m="tut" aria-pressed="false"><!--u:tut--></button><button type="button" data-m="kut" aria-pressed="false"><!--u:kut--></button><button type="button" data-m="tarot" aria-pressed="false"><!--u:tarot--></button><button type="button" data-m="rapor" aria-pressed="false"><!--u:rapor--></button></nav>
@@ -4242,7 +4253,7 @@ var EK4_TR={
    "Yumuşak ve hayalperest bir ilk izlenimin var; başkalarının duygusunu hemen sezersin."
   ],
   uyum:{
-   el:{ayni:"Güneşleriniz aynı elementte: dünyaya benzer bir hızla bakıyorsunuz.",tamam:"Güneşleriniz birbirini besleyen elementlerde: biri ötekini kolayca harekete geçirir.",farkli:"Güneşleriniz farklı elementlerde: birbirinize yeni bir bakış katarsınız."},
+   el:{ayni:"Güneşleriniz aynı elementte: dünyaya benzer bir gözle bakıyorsunuz.",tamam:"Güneşleriniz birbirini besleyen elementlerde: biri ötekini kolayca harekete geçirir.",farkli:"Güneşleriniz farklı elementlerde: birbirinize yeni bir bakış katarsınız."},
    ay:{ayni:"Aylarınız aynı elementte: duygusal ihtiyaçlarınız benzer.",tamam:"Aylarınız uyumlu elementlerde: birbirinizi kolayca rahatlatırsınız.",farkli:"Aylarınız farklı elementlerde: duygularınızı söze dökmek işinizi kolaylaştırır."},
    enler:(a,da,va,b,db,vb)=>`${a}: en güçlü yan ${da} (${va}). ${b}: en güçlü yan ${db} (${vb}).`,
    ortak:d=>`İkinizde de ${d} yüksek: bu alanda aynı dili konuşursunuz.`,
@@ -4363,7 +4374,7 @@ if(typeof module!=="undefined")module.exports=EK9_TR;
 <script>/* Yedi Gök — V0.9.2 · iki hâlli cümleler (yalnız Türkçe). TASLAK: donmuş değil, uygulamanın sahibi okuyup onaylayınca dondurulacak.
    Kaynak: 12 Türkçe kişinin 30 günlük kullanımında (sim30, 20 Aralık 2026 başlangıç) en sık görülen 100 cümle (ana sayfa Kısaca, günlük, haftalık, aylık yorum)
    + sahibin verdiği örneklerden ilk 100'e girmeyen 4 cümle. Sıra sıklık sırası; sayılar ve kaynak dosyalar belgeler/V0_9_2/metin_tablosu.md'de.
-   Her satır: [kimlik, eski hâl, resmi hâl (eskisiyle aynıysa null), samimi hâl, {h: haftalık yorumda samimi, a: aylık yorumda samimi}].
+   Her satır: [kimlik, eski hâl, resmi hâl (eskisiyle aynıysa null), samimi hâl, {h: haftalık yorumda samimi, a: aylık yorumda samimi, r: önceki resmi hâller (V0.9.2.2)}].
    Değişkenler: {sistem} (Çin haritan, Ay burcu yorumun…), {konu}/{Konu} (aşk, iş, para, sağlık; küçük/büyük harf), {neden}, {eylem}.
    Resmi hâl kaynak dosyada yazılıdır (donmuş metin, ayrı commit). Uygulama ikisini de tanır: o commit geri alınırsa eski hâl yine samimiye döner.
    Dil kılavuzu: belgeler/V0_9_2/dil_kilavuzu.md. */
@@ -4379,7 +4390,7 @@ var SAMIMI_TR={
  ["s007","Fırsat varken {eylem}.",null,"Vakit varken {eylem}."],
  ["s008","Bugün {konu} tarafı daha aydınlık.",null,"Bugün {konu} konusunda yüzün güler."],
  ["s009","En parlak alanın {konu}.","Bugünün en parlak konusu {konu}.","Bugün en çok {konu} konusunda şanslısın.",{h:"Bu hafta en çok {konu} konusunda şanslısın."}],
- ["s010","Günün en güçlü alanı {konu}.","Günün en güçlü konusu {konu}.","Bugün {konu} konusunda elin güçlü."],
+ ["s010","Günün en güçlü alanı {konu}.","Günün en güçlü konusu {konu}.","Bugün {konu} konusunda işin kolay."],
  ["s011","En çok {konu} parlıyor.",null,"Bugün {konu} konusunda işler yolunda."],
  ["s012","Gökyüzü bugün en çok {konu} konusunda yardım ediyor.",null,"Gökyüzü bugün en çok {konu} konusunda yanında."],
  ["s013","Bugün en rahat alanın {konu}.","Bugün en rahat olduğun konu {konu}.","Bugün {konu} konusunda rahatsın."],
@@ -4430,10 +4441,10 @@ var SAMIMI_TR={
  ["s058","{Konu} konusunda küçük pürüzler çıkabilir, büyük bir sorun görünmüyor.",null,"{Konu} konusunda ufak tefek pürüzler olabilir; büyütme."],
  ["s059","Destek şuradan geliyor: {neden}.",null,"Arkanda bu var: {neden}."],
  ["s060","Sebebi şu: {neden}.",null,"Neden mi? {neden}."],
- ["s061","Mesajlar, kısa yollar, kardeş ve komşu konuları öne çıkıyor.",null,"Mesajlar, kısa yollar, kardeş ve komşu işleri çok."],
+ ["s061","Mesajlar, kısa yollar, kardeş ve komşu konuları öne çıkıyor.",null,"Mesajlar, kısa yolculuklar, kardeşler ve komşular gündemde."],
  ["s062","Gün içinde kısa molalar ver.",null,"Arada bir mola ver."],
  ["s063","Bugün olağan akışında; rutinler iyi gider.",null,"Bugün her şey rutininde; alışık olduğun işler iyi gider."],
- ["s064","Büyük bir ödemeyi birkaç gün sonraya bırakabiliyorsan bırak.",null,"Büyük bir ödeme varsa, olursa birkaç gün beklet."],
+ ["s064","Büyük bir ödemeyi birkaç gün sonraya bırakabiliyorsan bırak.",null,"Büyük bir ödemen varsa, mümkünse birkaç gün beklet."],
  ["s065","Bugün aklın para, konfor ve değerlerinde.",null,"Bugün aklın parada ve rahatında.",{h:"Bu hafta aklın parada ve rahatında."}],
  ["s066","Flört, hobi, oyun ve kendini ifade etmek için güzel bir hava var.","Flört, hobi, oyun ve kendini ifade etmek için güzel bir gün.","Eğlenmeye, flörte ve hobilerine vakit ayır."],
  ["s067","{Konu} tarafında ufak dalgalar var; sakin kalman yeter.",null,"{Konu} konusunda ufak dalgalar var; sakin kal, geçer."],
@@ -4454,7 +4465,7 @@ var SAMIMI_TR={
  ["s082","Alınganlık gelirse biraz bekle, sonra konuş.",null,"Bir şeye alınırsan hemen konuşma, biraz bekle."],
  ["s083","Duyguların içe dönük; sevgini göstermek için küçük ve sessiz jestler daha iyi çalışır.","Duyguların içe dönük; sevgini göstermek için küçük ve sessiz jestler daha iyi olur.","Sevgini sessizce göster; küçük bir jest yeter."],
  ["s084","Önce yarım kalanları kapat, sonra yenisine geç.",null,"Önce yarım işleri bitir, sonra yenisine başla."],
- ["s085","Keyif, aşk ve yaratıcılık günü.",null,"Keyif ve aşk günü; bir şeyler üret."],
+ ["s085","Keyif, aşk ve yaratıcılık günü.",null,"Keyif ve aşk günü; içinden geleni yap."],
  ["s086","Yazışma, toplantı ve anlaşmalar kolaylaşır.",null,"Mesajlar, toplantılar, anlaşmalar kolay yürür."],
  ["s087","İş görüşmeleri ve anlaşmalar için destekli bir gün.","İş görüşmeleri ve anlaşmalar için uygun bir gün.","İş görüşmesi ya da anlaşma varsa, bugün iyi."],
  ["s088","İkili konuşmalar, ortaklıklar ve ilişkiler öne çıkıyor; anlaşmak her zamankinden kolay.",null,"İnsanlarla anlaşmak kolay; ortak işlere vakit ayır."],
@@ -4463,7 +4474,7 @@ var SAMIMI_TR={
  ["s091","Paranı ve zamanını neye harcadığına bak; küçük bir düzen kurmak içini rahatlatır.",null,"Paran ve vaktin nereye gidiyor, bir bak; küçük bir düzen iyi gelir."],
  ["s092","Destek günü: yardım beklemediğin yerden gelir.",null,"Beklemediğin biri sana yardım edebilir."],
  ["s093","Bir ricada bulunmak ya da başlatmak için uygun.","Bir şey rica etmek ya da bir işe başlamak için uygun.","Bir şey isteyeceksen ya da başlayacaksan, zamanı iyi."],
- ["s094","Kendine zaman ayır, görünüşüne özen göster; küçük de olsa yeni bir şeye başla.",null,"Kendine vakit ayır, süslen; küçük de olsa yeni bir şeye başla."],
+ ["s094","Kendine zaman ayır, görünüşüne özen göster; küçük de olsa yeni bir şeye başla.",null,"Kendine vakit ayır, kendine özen göster; küçük de olsa yeni bir şeye başla."],
  ["s095","Ne istediğini söylemek ve ilk adımı atmak her zamankinden kolay; yalnızca sabırsızlığa kapılma.",null,"Ne istediğini söyle, ilk adımı at; yalnız sabırsızlanma."],
  ["s096","Bunu getiren: {neden}.",null,"Bunun sebebi: {neden}."],
  ["s097","Bunun nedeni: {neden}.",null,"Sebep: {neden}."],
@@ -4508,7 +4519,7 @@ var Samimi=(function(){
   var DEG={konu:"(aşk|iş|para|sağlık)",Konu:"(Aşk|İş|Para|Sağlık)",sistem:"("+ABL.map(RE).join("|")+")",neden:"([^<]+?)",eylem:"([^<]+?)"};
   function kalip(p){var adlar=[],rx="";var parca=p.split(/(\{[a-zA-Z]+\})/);parca.forEach(function(x){var m=x.match(/^\{([a-zA-Z]+)\}$/);if(m&&DEG[m[1]]){adlar.push(m[1]);rx+=DEG[m[1]]}else rx+=RE(x).replace(/'/g,"(?:'|&#39;)")});
    rx=rx.replace(/\\\.$/,"\\.(?=\\s+[A-ZÇĞİÖŞÜ0-9\"“(]|\\s*<|\\s*$)");return {rx:rx,adlar:adlar}}
-  T.forEach(function(t){var id=t[0],kaynak=[t[1]];if(t[2]&&t[2]!==t[1])kaynak.push(t[2]);var alt=[];
+  T.forEach(function(t){var id=t[0],kaynak=[t[1]];if(t[2]&&t[2]!==t[1])kaynak.push(t[2]);if(t[4]&&Array.isArray(t[4].r))t[4].r.forEach(function(x){if(x&&kaynak.indexOf(x)<0)kaynak.push(x)});var alt=[];/* V0.9.2.2: r = önceki resmi hâller (donmuş commit geri alınırsa da tanınır) */
    kaynak.forEach(function(k){alt.push(k);if(/^Bugün /.test(k))alt.push(CAP(k.slice(6)))});/* Kısaca'da art arda ikinci "Bugün" düşer (tekBugun) */
    alt.forEach(function(k){var q=kalip(k);C.push({id:id,rx:new RegExp("(?<=^|>\\s*|[.!?…]\\s+)"+q.rx,"g"),adlar:q.adlar,s:t[3],o:t[4]||null})})});
   return C}
@@ -4631,6 +4642,8 @@ var DG=(function(){
    '<p class="ydg-p">'+cumleler(o.c,y,o.p.id).map(esc).join(" ")+"</p>"+
    '<details class="ydgh"><summary>'+esc(X.harita)+"</summary>"+haritaHTML(o.c,y,o.loc,o.t)+"</details>"+
    '<div class="ydg-btn"><button type="button" class="ys-btn ana" data-dgpaylas="1">'+esc(X.paylas)+"</button>"+(o.masaustu?"":'<button type="button" class="ys-btn" data-mact="today">'+esc(X.gunun)+"</button>")+"</div></div>"}
+ /* V0.9.2.2 (uygulamanın sahibinin kararı): yaklaşma notu her gün değil, yalnız 7, 3 ve 1 gün kala */
+ var NOT_GUN=[7,3,1];function notGunu(k){return NOT_GUN.indexOf(k)>=0}
  function yaklasHTML(n){var X=E();return '<div class="ydgyak" role="note">'+ikonH()+'<span><b>'+esc(X.yaklas(n))+".</b> "+esc(X.yaklasNot)+"</span></div>"}
  /* yakının kartı: o: {p, uyum (tek cümle ya da ""), t} */
  function yakinHTML(o){var X=E(),id=esc(o.p.id||""),dl=sec(X.yakinDilek,(o.p.id||"")+"|"+o.t.getFullYear());
@@ -4641,7 +4654,7 @@ var DG=(function(){
  function resimVeri(c,p,t,adGoster){var X=E(),LL=L(),y=t.getFullYear(),h=harita(c,y),tm=[];
   if(h&&h.ev)tm=[h.ev.gunes,h.ev.jup,h.ev.sat].map(function(e,i){return X.temaKisa[i]+" · "+LL.DOM[e-1]});else if(h&&LL.NUM&&LL.NUM[h.py])tm=[String(LL.NUM[h.py][3]).replace(/\.$/,"")];
   return {seed:hs((p.id||"")+"|"+y)%100000+11,baslik:X.kutla,ad:adGoster?String(p.ad||"").trim():"",dilek:sec(X.dilek,(p.id||"")+"|"+y),temaEt:X.resimTema,temalar:tm}}
- return {KEY:KEY,artik:artik,ayGun:ayGun,bugunMu:bugunMu,kalan:kalan,yas:yas,iso:iso,oku:oku,isaretle:isaretle,harita:harita,haritaHTML:haritaHTML,cumleler:cumleler,kartHTML:kartHTML,yaklasHTML:yaklasHTML,yakinHTML:yakinHTML,yakinMesaj:yakinMesaj,resimVeri:resimVeri}})();
+ return {KEY:KEY,artik:artik,ayGun:ayGun,bugunMu:bugunMu,kalan:kalan,notGunu:notGunu,NOT_GUN:NOT_GUN,yas:yas,iso:iso,oku:oku,isaretle:isaretle,harita:harita,haritaHTML:haritaHTML,cumleler:cumleler,kartHTML:kartHTML,yaklasHTML:yaklasHTML,yakinHTML:yakinHTML,yakinMesaj:yakinMesaj,resimVeri:resimVeri}})();
 if(typeof module!=="undefined")module.exports=DG;
 </script>
 <script>/* Yedi Gök V0.9.0 — yayın hazırlığı: iPhone Safari tanıma ve adres taşıma (eski adresten yeni adrese, sunucuya gitmeden).
@@ -4789,7 +4802,7 @@ var KAYNAK_TR={
 };
 if(typeof module!=="undefined")module.exports=KAYNAK_TR;
 </script>
-<script>var DILURL=function(d){return "dil/"+d+".js?v=0921"};if(DIL!=="tr")document.write('<script src="'+DILURL(DIL)+'" onerror="DILYOK=DIL;DIL=\'tr\'"><\/script>');</script>
+<script>var DILURL=function(d){return "dil/"+d+".js?v=0922"};if(DIL!=="tr")document.write('<script src="'+DILURL(DIL)+'" onerror="DILYOK=DIL;DIL=\'tr\'"><\/script>');</script>
 <script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),UIM=dilPaket("UIM"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT"),EK=dilPaket("EK",false),MASALL=dilPaket("MASAL",false),EK2=dilPaket("EK2",false),EK3=dilPaket("EK3",false)||EK3_TR,EK4=dilPaket("EK4",false)||EK4_TR,EK5=dilPaket("EK5",false)||EK5_TR,EK6=dilPaket("EK6",false)||EK6_TR,EK7=dilPaket("EK7",false)||EK7_TR,EK8=dilPaket("EK8",false)||EK8_TR,EK9=dilPaket("EK9",false)||EK9_TR,EK10=dilPaket("EK10",false)||EK10_TR,KAYNAK=dilPaket("KAYNAK",false)||KAYNAK_TR;uiDoldur(UI);</script>
 <script>/* Yorum motoru V0.3 — dönem + bakış açısı + konu -> okunabilir yorum (HTML) */
 var Reading=(function(E,X,L){
@@ -6888,9 +6901,15 @@ $("benim").addEventListener("click",()=>{benimYap()});
 /* V0.9.1.3 (madde 2): mevsim adları için enlem: Günün Çarkı'nda seçilen yer, yoksa ana sayfa sahibinin doğum yeri, yoksa açık yorumun kişisi */
 function YG_ENLEM(){try{const v=JSON.parse(ST.getItem("gokyuzu_konum")||"null");if(v&&isFinite(v.lat)&&v.lat!==null&&v.lat!=="")return +v.lat}catch(x){}
  try{const p=sahipP();if(p&&isFinite(p.lat)&&p.lat!==""&&p.lat!==null)return +p.lat}catch(x){}try{if(ctx&&ctx.p&&isFinite(ctx.p.lat))return +ctx.p.lat}catch(x){}return null}
+/* V0.9.2.2 (uygulamanın sahibinin kararı): 1 Aralık'tan yıl sonuna "Gelecek yıl" öne gelir. Aralıkta "Bu yıl" biten yılı anlatır; kullanıcı çoğu zaman gelecek yılı arar.
+   Yorum'da "Gelecek yıl" düğmesi "Bu yıl"ın önüne geçer (Ocak'ta eski sırasına döner); hızlı menüde "Gelecek yıl" kısayolları en başta görünür (kayıtlı sıra değişmez). Gün telefonun yerel günü. */
+function aralikMi(t){return (t||new Date()).getMonth()===11}
+function gelecekOne(t){const k=$("kinds");if(!k)return;const b0=k.querySelector('[data-k="yil"][data-o="0"]'),b1=k.querySelector('[data-k="yil"][data-o="1"]');if(!b0||!b1)return;
+ if(aralikMi(t)){if(b1.nextElementSibling!==b0)k.insertBefore(b1,b0)}else if(b0.nextElementSibling!==b1)k.insertBefore(b0,b1)}
+function qSira(list,t){const ix=list.map((q,i)=>i);if(!aralikMi(t))return ix;const on=q=>q&&q.k==="yil"&&+q.o===1?1:0;return ix.sort((a,b)=>on(list[b])-on(list[a])||a-b)}
 /* V0.9.1.3 (madde 10): Hızlı menü kutusu o an sayfada yoksa (telefon ana sayfası yeniden çizilirken) sessizce geç */
 function renderQuick(){const p=active&&Profiles.get(db,active),qpk=$("quickp");if(!qpk||!$("quick"))return;qpk.hidden=!p;if(!p)return;$("qname").textContent=p.ad+(p.soyad?" "+p.soyad:"");
- $("quick").innerHTML=p.quick.length?p.quick.map((q,i)=>`<button type="button" class="chip q" data-i="${i}">${esc(Profiles.label(q,LT))}${qEdit?'<span class="x" aria-hidden="true">×</span>':""}</button>`).join(""):`<span class="pick">${UA.kisayolYok}</span>`;
+ $("quick").innerHTML=p.quick.length?qSira(p.quick).map(i=>{const q=p.quick[i];return `<button type="button" class="chip q" data-i="${i}">${esc(Profiles.label(q,LT))}${qEdit?'<span class="x" aria-hidden="true">×</span>':""}</button>`}).join(""):`<span class="pick">${UA.kisayolYok}</span>`;
  $("qedit").textContent=qEdit?UA.bitti:UA.duzenle;$("quickp").classList.toggle("editing",qEdit);$("qadd").hidden=qEdit}
 function runFor(i){ctx=Reading.context(i);chartR=compute(i);ykGoster()}
 function persist(){if(!Profiles.save(ST,db))msg(UA.kayitYok)}
@@ -6966,7 +6985,8 @@ function yedekIceAl(txt){let r={added:0,updated:0,skipped:0};let o0=null;try{o0=
  let dk=0;try{if(o0&&o0.depo&&typeof o0.depo==="object"&&!Array.isArray(o0.depo)){dk=YGT.yedekYaz(ST,o0.depo);if(dk){try{temaUygula(temaAl(),false)}catch(x){}try{ayarUygula(true);ayarCiz()}catch(x){}}}}catch(x){}
  return {...r,tf,dk}}
 /* V0.9.2: samimiyet çizelgesi: uygulamanın açıldığı farklı gün sayısı (ilk yorumdan önce sayılır; uygulama yeniden görününce de) */
-try{Samimi.say(ST)}catch(x){}document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")try{Samimi.say(ST)}catch(x){}});
+try{Samimi.say(ST)}catch(x){}document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){try{Samimi.say(ST)}catch(x){}try{gelecekOne();renderQuick()}catch(x){}}});
+try{gelecekOne()}catch(x){}
 ayarUygula(true);ayarCiz();renderProfs();{const ilk=sahipP()?db.owner:db.active;if(ilk)selectProfile(ilk,true)}/* V0.9.1.3: açılışta ana sayfanın sahibi */
 
 /* ---- paylaş ve QR ile profil aktarımı (V0.4.3) ----
@@ -7332,12 +7352,12 @@ function dgUyum(a,b){try{const ca=Reading.context(a),cb=Reading.context(b),u=YKa
 function dgYakinlar(sp,n){try{return db.list.filter(q=>q&&q.id!==sp.id&&DG.bugunMu(q.date,n)).slice(0,3).map(q=>DG.yakinHTML({p:q,uyum:dgUyum(sp,q),t:n})).join("")}catch(x){return ""}}
 /* ana sayfa için (telefon): p bugünün profili (sahip). bug: kutlama kartı; not: 1–7 gün kala not (Ayarlar'da kapalı değilse); yakin: öteki profillerin bugünkü doğum günleri */
 function dgAna(p,t){const r={bug:false,not:"",yakin:""};if(!p)return r;try{const sp=sahipP();r.bug=(!sp||sp.id===p.id)&&DG.bugunMu(p.date,t);
- if(!r.bug&&ayarAl().dgYakin!==0){const k=DG.kalan(p.date,t);if(k>=1&&k<=7)r.not=DG.yaklasHTML(k)}r.yakin=dgYakinlar(p,t)}catch(x){}return r}
+ if(!r.bug&&ayarAl().dgYakin!==0){const k=DG.kalan(p.date,t);if(DG.notGunu(k))r.not=DG.yaklasHTML(k)}r.yakin=dgYakinlar(p,t)}catch(x){}return r}
 /* kartın haritası her zaman kartın sahibinin: açık bağlam başka birinin kalmışsa (ör. ana sayfadayken yakın kaydedilince) yeniden hesaplanır */
 function dgBaglam(p){const c=ctx;return c&&c.p&&c.p.date===p.date&&c.p.time===p.time&&+c.p.lat===+p.lat&&+c.p.lon===+p.lon&&!!c.p.noTime===!!p.noTime?c:Reading.context(p)}
 function dgMasaustu(n){try{const sp=sahipP();if(!ctx||!sp||active!==sp.id)return "";let h="";
  if(DG.bugunMu(sp.date,n)){DG.isaretle(ST,sp.id,n.getFullYear(),"g");h+=DG.kartHTML({p:sp,c:dgBaglam(sp),t:n,etiket:"",loc:UI.LOC,masaustu:1})}
- else if(ayarAl().dgYakin!==0){const k=DG.kalan(sp.date,n);if(k>=1&&k<=7)h+=DG.yaklasHTML(k)}
+ else if(ayarAl().dgYakin!==0){const k=DG.kalan(sp.date,n);if(DG.notGunu(k))h+=DG.yaklasHTML(k)}
  return h+dgYakinlar(sp,n)}catch(x){return ""}}
 /* yakına mesaj: telefonun kendi paylaşım menüsü (uygulama kendisi hiçbir yere göndermez); menü yoksa panoya kopyalar */
 async function dgMesajPaylas(m,btn){let ok=false;try{if(navigator.share){await navigator.share({text:m});ok=true}}catch(x){if(x&&x.name==="AbortError")return}

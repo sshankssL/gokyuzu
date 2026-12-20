@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.2.1 · de dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.2.2 · de dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök (Sieben Himmel) — tägliche Varianten, Deutsch (V0.8.4). Gleiche Schlüssel und Reihenfolge wie cesit_tr.js; aus dem Türkischen übertragen, „du“, geschlechtsneutral.
    Zweite und dritte Fassungen der Texte, die in Zyklen wiederkehren (Haus des Mondes, Mondphase, Tara, persönlicher Tag, Neun-Sterne-Ki,
    BaZi-Tagescharakter, Wochentag, Themen-Zusammenfassungen, „Kurz gesagt“). Der Haupttext steht in lang_de.js; hier gibt es je zwei weitere Fassungen.
@@ -299,7 +299,7 @@ return {
    "Dein erster Eindruck ist sanft und verträumt; du spürst sofort, was andere fühlen."
   ],
   uyum:{
-   el:{ayni:"Eure Sonnen stehen im selben Element: ihr seht die Welt in einem ähnlichen Tempo.",tamam:"Eure Sonnen stehen in Elementen, die sich nähren: einer bringt den anderen leicht in Bewegung.",farkli:"Eure Sonnen stehen in verschiedenen Elementen: ihr bringt einander einen neuen Blick."},
+   el:{ayni:"Eure Sonnen stehen im selben Element: ihr seht die Welt mit ähnlichen Augen.",tamam:"Eure Sonnen stehen in Elementen, die sich nähren: einer bringt den anderen leicht in Bewegung.",farkli:"Eure Sonnen stehen in verschiedenen Elementen: ihr bringt einander einen neuen Blick."},
    ay:{ayni:"Eure Monde stehen im selben Element: eure Gefühlsbedürfnisse ähneln sich.",tamam:"Eure Monde stehen in verträglichen Elementen: ihr beruhigt einander leicht.",farkli:"Eure Monde stehen in verschiedenen Elementen: Gefühle in Worte zu fassen hilft euch."},
    enler:(a,da,va,b,db,vb)=>`${a}: stärkster Wert ${da} (${va}). ${b}: stärkster Wert ${db} (${vb}).`,
    ortak:d=>`Bei euch beiden ist ${d} hoch: hier sprecht ihr dieselbe Sprache.`,

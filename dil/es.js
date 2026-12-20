@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.2.1 · es dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.2.2 · es dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök (Siete cielos) — daily reading variants, Spanish (V0.8.2). Same keys as cesit_tr.js; translated from the Turkish, «tú», gender-neutral.
    Second and third wordings of the texts that repeat in cycles (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character,
    weekday, topic summaries, «En resumen»). The main text is in lang_es.js; here there are two more options for each.
@@ -295,7 +295,7 @@ return {
    "Dejas una primera impresión suave y soñadora; captas al instante lo que sienten los demás."
   ],
   uyum:{
-   el:{ayni:"Sus Soles están en el mismo elemento: miran el mundo a un ritmo parecido.",tamam:"Sus Soles están en elementos que se alimentan: uno pone en marcha al otro con facilidad.",farkli:"Sus Soles están en elementos distintos: se aportan una mirada nueva."},
+   el:{ayni:"Sus Soles están en el mismo elemento: miran el mundo con ojos parecidos.",tamam:"Sus Soles están en elementos que se alimentan: uno pone en marcha al otro con facilidad.",farkli:"Sus Soles están en elementos distintos: se aportan una mirada nueva."},
    ay:{ayni:"Sus Lunas están en el mismo elemento: sus necesidades emocionales se parecen.",tamam:"Sus Lunas están en elementos compatibles: se tranquilizan con facilidad.",farkli:"Sus Lunas están en elementos distintos: poner los sentimientos en palabras les ayuda."},
    enler:(a,da,va,b,db,vb)=>`${a}: valor más fuerte, ${da} (${va}). ${b}: valor más fuerte, ${db} (${vb}).`,
    ortak:d=>`Los dos tienen alto el valor ${d}: ahí hablan el mismo idioma.`,

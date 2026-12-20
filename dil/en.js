@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.2.1 · en dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.2.2 · en dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök V0.8 — daily reading variants (English). Second and third phrasings of texts that come round in cycles
    (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character, weekday, topic summaries, "In short").
    The main text is in lang_en.js; here there are two more options for each. Same keys and order as cesit_tr.js. */
@@ -286,7 +286,7 @@ return {
    "You give a soft, dreamy first impression; you sense other people's feelings at once."
   ],
   uyum:{
-   el:{ayni:"Your Suns share an element: you see the world at a similar pace.",tamam:"Your Suns are in elements that feed each other: one easily sets the other in motion.",farkli:"Your Suns are in different elements: you bring each other a fresh view."},
+   el:{ayni:"Your Suns share an element: you see the world through similar eyes.",tamam:"Your Suns are in elements that feed each other: one easily sets the other in motion.",farkli:"Your Suns are in different elements: you bring each other a fresh view."},
    ay:{ayni:"Your Moons share an element: your emotional needs are alike.",tamam:"Your Moons are in compatible elements: you put each other at ease.",farkli:"Your Moons are in different elements: putting feelings into words makes things easier."},
    enler:(a,da,va,b,db,vb)=>`${a}: strongest value ${da} (${va}). ${b}: strongest value ${db} (${vb}).`,
    ortak:d=>`You both have high ${d}: here you speak the same language.`,
