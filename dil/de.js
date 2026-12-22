@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.3 · de dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.3.5 · de dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök (Sieben Himmel) — tägliche Varianten, Deutsch (V0.8.4). Gleiche Schlüssel und Reihenfolge wie cesit_tr.js; aus dem Türkischen übertragen, „du“, geschlechtsneutral.
    Zweite und dritte Fassungen der Texte, die in Zyklen wiederkehren (Haus des Mondes, Mondphase, Tara, persönlicher Tag, Neun-Sterne-Ki,
    BaZi-Tagescharakter, Wochentag, Themen-Zusammenfassungen, „Kurz gesagt“). Der Haupttext steht in lang_de.js; hier gibt es je zwei weitere Fassungen.
@@ -175,6 +175,12 @@ var EK11_DE={
  enAzCok:{gun:t=>`Heute fordern dich die Themen ${t} am wenigsten.`,hafta:t=>`Diese Woche fordern dich die Themen ${t} am wenigsten.`,ay:t=>`Diesen Monat fordern dich die Themen ${t} am wenigsten.`,yil:t=>`Dieses Jahr fordern dich die Themen ${t} am wenigsten.`},
  ustCok:{gun:t=>`Heute stehen ${t} gleichermaßen im Vordergrund.`,hafta:t=>`Diese Woche stehen ${t} gleichermaßen im Vordergrund.`,ay:t=>`Diesen Monat stehen ${t} gleichermaßen im Vordergrund.`,yil:t=>`Dieses Jahr stehen ${t} gleichermaßen im Vordergrund.`},
  altCok:t=>`${t} brauchen etwas Aufmerksamkeit.`,
+ /* V0.9.3.1 (taslak): sade günlük yorum, açılış, ana sayfa */
+ neden:"Warum?",ayrinti:"Die sechs Deutungen im Detail",dilEt:"Sprache",ornekDene:"Erst ein Beispiel ansehen",
+ gokNot:{b:"Himmelsnotiz des Tages",t:n=>`Der Mond steht gerade in der Station ${n}`,p:a=>`Der Name bedeutet: ${a}.`},
+ yedek:{h:"Dein Profil liegt nur auf diesem Handy",p:"Damit es beim Handywechsel oder beim Löschen der Browserdaten nicht verloren geht: Möchtest du eine Kopie als Datei speichern? Sie enthält auch deine Geburtsdaten.",e:"Kopie speichern",k:"Jetzt nicht"},
+ /* V0.9.3.5 (taslak): günün gök olayı */
+ gunOlay:{b:"Himmelsereignis des Tages",tutulma:"Finsternisse gelten als Wendepunkte: Ein Thema schließt sich, ein neues öffnet sich. Ihre Wirkung reicht über den Tag hinaus, Entscheidungen haben Zeit.",dolunay:"Bei Vollmond sind die Gefühle stärker, und etwas Begonnenes nähert sich dem Ergebnis.",yeniay:"Der Neumond gilt als Zeit der Anfänge. Ein kleiner Vorsatz genügt."},
  ve:" und ",
  hepsiNot:"Diese gemeinsame Deutung besteht aus sechs Deutungen: Mondzeichen, westlich, vedisch, chinesisch, japanisch und Numerologie. Der Aszendent zählt nicht mit.",
  dom:{persps_hepsi2:"Sechs Deutungen zusammen, Tage vergleichen"},

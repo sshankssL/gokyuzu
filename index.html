@@ -904,7 +904,7 @@ button.ys-kart:active{transform:scale(.98);border-color:var(--ys-vurgu)}
 .ynok i.on{background:var(--ys-altin);box-shadow:0 0 8px var(--ys-altin);box-shadow:0 0 8px color-mix(in srgb,var(--ys-altin) 55%,transparent)}
 .ybugun .brief{background:none;border:0;padding:0;margin:0}
 .ybugun .brief>b{display:none}
-.ybugun .brief p{font-size:var(--ys-y-m);line-height:1.6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.ybugun .brief p{font-size:var(--ys-y-m);line-height:1.6} /* V0.9.3.1: Kısaca ana sayfada kesilmez (öneri cümlesi "…" ile yarım kalıyordu) */
 .ybugun .yhep{display:inline-flex;align-items:center;gap:6px;margin-top:var(--ys-b3);color:var(--ys-vurgu);font-weight:600;font-size:15px}
 .ykartlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ys-b3)}
 .ykartlar .ys-kart{min-height:118px;display:flex;flex-direction:column;justify-content:space-between;padding:var(--ys-b3) var(--ys-b4)}
@@ -1144,6 +1144,28 @@ html.yz330 .ydg .ydg-btn .ys-btn{padding:0 var(--ys-b3);overflow-wrap:anywhere;h
 
 /* V0.9.3: color-mix destekleyen tarayıcıda karışımlı değerler (eski iPhone yukarıdaki düz değeri kullanır) */
 @supports (color:color-mix(in srgb,red 50%,blue)){:root,html[data-tema]{--panel:color-mix(in srgb,var(--ys-yuzey) 94%,transparent)}:root,html[data-tema]{--well:color-mix(in srgb,var(--ys-yuzey2) 88%,transparent)}}
+
+/* V0.9.3.1 sade günlük yorum, açılış, ana sayfa */
+#out details.neden{margin-top:6px}
+#out details.neden>summary,#out details.ayrinti>summary{cursor:pointer;list-style:none;color:var(--ys-vurgu);font-weight:600;display:flex;align-items:center;gap:6px;min-height:44px}
+#out details.neden>summary{font-size:15px;min-height:36px}
+#out details.neden>summary::-webkit-details-marker,#out details.ayrinti>summary::-webkit-details-marker{display:none}
+#out details.neden>summary::after,#out details.ayrinti>summary::after{content:"›";transition:transform var(--ys-sure-k)}
+#out details.neden[open]>summary::after,#out details.ayrinti[open]>summary::after{transform:rotate(90deg)}
+#out details.ayrinti{margin-top:20px;border-top:1px solid var(--ys-cizgi);padding-top:6px}
+#out details.ayrinti>summary{font-size:17px}#out details.ayrinti>summary::after{margin-left:auto}
+#out .dr .drk{color:var(--ys-metin2);margin-left:6px}
+.ykdilsec{display:flex;align-items:center;justify-content:space-between;gap:var(--ys-b3)}
+.ykdilsec label{margin:0;font-weight:600;color:var(--ys-metin);outline:none}
+.ykdilsec select{min-height:48px;width:auto;min-width:9.5em;max-width:65%;font-size:17px}
+.ykartlar>.ys-kart:last-child:nth-child(odd){grid-column:1/-1;min-height:0}
+.yyedek{margin:var(--ys-b3) 0}.yyedek p{margin:6px 0 10px;color:var(--ys-metin2)}.yyedek .btns{display:flex;gap:var(--ys-b2);flex-wrap:wrap}
+@media (max-height:780px){.ykar .ykkap{padding-top:0;gap:var(--ys-b3)}.ykdeger li{padding:var(--ys-b2)}#kardurum:empty{display:none}}
+/* V0.9.3.5 */
+#out small .acik{display:block;margin-top:2px;font-weight:400}
+#out .gunolay{margin:14px 0;padding:14px 16px;border:1px solid var(--ys-cizgi);border-left:3px solid var(--ys-vurgu);border-radius:14px}
+#out .gunolay>b{color:var(--ys-vurgu)}#out .gunolay p{margin:4px 0 0}#out .gunolay .tsm{color:var(--ys-metin2)}
+.gynot.kisa{border:0;padding:0 4px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#14101b">
@@ -1291,7 +1313,7 @@ if(typeof module!=="undefined")module.exports={acilisGerekli:acilisGerekli,acili
 </script>
 <div class="wrap">
 <h1><!--u:h1--></h1>
-<p class="sub"><span class="ver">V0.9.3</span><!--u:sub--></p>
+<p class="sub"><span class="ver">V0.9.3.5</span><!--u:sub--></p>
 
 <div id="tasikart"></div>
 <nav class="modes" aria-label="u:nav_label"><button type="button" data-m="gok" aria-pressed="true"><!--u:gok--></button><button type="button" data-m="gun" aria-pressed="false"><!--u:gun--></button><button type="button" data-m="tut" aria-pressed="false"><!--u:tut--></button><button type="button" data-m="kut" aria-pressed="false"><!--u:kut--></button><button type="button" data-m="tarot" aria-pressed="false"><!--u:tarot--></button><button type="button" data-m="rapor" aria-pressed="false"><!--u:rapor--></button></nav>
@@ -1876,7 +1898,7 @@ const MH=["Ay kendi alanında: duyguların net, enerjin yerinde. Kendine zaman a
 "Sosyal ve umut dolu bir gün. Arkadaşlar, ekip işleri ve yeni bağlantılar sana iyi gelir. Bir süredir aramadığın birine haber ver ya da bir topluluğa katıl.",
 "Sessiz, içe dönük bir gün. Dinlen, yarım kalanları toparla, kendinle baş başa kal. Enerjin düşükse bu çok normal; bugün az yapıp iyi dinlenmek en doğru seçim."];
 const MHS=["kendine dönük","para ve konfor","iletişim","ev ve aile","keyif ve aşk","iş ve rutin","ilişkiler","hassas gün","ufuk açma","kariyer","sosyal","dinlenme"];
-const PH=["Yeniay","Büyüyen hilal","İlk dördün","Şişkin ay","Dolunay","Küçülen ay","Son dördün","Balsamik ay"];
+const PH=["Yeni ay","Büyüyen hilal","İlk dördün","Şişkin ay","Dolunay","Küçülen ay","Son dördün","Küçülen hilal"];
 const PHT=["Tohum ekme zamanı: niyetini koy, yeni bir şeye başla.","Başladığın şeye güç ver; ilk adımlar artık kolaylaşıyor.","Karar ve eylem zamanı; önüne çıkan engel seni harekete geçirir.","İnce ayar ve sabır zamanı; sonuca yaklaşıyorsun.","Duygular yüksek, emeğin görünür oluyor. Tamamlamak ve kutlamak için güzel bir zaman.","Paylaşma zamanı; öğrendiğini başkalarına aktar.","Gözden geçirme ve bırakma zamanı; sana artık yük olanı ayıkla.","Dinlenme ve kapanış zamanı; yeni döngüden önce gücünü topla."];
 const QN=["Yeniay","İlk dördün","Dolunay","Son dördün"];
 const PL={"Güneş":{np:"Güneş'ine",ng:"Güneş'inin",acc:"kimliğini ve özgüvenini",tk:"dikkat ve canlılık",pv:"bu alan şimdi senin odağında."},
@@ -1958,26 +1980,26 @@ const TOPS={ask:"Aşk",is:"İş",para:"Para",sag:"Enerji"};
 /* 5 seviye: 1 nokta … 5 nokta */
 /* 5 seviye (1–5 nokta): her biri 2–3 cümle */
 const TLVL={
- ask:["Aşkta biraz gergin bir hava var. Alınganlık, yanlış anlaşılma ve mesafe hissi kolay oluşabilir. Büyük konuşmaları ve önemli kararları sakin bir güne bırak; küçük, sıcak jestler şimdi sözlerden çok şey anlatır.",
-  "Aşkta hassas bir hava var; beklentiler karşılanmayabilir, küçük pürüzler çıkabilir. Sabırlı ol, önce karşındakini dinle. Önemli bir adım atacaksan destekli günleri bekle.",
-  "Aşkta sakin, olağan bir hava var; büyük iniş çıkış beklenmiyor. İlişkini beslemek ve birlikte küçük keyifler planlamak için güzel. Yeni bir tanışma için özel bir işaret yok, ama engel de yok.",
-  "Aşkta sıcak bir hava var; yakınlaşmak ve duygularını söylemek kolay. Bir buluşma planla, ilişkine küçük sürprizler ekle. Bekârsan sosyal ortamlarda daha çok fark edilirsin.",
-  "Aşk için çok destekli bir dönem: çekiciliğin yüksek, karşılık bulma ihtimalin güçlü. Flört, ilk adım, önemli bir konuşma ya da ilişkinde yeni bir adım için en güzel zaman. Fırsatı erteleme."],
- is:["İşte zorlu bir hava var: gecikmeler, sürtüşmeler ve beklenmedik engeller çıkabilir. Kritik kararları, imzaları ve yeni başlangıçları erteleyebiliyorsan ertele. Bu dönemde elindekini korumak, büyütmekten daha önemli.",
-  "İşte temkinli ilerleyeceğin bir dönem. Ayrıntıları iki kez kontrol et, yazışmalarda net ol, söz vermeden önce düşün. Rutin işlerine devam et; büyük hamleleri destekli günlere bırak.",
-  "İşte olağan bir tempo var; rutin işler yolunda gidiyor. Planlamak, düzen kurmak ve yarım kalanları bitirmek için uygun. Özel bir rüzgâr yok, ama engel de yok.",
-  "İş için verimli bir dönem: planladıklarını hayata geçirebilir, emeğinin karşılığını görebilirsin. Toplantı, teklif ve yeni görevler için iyi. Görünür olmaktan çekinme.",
-  "İş için çok güçlü bir dönem: görünürlük, destek ve sonuç alma zamanı. Önemli görüşmeler, teklif, terfi ya da yeni bir işe başlamak için en uygun dönemlerden biri. Hedeflerini büyük tut."],
- para:["Parada dikkat isteyen bir dönem: beklenmedik bir harcama ya da geciken bir ödeme çıkabilir. Büyük alım-satımdan, borç vermekten ve riskli işlerden uzak dur. Bu dönemde bütçeni korumak en büyük kazancın.",
-  "Parada temkinli olman gereken bir dönem. Bütçene sadık kal, dürtüsel alışverişleri ertele. Ödemeleri ve sözleşmeleri dikkatle kontrol et.",
-  "Parada her şey dengeli ve olağan. Gelirini, giderini gözden geçir, küçük birikimler yap. Ne büyük bir fırsat ne de büyük bir sıkıntı görünüyor.",
-  "Para için destekli bir dönem: kazanç, iyi alışveriş ve faydalı anlaşmalar mümkün. Ertelediğin alacakları iste, fiyat konuş, satış yap. Fırsatları değerlendir ama ölçüyü koru.",
-  "Para için çok güçlü bir dönem: kazanç, fırsat ve iyi anlaşmalar öne çıkıyor. Satış, yeni gelir kapısı ya da önemli bir alım için en destekli zamanlardan biri. Kararları yine de hesaplı ver."],
- sag:["Enerjin düşük bir dönem: yorgunluk, uykusuzluk ya da isteksizlik hissedebilirsin. Dinlenmeye öncelik ver, kendini zorlama, programını hafiflet. Bu dönemde az ama düzenli hareket en iyisi.",
-  "Enerjin dalgalı bir dönem; bir gün iyi, ertesi gün yorgun hissedebilirsin. Uykuna, öğünlerine ve günlük düzenine özen göster. Ağır programları destekli günlere yay.",
-  "Enerjin olağan seviyede. Mevcut düzenini sürdürmek yeterli; büyük bir yükseliş ya da düşüş görünmüyor. Kısa yürüyüşler ve düzenli uyku dengeyi korur.",
-  "Enerjin iyi bir dönem; hareket etmek, spor yapmak ve dışarıda vakit geçirmek kolay. Sağlıklı alışkanlıkları güçlendirmek için uygun. Bu enerjiyi ertelediğin işleri bitirmek için de kullanabilirsin.",
-  "Enerjin çok yüksek bir dönem: canlılığın ve hevesin güçlü. Yeni bir spor ya da sağlık rutinine başlamak için ideal zaman. Yalnızca aşırıya kaçmamaya dikkat et."]};
+ ask:["Aşkta hava gergin: alınganlık, yanlış anlaşılma ya da mesafe hissi olabilir. Önemli konuşmaları ve kararları ertele, küçük ve sıcak jestler sözlerden fazlasını anlatır.",
+  "Aşkta beklentilerin karşılanmayabilir, küçük pürüzler çıkabilir. Sabırlı ol, önce karşındakini dinle ve önemli adımlar için daha uygun bir gün bekle.",
+  "Aşkta her şey sakin, büyük bir iniş çıkış görünmüyor. Birlikte küçük planlar yapmak için uygun, yeni bir tanışma için de özel bir işaret ya da engel yok.",
+  "Yakınlaşmak ve duygularını söylemek kolay, bekârsan sosyal ortamlarda daha çok fark edilirsin. Bir buluşma planla, ilişkine küçük sürprizler ekle.",
+  "Çekiciliğin yüksek, duygularının karşılık bulma ihtimali güçlü. Flört, ilk adım, önemli bir konuşma ya da ilişkinde yeni bir adım için en güzel zaman, fırsatı erteleme."],
+ is:["Gecikmeler, sürtüşmeler ve beklenmedik engeller çıkabilir. Mümkünse kritik kararları, imzaları ve yeni başlangıçları ertele, elindekini korumak büyütmekten daha önemli.",
+  "Ayrıntıları iki kez kontrol et, açık yaz, söz vermeden düşün. Günlük işlerini sürdür, büyük adımları daha uygun günlere bırak.",
+  "Günlük işler yolunda, özel bir kolaylık ya da engel yok. Plan yapmak, düzen kurmak ve yarım kalanları bitirmek için uygun.",
+  "Planlarını uygulayabilir, emeğinin karşılığını görebilirsin. Toplantılar, teklifler ve yeni görevler için verimli bir dönem, öne çıkmaktan çekinme.",
+  "Fark edilmek, destek görmek ve sonuç almak için güçlü bir dönem. Önemli görüşmeler, teklif, terfi ya da yeni bir iş için uygun, hedefini büyük tut."],
+ para:["Beklenmedik masraflar çıkabilir ya da ödemeler gecikebilir. Bütçeni korumak için büyük alım satımlardan, borç vermekten ve riskli işlerden uzak dur.",
+  "Para konusunda temkinli ol. Bütçene bağlı kal, plansız alışverişleri ertele, ödemeleri ve sözleşmeleri dikkatle kontrol et.",
+  "Para konusunda her şey dengeli, büyük bir fırsat ya da sıkıntı görünmüyor. Gelirini ve giderini gözden geçir, küçük birikimler yap.",
+  "Kazanç, alışverişte iyi fiyatlar ve yararlı anlaşmalar mümkün. Bekleyen alacaklarını iste, fiyat konuş, satış yap ve fırsatları ölçülü değerlendir.",
+  "Kazanç fırsatları ve iyi anlaşmalar öne çıkıyor. Satış, yeni gelir kapısı ya da önemli bir alım için şartlar çok iyi, yine de kararlarını hesaplı ver."],
+ sag:["Enerjin düşük, yorgunluk, uykusuzluk ya da isteksizlik hissedebilirsin. Önce dinlen, programını hafiflet, kendini zorlamadan az ama düzenli hareket et.",
+  "Bir gün iyi, ertesi gün yorgun hissedebilirsin. Uykuna, öğünlerine ve günlük düzenine özen göster, yoğun işleri uygun günlere yay.",
+  "Enerjin her zamanki gibi, büyük bir değişim görünmüyor. Düzenini sürdürmen yeterli, kısa yürüyüşler ve düzenli uyku dengeyi korur.",
+  "Enerjin yerinde, hareket etmek, spor yapmak ve dışarıda vakit geçirmek kolay. Sağlıklı alışkanlıklarını pekiştirebilir, ertelediğin işleri bitirebilirsin.",
+  "Enerjin çok yüksek, canlı ve heveslisin. Yeni bir spora ya da sağlıklı bir alışkanlığa başlamak için ideal zaman, yalnız aşırıya kaçma."]};
 const SAGNOT="Sağlık başlığı enerji ve dinlenme ritmini anlatır, tıbbi bir öngörü değildir. Sağlıkla ilgili kararlar için doktoruna danış.";
 /* gezegen bir evden geçerken: kısa etki cümlesi (ev 1–12) */
 const HT={
@@ -2233,26 +2255,26 @@ const VARA=[["Güneş günü: görünürlük, liderlik ve resmî işler için iy
  ["Satürn günü: disiplin, ağır işler ve sabır günü.","Satürn günü: sorumluluklarını bitir, acele etme."]];
 /* günlük konu özetleri: [konu][seviye 0–4] → ek söylenişler (ana metin TLVL'de) */
 const TLD={
- ask:[["Aşkta hava biraz gergin; alınganlık kolay oluşur. Önemli konuşmaları ertele; sıcak bir jest yeter.","Duyguların bugün kırılgan. Tartışmayı büyütme; sabır ve nezaket ilişkini korur."],
-  ["Aşkta hassas bir gün; beklentilerini düşük tut. Dinlemek, konuşmaktan daha çok kazandırır.","İletişimde küçük pürüzler olabilir. Yanlış anlaşılmayı hemen düzelt, gerisini zamana bırak.","Kalbin biraz yorgun olabilir. Kendine ve karşındakine yumuşak davran.","Aşkta temkinli bir hava var. Büyük adımlar yerine küçük ilgilerle bağını besle."],
-  ["Aşkta sakin bir gün; olağan akış sürüyor. Birlikte küçük bir keyif planlamak yeterli.","İlişkide dengeli bir hava var. Günlük paylaşımlar bağı güçlendirir.","Aşkta sakin bir gün. Sevdiğin kişiye ayıracağın küçük bir an günü güzelleştirir.","Duygusal olarak dengeli bir gün. Ne büyük bir dalga var ne de bir engel; içten bir mesaj yeter."],
-  ["Aşkta sıcak bir hava var; yakınlaşmak kolay. Bir buluşma ya da güzel bir söz için iyi bir gün.","Duyguların karşılık buluyor. Sevgini göstermekten çekinme.","Çekiciliğin artıyor; sosyal ortamlarda fark edilirsin. Bir davete evet de.","İlişkiye tatlı bir enerji geliyor. Küçük bir sürpriz uzun süre hatırlanır."],
-  ["Aşk için parlak bir gün: ilk adım, itiraf ya da önemli bir konuşma için en uygun an.","Çekiciliğin doruğunda. Fırsatı ertelemeden değerlendir."]],
- is:[["İşte zorlu bir gün; gecikmelere ve sürtüşmelere hazırlıklı ol. Kritik kararları ertele.","İş ortamı gergin. Elindekini korumaya odaklan, yeni hamleleri sonraya bırak."],
-  ["İşte temkinli ilerle; ayrıntıları iki kez kontrol et.","Yazışmalarda net ol, söz vermeden önce düşün.","İş temposu biraz ağır. Rutinine devam et, büyük kararları destekli bir güne bırak.","Küçük aksilikler olabilir. Planına yedek bir adım ekle."],
-  ["İşte olağan bir tempo var; rutin işleri bitirmek için uygun.","Dengeli bir iş günü. Listeni sadeleştir, bir işi tamamen bitir.","İşte sakin bir gün. Bekleyen bir dosyayı kapatmak iyi gelir.","Büyük bir dalga yok; bugün düzenli çalışmak yeterli."],
-  ["İşte verimli bir gün; bir sunum, teklif ya da önemli bir iş için iyi.","Emeğin fark ediliyor. Görünür ol, fikrini söyle.","İş akışı hızlı. Bir adım öne çıkmak için güzel bir fırsat var.","İş görüşmeleri ve anlaşmalar için uygun bir gün."],
-  ["İşte çok destekli bir gün: yeni bir başlangıç, teklif ya da sunum için en uygun zaman.","Kariyerde parlak bir gün. Cesur bir adım at."]],
- para:[["Parada temkin günü; dürtüsel harcamaya kapılma, borç verme.","Bugün cüzdanın hassas. Büyük alımları ertele, nakdini koru."],
-  ["Parada dikkatli ol; küçük harcamalar birikebilir.","Bütçeni gözden geçir, gereksiz bir aboneliği kapat.","Para konusunda sabırlı ol; acele kararlar sana pahalıya gelebilir.","Bugün harcamak yerine biriktirmek daha akıllıca."],
-  ["Parada dengeli bir gün; gelirini ve giderini kontrol etmek için uygun.","Parada sakin bir gün. Küçük bir birikim bile iyi gelir.","Olağan bir para günü. Faturaları ve tahsilatları gözden geçir.","Ne büyük bir fırsat var ne de bir sıkıntı; düzenini koru."],
-  ["Parada destekli bir gün; tahsilat ve pazarlık için iyi.","Kazanç kapıları aralık. Bir teklif ya da bir iş bağlantısı sana değer katabilir.","Para konularında şans yanında. Hakkını istemekten çekinme.","Alışveriş ve anlaşmalar için uygun bir gün."],
-  ["Para için çok destekli bir gün: önemli bir anlaşma ya da kazanç fırsatı için en uygun zaman.","Bereket günü. Fırsatı değerlendir ama ölçüyü koru."]],
- sag:[["Enerjin düşük; bugün dinlenmeyi erteleme. Erken yat.","Yorgun hissedebilirsin. Temponu yavaşlat, bol su iç."],
-  ["Enerjin biraz düşük; yoğun programı sadeleştir.","Bedenin dinlenmek istiyor. Kısa bir mola ve erken uyku iyi gelir.","Gerginlik bedenine yansıyabilir. Derin bir nefes ve kısa bir yürüyüş seni dengeler.","Kendini zorlama; bugün az ama düzenli hareket yeterli."],
-  ["Enerjin olağan seviyede; mevcut düzenini sürdürmek yeterli.","Dengeli bir gün. Uykuna ve öğünlerine dikkat etmen yeter.","Bedenin sakin. Kısa bir yürüyüş ruhunu da tazeler.","Olağan bir enerji günü. Su içmeyi ve mola vermeyi unutma."],
-  ["Enerjin yüksek; spor ve hareket için iyi bir gün.","Canlılığın yerinde. Yeni bir sağlıklı alışkanlığa başlamak için uygun.","Bedenin hareket istiyor. Dışarı çık, biraz yürü.","Güçlü bir enerji günü; yalnızca aşırıya kaçma."],
-  ["Enerjin doruğunda: yeni bir spor ya da alışkanlık için en uygun gün.","Canlı ve güçlüsün. Bu enerjiyi bedenine iyi gelecek bir şeye harca."]]};
+ ask:[["Aşkta biraz gerginlik var, kolay alınırsın. Önemli konuşmaları ertele, sıcak bir jest yeter.","Bugün duyguların hassas. Tartışmayı büyütme, sabır ve nezaket ilişkini korur."],
+  ["Aşkta hassas bir gün, beklentilerini düşük tut. Dinlemek konuşmaktan daha çok işe yarar.","İletişimde küçük pürüzler olabilir. Yanlış anlaşılmayı hemen düzelt, gerisini zamana bırak.","Kalbin biraz yorgun olabilir. Kendine ve karşındakine yumuşak davran.","Aşkta temkinli bir gün. Büyük adımlar yerine küçük jestlerle aranızdaki bağı güçlendir."],
+  ["Aşkta sakin bir gün, her şey olağan akışında. Birlikte keyif alacağınız küçük bir plan yeter.","İlişkinde denge var. Günlük hayatı paylaşmak aranızdaki bağı güçlendirir.","Aşkta sakin bir gün. Sevdiğin kişiye biraz zaman ayırman günü güzelleştirir.","Bugün duyguların dengeli, büyük bir dalgalanma ya da engel yok. İçten bir mesaj yeter."],
+  ["Aşkta sıcak bir hava var, yakınlaşmak kolay. Bir buluşma ya da güzel bir söz için iyi bir gün.","Duyguların karşılık buluyor. Sevgini göstermekten çekinme.","Çekiciliğin artıyor, sosyal ortamlarda fark edilirsin. Bir daveti kabul et.","İlişkinize tatlı bir heyecan geliyor. Küçük bir sürpriz uzun süre hatırlanır."],
+  ["Aşk için parlak bir gün. İlk adım, itiraf ya da önemli bir konuşma için en uygun zaman.","Çekiciliğin doruğunda. Fırsatı ertelemeden değerlendir."]],
+ is:[["İşte zor bir gün, gecikmelere ve sürtüşmelere hazırlıklı ol. Önemli kararları ertele.","İş ortamı gergin. Elindekini korumaya odaklan, yeni hamleleri sonraya bırak."],
+  ["İşte temkinli ilerle, ayrıntıları iki kez kontrol et.","Yazışmalarda net ol, söz vermeden önce düşün.","İş temposu biraz ağır. Günlük işlerini sürdür, büyük kararları daha uygun bir güne bırak.","Küçük aksilikler olabilir. Planın aksarsa ne yapacağını da belirle."],
+  ["İş temposu her zamanki gibi. Günlük işleri bitirmek için uygun bir gün.","Dengeli bir iş günü. Listeni sadeleştir, bir işi tamamen bitir.","İşte sakin bir gün. Bekleyen bir dosyayı kapatmak iyi gelir.","İşte büyük bir değişiklik yok. Bugün düzenli çalışmak yeterli."],
+  ["İşte verimli bir gün. Sunum, teklif ya da önemli bir iş için uygun.","Emeğin fark ediliyor. Öne çık, fikrini söyle.","İşler hızla ilerliyor. Öne çıkmak için güzel bir fırsat var.","İş görüşmeleri ve anlaşmalar için uygun bir gün."],
+  ["İşte çok güçlü bir gün. Yeni bir başlangıç, teklif ya da sunum için en uygun zaman.","Kariyerde parlak bir gün. Cesur bir adım at."]],
+ para:[["Bugün para konusunda temkinli ol. Ani harcamalardan kaçın, borç verme.","Bugün paranı dikkatli kullan. Büyük alımları ertele, nakdini koru."],
+  ["Para konusunda dikkatli ol, küçük harcamalar birikebilir.","Bütçeni gözden geçir, gereksiz bir aboneliği kapat.","Para konusunda sabırlı ol. Acele kararlar sana pahalıya gelebilir.","Bugün harcamak yerine biriktirmek daha akıllıca."],
+  ["Para konusunda dengeli bir gün. Gelirini ve giderini kontrol etmek için uygun.","Para konusunda sakin bir gün. Küçük bir birikim bile iyi gelir.","Para konusunda her şey olağan. Faturaları ve tahsilatları gözden geçir.","Ne büyük bir fırsat var ne de bir sıkıntı. Düzenini koru."],
+  ["Bugün alacaklarını tahsil etmek ve pazarlık yapmak için uygun.","Kazanç fırsatları var. Bir teklif ya da iş bağlantısı sana fayda sağlayabilir.","Para konularında şans yanında. Hakkını istemekten çekinme.","Alışveriş ve anlaşmalar için uygun bir gün."],
+  ["Önemli bir anlaşma ya da kazanç fırsatı için en uygun gün.","Bugün bereketli bir gün. Fırsatı değerlendir ama ölçüyü koru."]],
+ sag:[["Bugün enerjin düşük. Dinlenmeyi erteleme, erken yat.","Kendini yorgun hissedebilirsin. Temponu düşür, bol su iç."],
+  ["Enerjin biraz düşük. Yoğun programını hafiflet.","Bedenin dinlenmek istiyor. Kısa bir mola ve erken yatmak iyi gelir.","Gerginlik bedenine yansıyabilir. Derin bir nefes ve kısa bir yürüyüş seni dengeler.","Kendini zorlama. Bugün az ama düzenli hareket yeterli."],
+  ["Enerjin her zamanki düzeyinde. Düzenini sürdürmen yeterli.","Dengeli bir gün. Uykuna ve öğünlerine dikkat etmen yeter.","Bedenin sakin. Kısa bir yürüyüş sana ruhen de iyi gelir.","Enerjin her zamanki gibi. Su içmeyi ve mola vermeyi unutma."],
+  ["Enerjin yüksek. Spor yapmak ve hareket etmek için iyi bir gün.","Kendini zinde hissediyorsun. Sağlıklı bir alışkanlık edinmek için uygun bir gün.","Bedenin hareket istiyor. Dışarı çık, biraz yürü.","Enerjin yüksek. Yalnız aşırıya kaçma."],
+  ["Enerjin dorukta. Yeni bir spora ya da alışkanlığa başlamak için en uygun gün.","Canlı ve güçlüsün. Bu enerjiyi bedenine iyi gelecek bir şeye harca."]]};
 const BRIEF={mood:[["Bugün biraz ağır bir gün; dikkatli ve yavaş git.","Bugün yavaş git, kendini koru.","Bugün işleri azalt, kendine biraz yer aç.","Bugün sabır günü; acele kararlar beklesin.","Bugün temkinli ol; küçük adımlar yeter.","Bugün enerjin düşük olabilir; kendini zorlama."],["Bugün sakin ve dengeli bir gün.","Bugün sürprizsiz, olağan bir gün.","Bugün her şey yerli yerinde; kendi ritmine güven.","Bugün iniş çıkışı az, sade bir gün.","Bugün olağan akışında; rutinler iyi gider.","Bugün ne zor ne kolay; dengeyi korumak yeter."],["Bugün işler kolay akıyor.","Bugün rüzgâr arkandan esiyor; değerlendir.","Bugün kapılar açık; ertelediğin bir şeye başla.","Bugün enerjin yüksek; bunu bir işe harca.","Bugün şans senden yana; fırsatları kaçırma.","Bugün parlak bir gün; kendine güven."]],
  best:[t=>`En çok ${t} parlıyor.`,t=>`Günün en güçlü konusu ${t}.`,t=>`Bugün en rahat olduğun konu ${t}.`,t=>`Bugün ${t} tarafı daha aydınlık.`,t=>`Gökyüzü bugün en çok ${t} konusunda yardım ediyor.`],
  use:[x=>`Gün bitmeden ${x}.`,x=>`İçinden geldikçe ${x}.`,x=>`Fırsat varken ${x}.`,x=>`Uygun bir anını bulup ${x}.`],
@@ -4392,47 +4414,47 @@ var SAMIMI_TR={
  ["s002","{sistem} da bunu söylüyor.",null,"{sistem} da öyle diyor."],
  ["s003","Uygun bir anını bulup {eylem}.",null,"Bir ara {eylem}."],
  ["s004","İçinden geldikçe {eylem}.",null,"Canın isterse {eylem}."],
- ["s005","Gün bitmeden {eylem}.",null,"Akşama kadar {eylem}.",{h:"Hafta bitmeden {eylem}."}],
+ ["s005","Gün bitmeden {eylem}.",null,"Bugün bitmeden {eylem}.",{h:"Hafta bitmeden {eylem}."}],
  ["s006","Fırsatı değerlendir: {eylem}.",null,"Fırsatı kaçırma: {eylem}."],
- ["s007","Fırsat varken {eylem}.",null,"Vakit varken {eylem}."],
- ["s008","Bugün {konu} tarafı daha aydınlık.",null,"Bugün {konu} konusunda yüzün güler.",{k:{"enerji":"Bugün enerjin daha yüksek."}}],
- ["s009","En parlak alanın {konu}.","Bugünün en parlak konusu {konu}.","Bugün en çok {konu} konusunda şanslısın.",{h:"Bu hafta en çok {konu} konusunda şanslısın."}],
- ["s010","Günün en güçlü alanı {konu}.","Günün en güçlü konusu {konu}.","Bugün {konu} konusunda işin kolay.",{k:{"iş":"Bugün işte her şey kolay.","enerji":"Bugün enerjin yerinde."}}],
- ["s011","En çok {konu} parlıyor.",null,"Bugün {konu} konusunda işler yolunda.",{k:{"iş":"Bugün işler yolunda.","enerji":"Bugün enerjin iyi akıyor."}}],
+ ["s007","Fırsat varken {eylem}.",null,"Fırsat bu fırsat, {eylem}."],
+ ["s008","Bugün {konu} tarafı daha aydınlık.",null,"Bugün {konu} konusunda durum daha iyi görünüyor.",{k:{"iş":"Bugün işte durum daha iyi görünüyor.","enerji":"Bugün enerjin daha yüksek."}}],
+ ["s009","En parlak alanın {konu}.","Bugünün en parlak konusu {konu}.","Bugün en iyi giden konu {konu}.",{h:"Bu hafta en iyi giden konu {konu}."}],
+ ["s010","Günün en güçlü alanı {konu}.","Günün en güçlü konusu {konu}.","Bugün en güçlü olduğun konu {konu}.",{k:{"iş":"Bugün işte her şey kolay.","enerji":"Bugün en güçlü yanın enerjin."}}],
+ ["s011","En çok {konu} parlıyor.",null,"Bugün en çok {konu} tarafı yolunda.",{k:{"enerji":"Bugün en çok enerjin yerinde."}}],
  ["s012","Gökyüzü bugün en çok {konu} konusunda yardım ediyor.",null,"Gökyüzü bugün en çok {konu} konusunda yanında."],
- ["s013","Bugün en rahat alanın {konu}.","Bugün en rahat olduğun konu {konu}.","Bugün {konu} konusunda rahatsın."],
+ ["s013","Bugün en rahat alanın {konu}.","Bugün en rahat olduğun konu {konu}.","Bugün en rahat ettiğin konu {konu}.",{k:{"iş":"Bugün en rahat ettiğin yer iş.","enerji":"Bugün en rahat ettiğin konu enerjin."}}],
  ["s014","{Konu} konusunda bugün acele etme.",null,"{Konu} konusunda bugün aceleye gerek yok."],
- ["s015","Bugün seni zorlayan belirgin bir alan görünmüyor.","Bugün seni zorlayan belirgin bir konu görünmüyor.","Bugün seni zorlayan bir şey yok."],
- ["s016","{Konu} biraz özen istiyor.",null,"{Konu} konusuna biraz göz kulak ol."],
+ ["s015","Bugün seni zorlayan belirgin bir alan görünmüyor.","Bugün seni zorlayan belirgin bir konu görünmüyor.","Bugün seni zorlayan belirgin bir şey görünmüyor."],
+ ["s016","{Konu} biraz özen istiyor.",null,"{Konu} biraz ilgi istiyor."],
  ["s017","{Konu} için bugün temkinli olmak iyi gelir.",null,"{Konu} konusunda bugün temkinli ol."],
  ["s018","{Konu} tarafında bugün biraz yavaşla.",null,"{Konu} konusunda bugün yavaş git."],
  ["s019","{Konu} bugün biraz ilgi bekliyor.",null,"Bugün {konu} konusuna biraz vakit ayır."],
- ["s020","Seni zorlayan bir şey görünmüyor; günü kendi temponda yaşa.",null,"Zorlayan bir şey yok; gününü kendi temponda geçir."],
- ["s021","Bugün kapılar açık; ertelediğin bir şeye başla.",null,"Bugün kapılar açık: ertelediğin o işe başla."],
- ["s022","Seni zorlayan bir konu yok; günü kendi ritminde yaşa.",null,"Seni zorlayan bir şey yok; keyfine bak."],
+ ["s020","Seni zorlayan bir şey görünmüyor; günü kendi temponda yaşa.",null,"Seni zorlayan bir şey görünmüyor. Günü kendi hızında geçir."],
+ ["s021","Bugün kapılar açık; ertelediğin bir şeye başla.",null,"Bugün kapılar açık; ertelediğin bir şeye başlayıver."],
+ ["s022","Seni zorlayan bir konu yok; günü kendi ritminde yaşa.",null,"Seni zorlayan bir konu yok. Günü kendi hızında yaşa."],
  ["s023","Bugün iniş çıkışı az, sade bir gün.",null,"Bugün sakin, sade bir gün."],
- ["s024","Bugün rüzgâr arkandan esiyor; değerlendir.",null,"Bugün rüzgâr arkanda; bunu kullan."],
- ["s025","Bugün her şey yerli yerinde; kendi ritmine güven.",null,"Bugün her şey yolunda; kendine güven."],
- ["s026","Bugün akış senden yana.",null,"Bugün işler senden yana."],
+ ["s024","Bugün rüzgâr arkandan esiyor; değerlendir.",null,"Bugün rüzgâr arkanda, bunu iyi değerlendir."],
+ ["s025","Bugün her şey yerli yerinde; kendi ritmine güven.",null,"Bugün her şey yerinde. Kendi hızına güven."],
+ ["s026","Bugün akış senden yana.",null,"Bugün şartlar senden yana."],
  ["s027","{Konu} konusunda kendine biraz daha dikkat et.",null,"{Konu} konusunda biraz daha dikkatli ol."],
- ["s028","Bugün şans senden yana; fırsatları kaçırma.",null,"Bugün şanslısın; fırsatı kaçırma."],
- ["s029","Bugün enerjin yüksek; bunu bir işe harca.",null,"Bugün enerjin yerinde; bir işe kullan."],
- ["s030","Bugün sakin ve dengeli bir gün.",null,"Bugün sakin bir gün; tadını çıkar."],
- ["s031","{Konu} konusunda küçük dalgalanmalar olabilir, ama ciddi bir şey yok.",null,"{Konu} konusunda ufak iniş çıkışlar olabilir, dert etme.",{yok:["sağlık","enerji"]}],
- ["s032","{Konu} konusunda hafif iniş çıkışlar olabilir; endişelenecek bir şey yok.",null,"{Konu} konusunda biraz dalgalanma olabilir; endişelenme.",{yok:["sağlık","enerji"]}],
- ["s033","Kendini yorma, dinlenmeyi erteleme.",null,"Yorulunca dur ve dinlen."],
+ ["s028","Bugün şans senden yana; fırsatları kaçırma.",null,"Bugün şanslısın; fırsatları kaçırma."],
+ ["s029","Bugün enerjin yüksek; bunu bir işe harca.",null,"Bugün enerjin yüksek, onu bir işe harca."],
+ ["s030","Bugün sakin ve dengeli bir gün.",null,"Bugün sakin, dengeli bir gün."],
+ ["s031","{Konu} konusunda küçük dalgalanmalar olabilir, ama ciddi bir şey yok.",null,"{Konu} konusunda ufak iniş çıkışlar olabilir, ama büyük bir dalgalanma yok.",{yok:["sağlık","enerji"]}],
+ ["s032","{Konu} konusunda hafif iniş çıkışlar olabilir; endişelenecek bir şey yok.",null,"{Konu} konusunda biraz dalgalanma olabilir; endişelenecek bir şey yok.",{yok:["sağlık","enerji"]}],
+ ["s033","Kendini yorma, dinlenmeyi erteleme.",null,"Kendini yorma, dinlenmeyi sonraya bırakma."],
  ["s034","Arkasındaki işaret: {neden}.",null,"Neden mi? {neden}."],
- ["s035","Bugün sürprizsiz, olağan bir gün.",null,"Bugün sürpriz yok, her şey olağan."],
- ["s036","Bugün dengeli, sakin bir gün.",null,"Bugün her şey dengede."],
- ["s037","Çekiciliğin artar; buluşma, flört ve ilişkiyi tatlandırmak için güzel bir dönem.",null,"Bu ara daha çekicisin; buluşmak ve flört etmek için güzel zaman."],
- ["s038","Ortak para, borç-alacak ya da içini kemiren bir konu gündeme gelebilir; büyük risklere girme.","Ortak para, borç-alacak ya da içini kemiren bir konu açılabilir; büyük risklere girme.","Borç, ortak para ya da içini kemiren bir konu açılabilir; risk alma."],
- ["s039","Dinlen, yarım kalanları toparla, kendinle baş başa kal.",null,"Dinlen, yarım işleri toparla, biraz kendine kal."],
+ ["s035","Bugün sürprizsiz, olağan bir gün.",null,"Bugün her zamanki gibi bir gün; sürpriz yok."],
+ ["s036","Bugün dengeli, sakin bir gün.",null,"Bugün ortalık sakin, her şey dengede."],
+ ["s037","Çekiciliğin artar; buluşma, flört ve ilişkiyi tatlandırmak için güzel bir dönem.",null,"Bu ara daha çekicisin. Buluşmak, flört etmek ve ilişkine renk katmak için güzel bir zaman."],
+ ["s038","Ortak para, borç-alacak ya da içini kemiren bir konu gündeme gelebilir; büyük risklere girme.","Ortak para, borç-alacak ya da içini kemiren bir konu açılabilir; büyük risklere girme.","Ortak para, borç, alacak ya da içini kemiren bir konu açılabilir; büyük riske girme."],
+ ["s039","Dinlen, yarım kalanları toparla, kendinle baş başa kal.",null,"Dinlen, yarım işleri toparla, biraz kendinle kal."],
  ["s040","Bugün ne zor ne kolay; dengeyi korumak yeter.",null,"Bugün ne zor ne kolay; dengede kalman yeter."],
  ["s041","Parada dengeli, olağan bir hava var.","Parada her şey dengeli ve olağan.","Parada bugün sürpriz yok.",{h:"Parada bu hafta sürpriz yok.",a:"Parada bu ay sürpriz yok."}],
- ["s042","Gelirini, giderini gözden geçir, küçük birikimler yap.",null,"Gelir giderine bir bak, azar azar biriktir."],
- ["s043","Ne büyük bir fırsat ne de büyük bir sıkıntı görünüyor.",null,"Ne büyük bir fırsat var ne de büyük bir dert."],
- ["s044","Harcamalarına bir göz at, küçük bir birikim yap ya da kendine iyi gelecek bir şey al.","Harcamalarına göz at, biraz biriktir ya da kendine iyi gelecek bir şey al.","Harcamalarına bak; istersen kendine güzel bir şey al."],
- ["s045","Arkadaşlar, ekip işleri ve yeni bağlantılar sana iyi gelir.",null,"Arkadaşların ve yeni tanıdıkların sana iyi gelir."],
+ ["s042","Gelirini, giderini gözden geçir, küçük birikimler yap.",null,"Gelirine giderine bir bak, azar azar biriktir."],
+ ["s043","Ne büyük bir fırsat ne de büyük bir sıkıntı görünüyor.",null,"Ne büyük bir fırsat görünüyor ne de büyük bir dert."],
+ ["s044","Harcamalarına bir göz at, küçük bir birikim yap ya da kendine iyi gelecek bir şey al.","Harcamalarına göz at, biraz biriktir ya da kendine iyi gelecek bir şey al.","Harcamalarına bak, biraz kenara koy ya da kendine küçük bir iyilik yap."],
+ ["s045","Arkadaşlar, ekip işleri ve yeni bağlantılar sana iyi gelir.",null,"Arkadaşların, ekip işleri ve yeni tanıdıklar sana iyi gelir."],
  ["s046","Bugün sabır günü; acele kararlar beklesin.",null,"Bugün sabırlı ol; acele karar verme."],
  ["s047","Ağır yemekleri azalt, bol su iç.",null,"Hafif ye, bol su iç."],
  ["s048","Dürtüsel harcamaya kapılma, borç verme.","Ani harcamaya kapılma, borç verme.","Aklına esen her şeyi alma, borç da verme."],
@@ -4440,61 +4462,251 @@ var SAMIMI_TR={
  ["s050","Sebebi: {neden}.",null,"İşte sebebi: {neden}."],
  ["s051","Bugün biraz ağır bir gün; dikkatli ve yavaş git.",null,"Bugün biraz ağır; yavaş git, dikkatli ol."],
  ["s052","Bugün enerjin düşük olabilir; kendini zorlama.",null,"Bugün yorgun hissedebilirsin; kendini zorlama."],
- ["s053","Parada keyifli fırsatlar ve iyi alışveriş var; yalnız keyif harcamaları da artabilir.",null,"Güzel alışveriş fırsatları var; yalnız fazla harcamamaya bak."],
+ ["s053","Parada keyifli fırsatlar ve iyi alışveriş var; yalnız keyif harcamaları da artabilir.",null,"Para konusunda güzel fırsatlar var, alışverişte de şartlar iyi. Yalnız keyfin için yaptığın harcamalar artabilir."],
  ["s054","Duyguların derin ve hassas bir gün.","Duyguların derin; hassas bir gün.","Bugün çabuk duygulanabilirsin."],
- ["s055","Sosyal ve umut dolu bir gün.",null,"İnsanlarla görüş; umut dolu bir gün."],
- ["s056","Sessiz, içe dönük bir gün.",null,"Biraz kendine dön; sessizlik iyi gelir."],
- ["s057","Dürtüsel harcamadan uzak dur.","Ani harcamalardan uzak dur.","Anlık alışverişe kapılma."],
- ["s058","{Konu} konusunda küçük pürüzler çıkabilir, büyük bir sorun görünmüyor.",null,"{Konu} konusunda ufak tefek pürüzler olabilir; büyütme.",{yok:["sağlık","enerji"]}],
- ["s059","Destek şuradan geliyor: {neden}.",null,"Arkanda bu var: {neden}."],
+ ["s055","Sosyal ve umut dolu bir gün.",null,"Bol sohbetli, umut dolu bir gün."],
+ ["s056","Sessiz, içe dönük bir gün.",null,"Sessiz sakin, biraz içe dönük bir gün."],
+ ["s057","Dürtüsel harcamadan uzak dur.","Ani harcamalardan uzak dur.","Bir anlık hevesle para harcama."],
+ ["s058","{Konu} konusunda küçük pürüzler çıkabilir, büyük bir sorun görünmüyor.",null,"{Konu} konusunda ufak tefek pürüzler çıkabilir; büyük bir dert görünmüyor.",{yok:["sağlık","enerji"]}],
+ ["s059","Destek şuradan geliyor: {neden}.",null,"Destek buradan geliyor: {neden}."],
  ["s060","Sebebi şu: {neden}.",null,"Neden mi? {neden}."],
  ["s061","Mesajlar, kısa yollar, kardeş ve komşu konuları öne çıkıyor.","Mesajlar, kısa yolculuklar, kardeş ve komşu konuları öne çıkıyor.","Mesajlar, kısa yolculuklar, kardeşler ve komşular gündemde."],
- ["s062","Gün içinde kısa molalar ver.",null,"Arada bir mola ver."],
- ["s063","Bugün olağan akışında; rutinler iyi gider.",null,"Bugün her şey rutininde; alışık olduğun işler iyi gider."],
+ ["s062","Gün içinde kısa molalar ver.",null,"Arada kısa bir mola ver."],
+ ["s063","Bugün olağan akışında; rutinler iyi gider.",null,"Bugün her şey her zamanki gibi; alıştığın işler iyi gider."],
  ["s064","Büyük bir ödemeyi birkaç gün sonraya bırakabiliyorsan bırak.",null,"Büyük bir ödemen varsa, mümkünse birkaç gün beklet."],
- ["s065","Bugün aklın para, konfor ve değerlerinde.",null,"Bugün aklın parada ve rahatında.",{h:"Bu hafta aklın parada ve rahatında."}],
- ["s066","Flört, hobi, oyun ve kendini ifade etmek için güzel bir hava var.","Flört, hobi, oyun ve kendini ifade etmek için güzel bir gün.","Eğlenmeye, flörte ve hobilerine vakit ayır."],
- ["s067","{Konu} tarafında ufak dalgalar var; sakin kalman yeter.",null,"{Konu} konusunda ufak dalgalar var; sakin kal, geçer.",{yok:["sağlık","enerji"]}],
+ ["s065","Bugün aklın para, konfor ve değerlerinde.",null,"Bugün aklın parada, rahatında ve değer verdiğin şeylerde.",{h:"Bu hafta aklın parada, rahatında ve değer verdiğin şeylerde."}],
+ ["s066","Flört, hobi, oyun ve kendini ifade etmek için güzel bir hava var.","Flört, hobi, oyun ve kendini ifade etmek için güzel bir gün.","Flört etmek, oyun oynamak, hobilerinle uğraşmak ve kendini anlatmak için güzel bir gün."],
+ ["s067","{Konu} tarafında ufak dalgalar var; sakin kalman yeter.",null,"{Konu} konusunda ufak iniş çıkışlar var. Sakin kalman yeter.",{yok:["sağlık","enerji"]}],
  ["s068","Bugün işleri azalt, kendine biraz yer aç.",null,"Bugün yükünü hafiflet, kendine vakit ayır."],
- ["s069","Bugün temkinli ol; küçük adımlar yeter.",null,"Bugün dikkatli ol; adım adım git."],
+ ["s069","Bugün temkinli ol; küçük adımlar yeter.",null,"Bugün dikkatli ol; ufak adımlar yeter."],
  ["s070","Büyük kararları ve imzaları aceleye getirme.",null,"Büyük kararlarda ve imzalarda acele etme."],
  ["s071","Güneş bulunduğu alana ışık ve dikkat getirir; o konular kendiliğinden gündeminin ortasına yerleşir.","Güneş bulunduğu konulara ışık ve dikkat getirir; bu ara aklın sık sık o konulara gider.","Güneş'in geçtiği konu bu ara aklından çıkmaz.",{r:["Güneş bulunduğu konulara ışık ve dikkat getirir; o konular kendiliğinden aklının ortasına yerleşir."]}],
- ["s072","Aile, ev işleri ve dinlenme öncelikli; dışarıda iddialı adımlar bugünün işi değil.",null,"Evine ve ailene vakit ayır; büyük işler beklesin."],
+ ["s072","Aile, ev işleri ve dinlenme öncelikli; dışarıda iddialı adımlar bugünün işi değil.",null,"Önce ailen, evin ve dinlenmek geliyor. Dışarıda büyük adımlar atmanın günü değil."],
  ["s073","Bugün parlak bir gün; kendine güven.",null,"Bugün senin günün; kendine güven."],
- ["s074","Para ve iş kararları için en güçlü sayı; kazanç ve anlaşma fırsatı.",null,"Para ve iş kararları için çok iyi bir sayı; kazanç kapısı açık."],
- ["s075","İşte görünürlük artar; emeğini göstermek ve üstlerle konuşmak için iyi.",null,"İşte fark edilirsin; emeğini göster, üstlerinle konuş."],
+ ["s074","Para ve iş kararları için en güçlü sayı; kazanç ve anlaşma fırsatı.",null,"İş ve para kararları için en güçlü sayı bu. Kazanç ve anlaşma fırsatı var."],
+ ["s075","İşte görünürlük artar; emeğini göstermek ve üstlerle konuşmak için iyi.",null,"İşte daha çok fark edilirsin. Emeğini göstermek ve yöneticilerinle konuşmak için iyi bir zaman."],
  ["s076","Hareketli, konuşkan bir gün.",null,"Bol konuşmalı, koşturmalı bir gün."],
- ["s077","İçine ve evine dönük bir gün.",null,"Evde olmak, kendine dönmek iyi gelir."],
+ ["s077","İçine ve evine dönük bir gün.",null,"Aklın daha çok kendinde ve evinde."],
  ["s078","Aşkta sıcak ve destekli bir hava var; yakınlaşmak ve duygularını söylemek kolay.","Aşkta sıcak bir hava var; yakınlaşmak ve duygularını söylemek kolay.","Aşkta işler yolunda. Bugün hislerini söylemek kolay.",{h:"Aşkta işler yolunda. Bu hafta hislerini söylemek kolay.",a:"Aşkta işler yolunda. Bu ay hislerini söylemek kolay."}],
  ["s079","Bir buluşma planla, ilişkine küçük sürprizler ekle.",null,"Bir buluşma ayarla, küçük bir sürpriz yap."],
- ["s080","Bekârsan sosyal ortamlarda daha çok fark edilirsin.",null,"Bekârsan dışarı çık; daha çok fark edilirsin."],
- ["s081","Zihnini boşalt, rüyalarına ve sezgilerine kulak ver; yarına hafiflemiş başlarsın.",null,"Kafanı boşalt, iç sesini dinle; yarın daha hafif uyanırsın."],
- ["s082","Alınganlık gelirse biraz bekle, sonra konuş.",null,"Bir şeye alınırsan hemen konuşma, biraz bekle."],
- ["s083","Duyguların içe dönük; sevgini göstermek için küçük ve sessiz jestler daha iyi çalışır.","Duyguların içe dönük; sevgini göstermek için küçük ve sessiz jestler daha iyi olur.","Sevgini sessizce göster; küçük bir jest yeter."],
+ ["s080","Bekârsan sosyal ortamlarda daha çok fark edilirsin.",null,"Bekârsan insan içinde daha çok dikkat çekersin."],
+ ["s081","Zihnini boşalt, rüyalarına ve sezgilerine kulak ver; yarına hafiflemiş başlarsın.",null,"Kafanı boşalt, rüyalarına ve sezgilerine kulak ver. Yarına daha hafif başlarsın."],
+ ["s082","Alınganlık gelirse biraz bekle, sonra konuş.",null,"Bir şeye alınırsan biraz bekle, sonra konuş."],
+ ["s083","Duyguların içe dönük; sevgini göstermek için küçük ve sessiz jestler daha iyi çalışır.","Duyguların içe dönük; sevgini göstermek için küçük ve sessiz jestler daha iyi olur.","Duygularını içinde yaşıyorsun. Sevgini göstermek için küçük, sessiz jestler daha iyi olur."],
  ["s084","Önce yarım kalanları kapat, sonra yenisine geç.",null,"Önce yarım işleri bitir, sonra yenisine başla."],
- ["s085","Keyif, aşk ve yaratıcılık günü.",null,"Keyif ve aşk günü; içinden geleni yap."],
- ["s086","Yazışma, toplantı ve anlaşmalar kolaylaşır.",null,"Mesajlar, toplantılar, anlaşmalar kolay yürür."],
- ["s087","İş görüşmeleri ve anlaşmalar için destekli bir gün.","İş görüşmeleri ve anlaşmalar için uygun bir gün.","İş görüşmesi ya da anlaşma varsa, bugün iyi."],
- ["s088","İkili konuşmalar, ortaklıklar ve ilişkiler öne çıkıyor; anlaşmak her zamankinden kolay.",null,"İnsanlarla anlaşmak kolay; ortak işlere vakit ayır."],
- ["s089","Hedeflerine odaklan; üstlerle, resmî işlerle ve itibarınla ilgilen.",null,"Hedeflerine odaklan; resmî işlerini hallet, üstlerinle konuş."],
- ["s090","Bugün yavaş git, kendini koru.",null,"Bugün yavaş ol, kendine iyi bak."],
- ["s091","Paranı ve zamanını neye harcadığına bak; küçük bir düzen kurmak içini rahatlatır.",null,"Paran ve vaktin nereye gidiyor, bir bak; küçük bir düzen iyi gelir."],
- ["s092","Destek günü: yardım beklemediğin yerden gelir.",null,"Beklemediğin biri sana yardım edebilir."],
- ["s093","Bir ricada bulunmak ya da başlatmak için uygun.","Bir şey rica etmek ya da bir işe başlamak için uygun.","Bir şey isteyeceksen ya da başlayacaksan, zamanı iyi."],
- ["s094","Kendine zaman ayır, görünüşüne özen göster; küçük de olsa yeni bir şeye başla.",null,"Kendine vakit ayır, kendine özen göster; küçük de olsa yeni bir şeye başla."],
- ["s095","Ne istediğini söylemek ve ilk adımı atmak her zamankinden kolay; yalnızca sabırsızlığa kapılma.",null,"Ne istediğini söyle, ilk adımı at; yalnız sabırsızlanma."],
+ ["s085","Keyif, aşk ve yaratıcılık günü.",null,"Keyif, aşk ve yaratıcılık ön planda."],
+ ["s086","Yazışma, toplantı ve anlaşmalar kolaylaşır.",null,"Yazışmalar ve toplantılar rahat geçer, anlaşmaya varmak kolaylaşır."],
+ ["s087","İş görüşmeleri ve anlaşmalar için destekli bir gün.","İş görüşmeleri ve anlaşmalar için uygun bir gün.","İş görüşmesi ya da anlaşma için iyi bir gün."],
+ ["s088","İkili konuşmalar, ortaklıklar ve ilişkiler öne çıkıyor; anlaşmak her zamankinden kolay.",null,"Bire bir konuşmalar, ortaklıklar ve ilişkiler öne çıkıyor. Anlaşmak her zamankinden kolay."],
+ ["s089","Hedeflerine odaklan; üstlerle, resmî işlerle ve itibarınla ilgilen.",null,"Hedeflerine odaklan. Yöneticilerinle ilişkilerine, resmî işlerine ve itibarına özen göster."],
+ ["s090","Bugün yavaş git, kendini koru.",null,"Bugün ağırdan al, kendini koru."],
+ ["s091","Paranı ve zamanını neye harcadığına bak; küçük bir düzen kurmak içini rahatlatır.",null,"Paran ve vaktin nereye gidiyor, bir bak; küçük bir düzen içini rahatlatır."],
+ ["s092","Destek günü: yardım beklemediğin yerden gelir.",null,"Destek günü: ummadığın yerden yardım gelebilir."],
+ ["s093","Bir ricada bulunmak ya da başlatmak için uygun.","Bir şey rica etmek ya da bir işe başlamak için uygun.","Bir şey rica etmek ya da bir işe başlamak için iyi bir zaman."],
+ ["s094","Kendine zaman ayır, görünüşüne özen göster; küçük de olsa yeni bir şeye başla.",null,"Kendine vakit ayır, üstüne başına özen göster; küçük de olsa yeni bir şeye başla."],
+ ["s095","Ne istediğini söylemek ve ilk adımı atmak her zamankinden kolay; yalnızca sabırsızlığa kapılma.",null,"Ne istediğini söylemek, ilk adımı atmak her zamankinden kolay; yalnız sabırsızlanma."],
  ["s096","Bunu getiren: {neden}.",null,"Bunun sebebi: {neden}."],
- ["s097","Bunun nedeni: {neden}.",null,"Sebep: {neden}."],
- ["s098","Bugün işler kolay akıyor.",null,"Bugün her şey kolay."],
+ ["s097","Bunun nedeni: {neden}.",null,"Sebebi bu: {neden}."],
+ ["s098","Bugün işler kolay akıyor.",null,"Bugün işler kolay yürüyor."],
  ["s099","Ayrıntıları iki kez kontrol et.",null,"Ayrıntılara iki kez bak."],
- ["s100","Değerlerini ve kaynaklarını düşünme günü.","Neye değer verdiğini ve elindekileri düşünme günü.","Senin için neyin değerli olduğunu düşün."],
+ ["s100","Değerlerini ve kaynaklarını düşünme günü.","Neye değer verdiğini ve elindekileri düşünme günü.","Neye değer verdiğini, elinde neler olduğunu düşünmek için iyi bir gün."],
  /* sahibin verdiği örneklerden, ilk 100'e girmeyenler */
  ["s101","Yüzeyin altına bakma günü.",null,"Bugün işin aslını öğrenmek isteyeceksin.",{h:"Bu hafta işin aslını öğrenmek isteyeceksin."}],
  ["s102","Bugün içinden geçenler derin.",null,"Bugün duyguların her zamankinden yoğun."],
  ["s103","Okumak, araştırmak ya da uzaktaki biriyle konuşmak zihnine hava katar.","Okumak, araştırmak ya da uzaktaki biriyle konuşmak zihnini açar.","Bir şey oku ya da uzaktaki birini ara; kafan açılır."],
  ["s104","Yeni bir tanışma için özel bir itici güç yok, ama engel de yok.","Yeni bir tanışma için özel bir işaret yok, ama engel de yok.","Yeni biriyle tanışmak için sıradan bir gün.",{h:"Yeni biriyle tanışmak için sıradan bir hafta.",a:"Yeni biriyle tanışmak için sıradan bir ay."}]
+ ],
+ /* V0.9.3.5: konu kartlarının samimi hâli (ChatGPT taslağı, Claude ayıkladı): [kimlik, resmi, samimi]. Kart kısaldığında yalnız ilk cümle görünür; o da aynı kimlikle burada. */
+ K:[
+  ["ask-1-0", "Aşkta hava gergin: alınganlık, yanlış anlaşılma ya da mesafe hissi olabilir. Önemli konuşmaları ve kararları ertele, küçük ve sıcak jestler sözlerden fazlasını anlatır.", "Aşkta hava gergin: alınabilir, yanlış anlaşılabilir, aranızda mesafe hissedebilirsin. Önemli konuşmalar ve kararlar beklesin, sıcak bir jest sözlerden fazlasını anlatır."],
+  ["ask-1-0", "Aşkta hava gergin: alınganlık, yanlış anlaşılma ya da mesafe hissi olabilir.", "Aşkta hava gergin: alınabilir, yanlış anlaşılabilir, aranızda mesafe hissedebilirsin."],
+  ["ask-1-1", "Aşkta biraz gerginlik var, kolay alınırsın. Önemli konuşmaları ertele, sıcak bir jest yeter.", "Aşkta hava biraz gergin, kolay alınırsın. Önemli konuşmalar beklesin, içten bir jest yeter."],
+  ["ask-1-1", "Aşkta biraz gerginlik var, kolay alınırsın.", "Aşkta hava biraz gergin, kolay alınırsın."],
+  ["ask-1-2", "Bugün duyguların hassas. Tartışmayı büyütme, sabır ve nezaket ilişkini korur.", "Bugün kırılgansın. Tartışmayı büyütme, sabırlı ve nazik davranman ilişkini korur."],
+  ["ask-1-2", "Bugün duyguların hassas.", "Bugün kırılgansın."],
+  ["ask-2-0", "Aşkta beklentilerin karşılanmayabilir, küçük pürüzler çıkabilir. Sabırlı ol, önce karşındakini dinle ve önemli adımlar için daha uygun bir gün bekle.", "Aşkta işler umduğun gibi gitmeyebilir, ufak aksilikler çıkabilir. Sabret, önce karşındakini dinle, önemli adımlar için daha uygun bir zaman bekle."],
+  ["ask-2-0", "Aşkta beklentilerin karşılanmayabilir, küçük pürüzler çıkabilir.", "Aşkta işler umduğun gibi gitmeyebilir, ufak aksilikler çıkabilir."],
+  ["ask-2-1", "Aşkta hassas bir gün, beklentilerini düşük tut. Dinlemek konuşmaktan daha çok işe yarar.", "Aşkta hassas bir gün, beklentini düşük tut. Bugün dinlemek konuşmaktan daha çok işe yarar."],
+  ["ask-2-1", "Aşkta hassas bir gün, beklentilerini düşük tut.", "Aşkta hassas bir gün, beklentini düşük tut."],
+  ["ask-2-2", "İletişimde küçük pürüzler olabilir. Yanlış anlaşılmayı hemen düzelt, gerisini zamana bırak.", "İletişimde ufak aksilikler olabilir. Bir yanlış anlaşılma olursa hemen düzelt, gerisini zamana bırak."],
+  ["ask-2-2", "İletişimde küçük pürüzler olabilir.", "İletişimde ufak aksilikler olabilir."],
+  ["ask-2-3", "Kalbin biraz yorgun olabilir. Kendine ve karşındakine yumuşak davran.", "Kalbin biraz yorgun olabilir. Kendine de karşındakine de nazik davran."],
+  ["ask-2-4", "Aşkta temkinli bir gün. Büyük adımlar yerine küçük jestlerle aranızdaki bağı güçlendir.", "Aşkta ağırdan alınacak bir gün. Büyük adımları bırak, küçük jestlerle aranızdaki bağı güçlendir."],
+  ["ask-2-4", "Aşkta temkinli bir gün.", "Aşkta ağırdan alınacak bir gün."],
+  ["ask-3-0", "Aşkta her şey sakin, büyük bir iniş çıkış görünmüyor. Birlikte küçük planlar yapmak için uygun, yeni bir tanışma için de özel bir işaret ya da engel yok.", "Aşkta ortalık sakin, büyük bir iniş çıkış görünmüyor. Birlikte keyifli planlar yapmak için güzel bir zaman, yeni biriyle tanışmak içinse ne özel bir işaret var ne de engel."],
+  ["ask-3-0", "Aşkta her şey sakin, büyük bir iniş çıkış görünmüyor.", "Aşkta ortalık sakin, büyük bir iniş çıkış görünmüyor."],
+  ["ask-3-1", "Aşkta sakin bir gün, her şey olağan akışında. Birlikte keyif alacağınız küçük bir plan yeter.", "Aşkta bugün her şey sakin, her zamanki gibi. İkinizin de hoşuna gidecek küçük bir plan yeter."],
+  ["ask-3-1", "Aşkta sakin bir gün, her şey olağan akışında.", "Aşkta bugün her şey sakin, her zamanki gibi."],
+  ["ask-3-2", "İlişkinde denge var. Günlük hayatı paylaşmak aranızdaki bağı güçlendirir.", "İlişkin dengeli gidiyor. Gün içinde paylaştığınız küçük şeyler sizi birbirinize yakınlaştırır."],
+  ["ask-3-2", "İlişkinde denge var.", "İlişkin dengeli gidiyor."],
+  ["ask-3-3", "Aşkta sakin bir gün. Sevdiğin kişiye biraz zaman ayırman günü güzelleştirir.", "Aşkta sakin bir gün. Sevdiğine ayıracağın birkaç dakika bile günü güzelleştirir."],
+  ["ask-3-4", "Bugün duyguların dengeli, büyük bir dalgalanma ya da engel yok. İçten bir mesaj yeter.", "Bugün duyguların dengede, ne büyük bir iniş çıkış var ne de bir engel. İçinden gelen bir mesaj yeter."],
+  ["ask-3-4", "Bugün duyguların dengeli, büyük bir dalgalanma ya da engel yok.", "Bugün duyguların dengede, ne büyük bir iniş çıkış var ne de bir engel."],
+  ["ask-4-0", "Yakınlaşmak ve duygularını söylemek kolay, bekârsan sosyal ortamlarda daha çok fark edilirsin. Bir buluşma planla, ilişkine küçük sürprizler ekle.", "Yakınlaşmak ve hislerini anlatmak kolay, bekârsan insan içinde daha çok dikkat çekersin. Bir buluşma ayarla, ufak sürprizler yap."],
+  ["ask-4-0", "Yakınlaşmak ve duygularını söylemek kolay, bekârsan sosyal ortamlarda daha çok fark edilirsin.", "Yakınlaşmak ve hislerini anlatmak kolay, bekârsan insan içinde daha çok dikkat çekersin."],
+  ["ask-4-1", "Aşkta sıcak bir hava var, yakınlaşmak kolay. Bir buluşma ya da güzel bir söz için iyi bir gün.", "Bugün aranızda sıcaklık var, yakınlaşmak kolay. Buluşmak ya da güzel bir söz söylemek için iyi bir gün."],
+  ["ask-4-1", "Aşkta sıcak bir hava var, yakınlaşmak kolay.", "Bugün aranızda sıcaklık var, yakınlaşmak kolay."],
+  ["ask-4-2", "Duyguların karşılık buluyor. Sevgini göstermekten çekinme.", "Hislerin karşılık buluyor. Sevgini belli etmekten çekinme."],
+  ["ask-4-2", "Duyguların karşılık buluyor.", "Hislerin karşılık buluyor."],
+  ["ask-4-3", "Çekiciliğin artıyor, sosyal ortamlarda fark edilirsin. Bir daveti kabul et.", "Bugün daha çekicisin, insan içine karışınca dikkat çekersin. Bir davete evet de."],
+  ["ask-4-3", "Çekiciliğin artıyor, sosyal ortamlarda fark edilirsin.", "Bugün daha çekicisin, insan içine karışınca dikkat çekersin."],
+  ["ask-4-4", "İlişkinize tatlı bir heyecan geliyor. Küçük bir sürpriz uzun süre hatırlanır.", "Aranızda tatlı bir heyecan var. Ufak bir sürpriz uzun süre akılda kalır."],
+  ["ask-4-4", "İlişkinize tatlı bir heyecan geliyor.", "Aranızda tatlı bir heyecan var."],
+  ["ask-5-0", "Çekiciliğin yüksek, duygularının karşılık bulma ihtimali güçlü. Flört, ilk adım, önemli bir konuşma ya da ilişkinde yeni bir adım için en güzel zaman, fırsatı erteleme.", "Çekiciliğin yerinde, karşılık bulma ihtimalin yüksek. Flört, ilk adım, önemli bir konuşma ya da ilişkinde yeni bir adım için çok güzel bir zaman, erteleme."],
+  ["ask-5-0", "Çekiciliğin yüksek, duygularının karşılık bulma ihtimali güçlü.", "Çekiciliğin yerinde, karşılık bulma ihtimalin yüksek."],
+  ["ask-5-1", "Aşk için parlak bir gün. İlk adım, itiraf ya da önemli bir konuşma için en uygun zaman.", "Bugün aşkta senin günün. İlk adımı atmanın, bir itirafta bulunmanın ya da önemli bir konuşma yapmanın tam zamanı."],
+  ["ask-5-1", "Aşk için parlak bir gün.", "Bugün aşkta senin günün."],
+  ["ask-5-2", "Çekiciliğin doruğunda. Fırsatı ertelemeden değerlendir.", "Çekiciliğin zirvede. Önündeki fırsatı bekletmeden değerlendir."],
+  ["ask-5-2", "Çekiciliğin doruğunda.", "Çekiciliğin zirvede."],
+  ["is-1-0", "Gecikmeler, sürtüşmeler ve beklenmedik engeller çıkabilir. Mümkünse kritik kararları, imzaları ve yeni başlangıçları ertele, elindekini korumak büyütmekten daha önemli.", "Gecikmeler, sürtüşmeler ve beklenmedik engeller çıkabilir. Yapabilirsen önemli kararları, imzaları ve yeni başlangıçları ertele, elindekini korumak büyütmekten daha önemli."],
+  ["is-1-1", "İşte zor bir gün, gecikmelere ve sürtüşmelere hazırlıklı ol. Önemli kararları ertele.", "İşte zor bir gün, gecikmelere ve sürtüşmelere hazır ol. Önemli kararlar beklesin."],
+  ["is-1-1", "İşte zor bir gün, gecikmelere ve sürtüşmelere hazırlıklı ol.", "İşte zor bir gün, gecikmelere ve sürtüşmelere hazır ol."],
+  ["is-1-2", "İş ortamı gergin. Elindekini korumaya odaklan, yeni hamleleri sonraya bırak.", "İşte ortam gergin. Elindekini korumaya bak, yeni adımlar beklesin."],
+  ["is-1-2", "İş ortamı gergin.", "İşte ortam gergin."],
+  ["is-2-0", "Ayrıntıları iki kez kontrol et, açık yaz, söz vermeden düşün. Günlük işlerini sürdür, büyük adımları daha uygun günlere bırak.", "Ayrıntılara iki kez bak, net yaz, söz vermeden önce düşün. Her zamanki işlerini sürdür, büyük adımlar için uygun zamanı bekle."],
+  ["is-2-0", "Ayrıntıları iki kez kontrol et, açık yaz, söz vermeden düşün.", "Ayrıntılara iki kez bak, net yaz, söz vermeden önce düşün."],
+  ["is-2-1", "İşte temkinli ilerle, ayrıntıları iki kez kontrol et.", "İşini dikkatli yap, ayrıntılara iki kez bak."],
+  ["is-2-2", "Yazışmalarda net ol, söz vermeden önce düşün.", "Yazarken ne demek istediğini açıkça söyle, söz vermeden önce düşün."],
+  ["is-2-3", "İş temposu biraz ağır. Günlük işlerini sürdür, büyük kararları daha uygun bir güne bırak.", "İşte tempo biraz ağır. Her zamanki işlerine devam et, büyük kararlar için daha uygun bir gün bekle."],
+  ["is-2-3", "İş temposu biraz ağır.", "İşte tempo biraz ağır."],
+  ["is-2-4", "Küçük aksilikler olabilir. Planın aksarsa ne yapacağını da belirle.", "Ufak aksilikler çıkabilir. Her ihtimale karşı bir yedek planın olsun."],
+  ["is-2-4", "Küçük aksilikler olabilir.", "Ufak aksilikler çıkabilir."],
+  ["is-3-0", "Günlük işler yolunda, özel bir kolaylık ya da engel yok. Plan yapmak, düzen kurmak ve yarım kalanları bitirmek için uygun.", "İşlerin yolunda, ne özel bir kolaylık var ne de engel. Plan yapmak, düzen kurmak ve yarım kalanları bitirmek için iyi bir zaman."],
+  ["is-3-0", "Günlük işler yolunda, özel bir kolaylık ya da engel yok.", "İşlerin yolunda, ne özel bir kolaylık var ne de engel."],
+  ["is-3-1", "İş temposu her zamanki gibi. Günlük işleri bitirmek için uygun bir gün.", "İşte tempo bildiğin gibi. Her zamanki işlerini bitirmek için iyi bir gün."],
+  ["is-3-1", "İş temposu her zamanki gibi.", "İşte tempo bildiğin gibi."],
+  ["is-3-2", "Dengeli bir iş günü. Listeni sadeleştir, bir işi tamamen bitir.", "İşte dengeli bir gün. Listeni sadeleştir, bir işi sonuna kadar götür."],
+  ["is-3-2", "Dengeli bir iş günü.", "İşte dengeli bir gün."],
+  ["is-3-3", "İşte sakin bir gün. Bekleyen bir dosyayı kapatmak iyi gelir.", "Bugün işte ortalık sakin. Bekleyen bir dosyayı kapatsan iyi gelir."],
+  ["is-3-3", "İşte sakin bir gün.", "Bugün işte ortalık sakin."],
+  ["is-3-4", "İşte büyük bir değişiklik yok. Bugün düzenli çalışmak yeterli.", "İşte bugün büyük bir iniş çıkış yok. Düzenli çalışsan yeter."],
+  ["is-3-4", "İşte büyük bir değişiklik yok.", "İşte bugün büyük bir iniş çıkış yok."],
+  ["is-4-0", "Planlarını uygulayabilir, emeğinin karşılığını görebilirsin. Toplantılar, teklifler ve yeni görevler için verimli bir dönem, öne çıkmaktan çekinme.", "Planladıklarını yapabilir, emeğinin karşılığını alabilirsin. Toplantılar, teklifler ve yeni görevler için iyi bir zaman, öne çıkmaktan çekinme."],
+  ["is-4-0", "Planlarını uygulayabilir, emeğinin karşılığını görebilirsin.", "Planladıklarını yapabilir, emeğinin karşılığını alabilirsin."],
+  ["is-4-1", "İşte verimli bir gün. Sunum, teklif ya da önemli bir iş için uygun.", "İşte verimli bir gün. Sunum yapmak, teklif vermek ya da önemli bir işle ilgilenmek için iyi bir zaman."],
+  ["is-4-2", "Emeğin fark ediliyor. Öne çık, fikrini söyle.", "Emeğini fark ediyorlar. Kendini göster, fikrini söyle."],
+  ["is-4-2", "Emeğin fark ediliyor.", "Emeğini fark ediyorlar."],
+  ["is-4-3", "İşler hızla ilerliyor. Öne çıkmak için güzel bir fırsat var.", "İşler hızlı gidiyor. Kendini göstermek için güzel bir fırsatın var."],
+  ["is-4-3", "İşler hızla ilerliyor.", "İşler hızlı gidiyor."],
+  ["is-4-4", "İş görüşmeleri ve anlaşmalar için uygun bir gün.", "İş görüşmesi yapmak ve anlaşmaya varmak için iyi bir gün."],
+  ["is-5-0", "Fark edilmek, destek görmek ve sonuç almak için güçlü bir dönem. Önemli görüşmeler, teklif, terfi ya da yeni bir iş için uygun, hedefini büyük tut.", "Kendini göstermek, destek görmek ve sonuç almak için çok iyi bir zaman. Görüşme, teklif, terfi ya da yeni bir iş için uygun, hedefini büyük tut."],
+  ["is-5-0", "Fark edilmek, destek görmek ve sonuç almak için güçlü bir dönem.", "Kendini göstermek, destek görmek ve sonuç almak için çok iyi bir zaman."],
+  ["is-5-1", "İşte çok güçlü bir gün. Yeni bir başlangıç, teklif ya da sunum için en uygun zaman.", "Bugün işte şartlar senden yana. Yeni bir başlangıç yapmanın, teklif vermenin ya da sunum yapmanın tam zamanı."],
+  ["is-5-1", "İşte çok güçlü bir gün.", "Bugün işte şartlar senden yana."],
+  ["is-5-2", "Kariyerde parlak bir gün. Cesur bir adım at.", "İş hayatında parlak bir gün. Cesur bir adım at."],
+  ["is-5-2", "Kariyerde parlak bir gün.", "İş hayatında parlak bir gün."],
+  ["para-1-0", "Beklenmedik masraflar çıkabilir ya da ödemeler gecikebilir. Bütçeni korumak için büyük alım satımlardan, borç vermekten ve riskli işlerden uzak dur.", "Hesapta olmayan bir masraf çıkabilir ya da ödeme gecikebilir. Bütçeni koru, büyük alım satımlardan, borç vermekten ve riskli işlerden kaçın."],
+  ["para-1-0", "Beklenmedik masraflar çıkabilir ya da ödemeler gecikebilir.", "Hesapta olmayan bir masraf çıkabilir ya da ödeme gecikebilir."],
+  ["para-1-1", "Bugün para konusunda temkinli ol. Ani harcamalardan kaçın, borç verme.", "Bugün parana dikkat et. Bir anlık hevesle para harcama, borç da verme."],
+  ["para-1-1", "Bugün para konusunda temkinli ol.", "Bugün parana dikkat et."],
+  ["para-1-2", "Bugün paranı dikkatli kullan. Büyük alımları ertele, nakdini koru.", "Bugün parana dikkat et. Büyük alışverişler beklesin, nakit paran elinde kalsın."],
+  ["para-1-2", "Bugün paranı dikkatli kullan.", "Bugün parana dikkat et."],
+  ["para-2-0", "Para konusunda temkinli ol. Bütçene bağlı kal, plansız alışverişleri ertele, ödemeleri ve sözleşmeleri dikkatle kontrol et.", "Paranı dikkatli kullan. Bütçeni aşma, plansız alışverişleri ertele, ödemeleri ve sözleşmeleri dikkatle gözden geçir."],
+  ["para-2-0", "Para konusunda temkinli ol.", "Paranı dikkatli kullan."],
+  ["para-2-1", "Para konusunda dikkatli ol, küçük harcamalar birikebilir.", "Parana dikkat et, ufak harcamalar birikebilir."],
+  ["para-2-2", "Bütçeni gözden geçir, gereksiz bir aboneliği kapat.", "Bütçene bir bak, ihtiyacın olmayan bir aboneliği iptal et."],
+  ["para-2-3", "Para konusunda sabırlı ol. Acele kararlar sana pahalıya gelebilir.", "Para işlerinde sabırlı ol. Aceleyle vereceğin bir karar pahalıya gelebilir."],
+  ["para-2-3", "Para konusunda sabırlı ol.", "Para işlerinde sabırlı ol."],
+  ["para-2-4", "Bugün harcamak yerine biriktirmek daha akıllıca.", "Bugün paranı harcamak yerine kenara koymak daha mantıklı."],
+  ["para-3-0", "Para konusunda her şey dengeli, büyük bir fırsat ya da sıkıntı görünmüyor. Gelirini ve giderini gözden geçir, küçük birikimler yap.", "Para işlerinde denge var, büyük bir fırsat ya da sıkıntı görünmüyor. Gelirine giderine bir bak, azar azar biriktir."],
+  ["para-3-0", "Para konusunda her şey dengeli, büyük bir fırsat ya da sıkıntı görünmüyor.", "Para işlerinde denge var, büyük bir fırsat ya da sıkıntı görünmüyor."],
+  ["para-3-1", "Para konusunda dengeli bir gün. Gelirini ve giderini kontrol etmek için uygun.", "Bugün para işlerinde denge var. Gelirine giderine bakmak için iyi bir gün."],
+  ["para-3-1", "Para konusunda dengeli bir gün.", "Bugün para işlerinde denge var."],
+  ["para-3-2", "Para konusunda sakin bir gün. Küçük bir birikim bile iyi gelir.", "Bugün para işleri sakin. Kenara biraz para koymak bile iyi gelir."],
+  ["para-3-2", "Para konusunda sakin bir gün.", "Bugün para işleri sakin."],
+  ["para-3-3", "Para konusunda her şey olağan. Faturaları ve tahsilatları gözden geçir.", "Para işleri her zamanki gibi. Faturalarına ve tahsilatlarına bir bak."],
+  ["para-3-3", "Para konusunda her şey olağan.", "Para işleri her zamanki gibi."],
+  ["para-3-4", "Ne büyük bir fırsat var ne de bir sıkıntı. Düzenini koru.", "Ne büyük bir fırsat var ne de bir sıkıntı. Düzenini bozma."],
+  ["para-4-0", "Kazanç, alışverişte iyi fiyatlar ve yararlı anlaşmalar mümkün. Bekleyen alacaklarını iste, fiyat konuş, satış yap ve fırsatları ölçülü değerlendir.", "Kazanç, alışverişte iyi fiyatlar ve işine yarayan anlaşmalar mümkün. Bekleyen alacaklarını iste, pazarlık et, satış yap ve fırsatları ölçülü değerlendir."],
+  ["para-4-0", "Kazanç, alışverişte iyi fiyatlar ve yararlı anlaşmalar mümkün.", "Kazanç, alışverişte iyi fiyatlar ve işine yarayan anlaşmalar mümkün."],
+  ["para-4-1", "Bugün alacaklarını tahsil etmek ve pazarlık yapmak için uygun.", "Alacaklarını toplamak ve pazarlık etmek için iyi bir gün."],
+  ["para-4-2", "Kazanç fırsatları var. Bir teklif ya da iş bağlantısı sana fayda sağlayabilir.", "Para kazanma fırsatları var. Bir teklif ya da iş bağlantısı sana fayda sağlayabilir."],
+  ["para-4-2", "Kazanç fırsatları var.", "Para kazanma fırsatları var."],
+  ["para-4-3", "Para konularında şans yanında. Hakkını istemekten çekinme.", "Para konusunda şansın açık. Hakkını istemekten çekinme."],
+  ["para-4-3", "Para konularında şans yanında.", "Para konusunda şansın açık."],
+  ["para-4-4", "Alışveriş ve anlaşmalar için uygun bir gün.", "Alışverişte ve anlaşmalarda bugün şartlar senden yana."],
+  ["para-5-0", "Kazanç fırsatları ve iyi anlaşmalar öne çıkıyor. Satış, yeni gelir kapısı ya da önemli bir alım için şartlar çok iyi, yine de kararlarını hesaplı ver.", "Kazanç fırsatları ve iyi anlaşmalar öne çıkıyor. Satış, yeni gelir kapısı ya da önemli bir alım için şartlar iyi, yine de hesabını yap."],
+  ["para-5-1", "Önemli bir anlaşma ya da kazanç fırsatı için en uygun gün.", "Bugün önemli bir anlaşma ya da kazanç fırsatı için en iyi zaman."],
+  ["para-5-2", "Bugün bereketli bir gün. Fırsatı değerlendir ama ölçüyü koru.", "Bugün bereketli bir gün. Fırsatı değerlendirirken ölçüyü kaçırma."],
+  ["sag-1-0", "Enerjin düşük, yorgunluk, uykusuzluk ya da isteksizlik hissedebilirsin. Önce dinlen, programını hafiflet, kendini zorlamadan az ama düzenli hareket et.", "Enerjin düşük, kendini yorgun, uykusuz ya da isteksiz hissedebilirsin. Önce dinlen, programını hafiflet, az ama düzenli hareket et."],
+  ["sag-1-0", "Enerjin düşük, yorgunluk, uykusuzluk ya da isteksizlik hissedebilirsin.", "Enerjin düşük, kendini yorgun, uykusuz ya da isteksiz hissedebilirsin."],
+  ["sag-1-1", "Bugün enerjin düşük. Dinlenmeyi erteleme, erken yat.", "Bugün enerjin düşük. Dinlenmeyi sonraya bırakma, erkenden yat."],
+  ["sag-1-2", "Kendini yorgun hissedebilirsin. Temponu düşür, bol su iç.", "Yorgun hissedebilirsin. Biraz yavaşla, bol su iç."],
+  ["sag-1-2", "Kendini yorgun hissedebilirsin.", "Yorgun hissedebilirsin."],
+  ["sag-2-0", "Bir gün iyi, ertesi gün yorgun hissedebilirsin. Uykuna, öğünlerine ve günlük düzenine özen göster, yoğun işleri uygun günlere yay.", "Bir gün iyi, ertesi gün yorgun hissedebilirsin. Uykuna, öğünlerine ve günlük düzenine dikkat et, ağır işleri uygun günlere yay."],
+  ["sag-2-1", "Enerjin biraz düşük. Yoğun programını hafiflet.", "Enerjin biraz düşük. Bugünkü yoğun programını hafiflet."],
+  ["sag-2-2", "Bedenin dinlenmek istiyor. Kısa bir mola ve erken yatmak iyi gelir.", "Biraz dinlenmeye ihtiyacın var. Kısa bir mola vermek ve erkenden yatmak iyi gelir."],
+  ["sag-2-2", "Bedenin dinlenmek istiyor.", "Biraz dinlenmeye ihtiyacın var."],
+  ["sag-2-3", "Gerginlik bedenine yansıyabilir. Derin bir nefes ve kısa bir yürüyüş seni dengeler.", "Gerginliği bedeninde de hissedebilirsin. Derin bir nefes alıp biraz yürümek seni dengeler."],
+  ["sag-2-3", "Gerginlik bedenine yansıyabilir.", "Gerginliği bedeninde de hissedebilirsin."],
+  ["sag-2-4", "Kendini zorlama. Bugün az ama düzenli hareket yeterli.", "Kendini zorlama. Bugün az da olsa düzenli hareket etmen yeter."],
+  ["sag-3-0", "Enerjin her zamanki gibi, büyük bir değişim görünmüyor. Düzenini sürdürmen yeterli, kısa yürüyüşler ve düzenli uyku dengeyi korur.", "Enerjin her zamanki gibi, büyük bir değişiklik görünmüyor. Düzenini sürdürsen yeter, kısa yürüyüşler ve düzenli uyku dengeni korur."],
+  ["sag-3-0", "Enerjin her zamanki gibi, büyük bir değişim görünmüyor.", "Enerjin her zamanki gibi, büyük bir değişiklik görünmüyor."],
+  ["sag-3-1", "Enerjin her zamanki düzeyinde. Düzenini sürdürmen yeterli.", "Enerjin her zamanki gibi. Düzenini sürdürsen yeter."],
+  ["sag-3-1", "Enerjin her zamanki düzeyinde.", "Enerjin her zamanki gibi."],
+  ["sag-3-2", "Dengeli bir gün. Uykuna ve öğünlerine dikkat etmen yeter.", "Bugün dengeli bir gün. Uykuna ve öğünlerine dikkat etsen yeter."],
+  ["sag-3-2", "Dengeli bir gün.", "Bugün dengeli bir gün."],
+  ["sag-3-3", "Bedenin sakin. Kısa bir yürüyüş sana ruhen de iyi gelir.", "Bedenin sakin. Biraz yürümek içini de ferahlatır."],
+  ["sag-3-4", "Enerjin her zamanki gibi. Su içmeyi ve mola vermeyi unutma.", "Bugün enerjin her zamanki gibi. Su içmeyi, arada mola vermeyi unutma."],
+  ["sag-3-4", "Enerjin her zamanki gibi.", "Bugün enerjin her zamanki gibi."],
+  ["sag-4-0", "Enerjin yerinde, hareket etmek, spor yapmak ve dışarıda vakit geçirmek kolay. Sağlıklı alışkanlıklarını pekiştirebilir, ertelediğin işleri bitirebilirsin.", "Hareket etmek, spor yapmak ve dışarıda vakit geçirmek kolay geliyor. Enerjin yerindeyken sağlıklı alışkanlıklarını pekiştirebilir, ertelediğin işleri bitirebilirsin."],
+  ["sag-4-0", "Enerjin yerinde, hareket etmek, spor yapmak ve dışarıda vakit geçirmek kolay.", "Hareket etmek, spor yapmak ve dışarıda vakit geçirmek kolay geliyor."],
+  ["sag-4-1", "Enerjin yüksek. Spor yapmak ve hareket etmek için iyi bir gün.", "Bugün enerjin bol. Spor yapmak, hareket etmek için güzel bir gün."],
+  ["sag-4-1", "Enerjin yüksek.", "Bugün enerjin bol."],
+  ["sag-4-2", "Kendini zinde hissediyorsun. Sağlıklı bir alışkanlık edinmek için uygun bir gün.", "Bugün zindesin. Sana iyi gelecek yeni bir alışkanlık edinmek için güzel bir gün."],
+  ["sag-4-2", "Kendini zinde hissediyorsun.", "Bugün zindesin."],
+  ["sag-4-3", "Bedenin hareket istiyor. Dışarı çık, biraz yürü.", "Canın hareket etmek istiyor. Dışarı çık, biraz yürü."],
+  ["sag-4-3", "Bedenin hareket istiyor.", "Canın hareket etmek istiyor."],
+  ["sag-4-4", "Enerjin yüksek. Yalnız aşırıya kaçma.", "Bugün enerjin bol. Yalnız ölçüyü kaçırma."],
+  ["sag-4-4", "Enerjin yüksek.", "Bugün enerjin bol."],
+  ["sag-5-0", "Enerjin çok yüksek, canlı ve heveslisin. Yeni bir spora ya da sağlıklı bir alışkanlığa başlamak için ideal zaman, yalnız aşırıya kaçma.", "Enerjin çok yüksek, canlı ve heveslisin. Yeni bir spora ya da sağlıklı bir alışkanlığa başlamanın tam zamanı, yalnız aşırıya kaçma."],
+  ["sag-5-1", "Enerjin dorukta. Yeni bir spora ya da alışkanlığa başlamak için en uygun gün.", "Bugün enerjin zirvede. Yeni bir spora başlamanın ya da bir alışkanlık edinmenin tam zamanı."],
+  ["sag-5-1", "Enerjin dorukta.", "Bugün enerjin zirvede."],
+  ["sag-5-2", "Canlı ve güçlüsün. Bu enerjiyi bedenine iyi gelecek bir şeye harca.", "Canlı ve güçlüsün. Bu enerjiyi bedenine iyi gelecek bir şey için kullan."]
  ]};
 if(typeof module!=="undefined")module.exports=SAMIMI_TR;
+</script>
+<script>/* Yedi Gök — V0.9.3.5 · "Neden?" altındaki gökyüzü gerekçelerinin tek cümlelik açıklaması (yalnız Türkçe; ChatGPT taslağı, Claude ayıkladı ve kalıba döktü).
+   NEDEN_TR.acikla(etiket) → cümle ya da "". Etiket "Çin: Yedi Öldürme (七殺) etkisi (Fare ayı) · 14, 17" biçiminde olabilir; yöntem adı, tarih ve dönem ayıklanır.
+   Kural: yalnız ne anlama geldiği; öğüt yok (öğüt kartın kendisinde). Kendini anlatan etiketler ("Jüpiter 7. evde: ilişki ve ortaklıklarda şans") açıklanmaz. */
+var NEDEN_TR=(function(){
+ var EV=["","seni, görünüşünü ve ihtiyaçlarını","paranı, rahatını ve değer verdiğin şeyleri","konuşmaları, yazışmaları ve kısa yolculukları","evini, aileni ve dinlenmeni","aşkı, keyif aldığın uğraşları ve yaratıcılığı","günlük işlerini, alışkanlıklarını ve çalışma düzenini","yakın ilişkileri, ortaklıkları ve bire bir konuşmaları","ortak parayı, borçları ve derin duyguları","öğrenmeyi, uzak yerleri ve yeni ufukları","mesleğini, hedeflerini ve saygınlığını","arkadaşlarını, ekip işlerini ve yeni tanışmaları","dinlenmeyi ve kendinle baş başa kalmayı"];
+ var SAYI={1:"yeni başlangıçlar ve ilk adımı kendin atman",2:"başkalarını dinlemek, uyum ve birlikte çalışmak",3:"konuşarak, yazarak ya da üreterek kendini ifade etmek",4:"plan yapmak, düzen kurmak ve başladığın işi bitirmek",5:"değişim, yeni deneyimler ve alışılmışın dışına çıkmak",6:"ev, aile ve sevdiklerine karşı sorumlulukların",7:"yalnız kalmak, düşünmek ve araştırmak",8:"iş, para ve emeğinin karşılığını almak",9:"işleri tamamlamak ve seni yoran şeyleri geride bırakmak"};
+ var TARA={"Janma":"duyguların yoğunlaşabileceği hassas bir günü anlatır","Sampat":"bereketi ve maddi fırsatları anlatır","Vipat":"işlerin aksayabileceği ya da gecikebileceği bir günü anlatır","Kshema":"huzuru, dinlenmeyi ve toparlanmayı anlatır","Pratyari":"anlaşmazlık ve karşılıklı inatlaşma ihtimalini anlatır","Sadhaka":"emeğinin karşılığını alabileceğin bir günü anlatır","Vadha":"işlerin zorlaşabileceği, daha çabuk yorulabileceğin bir günü anlatır","Mitra":"dostluğu, yardımlaşmayı ve barışmayı anlatır","Param Mitra":"yakın dost desteğini, uyumu ve şansı anlatır"};
+ var CIN={"Yedi Öldürme":"baskı altında cesaret isteyen durumları","Yiyen Tanrı":"üretmekten keyif almayı ve kendini rahatça ifade etmeyi","Dolaylı Servet":"ticaretten ya da tanıdıklardan gelebilecek beklenmedik kazancı","Doğrudan Servet":"düzenli çalışmayla gelen geliri ve bütçe sorumluluğunu","Doğrudan Yetkili":"kuralları, resmî işleri, sorumluluğu ve saygınlığı","Doğrudan Kaynak":"öğrenmeyi ve büyüklerinden ya da öğretmenlerinden gördüğün desteği","Dolaylı Kaynak":"sezgiyi, kendi başına araştırmayı ve alışılmadık konulara merakı","Rakip":"para ve hak paylaşımında yaşanabilecek rekabeti","Dost":"kendi gücüne dayanmayı ve akranlarınla dayanışmayı","Asi Yetenek":"yeni fikirleri, açık sözlülüğü ve kuralları sorgulamayı"};
+ var TEK=[
+  [/^Günün yıldızı seni zorluyor/,"Japon yorumuna göre günün yıldızı seninkiyle uyumsuz; kendini baskı altında hissedebilirsin."],
+  [/^Günün yıldızı seni besliyor/,"Japon yorumuna göre günün yıldızı seninkini destekliyor; işler kolaylaşabilir."],
+  [/^Günün yıldızı senin etkinde/,"Japon yorumuna göre bugün gidişatı sen yönlendirebilirsin, ama bu çaba ister."],
+  [/^Günün yıldızı senden enerji alıyor/,"Japon yorumuna göre bugün başkalarına destek veren ve emek harcayan taraf sensin."],
+  [/^Günün yıldızı seninle aynı elementte/,"Japon yorumunda iki yıldızın aynı elementten olması rahat ve uyumlu bir günü anlatır."],
+  [/^Günün yıldızı Dokuz Mor Ateş/,"Japon yorumunda bu yıldız dikkat çekmeyi ve sezgilerin öne çıkmasını anlatır."],
+  [/^Günün yıldızı Dört Yeşil Ağaç/,"Japon yorumunda bu yıldız güveni, anlaşmayı ve uzaktaki insanlarla iletişimi anlatır."],
+  [/^Ayın sarayı Doğu$/,"Japon yorumunda yıldızının bu ay doğuda olması yeni başlangıçları ve hızlı gelişmeleri anlatır."],
+  [/^Ayın sarayı Güney$/,"Japon yorumunda yıldızının bu ay güneyde olması dikkat çekmeyi ve gizli konuların açığa çıkmasını anlatır."],
+  [/^Asil Yardımcı/,"Çin astrolojisinde bu işaret, beklemediğin birinden gelebilecek yardımı anlatır."],
+  [/^Şeftali Çiçeği/,"Çin astrolojisinde bu işaret, çekiciliğinin ve sana duyulan ilginin artmasını anlatır."],
+  [/^Akademik Yıldız/,"Çin astrolojisinde bu işaret öğrenmede, sınavlarda ve yazı işlerinde şansı anlatır."],
+  [/^Yetkili yıldızı/,"Geleneksel Çin astrolojisinde bu yıldız, kadınların haritasında eşi ya da hayat arkadaşını anlatır."],
+  [/^Chandrashtama/,"Vedik yorumda bu gün, duyguların hassaslaşabileceği ve işlerin aksayabileceği bir gün sayılır."],
+  [/^Gün dalınla çatışma/,"Çin yorumunda günün simgesi seninkiyle çatışıyor; ani değişiklik ya da sürtüşme olabilir."],
+  [/^Yıl dalınla çatışma/,"Çin yorumunda günün simgesi doğum yılınınkiyle çatışıyor; çevrenle sürtüşme olabilir."],
+  [/^Gün dalınla üçlü uyum/,"Çin takviminde iki günün simgesi aynı üçlüde; bu, birlikte çalışmanın kolaylaşmasını anlatır."],
+  [/^Yıl dalınla üçlü uyum/,"Çin takviminde günün simgesi doğum yılınınkiyle aynı üçlüde; bu, çevrenle uyumu anlatır."],
+  [/^Mars günü/,"Vedik gelenekte salı Mars'ın günüdür; cesaret ve iş bitirme gücü öne çıkar."],
+  [/^Venüs günü/,"Vedik gelenekte cuma Venüs'ün günüdür; aşk, sanat ve keyif öne çıkar."]];
+ var ACI={"altmışlık":"destekleyen","üçgen":"destekleyen","kare":"zorlayan","karşıt":"zorlayan"};
+ function acikla(e){var s=String(e||"").split(" · ")[0].replace(/^(Ay burcu|Yükselen|Batı|Vedik|Çin|Japon|Numeroloji): /,"").trim(),m,i;
+  if((m=s.match(/^Ay (\d+)\. evde \(/)))return EV[m[1]]?"Ay, haritanın "+EV[m[1]]+" anlatan bölümünden geçiyor.":"";
+  if((m=s.match(/^Kişisel (gün|ay|yıl) (\d+)/)))return SAYI[m[2]]?"Numerolojide "+m[1]+" sayın "+m[2]+" olduğunda "+SAYI[m[2]]+" öne çıkar.":"";
+  if((m=s.match(/^Ay (.+) tarada/)))return TARA[m[1]]?"Vedik yorumda Ay'ın bu konumu "+TARA[m[1]]+".":"";
+  if((m=s.match(/^(.+?) \([^)]*\) etkisi/)))return CIN[m[1]]?"Çin astrolojisinde bu ad, "+CIN[m[1]]+" anlatır.":"";
+  if((m=s.match(/^(Güneş|Merkür|Venüs|Mars|Jüpiter|Satürn) natal .* (altmışlık|üçgen|kare|karşıt) açıda$/)))return "Gökteki "+m[1]+", doğum haritandaki bir noktayla "+ACI[m[2]]+" bir açı yapıyor.";
+  if((m=s.match(/^(Güneş|Merkür|Venüs|Mars|Jüpiter|Satürn|Rahu|Ketu) Ay burcuna göre \d+\. evde \((destekleyici|zorlayıcı)\)/)))return "Vedik yorumda "+m[1]+", Ay burcuna göre "+(m[2]==="zorlayıcı"?"işleri zorlaştıran":"destek veren")+" bir yerde.";
+  for(i=0;i<TEK.length;i++)if(TEK[i][0].test(s))return TEK[i][1];
+  return ""}
+ return {acikla:acikla}})();
+if(typeof module!=="undefined")module.exports=NEDEN_TR;
 </script>
 <script>/* Yedi Gök V0.9.2 — samimiyet çizelgesi (yalnız Türkçe; öbür dillerde hiçbir şey değişmez).
    Ölçü süre değil, uygulamanın açıldığı FARKLI gün sayısı (gokyuzu_tanisma = {g: gün sayısı, s: son sayılan gün "YYYY-AA-GG"}); yalnız ileri gider:
@@ -4537,13 +4749,14 @@ var Samimi=(function(){
    kaynak.forEach(function(k){alt.push(k);if(/^Bugün /.test(k))alt.push(CAP(k.slice(6)))});/* Kısaca'da art arda ikinci "Bugün" düşer (tekBugun) */
    alt.forEach(function(k){var q=kalip(k);C.push({id:id,rx:new RegExp(q.rx,"y"),adlar:q.adlar,s:t[3],o:t[4]||null})})});
   return C}
+ var KC=null;function kartlar(){if(KC)return KC;KC={};var k=typeof SAMIMI_TR!=="undefined"&&SAMIMI_TR&&SAMIMI_TR.K||[];k.forEach(function(t){if(!Object.prototype.hasOwnProperty.call(KC,t[1]))KC[t[1]]=[t[0],t[2]]});return KC}
  /* V0.9.3: satırın 5. öğesi: k = konuya özel samimi hâl ({"iş": …, "enerji": …}; tuhaf birleşim olmasın), yok = bu konularda samimi hâl seçilmez (güvence cümleleri) */
  function konuDeg(c,deg){var i=c.adlar.indexOf("konu");if(i<0)i=c.adlar.indexOf("Konu");return i<0?null:LOW(deg[i]).toLocaleLowerCase("tr")}
  function yaz(c,deg,kind){var kd=konuDeg(c,deg);if(kd&&c.o&&c.o.k&&c.o.k[kd]&&kind==="gun")return c.o.k[kd];var s=(c.o&&kind==="hafta"&&c.o.h)||(c.o&&kind==="ay"&&c.o.a)||c.s;
   return s.replace(/\{([a-zA-Z]+)\}/g,function(m,ad){var i=c.adlar.indexOf(ad==="konu"||ad==="Konu"?(c.adlar.indexOf("konu")>=0?"konu":"Konu"):ad);if(i<0)return m;var v=deg[i];
    if(ad==="konu")return LOW(v);if(ad==="Konu")return CAP(LOW(v));return v})}
  var SPL=/([.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9"“])/g;/* V0.9.3: geriye bakan ifade yok */
- function tekBugunHTML(h){return h.replace(/(<div class="brief"><b>[^<]*<\/b><p>)([\s\S]*?)(<\/p><\/div>)/,function(m,a,p,b){if(typeof Reading==="undefined"||!Reading._||!Reading._.tekBugun)return m;var s=p.replace(SPL,"$1\u0001").split("\u0001");Reading._.tekBugun(s);return a+s.join(" ")+b})}
+ function tekBugunHTML(h){return h.replace(/(<div class="brief"[^>]*><b>[^<]*<\/b><p>)([\s\S]*?)(<\/p><\/div>)/,function(m,a,p,b){if(typeof Reading==="undefined"||!Reading._||!Reading._.tekBugun)return m;var s=p.replace(SPL,"$1\u0001").split("\u0001");Reading._.tekBugun(s);return a+s.join(" ")+b})}
  function relGun(sel){if(!sel)return 0;var t=new Date(),a=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()),b=Date.UTC(sel[0],sel[1]-1,sel[2]);return Math.round((b-a)/864e5)}
  /* o (test için): {g: gün sayısı, tz: "oto"|"resmi"|"samimi", gun: "YYYY-AA-GG"} */
  function uygula(html,kind,sel,o){o=o||{};if(!html||typeof html!=="string")return html;if(kind!=="gun"&&kind!=="hafta"&&kind!=="ay")return html;
@@ -4551,6 +4764,8 @@ var Samimi=(function(){
   var bg=o.gun||iso(new Date()),yarin=kind==="gun"&&relGun(sel)===1&&typeof EK2_TR!=="undefined"&&EK2_TR.yarin,n=0;
   /* V0.9.3: dört konu da 1–2/5 iken (Kısaca data-dusuk) övgü sözü taşıyan samimi hâl seçilmez */
   var dus=html.indexOf('data-dusuk="1"')>=0&&typeof EK11_TR!=="undefined"&&EK11_TR&&EK11_TR.yasak,yas=function(t){var x=String(t).toLocaleLowerCase("tr");return dus&&EK11_TR.yasak.some(function(w){return x.indexOf(w)>=0})};
+  /* V0.9.3.5: konu kartlarının cümleleri <p> içinde bütün hâlinde eşleşir (tek geçiş; bir samimi hâl başka bir kartın resmi hâline benzese de zincirleme değişmez) */
+  var KM=kartlar();html=html.replace(/<p>([^<]+)<\/p>/g,function(m,x){var q=KM[x.replace(/&#39;/g,"'")];if(!q||!sec(q[0],bg,g,tz)||yas(q[1]))return m;n++;return "<p>"+(yarin?EK2_TR.yarin(q[1]):q[1])+"</p>"});
   derle().forEach(function(c){html=bas(html,c.rx,function(){var a=[].slice.call(arguments),m=a[0],deg=a.slice(1,1+c.adlar.length);if(!sec(c.id,bg,g,tz))return m;var kd=konuDeg(c,deg);if(kd&&c.o&&c.o.yok&&c.o.yok.indexOf(kd)>=0)return m;var s=yaz(c,deg,kind);if(yas(s))return m;n++;return yarin?EK2_TR.yarin(s):s})});
   return n?tekBugunHTML(html):html}
  /* bir metinde hangi cümlelerin samimi tabloda olduğunu sayar (ölçüm ve test için) */
@@ -4620,6 +4835,12 @@ var EK11_TR={
  altCok:t=>`${t} biraz özen istiyor.`,
  /* haftalık, aylık, yıllık Kısaca'da "Bugünün en parlak konusu" yerine (günlük zaman sözü başka döneme geçmesin) */
  best:{hafta:t=>`Bu haftanın en destekli konusu ${t}.`,ay:t=>`Bu ayın en destekli konusu ${t}.`,yil:t=>`Bu yılın en destekli konusu ${t}.`},
+ /* V0.9.3.1 (taslak): sade günlük yorum, açılış, ana sayfa */
+ neden:"Neden?",ayrinti:"Altı yorumun ayrıntısı",dilEt:"Dil",ornekDene:"Önce örnekle dene",
+ gokNot:{b:"Günün gök notu",t:n=>`Ay şu an ${n} durağında`,p:a=>`Adının anlamı: ${a}.`},
+ yedek:{h:"Profilin yalnız bu telefonda duruyor",p:"Telefon değişirse ya da tarayıcı temizlenirse kaybolmasın. Bir kopyasını dosyaya kaydetmek ister misin? Dosyada doğum bilgilerin de olur.",e:"Yedek al",k:"Şimdi değil"},
+ /* V0.9.3.5 (taslak): günün gök olayı */
+ gunOlay:{b:"Günün gök olayı",tutulma:"Tutulmalar bir konunun kapanıp yenisinin açıldığı dönüm noktaları sayılır. Etkisi bir güne sığmaz, acele karar gerekmez.",dolunay:"Dolunayda duygular artar, başladığın bir iş sonucuna yaklaşır.",yeniay:"Yeni ay, yeni başlangıçların zamanı sayılır. Küçük bir niyet yeter."},
  ve:" ve ",
  /* "Hepsi bir arada" (V0.9.3 madde 5) */
  hepsiNot:"Bu birleşik yorum altı yorumdan oluşur: Ay burcu, Batı, Vedik, Çin, Japon ve numeroloji. Yükselen burç bu hesaba katılmaz.",
@@ -4846,7 +5067,7 @@ var KAYNAK_TR={
 };
 if(typeof module!=="undefined")module.exports=KAYNAK_TR;
 </script>
-<script>var DILURL=function(d){return "dil/"+d+".js?v=093"};if(DIL!=="tr")document.write('<script src="'+DILURL(DIL)+'" onerror="DILYOK=DIL;DIL=\'tr\'"><\/script>');</script>
+<script>var DILURL=function(d){return "dil/"+d+".js?v=0935"};if(DIL!=="tr")document.write('<script src="'+DILURL(DIL)+'" onerror="DILYOK=DIL;DIL=\'tr\'"><\/script>');</script>
 <script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),UIM=dilPaket("UIM"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT"),EK=dilPaket("EK",false),MASALL=dilPaket("MASAL",false),EK2=dilPaket("EK2",false),EK3=dilPaket("EK3",false)||EK3_TR,EK4=dilPaket("EK4",false)||EK4_TR,EK5=dilPaket("EK5",false)||EK5_TR,EK6=dilPaket("EK6",false)||EK6_TR,EK7=dilPaket("EK7",false)||EK7_TR,EK8=dilPaket("EK8",false)||EK8_TR,EK9=dilPaket("EK9",false)||EK9_TR,EK10=dilPaket("EK10",false)||EK10_TR,EK11=dilPaket("EK11",false)||EK11_TR,KAYNAK=dilPaket("KAYNAK",false)||KAYNAK_TR;/* V0.9.3: donmuş UI metinlerinin yerine geçen yeni (taslak) metinler EK11.dom'da */if(UI&&UI.dom&&EK11&&EK11.dom)Object.assign(UI.dom,EK11.dom,{tq_yardim:EK11.tqYardim});uiDoldur(UI);</script>
 <script>/* Yorum motoru V0.3 — dönem + bakış açısı + konu -> okunabilir yorum (HTML) */
 var Reading=(function(E,X,L){
@@ -5112,8 +5333,10 @@ function secim(q,o){if(!q||!q.r)return {d:0,day:null,kar:null,id:"",kid:""};cons
  if(OPT&&OPT.iz&&o&&o.konu)OPT.iz.push({yer:o.yer||"",konu:o.konu,puan:lvl(q.s)+1,yon:d,gerekce:S.id,gyon:day?sg(day):0,karsi:S.kid});
  return S}
 /* karşı görüş satırı: yalnız birleşik yorumda (gerekçe bir yöntemin adını taşıyorsa) ve puan 3 değilse */
+/* V0.9.3.5: gerekçenin tek cümlelik açıklaması (yalnız Türkçe; öbür dillerde "" döner ve eski hâl kalır) */
+const acikla=e=>{try{return (L.LC||"tr")==="tr"&&typeof NEDEN_TR!=="undefined"?NEDEN_TR.acikla(e):""}catch(x){return ""}};
 function karsiHTML(S,etiket){const E=EK11x();if(!S||!S.kar||!S.d||!E||!E.karsi)return "";const y=sysOf(S.kar[1]);if(!y)return "";const t=String(y.t).split(" · ")[0];
- return etiket?`<small class="karsi">${E.karsi(y.n,t)}</small>`:E.karsi(y.n,t)}
+ return etiket?`<small class="karsi">${E.karsi(y.n,t)}${etiket===2&&acikla(t)?" "+acikla(t):""}</small>`:E.karsi(y.n,t)}
 /* listeyi dilin "ve"siyle birleştir: aşk, iş ve para */
 const liste=a=>{const E=EK11x(),ve=E&&E.ve||" & ";return a.length<2?a.join(""):a.slice(0,-1).join(", ")+ve+a[a.length-1]};
 /* çeşit seçimi, izinsiz sözler süzülerek (süzgeç yoksa vv/vf ile aynı seçim) */
@@ -5123,9 +5346,14 @@ const icerir=(W,t)=>{const x=String(t).toLocaleLowerCase(L.LC||"tr");return W.so
 /* V0.9.3: profil başına sabit bir sayı; Kısaca'nın eşanlamlı çeşitleri aynı gün herkese aynı gelmesin (puan ve gerekçe değişmez) */
 const profTohum=c=>{const p=c&&c.p||{},s=[p.ad||"",p.date||"",p.time||"",p.lat||"",p.lon||""].join("|");let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h%997};
 /* V0.7.5: günlükte (o.F verilince) uzun süren etki yerine o günün etkisi öne çıkar; son 6 günde açıklanan gerekçe yeniden açıklanmaz */
+const gunOlay=(c,s)=>{try{return typeof Tutulma!=="undefined"&&Tutulma.gunOlayi?Tutulma.gunOlayi(c,s[0],s[1],s[2]):""}catch(x){return ""}};
 function tpGrid(tp,extra,o){const seen=new Set(),F=o&&o.F,
  same=(k,x)=>{const l=x[1];if(o&&seen.has(l))return true;seen.add(l);if(F){const sk=slowK(x);if(sk&&!F[sk])return true}return o&&(o.hist||[o.prev]).some(p=>p&&p[k].r.some(y=>y[1]===l&&(y===p[k].r[0]||!F)))};
- return `<div class="tps">${TK.map((k,i)=>{const l=lvl(tp[k].s),tx=o&&CV?vv(TLVL[k][l],CV.TLD[k][l],o.dn+i*2):TLVL[k][l],S=secim(tp[k],{F,konu:k,yer:"kart"}),x=S.day,ch=!o||!o.prev||!o.prev[k]||lvl(o.prev[k].s)!==l;/* V0.7.5: puanı dünle aynı konunun uzun metni tekrar edilmez; V0.9.3: gerekçe puanın yönünde, karşı görüş kaynağıyla ayrı */return `<div class="tpc"><div class="tph"><b>${TOPS[k]}${o&&!ch&&EKx?` <span class="eq" title="${o.rel!=null&&EKx.ayniSeviyeR?EKx.ayniSeviyeR(o.rel):EKx.ayniSeviye}">＝</span>`:""}</b>${dots(tp[k].s)}</div>${ch?`<p>${tx}</p>`:""}${x?`<small>${x[0]>0?"▲":"▼"} <b>${x[1]}</b>${x[2]&&!same(k,x)?": "+sent(x[2],2):""}</small>`:""}${karsiHTML(S,1)}${extra&&extra[k]?`<small>${extra[k]}</small>`:""}</div>`}).join("")}</div>${o?"":`<p class="note">${TX.healthNote}</p>`}`}
+ return `<div class="tps">${TK.map((k,i)=>{const l=lvl(tp[k].s),tx=o&&CV?vv(TLVL[k][l],CV.TLD[k][l],o.dn+i*2):TLVL[k][l],S=secim(tp[k],{F,konu:k,yer:"kart"}),x=S.day,ch=!o||!o.prev||!o.prev[k]||lvl(o.prev[k].s)!==l,E11=EK11x(),
+  /* V0.9.3.1: günlük kartta önce herkesin anlayacağı yorum; gökyüzündeki gerekçe "Neden?" altında. Puan dünle aynıysa yorum kısalır (tek cümle) ama kart boş kalmaz.
+     Gerekçenin yalnız ilk cümlesi yazılır: ikinci cümledeki genel öğüt kartın kendi öğüdüyle çelişmesin. */
+  ac=o&&x?acikla(x[1]):"",ned=x?`<small>${x[0]>0?"▲":"▼"} <b>${x[1]}</b>${ac?`<span class="acik">${ac}</span>`:x[2]&&!same(k,x)?": "+sent(x[2],o?1:2):""}</small>`:"",ger=ned+karsiHTML(S,o?2:1);
+  return `<div class="tpc"><div class="tph"><b>${TOPS[k]}</b>${dots(tp[k].s)}</div><p>${ch?tx:sent(tx,1)}</p>${o&&ger&&E11&&E11.neden?`<details class="neden"><summary>${E11.neden}</summary>${ger}</details>`:ger}${extra&&extra[k]?`<small>${extra[k]}</small>`:""}</div>`}).join("")}</div>${o?"":`<p class="note">${TX.healthNote}</p>`}`}
 function brief(tp,score,scope,extra,seed,pt,rl){const B=BRIEF,E11=EK11x(),ks=TK.slice().sort((a,b)=>tp[b].s-tp[a].s),bt=ks[0],wt=ks[3],lb=lvl(tp[bt].s),lw=lvl(tp[wt].s),mi=score<=-0.25?0:score>=0.25?2:1,V=seed!=null&&CV?CV.BRIEF:null,z=seed||0;
  /* V0.9.3: dört konu da 1–2/5 ise övgü sözleri seçilmez; en üstte ya da en altta aynı puanda birden çok konu varsa yapay birinci/sonuncu yok;
     enerji (eski sağlık) konusunda güvence cümlesi seçilmez; konuların gerekçesi kartlarla aynı seçimden (secim) gelir */
@@ -5141,10 +5369,11 @@ function brief(tp,score,scope,extra,seed,pt,rl){const B=BRIEF,E11=EK11x(),ks=TK.
  const esit=ust.length===TK.length||(lb<=1&&lw>=1),duz=esit||tp[bt].s-tp[wt].s<0.12;
  if(duz)a.push(V?vvS(B.flat,V.flat,z,yas):B.flat);
  else if(lb<=2&&E11&&E11.enAz){/* en iyisi bile 3/5 ya da altı: "en parlak" değil, "en az zorlayan" */a.push(ust.length>1?E11.enAzCok[scope](liste(ust.map(tn))):E11.enAz[scope](tn(bt)))}
- else if(ust.length>1&&E11&&E11.ustCok){a.push(E11.ustCok[scope](liste(ust.map(tn))))}
+ else if(ust.length>1&&E11&&E11.ustCok){a.push(E11.ustCok[scope](liste(ust.map(tn))));/* V0.9.3.1: eşit konulardan biri (sırayla) için küçük bir öneri; hangisinin önde olduğu söylenmez */
+  const uk=ust[z%ust.length];a.push((V?vf(B.use,V.use,z+2):B.use)(V?vv(B.bestAct[uk],V.bestAct[uk],Math.floor(z/3)):B.bestAct[uk]))}
  else{const bf=scope!=="gun"&&E11&&E11.best&&E11.best[scope];a.push(bf?bf(tl(bt)):(V?vfS(B.best,V.best,z+1,yas,tl(bt)):B.best)(tl(bt)));if(fp)a.push(fp.p?B.whyP(fp.p):(V?vf(B.why,V.why,z):B.why)(fp.t));a.push((V?vf(B.use,V.use,z+2):B.use)(V?vv(B.bestAct[bt],V.bestAct[bt],Math.floor(z/3)):B.bestAct[bt]))}
  if(esit){if(lw>=2)a.push(V?vv(B.calm[scope],V.calm,z):B.calm[scope])}
- else if(lw<=1){if(alt_.length>1&&E11&&E11.altCok&&!alt_.includes(bt))a.push(E11.altCok(capF(liste(alt_.map(tn)))));
+ else if(lw<=1){if(alt_.length>1&&E11&&E11.altCok&&!alt_.includes(bt)){a.push(E11.altCok(capF(liste(alt_.map(tn)))));const ak=alt_[z%alt_.length];a.push(V?vv(B.worstAct[ak],V.worstAct[ak],z+1):B.worstAct[ak])}
   else{a.push((V?vfS(B.worst,V.worst,z,yas,TOPS[wt]):B.worst)(TOPS[wt]));if(fn)a.push(fn.p?B.whyNP(fn.p):(V&&V.whyN?vf(B.whyN,V.whyN,z):B.whyN)(fn.t));a.push(V?vv(B.worstAct[wt],V.worstAct[wt],z+1):B.worstAct[wt])}}
  else if(tp[wt].s<-0.1){const bad=wt==="sag"?gv:null;a.push((V?vfS(B.mild,V.mild,z+1,bad,TOPS[wt]):(bad&&bad(B.mild(TOPS[wt]))&&CV&&CV.BRIEF?vfS(B.mild,CV.BRIEF.mild,z+1,bad,TOPS[wt]):B.mild))(TOPS[wt]))}
  else a.push(V?vv(B.calm[scope],V.calm,z):B.calm[scope]);
@@ -5181,9 +5410,12 @@ const tBest=(items,k,n)=>[...items].sort((a,b)=>b.tp[k].s-a.tp[k].s).slice(0,n).
 function daily(c,sel,persp){
  const R=day(c,...sel),dt=R.date,dn=dayN(...sel),pv=new Date(sel[0],sel[1]-1,sel[2]-1),R0=day(c,pv.getFullYear(),pv.getMonth()+1,pv.getDate());
  if(persp==="hepsi"){const nx=[1,2,3].map(i=>{const t=new Date(sel[0],sel[1]-1,sel[2]+i);return day(c,t.getFullYear(),t.getMonth()+1,t.getDate())});
-  return head(TX.kGun,"hepsi",fdw(dt),R.hepsi.score,TX.dayMoodAll)+brief(R.hepsi.tp,R.hepsi.score,"gun",null,dn+profTohum(c),R0.hepsi.tp,relD(sel))+olg("genel",R.hepsi.score,dn)+(EK11x()&&EK11x().hepsiNot?`<p class="note hepsinot">${EK11x().hepsiNot}</p>`:"")/* V0.9.3: birleşimin altı yorumu tek tek */+ORD.map(k=>`<div class="pr"><div class="prh"><b>${PERS[k]}</b> ${dots(R[k].score)}</div><p><b>${R[k].head}.</b> ${first(R[k].body[0])}</p></div>`).join("")
+  /* V0.9.3.1: hızlı bakış (Kısaca + dört konu) önce; altı yorumun ayrıntısı kapalı kutuda; sonraki günler yalnız puan ve sözle */
+  const E11=EK11x(),alti=(E11&&E11.hepsiNot?`<p class="note hepsinot">${E11.hepsiNot}</p>`:"")+ORD.map(k=>`<div class="pr"><div class="prh"><b>${PERS[k]}</b> ${dots(R[k].score)}</div><p><b>${R[k].head}.</b> ${first(R[k].body[0])}</p></div>`).join("");
+  return head(TX.kGun,"hepsi",fdw(dt),R.hepsi.score,TX.dayMoodAll)+brief(R.hepsi.tp,R.hepsi.score,"gun",null,dn+profTohum(c),R0.hepsi.tp,relD(sel))+olg("genel",R.hepsi.score,dn)+gunOlay(c,sel)
   +sec(UI.topics,tpGrid(R.hepsi.tp,null,{dn,prev:R0.hepsi.tp,rel:relD(sel)}))
-  +sec(TX.nextDays,nx.map(r=>{const top=ORD.reduce((a,k)=>Math.abs(r[k].score)>Math.abs(r[a].score)?k:a,"ay");return `<div class="dr"><div class="dd"><b>${fd(r.date)}</b><span>${WD[r.date.getDay()]}</span></div><div>${dots(r.hepsi.score)} <b>${TX.strongest(PERS[top])}</b> ${r[top].head}</div></div>`}).join(""))}
+  +sec(TX.nextDays,nx.map(r=>`<div class="dr"><div class="dd"><b>${fd(r.date)}</b><span>${WD[r.date.getDay()]}</span></div><div>${dots(r.hepsi.score)}${EKx&&EKx.kisa?` <span class="drk">${EKx.kisa[lvl(r.hepsi.score)]}</span>`:""}</div></div>`).join(""))
+  +(E11&&E11.ayrinti?`<details class="ayrinti"><summary>${E11.ayrinti}</summary>${alti}</details>`:alti)}
  const F=fullOf(sel),H=[1,2,3,4,5,6,7,8,9,10,11,12,13].map(j=>{const t=new Date(sel[0],sel[1]-1,sel[2]-j);return day(c,t.getFullYear(),t.getMonth()+1,t.getDate())});
  /* V0.7.5: son 13 günde okunmuş cümleler katlanır (önce yalnızca dünkü); haftalık dönen günler (haftanın günü, tara) böylece tekrar açılmaz */
  const x=R[persp],x0=R0[persp],prev=new Set(H.flatMap(r=>r[persp].body.flatMap(splitS))),fresh=[],old=[];
@@ -6596,10 +6828,14 @@ function olayHTML(c,o){const G=GK();if(!G)return {html:"",shown:[]};const now=o.
   t+=`<div class="tcd tsm" data-tcd="${(x.kind==="geri"&&x.now?(x.e||x.s):x.date).getTime()}">${left(now,x.kind==="geri"&&x.now?(x.e||x.s):x.date)}</div></div></li>`;return t}).join("");
  return {html:`<section class="tsec gkol"><h3>${G.baslik}</h3><p class="tsm">${G.giris}</p><ul class="tlist gkl">${rows}</ul>${c?(c.has?"":`<p class="tsm">${T.houseNoTime}</p>`):`<p class="tsm">${G.evYok}</p>`}<p class="tsm">${G.not}</p></section>`,shown}}
 /* ana sayfa satırı: en yakın gök olayı (bugün ya da sonrası) */
-function olayTeaser(now,lat){const G=GK();if(!G)return teaser(now);const gy=guneyMi(lat);const x=olaylar(new Date(now.getTime()-6*H),{ay:2}).find(x=>x.date>=new Date(now.getFullYear(),now.getMonth(),now.getDate()))||olaylar(now,{ay:12})[0];
+function olayTeaser(now,lat){const G=GK();if(!G)return teaser(now);const gy=guneyMi(lat);/* V0.9.3.1: bugünkü olay (tutulma, dolunay…) saati geçse de gün sonuna kadar kartta kalır */const x=olaylar(new Date(new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime()-1000),{ay:2}).find(x=>x.date>=new Date(now.getFullYear(),now.getMonth(),now.getDate()))||olaylar(now,{ay:12})[0];
  const a=new Date(now.getFullYear(),now.getMonth(),now.getDate()),d=x.kind==="geri"&&x.now?(x.e||x.s):x.date,b=new Date(d.getFullYear(),d.getMonth(),d.getDate()),n=Math.round((b-a)/DAY);
  const nm=x.kind==="dolunay"||x.kind==="yeniay"?TU().nameIn(olayAd(x,gy),L.LOC[sgn(olayLon(x))]):olayAd(x,gy);
  return `<i class="ttd">${OIC[x.kind]}</i><span><b>${G.baslik}</b> · ${x.kind==="geri"&&x.now?G.teaserNow(nm,n):G.teaser(nm,n)}</span><span class="more">→</span>`}
+/* V0.9.3.5: seçilen günde tutulma, dolunay, yeni ay ya da bir gezegenin geri gidişinin başlangıcı varsa günlük yoruma eklenen kutu (yoksa "") */
+function gunOlayi(c,y,m,d){const G=GK(),K=typeof EK11!=="undefined"&&EK11&&EK11.gunOlay;if(!G||!K)return "";const a=new Date(y,m-1,d),b=new Date(y,m-1,d+1),X=olaylar(new Date(a.getTime()-1000),{ay:1}).filter(x=>{const t=x.kind==="geri"?x.s:x.date;return t>=a&&t<b&&x.kind!=="mevsim"});
+ if(!X.length)return "";const x=X.find(x=>x.kind==="tutulma")||X[0],t=x.kind==="geri"?x.s:x.date,h=olayEv(c,x),ad=x.kind==="dolunay"||x.kind==="yeniay"?TU().nameIn(olayAd(x),L.LOC[sgn(olayLon(x))]):olayAd(x);
+ return `<div class="gunolay"><b>${K.b}</b><p><strong>${ad}</strong>${x.kind==="geri"?"":" · "+ft(t)}. ${x.kind==="geri"?G.geriNe[x.p]:K[x.kind]}</p>${h?`<p class="tsm">${G.evde(h,T.HT[h-1])}</p>`:""}</div>`}
 /* ---------- Ay menzilleri ---------- */
 const MW=360/28,mzOf=t=>Math.floor(mod(E.lon("Ay",t),360)/MW)%28;
 function edge(t,i,dir){let a=t.getTime(),b=a;for(let k=0;k<40;k++){b=a+dir*2*H;if(mzOf(new Date(b))!==i)break;a=b}
@@ -6616,7 +6852,7 @@ function menzilHTML(o){const now=o.now||new Date(),seen=o.seen||new Set(),Z=T.MZ
  h+=`<p class="tsm">${Z.since(wd(r.since))} ${Z.until(wd(r.until))}</p>${o.yeni===false&&Z.nasil?`<details class="gnas"><summary class="tsm">${Z.nasil}</summary><p class="tsm">${Z.note}</p>${Z.sayim?`<p class="tsm">${Z.sayim}</p>`:""}</details>`:`<p class="tsm">${Z.note}</p>${Z.sayim?`<details class="gnas"><summary class="tsm">${Z.sayimBas}</summary><p class="tsm">${Z.sayim}</p></details>`:""}`}</section>`;
  return {html:h,shown}}
 
-return {retro,phases,seasons,olaylar,olayAd,guneyMi,mevsimKey,olayHTML,olayTeaser,pcA,tmL,render,tick,teaser,todayHTML,menzil,menzilHTML,nextSolar,nextLunar,list,localSolar,localLunar,centralPath,partialZone,moonZone,mapSVG,house,nearest};
+return {retro,phases,seasons,olaylar,olayAd,guneyMi,mevsimKey,olayHTML,olayTeaser,gunOlayi,pcA,tmL,render,tick,teaser,todayHTML,menzil,menzilHTML,nextSolar,nextLunar,list,localSolar,localLunar,centralPath,partialZone,moonZone,mapSVG,house,nearest};
 })(typeof Astronomy!=="undefined"?Astronomy:require("astronomy-engine"),Engine,typeof LANG!=="undefined"?LANG:LANG_TR,typeof TUTL!=="undefined"&&TUTL?TUTL:TUT_TR,typeof DUNYA!=="undefined"?DUNYA:"");
 if(typeof module!=="undefined")module.exports=Tutulma;
 </script>
@@ -6743,10 +6979,10 @@ const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 function gezAd(){const N=(typeof LANG!=="undefined"&&LANG&&LANG.NM&&LANG.NM.pl)||{},m={};for(const k in PN)m[N[k]||k]=PN[k];
  const K=KU();return {m,R:(K.gezArt||"")+"("+Object.keys(m).map(rx).join("|")+")"+K.gezEnd}}
 function gezFind(html){const L=[];let m;html=String(html||"");const G=gezAd(),PNR=G.R,PM=G.m;
- const b=html.indexOf('<div class="brief">'),e=b>=0?html.indexOf("</div>",b):-1;
+ const b=html.search(/<div class="brief"[^>]*>/),e=b>=0?html.indexOf("</div>",b):-1;
  if(e>0){const re=new RegExp(":\\s"+PNR,"g"),seg=html.slice(b,e);while((m=re.exec(seg)))L.push({id:PM[m[1]],at:e+6})}
  const re2=new RegExp("<small>[▲▼] <b>"+PNR,"g");
- while((m=re2.exec(html))){const x=html.indexOf("</small>",m.index);if(x>0)L.push({id:PM[m[1]],at:x+8})}
+ while((m=re2.exec(html))){const x=html.indexOf("</small>",m.index);if(x>0){/* V0.9.3.1: gerekçe "Neden?" içindeyse kutu onun altına */const ic=html.slice(Math.max(0,m.index-90),m.index).includes('class="neden"'),y=ic?html.indexOf("</details>",x):-1;L.push({id:PM[m[1]],at:y>0?y+10:x+8})}}
  return L}
 function gezBox(id){const g=(KT().GEZEGEN||[]).find(x=>x.id===id);if(!g)return "";const U=KT().UI;
  return `<aside class="kgez" data-gez="${esc(g.id)}"><b>${PIC[g.id]||"✦"} ${esc(U.gezHead)} · ${esc(g.t)}</b><p>${esc(g.m)}</p><button type="button" class="lnk" data-kgo="${esc(g.id)}">${esc(U.gezMore)} →</button></aside>`}
@@ -7061,7 +7297,7 @@ function yedekNesne(depoYok){const o=JSON.parse(Profiles.exportJSON(db));o.tarot
 async function dosyaVer(bl,nm,baslik){if(document.documentElement.classList.contains("m")&&navigator.canShare){try{const fl=new File([bl],nm,{type:"application/json"});if(navigator.canShare({files:[fl]})){try{await navigator.share({files:[fl],title:baslik});return "p"}catch(x){return ""}}}catch(x){}}
  const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return "i"}
 $("disa").addEventListener("click",async()=>{if(!db.list.length){msg(UA.profYok,"yedekmsg");return}const nm=`yedigok_profiller_${iso(new Date())}.json`,bl=new Blob([JSON.stringify(yedekNesne(),null,2)],{type:"application/json"});
- const r=await dosyaVer(bl,nm,UA.yedekBaslik);if(r==="p")msg(UA.yedekPaylasildi,"yedekmsg");else if(r==="i")msg(UA.disaOk(db.list.length),"yedekmsg")});
+ const r=await dosyaVer(bl,nm,UA.yedekBaslik);if(r==="p"||r==="i")try{if(window.MOB_YEDEK)window.MOB_YEDEK.kapat()}catch(x){}if(r==="p")msg(UA.yedekPaylasildi,"yedekmsg");else if(r==="i")msg(UA.disaOk(db.list.length),"yedekmsg")});
 $("iceb").addEventListener("click",()=>$("ice").click());
 $("ice").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const txt=await f.text();
  /* V0.9.0: taşıma dosyası da buradan içe alınır (eski adresten "Bilgilerini taşı" ile kaydedilen) */
@@ -7461,7 +7697,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-dgpaylas],
  if(b.dataset.dgyakinpay){const q=Profiles.get(db,b.dataset.dgyakinpay);if(q)dgMesajPaylas(DG.yakinMesaj(q,new Date()),b)}});
 function davetHTML(now){if(!ctx||!masalAnaAcik())return "";try{const d=Kutuphane.davet({now:now||new Date(),sun:ctx.sunSign,dogum:ctx.p&&ctx.p.date,seen:hAll(),ST});return d?d.html:""}catch(x){return ""}}
 const E2=()=>(typeof EK2!=="undefined"&&EK2)||EK2_TR;
-function gyNot(n){n=n||new Date();if(n.getHours()>=5)return "";const G=E2().gece;return `<div class="gynot" data-gynot="1">${esc(G.not(n.toLocaleDateString(UI.LOC,{day:"numeric",month:"long",weekday:"long"})))} <button type="button" class="lnk" data-dun="1">${esc(G.dun)}</button></div>`}
+function gyNot(n){n=n||new Date();if(n.getHours()>=5)return "";const G=E2().gece;/* V0.9.3.5: açıklama ilk beş gece; sonra yalnız "Dünü göster" */
+ let kisa=false;try{const k="gokyuzu_gece_not",o=JSON.parse(ST.getItem(k)||"[]"),g=iso(n),L=Array.isArray(o)?o:[];if(!L.includes(g)){if(L.length<6){L.push(g);ST.setItem(k,JSON.stringify(L))}}kisa=L.length>5&&L.indexOf(g)!==0&&!L.slice(0,5).includes(g)}catch(x){}
+ return `<div class="gynot${kisa?" kisa":""}" data-gynot="1">${kisa?"":esc(G.not(n.toLocaleDateString(UI.LOC,{day:"numeric",month:"long",weekday:"long"})))+" "}<button type="button" class="lnk" data-dun="1">${esc(G.dun)}</button></div>`}
 function dunGoster(){const t=new Date();t.setDate(t.getDate()-1);if(!ctx)return;if(kind!=="gun"){kind="gun";press($("kinds"),$("kinds").querySelector('[data-k="gun"][data-o="0"]'))}kindO=-1;$("seldate").value=iso(t);if(window.mGo)mGo("yorum");show(false)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-masal],[data-mback],[data-dun]");if(!b)return;e.preventDefault();if(b.dataset.masal)masalAc(b.dataset.masal);else if(b.dataset.mback)masalKapat(false);else dunGoster()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.querySelector(".mread"))masalKapat(false)});
@@ -7585,6 +7823,15 @@ if(MOBIL){
     el=dv.querySelector("p.lead")||dv.querySelector(".brief p")||ps[0];if(el)v=ilkCumle(el.textContent)}catch(x){v=""}
   konuC={k:key,v};return v}
  window.MOB_KONU_ILK=konuIlk;window.MOB_ILK_CUMLE=ilkCumle;/* uygulama içi test için */
+/* V0.9.3.1: ilk kayıttan 30 gün sonra, en çok üç gün (doğum gününde değil): "bir kopyasını dosyaya kaydet". Dosyaya kaydedince ya da "Şimdi değil" deyince bir daha gelmez.
+    gokyuzu_yedek_hatir: {i: sayacın başladığı gün, b: 1 bitti}. Eski kullanıcıda sayaç bu sürümle başlar. */
+ const YHK="gokyuzu_yedek_hatir",yhAl=()=>{try{return JSON.parse(ST.getItem(YHK)||"null")||{}}catch(x){return {}}},yhYaz=o=>{try{ST.setItem(YHK,JSON.stringify(o))}catch(x){}};
+ function yedekHatirKapat(){yhYaz({...yhAl(),b:1})}
+ function yedekHatir(t){const o=yhAl(),Y=typeof EK11!=="undefined"&&EK11&&EK11.yedek;if(o.b||!Y)return "";const g=Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5);
+  if(typeof o.i!=="number"){yhYaz({i:g});return ""}
+  if(g-o.i<30)return "";/* en çok üç ayrı gün gösterilir */const s=Array.isArray(o.s)?o.s:[];if(!s.includes(g)){if(s.length>=3){yedekHatirKapat();return ""}s.push(g);yhYaz({...o,s})}
+  return `<div class="ys-kart yyedek"><b>${esc(Y.h)}</b><p>${esc(Y.p)}</p><div class="btns"><button type="button" class="ys-btn" data-mact="yedekal">${esc(Y.e)}</button><button type="button" class="ys-btn sessiz" data-mact="yedekgec">${esc(Y.k)}</button></div></div>`}
+ window.MOB_YEDEK={hatir:yedekHatir,kapat:yedekHatirKapat,KEY:YHK};
  function homeKart(k,t){const E=E5M();
   if(k==="kart"){const I=typeof TAROT_IMG!=="undefined"?TAROT_IMG:null,g=bugunKarti(t);
    if(g){const c=g.picks[0];let ad="";try{ad=Tarot.card(c.id).name}catch(x){}if(ad)return hk({a:'data-mact="daily"',ic:"kart",b:E.gunKart,t:ad,svg:kartResim(I&&I.c[c.id],c.rev)})}
@@ -7599,6 +7846,9 @@ if(MOBIL){
    const sonra=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:1200}):setTimeout(f,250);
    sonra(()=>{const tx=olayMetin(t),el=home.querySelector(".ys-kart.yolay");if(!el)return;if(!tx){el.remove();return}const kt=el.querySelector(".ys-kt");if(kt){kt.textContent=tx;kt.classList.remove("ys-iskelet")}el.removeAttribute("aria-busy")});
    return hk({a:'data-mgo="tut" aria-busy="true"',ic:"tutulma",b:E.olay,t:"\u00a0",c:"yolay",isk:1})}
+  /* V0.9.3.1: günün gök notu: Ay'ın o anki menzili ve adının anlamı (öğüt yok, yorumla çelişmesin). Ayarlar'da "Ay menzili" gizliyse gelmez */
+  if(k==="menzil"){const G=typeof EK11!=="undefined"&&EK11&&EK11.gokNot;if(!G||(ayarAl().gizle||[]).includes("menzil"))return "";let z=null;try{z=TUTL.MZ.L[Math.floor((((Engine.lon("Ay",t)%360)+360)%360)/(360/28))%28]}catch(x){}
+   return z?hk({a:'data-mgo="gun"',ic:"yildiz",b:G.b,t:G.t(z.n),p:G.p(z.a)}):""}
   if(k==="masal"){if(!masalAnaAcik())return "";/* V0.9.1.2: yalnız Ayarlar'da "Ana sayfada gece masalı" açıksa */const M=(typeof MASALL!=="undefined"&&MASALL)||(typeof MASAL_TR!=="undefined"?MASAL_TR:null),sun=ctx?ctx.sunSign:null,m=M&&sun!=null&&(M.L||[]).find(x=>x.s===sun);
    return m?hk({a:`data-masal="${m.id}"`,ic:"masal",b:E.masal,t:m.t,p:m.n}):""}
   return ""}
@@ -7621,18 +7871,18 @@ if(MOBIL){
   const p=active&&Profiles.get(db,active),t=new Date(),E=E5M(),a=ayarAl(),sira=(a.ilgi&&KSIRA[a.ilgi])||["kart","ay","olay","masal"];
   const dt=`<div class="mdate">${t.toLocaleDateString(UI.LOC,{day:"numeric",month:"long",weekday:"long"})}</div>`;
   if(!p||!ctx){home.className="mhome yhome";home.innerHTML=dt+tasiHTML()+`<div class="ys-kart buyuk mwelcome"><h2>${UM.hosH}</h2><p>${E.hosP}</p><div class="btns"><button class="ys-btn ana" type="button" data-mgo="profil">${UM.profOlustur}</button><button class="ys-btn" type="button" data-mact="ornek">${UM.ornekDene}</button></div></div>`+
-   `<div class="ykartlar" role="group" aria-label="${esc(E.kartlarEt)}">${["kart","ay","olay"].map(k=>homeKart(k,t)).join("")}</div>`+instHTML();home.appendChild(qp);return}/* V0.9.1.3 (10): Hızlı menü kutusu profil yokken de sayfada kalır (gizli) */
-  let b="",sc=null;try{const h=Reading.render(ctx,"gun","hepsi",[t.getFullYear(),t.getMonth()+1,t.getDate()],"genel"),mm=h.match(/<div class="brief">[\s\S]*?<\/div>/);b=mm?mm[0]:""}catch(x){}
+   `<div class="ykartlar" role="group" aria-label="${esc(E.kartlarEt)}">${["kart","ay","olay","menzil"].map(k=>homeKart(k,t)).join("")}</div>`+instHTML();home.appendChild(qp);return}/* V0.9.1.3 (10): Hızlı menü kutusu profil yokken de sayfada kalır (gizli) */
+  let b="",sc=null;try{const h=Reading.render(ctx,"gun","hepsi",[t.getFullYear(),t.getMonth()+1,t.getDate()],"genel"),mm=h.match(/<div class="brief"[^>]*>[\s\S]*?<\/div>/);b=mm?mm[0]:""}catch(x){}
   try{const r=Reading.day(ctx,t.getFullYear(),t.getMonth()+1,t.getDate());sc=Reading.lvl(r.hepsi.score)}catch(x){sc=null}
   const kel=sc!=null&&EK&&EK.kisa?EK.kisa[sc]:"",puan=sc!=null?`<div class="ypuan" role="img" aria-label="${esc(E.puanEt(sc+1,kel))}"><b>${sc+1}<small>/5</small></b><span>${esc(kel)}</span><div class="ynok">${[0,1,2,3,4].map(i=>`<i class="${i<=sc?"on":""}"></i>`).join("")}</div></div>`:"";
-  const kartlar=sira.map(k=>homeKart(k,t)).filter(Boolean).slice(0,4);
+  const kartlar=[...sira,"menzil"].map(k=>homeKart(k,t)).filter(Boolean).slice(0,4);
   home.className="mhome yhome";
   /* V0.9.1.2: Bugün kartının büyük satırı günün saatine göre selam ("Günaydın, ad"); üstünde küçük etiket "Bugün · 18 Aralık Cuma" (tarih buraya geçti, ayrı tarih satırı yok) */
   /* V0.9.2.1: doğum günü sabahı (telefonun yerel günüyle, 00:00'dan itibaren) Bugün kartının yerine kutlama kartı; gün boyu kalır, ertesi gün normal kart.
      Doğum gününe 1–7 gün kala küçük not (Ayarlar'dan kapanır). Kayıtlı öteki profillerin doğum gününde küçük kart. */
   const D=dgAna(p,t),dgBug=D.bug,dgNot=D.not;if(dgBug)DG.isaretle(ST,p.id,t.getFullYear(),"g");
   const bugunK=dgBug?DG.kartHTML({p,c:dgBaglam(p),t,etiket:bugunEtiket(t),loc:UI.LOC}):`<div class="ys-kart buyuk ybugun"><div class="ybh"><div><p class="yetiket">${esc(bugunEtiket(t))}</p><h2 tabindex="-1" class="yselam">${esc(selamYaz(t,p&&p.ad))}</h2></div>${puan}</div><button type="button" class="mbrief" data-mact="today">${b}<span class="yhep">${esc(E.bugunTum)} ${ikon("ok","k")}</span></button></div>`;
-  home.innerHTML=tasiHTML()+gyNot(t)+dgNot+bugunK+D.yakin+
+  home.innerHTML=tasiHTML()+gyNot(t)+dgNot+bugunK+D.yakin+(dgBug?"":yedekHatir(t))+
    `<div class="ykartlar" role="group" aria-label="${esc(E.kartlarEt)}">${kartlar.join("")}</div>`+davetHTML(t)+`<div class="yalt">${instHTML()}</div>`;
   home.appendChild(qp)}
  function renderCrumbs(){const kb=$("kinds").querySelector('[aria-pressed="true"]'),pb=$("persps").querySelector('[aria-pressed="true"] b'),tb=$("topics").querySelector('[aria-pressed="true"]');
@@ -7674,12 +7924,14 @@ if(MOBIL){
   const kn=e.target.closest("[data-mkonu]");if(kn){const I=ILGI[kn.dataset.mkonu];if(I){applyQ({k:"gun",o:0,p:I.p||"hepsi",t:I.t});go("yorum")}return}
   const yn=e.target.closest("[data-myenile]");if(yn){location.reload();return}
   const a=e.target.closest("[data-mact]");if(!a)return;const act=a.dataset.mact;
-  if(act==="ornek")$("ornek").click();
+  if(act==="ornek"){$("ornek").click();try{applyQ({k:"gun",o:0,p:"hepsi",t:"genel"});show(true)}catch(x){}}
   else if(act==="today"){applyQ({k:"gun",o:0,p:"hepsi",t:"genel"});go("yorum")}
   else if(act==="daily"){tSet("gunun",null);$("tshuf").click()}
   else if(act==="edit"){editing=true;renderSum()}
   else if(act==="benim"){if(benimYap()){const b=sum.querySelector('[data-mact="benim"]');if(b)b.focus()}}
   else if(act==="install"&&bip){bip.prompt();(bip.userChoice||Promise.resolve()).then(()=>{bip=null;renderHome()})}
+  else if(act==="yedekal"){yedekHatirKapat();go("profil");const d=$("yedek");if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:"center"}),200)}}
+  else if(act==="yedekgec"){yedekHatirKapat();renderHome()}
   else if(act==="insthide"){try{ST.setItem("gokyuzu_kurulum_gizle","1")}catch(x){}renderHome()}
   else if(act==="noedit"){editing=false;const p=active&&Profiles.get(db,active);if(p)fillForm(p);$("err").textContent="";renderSum()}});
 
@@ -7727,10 +7979,9 @@ function karCiz(){const K=E5().kar,a=karS.adim,kok=karS.kok,N=3;
  if(a===1){const Y=(typeof ACILIS_YAZI!=="undefined"&&(ACILIS_YAZI[DIL]||ACILIS_YAZI.en))||{alt:""},sec=karS.dil||DIL,IK=["hediye","kalkan","cevrimdisi","katman"];
   govde=`<div class="ykmarka">${ikonHilal("ykhilal")}<div><b>Yedi Gök</b><p class="ykaltp">${karKac(Y.alt)}</p></div></div>
 <ul class="ykdeger">${K.deger.map(([b,t],i)=>`<li>${ikon(IK[i])}<span><b>${karKac(b)}</b>${karKac(t)}</span></li>`).join("")}</ul>
-<h2 id="karbas" tabindex="-1">${karKac(K.dilSoru)}</h2>
-<div class="ykdiller" role="group" aria-labelledby="karbas">${DILLER.map(d=>`<button type="button" data-kardil="${d}" lang="${d}" aria-pressed="${d===sec}"><span>${karKac(DILAD[d])}</span>${ikon("tik")}</button>`).join("")}</div>
+<div class="ykdilsec"><label for="kardilsec" id="karbas" tabindex="-1">${karKac((typeof EK11!=="undefined"&&EK11&&EK11.dilEt)||K.dilSoru)}</label><select id="kardilsec">${DILLER.map(d=>`<option value="${d}" lang="${d}"${d===sec?" selected":""}>${karKac(DILAD[d])}</option>`).join("")}</select></div>
 <p class="pd" id="kardurum" role="status"></p>
-<div class="ykson"><button type="button" class="ys-btn ana genis" data-kar="ileri">${karKac(K.ileri)}</button></div>`}
+<div class="ykson"><button type="button" class="ys-btn ana genis" data-kar="ileri">${karKac(K.ileri)}</button><button type="button" class="ys-btn genis" data-kar="ornek">${karKac((typeof EK11!=="undefined"&&EK11&&EK11.ornekDene)||K.ornek)}</button></div>`}
  else if(a===2){govde=`<h2 id="karbas" tabindex="-1">${karKac(K.dogumSoru)}</h2><p class="ykaltp">${karKac(K.dogumP)}</p><div class="ykform" id="karform"></div>
 <p class="ykgizli">${ikon("kalkan")}<span>${karKac(E5().kar.gizli||E5().kar.deger[2][1])}</span></p>
 <div class="ykson"><button type="button" class="ys-btn ana genis" data-kar="kaydet">${karKac(K.ileri)}</button><button type="button" class="ys-btn sessiz" data-kar="ornek">${karKac(K.ornek)}</button></div>`}
@@ -7760,22 +8011,22 @@ function karBitir(ornek){karYaz("bitti");karKapat();
  try{applyQ({k:"gun",o:0,p:I.p||"hepsi",t:I.t||"genel"})}catch(x){}
  try{show(true)}catch(x){}}
 function karDilIndir(d){const K=E5().kar,o=$("kardurum"),b=karS.kok.querySelector('[data-kar="ileri"]');
- karYaz(2);
- if(typeof DILURL==="function"&&d!=="tr"&&typeof fetch==="function"){o.textContent=K.dilIndiriliyor;o.classList.remove("hata");b.disabled=true;
-  fetch(DILURL(d)).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(()=>dilGec(d),()=>{o.textContent=K.dilHata;o.classList.add("hata");b.disabled=false;b.textContent=K.yeniden;karYaz(1)});return}
+ karYaz(1);/* V0.9.3.1: dil seçilir seçilmez değişir, ilk adımda kalınır */
+ if(typeof DILURL==="function"&&d!=="tr"&&typeof fetch==="function"){o.textContent=K.dilIndiriliyor;o.classList.remove("hata");b.disabled=true;const sl=$("kardilsec");if(sl)sl.disabled=true;
+  fetch(DILURL(d)).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(()=>dilGec(d),()=>{o.textContent=K.dilHata;o.classList.add("hata");b.disabled=false;if(sl){sl.disabled=false;sl.value=DIL}karS.dil=DIL});return}
  dilGec(d)}
 function karsilamaBaslat(adim){if(karS)return;window.KARSILAMA_AKTIF=true;
  const kok=document.createElement("div");kok.className="ykar";kok.id="karsilama";kok.setAttribute("role","dialog");kok.setAttribute("aria-modal","true");kok.setAttribute("aria-labelledby","karbas");
  karS={adim:adim||karAdimiAl(),kok,yer:[],dil:DIL};document.body.appendChild(kok);document.documentElement.classList.add("ykvar");
  kok.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!karS)return;const K=E5().kar;
-  if(b.dataset.kardil){karS.dil=b.dataset.kardil;kok.querySelectorAll("[data-kardil]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));return}
   if(b.dataset.karilgi){const a=ayarAl();a.ilgi=b.dataset.karilgi;a.ilgiSoruldu=1;ayarYaz(a);ayarUygula(true);try{ayarCiz()}catch(x){}karBitir(false);return}
   const k=b.dataset.kar;
   if(k==="geri"){karGeriKoy();karS.adim=Math.max(1,karS.adim-1);karYaz(karS.adim);karCiz()}
   else if(k==="ileri"){if(karS.dil!==DIL){karDilIndir(karS.dil);return}karS.adim=2;karYaz(2);karCiz()}
   else if(k==="kaydet"){$("kaydet").click();if($("err").textContent||!active)return;karGeriKoy();karS.adim=3;karYaz(3);karCiz()}
-  else if(k==="ornek"){karGeriKoy();karBitir(true);$("ornek").click()}
+  else if(k==="ornek"){karGeriKoy();karBitir(true);$("ornek").click();/* V0.9.3.1: örnek, birleşik ve sade günlük yorumla açılır */try{applyQ({k:"gun",o:0,p:"hepsi",t:"genel"});show(true)}catch(x){}}
   else if(k==="atla"){const a=ayarAl();a.ilgiSoruldu=1;ayarYaz(a);karBitir(false)}});
+ kok.addEventListener("change",e=>{if(karS&&e.target.id==="kardilsec"){karS.dil=e.target.value;if(karS.dil!==DIL)karDilIndir(karS.dil)}});
  /* Enter doğum adımında "İleri" gibi çalışır (form kendi gönderimini yapmasın) */
  kok.addEventListener("keydown",e=>{if(e.key==="Enter"&&karS&&karS.adim===2&&e.target.matches("input:not([role=combobox])")){e.preventDefault();kok.querySelector('[data-kar="kaydet"]').click()}});
  karCiz()}

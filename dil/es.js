@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.3 · es dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.3.5 · es dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök (Siete cielos) — daily reading variants, Spanish (V0.8.2). Same keys as cesit_tr.js; translated from the Turkish, «tú», gender-neutral.
    Second and third wordings of the texts that repeat in cycles (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character,
    weekday, topic summaries, «En resumen»). The main text is in lang_es.js; here there are two more options for each.
@@ -176,6 +176,12 @@ var EK11_ES={
  enAzCok:{gun:t=>`Hoy, los temas que menos te exigen: ${t}.`,hafta:t=>`Esta semana, los temas que menos te exigen: ${t}.`,ay:t=>`Este mes, los temas que menos te exigen: ${t}.`,yil:t=>`Este año, los temas que menos te exigen: ${t}.`},
  ustCok:{gun:t=>`Hoy destacan por igual: ${t}.`,hafta:t=>`Esta semana destacan por igual: ${t}.`,ay:t=>`Este mes destacan por igual: ${t}.`,yil:t=>`Este año destacan por igual: ${t}.`},
  altCok:t=>`Piden un poco de cuidado: ${t}.`,
+ /* V0.9.3.1 (taslak): sade günlük yorum, açılış, ana sayfa */
+ neden:"¿Por qué?",ayrinti:"Las seis lecturas en detalle",dilEt:"Idioma",ornekDene:"Ver primero un ejemplo",
+ gokNot:{b:"Nota del cielo de hoy",t:n=>`La Luna está ahora en la estación ${n}`,p:a=>`Su nombre significa: ${a}.`},
+ yedek:{h:"Tu perfil está solo en este teléfono",p:"Para que no se pierda si cambias de teléfono o limpias el navegador, ¿quieres guardar una copia en un archivo? Incluirá tus datos de nacimiento.",e:"Guardar copia",k:"Ahora no"},
+ /* V0.9.3.5 (taslak): günün gök olayı */
+ gunOlay:{b:"Evento del cielo del día",tutulma:"Los eclipses se consideran puntos de inflexión: un tema se cierra y otro se abre. Su efecto dura más de un día, no hace falta decidir con prisa.",dolunay:"Con la luna llena las emociones crecen y algo que empezaste se acerca a su resultado.",yeniay:"La luna nueva se considera tiempo de comienzos. Basta una pequeña intención."},
  ve:" y ",
  hepsiNot:"Esta lectura combinada se compone de seis lecturas: signo lunar, occidental, védica, china, japonesa y numerología. El ascendente no entra en el cálculo.",
  dom:{persps_hepsi2:"Seis lecturas juntas, compara los días"},

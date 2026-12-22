@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.3 · en dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.3.5 · en dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök V0.8 — daily reading variants (English). Second and third phrasings of texts that come round in cycles
    (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character, weekday, topic summaries, "In short").
    The main text is in lang_en.js; here there are two more options for each. Same keys and order as cesit_tr.js. */
@@ -173,6 +173,12 @@ var EK11_EN={
  enAzCok:{gun:t=>`Today the topics that challenge you least are ${t}.`,hafta:t=>`This week the topics that challenge you least are ${t}.`,ay:t=>`This month the topics that challenge you least are ${t}.`,yil:t=>`This year the topics that challenge you least are ${t}.`},
  ustCok:{gun:t=>`Today ${t} stand out equally.`,hafta:t=>`This week ${t} stand out equally.`,ay:t=>`This month ${t} stand out equally.`,yil:t=>`This year ${t} stand out equally.`},
  altCok:t=>`${t} need a little care.`,
+ /* V0.9.3.1 (taslak): sade günlük yorum, açılış, ana sayfa */
+ neden:"Why?",ayrinti:"The six readings in detail",dilEt:"Language",ornekDene:"Try an example first",
+ gokNot:{b:"Sky note of the day",t:n=>`The Moon is at the ${n} station right now`,p:a=>`The name means: ${a}.`},
+ yedek:{h:"Your profile is only on this phone",p:"So it isn't lost if you change phones or clear your browser, would you like to save a copy to a file? The file will include your birth details.",e:"Back up",k:"Not now"},
+ /* V0.9.3.5 (taslak): günün gök olayı */
+ gunOlay:{b:"Sky event of the day",tutulma:"Eclipses are seen as turning points: one matter closes, another opens. Their effect lasts longer than a day, so there is no need to rush decisions.",dolunay:"Feelings run higher at the full moon, and something you started comes closer to its result.",yeniay:"The new moon is seen as a time for beginnings. A small intention is enough."},
  ve:" and ",
  hepsiNot:"This combined reading is made of six readings: Moon sign, Western, Vedic, Chinese, Japanese and numerology. The rising sign is not part of it.",
  dom:{persps_hepsi2:"See six readings together, compare the days"},
