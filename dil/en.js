@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.2.2 · en dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.3 · en dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök V0.8 — daily reading variants (English). Second and third phrasings of texts that come round in cycles
    (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character, weekday, topic summaries, "In short").
    The main text is in lang_en.js; here there are two more options for each. Same keys and order as cesit_tr.js. */
@@ -166,6 +166,21 @@ var EK10_EN={
  yilDegisir:(tarih,a,b)=>`Your personal year changes on your birthday: ${a} before ${tarih}, ${b} from then on.`
 };
 if(typeof module!=="undefined")module.exports=EK10_EN;
+/* Yedi Gök — V0.9.3 new texts (English): consistency of readings. DRAFT, not frozen. Same keys as ek11_tr.js. */
+var EK11_EN={
+ karsi:(s,t)=>`In the ${s} reading, though: ${t}.`,
+ enAz:{gun:t=>`Today the topic that challenges you least is ${t}.`,hafta:t=>`This week the topic that challenges you least is ${t}.`,ay:t=>`This month the topic that challenges you least is ${t}.`,yil:t=>`This year the topic that challenges you least is ${t}.`},
+ enAzCok:{gun:t=>`Today the topics that challenge you least are ${t}.`,hafta:t=>`This week the topics that challenge you least are ${t}.`,ay:t=>`This month the topics that challenge you least are ${t}.`,yil:t=>`This year the topics that challenge you least are ${t}.`},
+ ustCok:{gun:t=>`Today ${t} stand out equally.`,hafta:t=>`This week ${t} stand out equally.`,ay:t=>`This month ${t} stand out equally.`,yil:t=>`This year ${t} stand out equally.`},
+ altCok:t=>`${t} need a little care.`,
+ ve:" and ",
+ hepsiNot:"This combined reading is made of six readings: Moon sign, Western, Vedic, Chinese, Japanese and numerology. The rising sign is not part of it.",
+ dom:{persps_hepsi2:"See six readings together, compare the days"},
+ tqYardim:"Write a question if you like. If you leave it empty, your cards are still read.",
+ yasak:["brightest","shines","bright day","luck is on your side","lucky","your day"],
+ guvence:["nothing to worry about","no big problem","nothing serious"]
+};
+if(typeof module!=="undefined")module.exports=EK11_EN;
 /* Yedi Gök V0.8 — English texts of the V0.7.6 additions. Same keys as ek2_tr.js.
    1) Tomorrow's "In short": when tomorrow is selected, "In short" starts with "Tomorrow …".
    2) Midnight note: between 00:00 and 05:00 a short note next to the date and "Show yesterday".
@@ -217,7 +232,7 @@ return {
   kartRol:"card",
   kartEtiket:ad=>`Star card: ${ad}`,
   adsiz:"Your Star Card",
-  deg:{guc:"Strength",caz:"Charm",zek:"Wit",sez:"Intuition",san:"Luck",day:"Endurance"},
+  deg:{guc:"Strength",caz:"Charm",zek:"Communication",sez:"Intuition",san:"Luck",day:"Endurance"},
   pl:{"Güneş":"the Sun","Ay":"the Moon","Merkür":"Mercury","Venüs":"Venus","Mars":"Mars","Jüpiter":"Jupiter","Satürn":"Saturn","Uranüs":"Uranus","Neptün":"Neptune","Plüton":"Pluto"},
   plIle:q=>({"Venüs":"Venus","Jüpiter":"Jupiter","Mars":"Mars","Satürn":"Saturn"})[q]||q,
   aci:{kavusum:"conjunct",altmislik:"sextile",kare:"square",ucgen:"trine",karsit:"opposite"},
@@ -392,7 +407,7 @@ if(typeof module!=="undefined")module.exports=EK9_EN;
    Daily reading "what changed today", background influences, topic tips, first-launch question, settings, tarot journal, sky events.
    Same keys as ek_tr.js. Planet names that arrive as Turkish keys are rendered through PN. */
 var EK_EN=(function(){
-const TOPN={ask:"Love",is:"Work",para:"Money",sag:"Health",genel:"The day"};
+const TOPN={ask:"Love",is:"Work",para:"Money",sag:"Energy",genel:"The day"};
 const PN={"Güneş":"the Sun","Ay":"the Moon","Merkür":"Mercury","Venüs":"Venus","Mars":"Mars","Jüpiter":"Jupiter","Satürn":"Saturn","Uranüs":"Uranus","Neptün":"Neptune","Plüton":"Pluto"};
 const pn=p=>PN[p]||p,cap=s=>{s=String(s);return s.charAt(0).toUpperCase()+s.slice(1)};
 const ord=n=>{if(!isFinite(+n)||String(n).trim()==="")return String(n);n=+n;const t=n%100;return n+(t>=11&&t<=13?"th":n%10===1?"st":n%10===2?"nd":n%10===3?"rd":"th")};
@@ -1102,8 +1117,8 @@ const NUM={1:["beginning","Start something new; take the first step. Be the one 
 22:["master builder","Think big, build solid. A strong day to lay the foundation of a long-term plan.","A month of big undertakings. A strong period for building things that last.","Master year 22: a year for building big things.","Master number 22: the master builder who raises great structures."],
 33:["teacher","Share and teach. Passing on what you know to someone will do you good too.","A month of teaching. A period that grows the more you share.","Master year 33.","Master number 33: teacher and healer."]};
 const PERS={ay:"Moon sign",yuk:"Rising sign",bati:"Western",vedik:"Vedic",cin:"Chinese",japon:"Japanese",num:"Numerology",hepsi:"All in one"};
-const TOP={ask:"Love",is:"Work",para:"Money",sag:"Health and energy"};
-const TOPS={ask:"Love",is:"Work",para:"Money",sag:"Health"};
+const TOP={ask:"Love",is:"Work",para:"Money",sag:"Energy"};
+const TOPS={ask:"Love",is:"Work",para:"Money",sag:"Energy"};
 /* 5 levels (1–5 dots), 2–3 sentences each; the first sentence is also shown alone, so it stands on its own */
 const TLVL={
  ask:["Love feels a little tense right now. Touchiness, misunderstandings and a sense of distance can arise easily. Save big talks and important decisions for a calmer day; small, warm gestures say far more than words now.",
@@ -1202,7 +1217,7 @@ const BRIEF={title:"In short",
  flat:"No area stands out; keep to your routine and move forward in small steps.",
  days:(b,w)=>`Your best day is ${b}${w?`, and the day to be most careful is ${w}`:""}.`,months:(b,w)=>`Your best months are ${b}${w?`; the months to go more carefully are ${w}`:""}.`};
 const UI={kinds:{gun:"Daily",hafta:"Weekly",ay:"Monthly",yil:"Yearly",dogum:"Birth chart"},
- yearMood:"The year's mood",topics:"Love, work, money, health",why:"Why so?",summary:"Summary",best:"Most supported",hard:"Go carefully",bestDays:"Most supported days",hardDays:"Days to go carefully",bestMonths:"Most supported months",hardMonths:"Months to go carefully",
+ yearMood:"The year's mood",topics:"Love, work, money, energy",why:"Why so?",summary:"Summary",best:"Most supported",hard:"Go carefully",bestDays:"Most supported days",hardDays:"Days to go carefully",bestMonths:"Most supported months",hardMonths:"Months to go carefully",
  monthly:"Month by month",general:"General",showGeneral:"Show the general reading too",yearFx:"The year's main influences",slow:"Slow planets",eclipses:"Eclipses",retro:"Retrogrades",sr:"Solar return (birthday chart)",prof:"House of the year (profection)",outer:"Major transits",
  dasha:"Dasha periods",goch:"Jupiter, Saturn and Rahu",yearPillar:"The year pillar",luck:"10-year luck period",monthPillars:"Month pillars",palYear:"The year's palace",palMonths:"The months' palaces",pYear:"Your personal year",pMonths:"Personal months",
  noTimeYuk:s=>`As there's no birth time, your Sun sign, ${s}, was used in place of your rising sign.`,rangeY:"all year",tpMood:t=>`The mood for ${String(t).toLowerCase()}`,
@@ -1506,7 +1521,7 @@ const pn=p=>PN[p]||p;
 const H=n=>{if(!isFinite(+n)||String(n).trim()==="")return String(n);n=+n;const t=n%100;return n+(t>=11&&t<=13?"th":n%10===1?"st":n%10===2?"nd":n%10===3?"rd":"th")};
 const SECS={harita:"Chart",yillar:"The next 3 years",sayilar:"Numbers",dogu:"The East's view",uyum:"Compatibility"};
 const SECD={harita:"Your birth chart, its five signatures and your character, layer by layer",
- yillar:"Love, work, money and health year by year; dated events and days to mark on your calendar",
+ yillar:"Love, work, money and energy year by year; dated events and days to mark on your calendar",
  sayilar:"Life cycle, personal years, core numbers and the Destiny Matrix",
  dogu:"The years where four systems meet, BaZi, your Vedic chart and Nine Star Ki",
  uyum:"Your compatibility with another profile: a combined score from seven systems, Western synastry, Vedic 36 points, Chinese, Nine Star Ki and numerology"};
@@ -2019,7 +2034,7 @@ dom:{
  tnav_sozluk:"Card dictionary",
  tnav_gecmis:"Past readings",
  tnav_album:"Card album",
- step_1_tv_fal:"1 · What's your question?",
+ step_1_tv_fal:"1 · What would you like to ask the cards?",
  tq_placeholder:"Write your question or leave it blank. The cards read without one too.",
  tqs_sum:"Sample questions",
  step_2_tv_fal:"2 · Spread",
@@ -2124,7 +2139,7 @@ dom:{
  topics_ask:"Love",
  topics_is:"Work",
  topics_para:"Money",
- topics_sag:"Health",
+ topics_sag:"Energy",
  out_empty:"Enter your details on the left and press <b>Show my reading</b>. To try it out, use the <b>Example: Deniz</b> button. Once you have read it, the reading updates straight away when you change the period or the angle.",
  footer:"Astrology and numerology are symbolic systems; these readings are for fun and for thinking about yourself. The Health topic is not a medical forecast. Calculation engine: Astronomy Engine (MIT licence, Don Cross). City data: GeoNames (CC BY 4.0). World map: Natural Earth (public domain). Lunar mansions, the seven heavens and the Tefviz-name: Erzurumlu İbrahim Hakkı, Marifetname (1757, public domain); the explanations are rewritten. Sign stories: retold from the old tales handed down by Aratus, Eratosthenes and Hyginus. Tropical zodiac, Placidus houses (Porphyry inside the polar circle), true lunar node. Time zone and daylight saving history come from the browser's time zone database. Tarot images: the Rider–Waite–Smith deck, 1909, drawn by Pamela Colman Smith (public domain; scans by Steve P., steve-p.org). Backgrounds, card back and icon: made with AI.",
  totop_label:"Back to top",
@@ -2284,7 +2299,7 @@ mob:{
  /* bottom tabs */
  tab:{ana:"Home",yorum:"Reading",tarot:"Tarot",profil:"Profile",paylas:"Share"},
  /* screen titles (keep the order of the screens) */
- T:{ana:"Yedi Gök",zaman:"When?",aci:"Which angle?",konu:"Which topic?",yorum:"Reading",tmenu:"Tarot",tsoru:"Your question",tacilim:"Spread",tkonu:"Topic",tdeste:"Pick your cards",tfal:"Your reading",tsenin:"Your cards",tsozluk:"Card dictionary",tgecmis:"Past readings",profil:"Profile",paylas:"Share",rapor:"My Sky Report",gun:"Wheel of the Day",talbum:"Your card album",tut:"Eclipses",kut:"Library"},
+ T:{ana:"Yedi Gök",zaman:"When?",aci:"Which angle?",konu:"Which topic?",yorum:"Reading",tmenu:"Tarot",tsoru:"What would you like to ask the cards?",tacilim:"Spread",tkonu:"Topic",tdeste:"Pick your cards",tfal:"Your reading",tsenin:"Your cards",tsozluk:"Card dictionary",tgecmis:"Past readings",profil:"Profile",paylas:"Share",rapor:"My Sky Report",gun:"Wheel of the Day",talbum:"Your card album",tut:"Eclipses",kut:"Library"},
  /* reading steps */
  needP:"For readings, your birth details are needed first.",
  profOlustur:"Create your profile",

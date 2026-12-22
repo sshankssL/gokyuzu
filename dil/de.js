@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.2.2 · de dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.3 · de dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök (Sieben Himmel) — tägliche Varianten, Deutsch (V0.8.4). Gleiche Schlüssel und Reihenfolge wie cesit_tr.js; aus dem Türkischen übertragen, „du“, geschlechtsneutral.
    Zweite und dritte Fassungen der Texte, die in Zyklen wiederkehren (Haus des Mondes, Mondphase, Tara, persönlicher Tag, Neun-Sterne-Ki,
    BaZi-Tagescharakter, Wochentag, Themen-Zusammenfassungen, „Kurz gesagt“). Der Haupttext steht in lang_de.js; hier gibt es je zwei weitere Fassungen.
@@ -168,6 +168,21 @@ var EK10_DE={
  yilDegisir:(tarih,a,b)=>`Dein persönliches Jahr wechselt an deinem Geburtstag: vor dem ${tarih} die ${a}, danach die ${b}.`
 };
 if(typeof module!=="undefined")module.exports=EK10_DE;
+/* Yedi Gök — V0.9.3 neue Texte (Deutsch): Stimmigkeit der Deutungen. ENTWURF, nicht eingefroren. Gleiche Schlüssel wie ek11_tr.js. */
+var EK11_DE={
+ karsi:(s,t)=>`In der Lesart „${s}“ dagegen: ${t}.`,
+ enAz:{gun:t=>`Heute fordert dich das Thema ${t} am wenigsten.`,hafta:t=>`Diese Woche fordert dich das Thema ${t} am wenigsten.`,ay:t=>`Diesen Monat fordert dich das Thema ${t} am wenigsten.`,yil:t=>`Dieses Jahr fordert dich das Thema ${t} am wenigsten.`},
+ enAzCok:{gun:t=>`Heute fordern dich die Themen ${t} am wenigsten.`,hafta:t=>`Diese Woche fordern dich die Themen ${t} am wenigsten.`,ay:t=>`Diesen Monat fordern dich die Themen ${t} am wenigsten.`,yil:t=>`Dieses Jahr fordern dich die Themen ${t} am wenigsten.`},
+ ustCok:{gun:t=>`Heute stehen ${t} gleichermaßen im Vordergrund.`,hafta:t=>`Diese Woche stehen ${t} gleichermaßen im Vordergrund.`,ay:t=>`Diesen Monat stehen ${t} gleichermaßen im Vordergrund.`,yil:t=>`Dieses Jahr stehen ${t} gleichermaßen im Vordergrund.`},
+ altCok:t=>`${t} brauchen etwas Aufmerksamkeit.`,
+ ve:" und ",
+ hepsiNot:"Diese gemeinsame Deutung besteht aus sechs Deutungen: Mondzeichen, westlich, vedisch, chinesisch, japanisch und Numerologie. Der Aszendent zählt nicht mit.",
+ dom:{persps_hepsi2:"Sechs Deutungen zusammen, Tage vergleichen"},
+ tqYardim:"Schreib eine Frage, wenn du magst. Wenn du das Feld leer lässt, werden deine Karten trotzdem gedeutet.",
+ yasak:["am hellsten","leuchtet","heller tag","glück ist auf deiner seite","glück hast","dein tag"],
+ guvence:["kein grund zur sorge","großes problem","nichts ernstes"]
+};
+if(typeof module!=="undefined")module.exports=EK11_DE;
 /* Yedi Gök (Sieben Himmel) — V0.7.6 extra texts, German (V0.8.4). Same keys as ek2_tr.js; translated from the Turkish, "du", gender-neutral.
    1) Tomorrow's "Kurz gesagt": when tomorrow is selected, it starts with "Morgen …".
    2) Midnight note: between 00:00 and 05:00 a short note beside the date and "Gestern zeigen".
@@ -187,12 +202,12 @@ var EK2_DE={
  yarin:s=>String(s)
   .replace(/^Bevor der Tag (zu Ende geht|vorbei ist|endet|um ist), /,(m,v)=>`Morgen, bevor der Tag ${v}, `)
   .replace(/^Noch bevor der Tag (zu Ende geht|vorbei ist|endet|um ist), /,(m,v)=>`Morgen, noch bevor der Tag ${v}, `)
-  .replace(/(?<!\p{L})([Nn])och heute(?!\p{L})/gu,(m,n)=>n==="N"?"Gleich morgen":"gleich morgen")
-  .replace(/(?<!\p{L})([Hh])eute (Morgen|früh)(?!\p{L})/gu,(m,h)=>h==="H"?"Morgen früh":"morgen früh")
-  .replace(/(?<!\p{L})([Hh])eute (Abend|Nacht|Mittag|Nachmittag|Vormittag)(?!\p{L})/gu,(m,h,t)=>(h==="H"?"Morgen ":"morgen ")+t)
-  .replace(/(?<!\p{L})([Hh])eutig(e[nmrs]?)?(?!\p{L})/gu,(m,h,e)=>(h==="H"?"Morgig":"morgig")+(e||""))
-  .replace(/(?<!\p{L})([Hh])eute(?!\p{L})/gu,(m,h)=>h==="H"?"Morgen":"morgen")
-  .replace(/(?<!\p{L})([Dd])iesen Abend(?!\p{L})/gu,(m,d)=>d==="D"?"Morgen Abend":"morgen Abend"),
+  .replace(/(^|[^\p{L}])([Nn])och heute(?!\p{L})/gu,(m0,_p,...a)=>_p+((m,n)=>n==="N"?"Gleich morgen":"gleich morgen")(m0.slice(_p.length),...a))
+  .replace(/(^|[^\p{L}])([Hh])eute (Morgen|früh)(?!\p{L})/gu,(m0,_p,...a)=>_p+((m,h)=>h==="H"?"Morgen früh":"morgen früh")(m0.slice(_p.length),...a))
+  .replace(/(^|[^\p{L}])([Hh])eute (Abend|Nacht|Mittag|Nachmittag|Vormittag)(?!\p{L})/gu,(m0,_p,...a)=>_p+((m,h,t)=>(h==="H"?"Morgen ":"morgen ")+t)(m0.slice(_p.length),...a))
+  .replace(/(^|[^\p{L}])([Hh])eutig(e[nmrs]?)?(?!\p{L})/gu,(m0,_p,...a)=>_p+((m,h,e)=>(h==="H"?"Morgig":"morgig")+(e||""))(m0.slice(_p.length),...a))
+  .replace(/(^|[^\p{L}])([Hh])eute(?!\p{L})/gu,(m0,_p,...a)=>_p+((m,h)=>h==="H"?"Morgen":"morgen")(m0.slice(_p.length),...a))
+  .replace(/(^|[^\p{L}])([Dd])iesen Abend(?!\p{L})/gu,(m0,_p,...a)=>_p+((m,d)=>d==="D"?"Morgen Abend":"morgen Abend")(m0.slice(_p.length),...a)),
  /* app.html gyNot passes toLocaleDateString("de-…",{weekday,day,month}) → "Donnerstag, 17. Dezember" */
  gece:{not:d=>`Es ist schon nach Mitternacht; diese Deutung gilt für ${d}.`,dun:"Gestern zeigen"},
  olagan:{
@@ -230,7 +245,7 @@ return {
   kartRol:"Karte",
   kartEtiket:ad=>`Sternenkarte: ${ad}`,
   adsiz:"Deine Sternenkarte",
-  deg:{guc:"Kraft",caz:"Charme",zek:"Verstand",sez:"Intuition",san:"Glück",day:"Ausdauer"},
+  deg:{guc:"Kraft",caz:"Charme",zek:"Kommunikation",sez:"Intuition",san:"Glück",day:"Ausdauer"},
   pl:{"Güneş":"die Sonne","Ay":"der Mond","Merkür":"Merkur","Venüs":"Venus","Mars":"Mars","Jüpiter":"Jupiter","Satürn":"Saturn","Uranüs":"Uranus","Neptün":"Neptun","Plüton":"Pluto"},
   plIle:q=>({"Venüs":"Venus","Jüpiter":"Jupiter","Mars":"Mars","Satürn":"Saturn"})[q]||q,
   aci:{kavusum:"in Konjunktion mit",altmislik:"im Sextil zu",kare:"im Quadrat zu",ucgen:"im Trigon zu",karsit:"in Opposition zu"},
@@ -407,13 +422,13 @@ if(typeof module!=="undefined")module.exports=EK9_DE;
    Houses are written "dein 7. Haus" / "im 7. Haus" (the number arrives bare). Topic names arrive from lang_de TOPS and are used
    without an article ("im Bereich Liebe"), so their gender never matters. */
 var EK_DE=(function(){
-const TOPN={ask:"Liebe",is:"Arbeit",para:"Geld",sag:"Gesundheit",genel:"Der Tag"};
+const TOPN={ask:"Liebe",is:"Arbeit",para:"Geld",sag:"Energie",genel:"Der Tag"};
 const PN={"Güneş":"Sonne","Ay":"Mond","Merkür":"Merkur","Venüs":"Venus","Mars":"Mars","Jüpiter":"Jupiter","Satürn":"Saturn","Uranüs":"Uranus","Neptün":"Neptun","Plüton":"Pluto"};
 const pn=p=>PN[p]||p,cap=s=>{s=String(s);return s.charAt(0).toLocaleUpperCase("de")+s.slice(1)};
 /* past participle → present tense, for TX.bgChg in lang_de ("… ist ins 5. Haus gewechselt (…): …" → "… wechselt ins 5. Haus (…): …") */
 const PRES={gewechselt:"wechselt",gezogen:"zieht",gewandert:"wandert",gekommen:"kommt",gegangen:"geht",getreten:"tritt",eingetreten:"tritt … ein",betreten:"betritt",gerückt:"rückt",übergegangen:"geht … über"};
 const fut=s=>{s=String(s);const i=s.search(/ \(|: /),head=i<0?s:s.slice(0,i),tail=i<0?"":s.slice(i);
- const h2=head.replace(/(?<!\p{L})(ist|hat) (.+?) (gewechselt|gezogen|gewandert|gekommen|gegangen|eingetreten|getreten|betreten|gerückt|übergegangen)(?!\p{L})/u,(m,a,mid,pp)=>{const v=PRES[pp];return v.indexOf("…")<0?`${v} ${mid}`:`${v.split(" … ")[0]} ${mid} ${v.split(" … ")[1]}`});
+ const h2=head.replace(/(^|[^\p{L}])(ist|hat) (.+?) (gewechselt|gezogen|gewandert|gekommen|gegangen|eingetreten|getreten|betreten|gerückt|übergegangen)(?!\p{L})/u,(m0,_p,...a)=>_p+((m,a,mid,pp)=>{const v=PRES[pp];return v.indexOf("…")<0?`${v} ${mid}`:`${v.split(" … ")[0]} ${mid} ${v.split(" … ")[1]}`})(m0.slice(_p.length),...a));
  return h2+tail};
 return {
  /* A1 · daily reading: first, what changed today */
@@ -1146,8 +1161,8 @@ const NUM={1:["Anfang","Fang etwas Neues an, mach den ersten Schritt. Geh heute 
 22:["Baumeister","Denk groß, bau solide. Ein starker Tag, um das Fundament für einen langfristigen Plan zu legen.","Ein Monat für große Vorhaben. Eine starke Phase, um Dinge zu bauen, die bleiben.","Meisterjahr 22: ein Jahr, um Großes aufzubauen.","Meisterzahl 22: Baumeister, der große Werke errichtet."],
 33:["Lehrer","Teile und lehre. Wenn du jemandem weitergibst, was du weißt, tut es auch dir gut.","Ein Monat des Lehrens. Eine Phase, die wächst, je mehr du teilst.","Meisterjahr 33.","Meisterzahl 33: Lehre und Heilung."]};
 const PERS={ay:"Mondzeichen",yuk:"Aszendent",bati:"Westlich",vedik:"Vedisch",cin:"Chinesisch",japon:"Japanisch",num:"Numerologie",hepsi:"Alle Systeme"};
-const TOP={ask:"Liebe",is:"Arbeit",para:"Geld",sag:"Gesundheit und Energie"};
-const TOPS={ask:"Liebe",is:"Arbeit",para:"Geld",sag:"Gesundheit"};
+const TOP={ask:"Liebe",is:"Arbeit",para:"Geld",sag:"Energie"};
+const TOPS={ask:"Liebe",is:"Arbeit",para:"Geld",sag:"Energie"};
 /* 5 Stufen (1–5 Punkte), je 2–3 Sätze; der erste Satz steht auch allein, darum muss er für sich verständlich sein */
 const TLVL={
  ask:["In der Liebe liegt gerade etwas Spannung in der Luft. Empfindlichkeit, Missverständnisse und ein Gefühl von Distanz entstehen leicht. Heb große Gespräche und wichtige Entscheidungen für einen ruhigeren Tag auf; kleine, warme Gesten sagen jetzt mehr als viele Worte.",
@@ -1249,7 +1264,7 @@ const BRIEF={title:"Kurz gesagt",
  flat:"Kein Bereich sticht heraus; bleib bei deiner Routine und geh in kleinen Schritten voran.",
  days:(b,w)=>`Dein bester Tag ist ${fx(b)}${w?`, und am vorsichtigsten darfst du am ${fx(w)} sein`:""}.`,months:(b,w)=>`Deine besten Monate: ${b}${w?`; behutsamer angehen: ${w}`:""}.`};
 const UI={kinds:{gun:"Täglich",hafta:"Wöchentlich",ay:"Monatlich",yil:"Jährlich",dogum:"Geburtshoroskop"},
- yearMood:"Stimmung des Jahres",topics:"Liebe, Arbeit, Geld, Gesundheit",why:"Warum?",summary:"Zusammenfassung",best:"Am meisten Rückenwind",hard:"Behutsam angehen",bestDays:"Unterstützte Tage",hardDays:"Behutsame Tage",bestMonths:"Unterstützte Monate",hardMonths:"Behutsame Monate",
+ yearMood:"Stimmung des Jahres",topics:"Liebe, Arbeit, Geld, Energie",why:"Warum?",summary:"Zusammenfassung",best:"Am meisten Rückenwind",hard:"Behutsam angehen",bestDays:"Unterstützte Tage",hardDays:"Behutsame Tage",bestMonths:"Unterstützte Monate",hardMonths:"Behutsame Monate",
  monthly:"Monat für Monat",general:"Allgemein",showGeneral:"Auch die allgemeine Deutung zeigen",yearFx:"Die wichtigsten Einflüsse des Jahres",slow:"Langsame Planeten",eclipses:"Finsternisse",retro:"Rückläufigkeiten",sr:"Solarhoroskop (Geburtstagshoroskop)",prof:"Haus des Jahres (Profektion)",outer:"Große Transite",
  dasha:"Dasha-Perioden",goch:"Jupiter, Saturn und Rahu",yearPillar:"Die Jahressäule",luck:"10-Jahres-Glücksphase",monthPillars:"Monatssäulen",palYear:"Palast des Jahres",palMonths:"Paläste der Monate",pYear:"Dein persönliches Jahr",pMonths:"Persönliche Monate",
  noTimeYuk:s=>`Da keine Geburtszeit angegeben ist, wurde statt deines Aszendenten dein Sonnenzeichen ${s} verwendet.`,rangeY:"Das ganze Jahr",tpMood:t=>`Stimmung beim Thema ${cap(t)}`,
@@ -1572,7 +1587,7 @@ const PN={"Güneş":"Sonne","Ay":"Mond","Merkür":"Merkur","Venüs":"Venus","Mar
 const pn=p=>PN[p]||p;
 const SECS={harita:"Horoskop",yillar:"Nächste 3 Jahre",sayilar:"Zahlen",dogu:"Blick des Ostens",uyum:"Harmonie"};
 const SECD={harita:"Dein Geburtshoroskop, seine fünf Signaturen und dein Charakter, Schicht für Schicht",
- yillar:"Liebe, Arbeit, Geld und Gesundheit Jahr für Jahr; datierte Ereignisse und Tage für deinen Kalender",
+ yillar:"Liebe, Arbeit, Geld und Energie Jahr für Jahr; datierte Ereignisse und Tage für deinen Kalender",
  sayilar:"Lebenszyklus, persönliche Jahre, Kernzahlen und die Schicksalsmatrix",
  dogu:"Die Jahre, in denen vier Systeme zusammentreffen, BaZi, dein vedisches Horoskop und Neun-Sterne-Ki",
  uyum:"Wie gut du mit einem anderen Profil harmonierst: der gemeinsame Wert aus sieben Systemen, westliche Synastrie, die 36 vedischen Punkte, China, Neun-Sterne-Ki und Numerologie"};
@@ -2119,7 +2134,7 @@ dom:{
  tnav_sozluk:"Kartenlexikon",
  tnav_gecmis:"Verlauf",
  tnav_album:"Kartenalbum",
- step_1_tv_fal:"1 · Deine Frage?",
+ step_1_tv_fal:"1 · Was möchtest du die Karten fragen?",
  tq_placeholder:"Schreib deine Frage oder lass das Feld leer. Die Karten sprechen auch ohne Frage.",
  tqs_sum:"Beispielfragen",
  step_2_tv_fal:"2 · Legung",
@@ -2224,7 +2239,7 @@ dom:{
  topics_ask:"Liebe",
  topics_is:"Beruf",
  topics_para:"Geld",
- topics_sag:"Gesundheit",
+ topics_sag:"Energie",
  out_empty:"Gib links deine Daten ein und drück auf <b>Deutung zeigen</b>. Zum Ausprobieren nimm den Knopf <b>Beispiel: Deniz</b>. Sobald du einmal gelesen hast, passt sich die Deutung sofort an, wenn du Zeitraum oder Sicht änderst.",
  footer:"Astrologie und Numerologie sind symbolische Systeme; diese Deutungen sind zur Unterhaltung und zum Nachdenken über dich selbst gedacht. Der Bereich Gesundheit ist keine medizinische Vorhersage. Rechenkern: Astronomy Engine (MIT-Lizenz, Don Cross). Städtedaten: GeoNames (CC BY 4.0). Weltkarte: Natural Earth (gemeinfrei). Mondstationen, die sieben Himmel und das Tefviz-name: Erzurumlu İbrahim Hakkı, Marifetname (1757, gemeinfrei); die Erläuterungen sind neu geschrieben. Geschichten der Sternzeichen: neu erzählt nach den alten Überlieferungen von Aratos, Eratosthenes und Hyginus. Tropischer Tierkreis, Placidus-Häuser (Porphyry innerhalb des Polarkreises), wahrer Mondknoten. Zeitzonen und Sommerzeit-Verlauf stammen aus der Zeitzonen-Datenbank des Browsers. Tarotbilder: das Rider–Waite–Smith-Deck, 1909, gezeichnet von Pamela Colman Smith (gemeinfrei; Scans von Steve P., steve-p.org). Hintergründe, Kartenrückseite und Symbol: mit KI erstellt.",
  totop_label:"Nach oben",
@@ -2384,7 +2399,7 @@ mob:{
  /* bottom tabs (keep short: five tabs on a 320 px screen) */
  tab:{ana:"Start",yorum:"Deutung",tarot:"Tarot",profil:"Profil",paylas:"Teilen"},
  /* screen titles (keep the order of the screens) */
- T:{ana:"Yedi Gök",zaman:"Wann?",aci:"Welche Sicht?",konu:"Welches Thema?",yorum:"Deutung",tmenu:"Tarot",tsoru:"Deine Frage",tacilim:"Legung",tkonu:"Thema",tdeste:"Wähle deine Karten",tfal:"Deine Legung",tsenin:"Deine Karten",tsozluk:"Kartenlexikon",tgecmis:"Frühere Legungen",profil:"Profil",paylas:"Teilen",rapor:"Himmelsbericht",gun:"Rad des Tages",talbum:"Dein Kartenalbum",tut:"Finsternisse",kut:"Bibliothek"},
+ T:{ana:"Yedi Gök",zaman:"Wann?",aci:"Welche Sicht?",konu:"Welches Thema?",yorum:"Deutung",tmenu:"Tarot",tsoru:"Was möchtest du die Karten fragen?",tacilim:"Legung",tkonu:"Thema",tdeste:"Wähle deine Karten",tfal:"Deine Legung",tsenin:"Deine Karten",tsozluk:"Kartenlexikon",tgecmis:"Frühere Legungen",profil:"Profil",paylas:"Teilen",rapor:"Himmelsbericht",gun:"Rad des Tages",talbum:"Dein Kartenalbum",tut:"Finsternisse",kut:"Bibliothek"},
  /* reading steps */
  needP:"Für Deutungen brauchst du zuerst deine Geburtsdaten.",
  profOlustur:"Profil anlegen",

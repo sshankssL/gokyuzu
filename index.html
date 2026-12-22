@@ -95,13 +95,16 @@ html[lang=de] .pc b,html[lang=de] .pc span,html[lang=de] .tsgrid button,html[lan
 .tph{display:flex;justify-content:space-between;align-items:center;gap:8px}.tph b{font-size:17px}.tozet{background:var(--card,rgba(255,255,255,.04));border-radius:14px;padding:12px 14px;margin:0 0 12px}.tozet p{margin:.4em 0}.tnotiz{display:block;color:var(--mute);font-style:italic}.tnot textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border-radius:10px;resize:vertical}.tkgr{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}.tkh{font-size:11px;text-align:center;color:var(--mute)}.tkg{min-height:44px;border-radius:8px;padding:2px;text-align:center;font-size:11px;background:rgba(127,127,127,.06)}.tkg.e{background:none}.tkg span{display:block;color:var(--mute)}.tkg small{display:block;font-size:9px;line-height:1.1;overflow:hidden;text-overflow:ellipsis}.tkim{width:26px;height:auto;display:block;margin:1px auto;border-radius:3px}.tkim.rev{transform:rotate(180deg)}.tph .eq{font-size:13px;font-weight:400;color:var(--mute);margin-left:4px}
 #out .tpc p{margin:6px 0 4px;font-size:15px}
 .tpc small{display:block;color:var(--mute);font-size:13px;line-height:1.4;margin-top:3px}
+/* V0.9.3: karşı görüş (kaynağının adıyla) ve Fal bak yardım metni */
+.tpc small.karsi{font-style:italic}
+.tqyard{color:var(--mute);font-size:14px;line-height:1.4;margin:6px 2px 4px}
 #out .note,.note{color:var(--mute);font-size:13px}
 .rs li{margin-bottom:10px}.rs .x{display:block;color:var(--mute);font-size:15px;line-height:1.5;margin-top:2px}.rs li.up::marker{content:"▲  ";color:var(--ok)}.rs li.dn::marker{content:"▼  ";color:var(--coral)}
 details.gen{margin-top:24px;border-top:1px solid var(--line);padding-top:12px}details.gen>summary{cursor:pointer;color:var(--lilac);font-size:15px;min-height:44px;display:flex;align-items:center}
 .mt td,.mt th{padding:6px 8px}
 .chip.add{border-style:dashed;color:var(--mute)}.chip.add[aria-pressed=true]{background:var(--well);color:var(--ink);border-color:var(--lilac);border-style:solid}
 .profs{margin-bottom:4px}
-.btn.warn{color:var(--coral);border-color:color-mix(in srgb,var(--coral) 50%,var(--line))}
+.btn.warn{color:var(--coral);border-color:var(--coral);border-color:color-mix(in srgb,var(--coral) 50%,var(--line))}
 .okmsg{color:var(--ok);font-size:14px;min-height:1em;margin-top:8px}
 .qp{margin-bottom:16px}.qh{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}.qh .t{font:700 20px "Cormorant Garamond",serif}.qh #qname{color:var(--mute);font-size:14px;flex:1}
 .lnk{background:none;border:0;color:var(--lilac);font:15px Literata,serif;cursor:pointer;min-height:44px;padding:0 4px}
@@ -286,7 +289,7 @@ html.m .ms>.panel{margin-bottom:12px}
 .mwelcome h2{margin-bottom:6px}.mwelcome p{margin:0 0 4px;color:var(--mute)}
 .mtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 12px}
 .mtiles button{min-height:104px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:15px Literata,serif;text-align:left;cursor:pointer;transition:transform .12s,border-color .18s}
-.mtiles .wide{grid-column:1/-1;min-height:0;border-color:color-mix(in srgb,var(--coral) 45%,var(--line))}
+.mtiles .wide{grid-column:1/-1;min-height:0;border-color:var(--line);border-color:color-mix(in srgb,var(--coral) 45%,var(--line))}
 .mtiles button:active{transform:scale(.97);border-color:var(--lilac)}
 .mtiles i{display:block;margin-bottom:6px;font-style:normal;font-family:var(--sym);font-size:23px;color:var(--coral);line-height:1}
 .mtiles b{display:block;font-size:16.5px}.mtiles span{display:block;margin-top:3px;color:var(--mute);font-size:13.5px;line-height:1.35}
@@ -298,7 +301,7 @@ html.m .totop{bottom:calc(78px + env(safe-area-inset-bottom))}
 html.m #out{margin-top:0!important}
 .mscreens{overflow-x:clip}
 html.m{overflow-x:hidden}
-.minst{border-color:color-mix(in srgb,var(--lilac) 45%,var(--line))}.minst>b{display:block;font:700 20px "Cormorant Garamond",serif}.mhome>.panel{margin-bottom:12px}.minst p{margin:4px 0 2px;color:var(--mute);font-size:15px}.minst .btns{margin-top:10px;align-items:center}
+.minst{border-color:var(--line);border-color:color-mix(in srgb,var(--lilac) 45%,var(--line))}.minst>b{display:block;font:700 20px "Cormorant Garamond",serif}.mhome>.panel{margin-bottom:12px}.minst p{margin:4px 0 2px;color:var(--mute);font-size:15px}.minst .btns{margin-top:10px;align-items:center}
 html.m .tdeck{overflow-x:auto;overflow-y:hidden;margin:6px -20px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 html.m .tdeck::-webkit-scrollbar{display:none}
 .mhint{margin:6px 0 0;color:var(--mute);font-size:14px;text-align:center}
@@ -372,15 +375,15 @@ html.gz-melek .gang,html.gz-aytakvim .gcals,html.gz-menzil .gmz,html.gz-renk .gc
 .rp th,.rp td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .rp th{color:var(--mute);font-weight:600;font-size:14px}
 .rp .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.rp tr.cur td{background:color-mix(in srgb,var(--coral) 12%,transparent)}
+.rp tr.cur td{background:transparent;background:color-mix(in srgb,var(--coral) 12%,transparent)}
 .rp .score{display:grid;grid-template-columns:5.5em repeat(3,minmax(0,1fr));gap:6px}
 .rp .conv{display:grid;grid-template-columns:5em repeat(7,minmax(0,1fr));gap:6px;min-width:680px}
 .rp .score>div,.rp .conv>div{border-radius:10px;padding:10px 9px;font-size:14.5px;line-height:1.3;overflow-wrap:break-word}
 .rp .ch{text-align:center;font:700 24px "Cormorant Garamond",serif!important;padding:4px!important}
 .rp .rh{font-weight:600;color:var(--mute);display:flex;align-items:center;padding-left:0!important}
-.rp .zp{background:color-mix(in srgb,var(--earth) 30%,var(--panel))}
-.rp .zm{background:color-mix(in srgb,var(--lilac) 18%,var(--panel))}
-.rp .zc{background:color-mix(in srgb,var(--coral) 42%,var(--panel))}
+.rp .zp{background:var(--panel);background:color-mix(in srgb,var(--earth) 30%,var(--panel))}
+.rp .zm{background:var(--panel);background:color-mix(in srgb,var(--lilac) 18%,var(--panel))}
+.rp .zc{background:var(--panel);background:color-mix(in srgb,var(--coral) 42%,var(--panel))}
 .rp .legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mute);margin-top:10px}
 .rp .sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
 .rp .yband{margin-top:34px}.rp .yh{border-top:2px solid var(--coral);padding-top:20px;margin-bottom:10px}.rp .yh h2{margin:0 0 10px}
@@ -390,14 +393,14 @@ html.gz-melek .gang,html.gz-aytakvim .gcals,html.gz-menzil .gmz,html.gz-renk .gc
 .rp .dl li{padding:8px 0;border-top:1px solid var(--line);font-size:16px}
 .rp .dl li b{color:var(--coral);font-weight:600}
 .rp .bm{font-size:14.5px;color:var(--mute);margin:10px 0 0}
-.rp .do{margin:12px 0 8px;font-size:15.5px;background:color-mix(in srgb,var(--earth) 14%,var(--panel));border-radius:10px;padding:10px 12px}
+.rp .do{margin:12px 0 8px;font-size:15.5px;background:var(--panel);background:color-mix(in srgb,var(--earth) 14%,var(--panel));border-radius:10px;padding:10px 12px}
 .rp .kd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:10px}
 .rp .kd div{border-left:2px solid var(--coral);padding:4px 0 4px 12px}
 .rp .kd b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1.15}
 .rp .kd span{font-size:15px;color:var(--mute)}
 .rp .bandwrap{position:relative;padding-top:30px}
 .rp .seg{display:flex;border-radius:12px;overflow:hidden}
-.rp .seg>div{padding:10px 10px;border-right:2px solid var(--bg);overflow:hidden;white-space:nowrap;background:color-mix(in srgb,var(--lilac) 18%,var(--panel))}
+.rp .seg>div{padding:10px 10px;border-right:2px solid var(--bg);overflow:hidden;white-space:nowrap;background:var(--panel);background:color-mix(in srgb,var(--lilac) 18%,var(--panel))}
 .rp .seg>div:last-child{border-right:0}
 .rp .seg span{display:block;font-size:12.5px;color:var(--ink);text-overflow:ellipsis;overflow:hidden}
 .rp .seg b{display:block;font-size:14px}
@@ -409,7 +412,7 @@ html.gz-melek .gang,html.gz-aytakvim .gcals,html.gz-menzil .gmz,html.gz-renk .gc
 .rp .py{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
 .rp .py>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 2px;text-align:center}
 .rp .py .y{font-size:13px;color:var(--mute)}.rp .py .v{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:700;line-height:1.1}.rp .py .w{font-size:12.5px;color:var(--mute);line-height:1.2}
-.rp .py .cur,.rp .tarot .cur{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 16%,var(--panel))}
+.rp .py .cur,.rp .tarot .cur{border-color:var(--coral);background:var(--panel);background:color-mix(in srgb,var(--coral) 16%,var(--panel))}
 .rp .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:14px}
 .rp .num{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;break-inside:avoid}
 .rp .num .t{font-weight:600;margin:6px 0 2px}.rp .num p{font-size:15.5px;color:var(--mute);margin:0}
@@ -552,7 +555,7 @@ body.rpdoc .rtabs{position:sticky;top:0;z-index:5}
 .tdesc{margin-top:12px!important}
 .tsafe{border-left:3px solid var(--coral);padding-left:10px}
 .tmap{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);margin:4px 0 8px;background:#14233a}
-.thook{background:linear-gradient(135deg,color-mix(in srgb,#f3d27a 14%,var(--panel)),var(--panel) 60%);border-color:color-mix(in srgb,#f3d27a 40%,var(--line))}
+.thook{background:linear-gradient(135deg,var(--panel),var(--panel) 60%);background:linear-gradient(135deg,color-mix(in srgb,#f3d27a 14%,var(--panel)),var(--panel) 60%);border-color:var(--line);border-color:color-mix(in srgb,#f3d27a 40%,var(--line))}
 .tst{margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.07)}
 .tst:first-of-type{border-top:0;padding-top:0}
 article.tst h4{margin-top:4px}
@@ -563,7 +566,7 @@ details.tst p{margin-top:8px}
 .tlist li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)}
 .tlist .tic{font-size:20px}
 .tlist small{color:var(--mute);font-size:14px;white-space:nowrap}
-.ttoday{background:color-mix(in srgb,#f3d27a 8%,transparent);border-radius:12px;padding:6px 14px 14px;border:1px solid color-mix(in srgb,#f3d27a 35%,var(--line))}
+.ttoday{background:transparent;background:color-mix(in srgb,#f3d27a 8%,transparent);border-radius:12px;padding:6px 14px 14px;border:1px solid var(--line);border:1px solid color-mix(in srgb,#f3d27a 35%,var(--line))}
 .gmz h3 small{font:15px Literata,serif;color:var(--mute)}
 .gmzl{list-style:none;margin:0 0 10px;padding:0}
 .gmzl li{padding:4px 0}
@@ -595,7 +598,7 @@ details.tst p{margin-top:8px}
 .kpoem i{color:var(--mute)}
 .kmz{margin:0 0 10px;padding-left:22px}
 .kmz li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}
-.kgok{margin:10px 0 0;padding:10px 12px;border-left:3px solid #f3d27a;background:color-mix(in srgb,#f3d27a 7%,transparent);border-radius:0 10px 10px 0;font-size:15.5px;line-height:1.5}
+.kgok{margin:10px 0 0;padding:10px 12px;border-left:3px solid #f3d27a;background:transparent;background:color-mix(in srgb,#f3d27a 7%,transparent);border-radius:0 10px 10px 0;font-size:15.5px;line-height:1.5}
 .kgok b{display:block;color:#f3d27a;font-size:14px;letter-spacing:.03em;margin-bottom:2px}
 .kgok p{margin:0 0 4px}
 .ktef{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--well)}
@@ -605,7 +608,7 @@ details.tst p{margin-top:8px}
 .ktef p{margin:0 0 6px}
 @media(max-width:600px){.kbody{padding-left:0}.kitem summary{grid-template-columns:28px minmax(0,1fr)}.kok{grid-column:2}}
 /* V0.7.4 gezegen hikâyesi kutusu */
-.kgez{margin:10px 0 6px;padding:10px 12px;border-left:3px solid #9cc3ff;background:color-mix(in srgb,#9cc3ff 8%,transparent);border-radius:0 10px 10px 0;font-size:15.5px;line-height:1.5}
+.kgez{margin:10px 0 6px;padding:10px 12px;border-left:3px solid #9cc3ff;background:transparent;background:color-mix(in srgb,#9cc3ff 8%,transparent);border-radius:0 10px 10px 0;font-size:15.5px;line-height:1.5}
 .kgez b{display:block;color:#9cc3ff;font-size:14px;letter-spacing:.03em;margin-bottom:2px}
 .kgez p{margin:0 0 4px}
 .tpc .kgez{font-size:14.5px}
@@ -631,7 +634,7 @@ html.mread-on,html.mread-on body{overflow:hidden}
 .mdavet b{font-weight:600;font-size:16.5px}
 .gynot{margin:0 0 12px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;font-size:15px;color:var(--mute)}
 .gynot .lnk{margin-left:6px}
-.olg{margin:10px 0 4px;padding:8px 12px;border-left:3px solid var(--ok);background:color-mix(in srgb,var(--ok) 7%,transparent);border-radius:0 10px 10px 0;font-size:15.5px}
+.olg{margin:10px 0 4px;padding:8px 12px;border-left:3px solid var(--ok);background:transparent;background:color-mix(in srgb,var(--ok) 7%,transparent);border-radius:0 10px 10px 0;font-size:15.5px}
 .olg b{color:var(--ok);font-weight:600}
 @media(max-width:600px){.kmasal{grid-template-columns:28px minmax(0,1fr)}.kmasal .kok{grid-column:2}.mrtxt p{font-size:18.5px;line-height:1.85}.mrin{padding:16px 18px 56px}}
 </style>
@@ -654,7 +657,7 @@ html[data-tema="C"] .acilis{--ac-zemin:#0a1416;--ac-isik:#16393d;--ac-altin:#e8b
 .acbas{text-align:center;opacity:0;animation:acYan .4s ease-out .55s forwards}
 .acbas b{display:block;font:600 clamp(28px,8vw,38px) Georgia,"Times New Roman",serif;letter-spacing:.12em;color:var(--ac-altin)}
 .acgec{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;min-height:44px;min-width:44px;padding:8px 16px;border-radius:22px;
- background:#0009;color:var(--yk-ink);border:1px solid color-mix(in srgb,var(--ac-altin) 55%,transparent);font:15px system-ui,sans-serif;cursor:pointer}
+ background:#0009;color:var(--yk-ink);border:1px solid var(--ac-altin);border:1px solid color-mix(in srgb,var(--ac-altin) 55%,transparent);font:15px system-ui,sans-serif;cursor:pointer}
 .acgec:focus-visible{outline:2px solid var(--ac-altin);outline-offset:2px}
 @keyframes acYan{to{opacity:1}}
 @keyframes acHilal{to{opacity:1;transform:scale(1)}}
@@ -800,7 +803,7 @@ html[data-tema="C"]{
 
 /* ---- 3. Eski adlar yeni rollere bağlanır (önceki kurallar temayı böyle alır) ---- */
 :root,html[data-tema]{
- --bg:var(--ys-zemin);--panel:color-mix(in srgb,var(--ys-yuzey) 94%,transparent);--well:color-mix(in srgb,var(--ys-yuzey2) 88%,transparent);
+ --bg:var(--ys-zemin);--panel:var(--ys-yuzey);--well:var(--ys-yuzey2);
  --line:var(--ys-cizgi);--ink:var(--ys-metin);--mute:var(--ys-metin2);--lilac:var(--ys-vurgu);--coral:var(--ys-altin);--ok:var(--ys-olumlu);--air:var(--ys-vurgu);
 }
 html[data-tema]{background:var(--ys-html)}
@@ -808,9 +811,9 @@ body::before{background:var(--sky-img) center/cover no-repeat,var(--ys-yildiz1),
 html[data-mode=tarot] body::before{background:var(--tarot-img) center/cover no-repeat,var(--ys-yildiz1),var(--ys-gok-tarot)}
 
 /* ---- 4. Eski sabit renklerin temalı karşılıkları ---- */
-.list button[aria-selected=true],.list button:hover{background:color-mix(in srgb,var(--ys-vurgu) 14%,var(--ys-yuzey2))}
-.pc[aria-pressed=true]{background:color-mix(in srgb,var(--ys-altin) 13%,var(--ys-yuzey2))}
-.brief{background:linear-gradient(135deg,color-mix(in srgb,var(--ys-yuzey) 82%,var(--ys-vurgu) 8%),var(--ys-yuzey));border-left-color:var(--ys-altin)}
+.list button[aria-selected=true],.list button:hover{background:var(--ys-yuzey2);background:color-mix(in srgb,var(--ys-vurgu) 14%,var(--ys-yuzey2))}
+.pc[aria-pressed=true]{background:var(--ys-yuzey2);background:color-mix(in srgb,var(--ys-altin) 13%,var(--ys-yuzey2))}
+.brief{background:linear-gradient(135deg,var(--ys-yuzey),var(--ys-yuzey));background:linear-gradient(135deg,color-mix(in srgb,var(--ys-yuzey) 82%,var(--ys-vurgu) 8%),var(--ys-yuzey));border-left-color:var(--ys-altin)}
 section.whole{background:var(--ys-yuzey)}
 .err{color:var(--ys-uyari)}
 input,select,textarea{border-color:var(--ys-cizgi-g)}
@@ -818,9 +821,9 @@ input,select,textarea{border-color:var(--ys-cizgi-g)}
 .btn.main:focus-visible{outline-color:var(--ys-metin)}
 .btn{border-color:var(--ys-cizgi-g)}
 :focus-visible{outline-color:var(--ys-altin)}
-.mtabs{background:color-mix(in srgb,var(--ys-zemin) 94%,transparent)}
-.mbar{background:color-mix(in srgb,var(--ys-zemin) 90%,transparent)}
-html.m[data-mode=tarot] .mbar{background:color-mix(in srgb,var(--ys-zemin) 90%,transparent)}
+.mtabs{background:var(--ys-zemin);background:color-mix(in srgb,var(--ys-zemin) 94%,transparent)}
+.mbar{background:var(--ys-zemin);background:color-mix(in srgb,var(--ys-zemin) 90%,transparent)}
+html.m[data-mode=tarot] .mbar{background:var(--ys-zemin);background:color-mix(in srgb,var(--ys-zemin) 90%,transparent)}
 
 /* ---- 5. İkonlar (SVG, tek elden; src/ikon.js) ---- */
 .ys-ik{width:1.25em;height:1.25em;flex:none;display:inline-block;vertical-align:-.25em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -847,26 +850,26 @@ button.ys-kart:active{transform:scale(.98);border-color:var(--ys-vurgu)}
 .ys-kart .ys-kb .ys-ik{color:var(--ys-altin)}
 .ys-kart .ys-kt{display:block;font:600 var(--ys-y-l)/1.25 var(--ys-metin-yazi);color:var(--ys-metin)}
 .ys-kart .ys-ka{display:block;margin-top:var(--ys-b1);font-size:var(--ys-y-s);line-height:1.4;color:var(--ys-metin2)}
-.ys-kart.buyuk{border-radius:var(--ys-k-xl);padding:var(--ys-b5);box-shadow:var(--ys-parlama);border-color:color-mix(in srgb,var(--ys-altin) 45%,var(--ys-cizgi));
- background:radial-gradient(ellipse 90% 70% at 100% 0%,color-mix(in srgb,var(--ys-altin) 9%,transparent),transparent 70%),var(--ys-yuzey)}
+.ys-kart.buyuk{border-radius:var(--ys-k-xl);padding:var(--ys-b5);box-shadow:var(--ys-parlama);border-color:var(--ys-cizgi);border-color:color-mix(in srgb,var(--ys-altin) 45%,var(--ys-cizgi));
+ background:radial-gradient(ellipse 90% 70% at 100% 0%,transparent,transparent 70%),var(--ys-yuzey);background:radial-gradient(ellipse 90% 70% at 100% 0%,color-mix(in srgb,var(--ys-altin) 9%,transparent),transparent 70%),var(--ys-yuzey)}
 
 /* ---- 8. Durumlar: boş, yükleniyor, hata ---- */
 .ys-durum{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--ys-b2);padding:var(--ys-b7) var(--ys-b5);border:1px dashed var(--ys-cizgi);border-radius:var(--ys-k-l);color:var(--ys-metin2)}
 .ys-durum .ys-ik{width:36px;height:36px;color:var(--ys-vurgu)}
 .ys-durum b{color:var(--ys-metin);font:600 var(--ys-y-l)/1.3 var(--ys-metin-yazi)}
 .ys-durum p{margin:0;max-width:34ch}
-.ys-durum.hata{border-style:solid;border-color:color-mix(in srgb,var(--ys-uyari) 55%,var(--ys-cizgi))}
+.ys-durum.hata{border-style:solid;border-color:var(--ys-uyari);border-color:color-mix(in srgb,var(--ys-uyari) 55%,var(--ys-cizgi))}
 .ys-durum.hata .ys-ik{color:var(--ys-uyari)}
-.ys-cark{width:30px;height:30px;border-radius:50%;border:3px solid color-mix(in srgb,var(--ys-vurgu) 30%,transparent);border-top-color:var(--ys-altin);animation:ys-don 1s linear infinite}
+.ys-cark{width:30px;height:30px;border-radius:50%;border:3px solid transparent;border:3px solid color-mix(in srgb,var(--ys-vurgu) 30%,transparent);border-top-color:var(--ys-altin);animation:ys-don 1s linear infinite}
 @keyframes ys-don{to{transform:rotate(360deg)}}
-.ys-iskelet{border-radius:var(--ys-k-s);background:linear-gradient(90deg,var(--ys-yuzey) 25%,color-mix(in srgb,var(--ys-metin) 8%,var(--ys-yuzey)) 50%,var(--ys-yuzey) 75%);background-size:200% 100%;animation:ys-isil 1.4s ease-in-out infinite;min-height:14px}
+.ys-iskelet{border-radius:var(--ys-k-s);background:linear-gradient(90deg,var(--ys-yuzey) 25%,var(--ys-yuzey) 50%,var(--ys-yuzey) 75%);background:linear-gradient(90deg,var(--ys-yuzey) 25%,color-mix(in srgb,var(--ys-metin) 8%,var(--ys-yuzey)) 50%,var(--ys-yuzey) 75%);background-size:200% 100%;animation:ys-isil 1.4s ease-in-out infinite;min-height:14px}
 @keyframes ys-isil{from{background-position:100% 0}to{background-position:-100% 0}}
 /* eski boş kutular (.empty) aynı görünüme: üstte ince yıldız ikonu */
 .empty{border-color:var(--ys-cizgi);border-radius:var(--ys-k-l)}
 .empty::before{content:"";display:block;width:34px;height:34px;margin:0 auto 10px;background:var(--ys-vurgu);
  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.8 5.6H19.6l-4.7 3.4 1.8 5.6L12 14.2 7.3 17.6l1.8-5.6L4.4 8.6h5.8z'/%3E%3C/svg%3E") center/contain no-repeat;
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.8 5.6H19.6l-4.7 3.4 1.8 5.6L12 14.2 7.3 17.6l1.8-5.6L4.4 8.6h5.8z'/%3E%3C/svg%3E") center/contain no-repeat}
-#dildurum.pd:not(.hata)::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ys-vurgu) 30%,transparent);border-top-color:var(--ys-altin);animation:ys-don 1s linear infinite}
+#dildurum.pd:not(.hata)::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border-radius:50%;border:2px solid transparent;border:2px solid color-mix(in srgb,var(--ys-vurgu) 30%,transparent);border-top-color:var(--ys-altin);animation:ys-don 1s linear infinite}
 #dildurum.hata{color:var(--ys-uyari)}
 
 /* ---- 9. Telefon: alt sekmeler ve üst çubuk (SVG ikon) ---- */
@@ -897,8 +900,8 @@ button.ys-kart:active{transform:scale(.98);border-color:var(--ys-vurgu)}
 .ypuan b small{font-size:.5em;color:var(--ys-metin2);font-weight:600;margin-left:2px}
 .ypuan span{display:block;font-size:var(--ys-y-xs);color:var(--ys-metin2);margin-top:2px}
 .ynok{display:flex;gap:5px;justify-content:flex-end;margin-top:6px}
-.ynok i{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--ys-metin) 18%,transparent)}
-.ynok i.on{background:var(--ys-altin);box-shadow:0 0 8px color-mix(in srgb,var(--ys-altin) 55%,transparent)}
+.ynok i{width:9px;height:9px;border-radius:50%;background:transparent;background:color-mix(in srgb,var(--ys-metin) 18%,transparent)}
+.ynok i.on{background:var(--ys-altin);box-shadow:0 0 8px var(--ys-altin);box-shadow:0 0 8px color-mix(in srgb,var(--ys-altin) 55%,transparent)}
 .ybugun .brief{background:none;border:0;padding:0;margin:0}
 .ybugun .brief>b{display:none}
 .ybugun .brief p{font-size:var(--ys-y-m);line-height:1.6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
@@ -948,7 +951,7 @@ html.ykvar,html.ykvar body{overflow:hidden}
 .ykar .ykkap{width:100%;max-width:480px;margin:auto 0;padding:var(--ys-b4) 0 var(--ys-b6);display:flex;flex-direction:column;gap:var(--ys-b4)}
 .ykilerle{display:flex;align-items:center;gap:var(--ys-b3)}
 .ykilerle ol{display:flex;gap:6px;flex:1;margin:0;padding:0;list-style:none}
-.ykilerle li{flex:1;height:4px;border-radius:2px;background:color-mix(in srgb,var(--ys-metin) 16%,transparent)}
+.ykilerle li{flex:1;height:4px;border-radius:2px;background:transparent;background:color-mix(in srgb,var(--ys-metin) 16%,transparent)}
 .ykilerle li.on{background:var(--ys-altin)}
 .ykilerle span{flex:none;font-size:var(--ys-y-s);color:var(--ys-metin2);font-variant-numeric:tabular-nums}
 .ykilerle .ykgeri{flex:none;width:var(--ys-dokun);height:var(--ys-dokun);display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:none;color:var(--ys-metin);cursor:pointer}
@@ -964,7 +967,7 @@ html.ykvar,html.ykvar body{overflow:hidden}
 .ykdeger li b{display:block;color:var(--ys-metin);font-size:15px;margin-bottom:2px}
 .ykdiller{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ys-b2)}
 .ykdiller button,.ykilgi button{display:flex;align-items:center;justify-content:space-between;gap:var(--ys-b3);min-height:54px;padding:var(--ys-b2) var(--ys-b4);border-radius:var(--ys-k-l);border:1px solid var(--ys-cizgi);background:var(--ys-yuzey);color:var(--ys-metin);font:600 17px/1.3 var(--ys-metin-yazi);cursor:pointer;text-align:left}
-.ykdiller button[aria-pressed=true],.ykilgi button[aria-pressed=true]{border-color:var(--ys-altin);box-shadow:0 0 0 1px var(--ys-altin);background:color-mix(in srgb,var(--ys-altin) 8%,var(--ys-yuzey))}
+.ykdiller button[aria-pressed=true],.ykilgi button[aria-pressed=true]{border-color:var(--ys-altin);box-shadow:0 0 0 1px var(--ys-altin);background:var(--ys-yuzey);background:color-mix(in srgb,var(--ys-altin) 8%,var(--ys-yuzey))}
 .ykdiller button .ys-ik{color:var(--ys-altin);visibility:hidden}
 .ykdiller button[aria-pressed=true] .ys-ik{visibility:visible}
 .ykilgi{display:flex;flex-direction:column;gap:var(--ys-b2)}
@@ -1019,9 +1022,9 @@ html[data-tema="C"]{
 html[data-tema="B"] body::before,html[data-tema="C"] body::before{background:var(--sky-img) center/cover no-repeat,var(--ys-boya);background-blend-mode:luminosity,normal}
 html[data-tema="B"][data-mode=tarot] body::before,html[data-tema="C"][data-mode=tarot] body::before{background:var(--tarot-img) center/cover no-repeat,var(--ys-boya-tarot);background-blend-mode:luminosity,normal}
 /* Üst çubuk ve alt sekme çubuğu temanın zemininden, tarotta da aynı (eskiden bordo gök arkadan sızıyordu) */
-html.m .mtabs,html.m .mbar,html.m[data-mode=tarot] .mbar,html.m[data-mode=tarot] .mtabs{background:color-mix(in srgb,var(--ys-zemin) 97%,var(--ys-vurgu) 3%);border-color:var(--ys-cizgi)}
+html.m .mtabs,html.m .mbar,html.m[data-mode=tarot] .mbar,html.m[data-mode=tarot] .mtabs{background:var(--ys-zemin);background:color-mix(in srgb,var(--ys-zemin) 97%,var(--ys-vurgu) 3%);border-color:var(--ys-cizgi)}
 /* A3: Günün kartı küçük resmi (çekilmeden önce destenin sırtı, çekilince kartın yüzü) */
-.ykartk{width:40px;height:66px;object-fit:cover;border-radius:5px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--ys-altin) 35%,transparent)}
+.ykartk{width:40px;height:66px;object-fit:cover;border-radius:5px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.45),0 0 0 1px transparent;box-shadow:0 2px 8px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--ys-altin) 35%,transparent)}
 .ykartk.ters{transform:rotate(180deg)}
 /* A4: Programla odaklanan başlıklarda çerçeve yok (klavyeyle gezinmede düğmelerin çerçevesi yerinde) */
 h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus,h1[tabindex="-1"]:focus-visible,h2[tabindex="-1"]:focus-visible,h3[tabindex="-1"]:focus-visible{outline:none}
@@ -1054,12 +1057,12 @@ html.m #tasikart{display:none} /* V0.9.1: telefonda taşıma kartı yalnız ana 
 
 /* ── §20 V0.9.1.3: yıllık yorum hesaplanırken (dokununca hemen) ─────────── */
 .ys-durum.yhesap{margin:var(--ys-b4) 0;border-style:solid}
-.yspin{width:28px;height:28px;border-radius:50%;border:3px solid color-mix(in srgb,var(--ys-altin) 22%,transparent);border-top-color:var(--ys-altin);animation:yspin 1s linear infinite}
+.yspin{width:28px;height:28px;border-radius:50%;border:3px solid transparent;border:3px solid color-mix(in srgb,var(--ys-altin) 22%,transparent);border-top-color:var(--ys-altin);animation:yspin 1s linear infinite}
 @keyframes yspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.yspin{animation:none}}
 
 /* ── §21 V0.9.1.3: Yazı boyu Ayarlar'ın en üstünde; büyük yazıda (A+, zoom) dar ekran kuralları ─────────── */
-#ayar .ay-yazi{margin:0 0 var(--ys-b4);padding:var(--ys-b3) var(--ys-b4);background:var(--ys-yuzey);border:1px solid color-mix(in srgb,var(--ys-altin) 40%,var(--ys-cizgi));border-radius:var(--ys-k-l)}
+#ayar .ay-yazi{margin:0 0 var(--ys-b4);padding:var(--ys-b3) var(--ys-b4);background:var(--ys-yuzey);border:1px solid var(--ys-cizgi);border:1px solid color-mix(in srgb,var(--ys-altin) 40%,var(--ys-cizgi));border-radius:var(--ys-k-l)}
 #ayar .ay-yazi>b{display:block;font-size:var(--ys-y-l)}
 #ayar .ay-yazi .ay-yb{justify-content:space-between;margin-top:var(--ys-b2);gap:var(--ys-b3)}
 #ayar .ay-yazi .ay-yb button{min-width:64px;min-height:48px;font-size:18px;font-weight:600}
@@ -1077,7 +1080,7 @@ html.yzb[lang=ru] .mtabs button{font-size:calc(11px / var(--zm,1))}
 html.yzb .ys-kart,html.yzb .panel,html.yzb .chip,html.yzb .ys-btn,html.yzb .btn{overflow-wrap:anywhere;min-width:0}
 html.yzb .chips{flex-wrap:wrap}
 /* V0.9.1.3 (madde 6): karşılamada yedi halka yerine uygulama simgesindeki hilal ve yıldız */
-.ykmarka svg.ykhilal{width:52px;height:52px;flex:none;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--ys-altin) 35%,transparent))}
+.ykmarka svg.ykhilal{width:52px;height:52px;flex:none;filter:drop-shadow(0 0 10px transparent);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--ys-altin) 35%,transparent))}
 /* yazı boyu satırı dar ekranda büyük yazıyla da sığar (320 px × %135 ≈ 237 px): düğmeler 44 px, ara 6 */
 html.yz359 #ayard{padding:var(--ys-b3) var(--ys-b3)}
 html.yz359 #ayar .ay-yazi{padding:var(--ys-b2) var(--ys-b3)}
@@ -1138,6 +1141,9 @@ html.yz330 .ydg .ybh h2.yselam{font-size:24px;hyphens:auto}
  .ydg .ybh h2.yselam{font-size:24px;text-wrap:balance;hyphens:auto}
 }
 html.yz330 .ydg .ydg-btn .ys-btn{padding:0 var(--ys-b3);overflow-wrap:anywhere;hyphens:auto}
+
+/* V0.9.3: color-mix destekleyen tarayıcıda karışımlı değerler (eski iPhone yukarıdaki düz değeri kullanır) */
+@supports (color:color-mix(in srgb,red 50%,blue)){:root,html[data-tema]{--panel:color-mix(in srgb,var(--ys-yuzey) 94%,transparent)}:root,html[data-tema]{--well:color-mix(in srgb,var(--ys-yuzey2) 88%,transparent)}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#14101b">
@@ -1285,7 +1291,7 @@ if(typeof module!=="undefined")module.exports={acilisGerekli:acilisGerekli,acili
 </script>
 <div class="wrap">
 <h1><!--u:h1--></h1>
-<p class="sub"><span class="ver">V0.9.2.2</span><!--u:sub--></p>
+<p class="sub"><span class="ver">V0.9.3</span><!--u:sub--></p>
 
 <div id="tasikart"></div>
 <nav class="modes" aria-label="u:nav_label"><button type="button" data-m="gok" aria-pressed="true"><!--u:gok--></button><button type="button" data-m="gun" aria-pressed="false"><!--u:gun--></button><button type="button" data-m="tut" aria-pressed="false"><!--u:tut--></button><button type="button" data-m="kut" aria-pressed="false"><!--u:kut--></button><button type="button" data-m="tarot" aria-pressed="false"><!--u:tarot--></button><button type="button" data-m="rapor" aria-pressed="false"><!--u:rapor--></button></nav>
@@ -1294,7 +1300,8 @@ if(typeof module!=="undefined")module.exports={acilisGerekli:acilisGerekli,acili
  <div id="tv-fal"><div class="grid">
  <div class="panel">
   <div class="step"><!--u:step_1_tv_fal--></div>
-  <textarea id="tq" maxlength="200" rows="2" placeholder="u:tq_placeholder"></textarea>
+  <textarea id="tq" maxlength="200" rows="2" aria-describedby="tqyard"></textarea>
+  <p class="tqyard" id="tqyard"><!--u:tq_yardim--></p>
   <details><summary><!--u:tqs_sum--></summary><div class="chips tqs" id="tqs" style="margin-top:8px"></div></details>
   <div class="step"><!--u:step_2_tv_fal--></div>
   <div class="chips" id="tcat"></div>
@@ -1946,8 +1953,8 @@ const PERS={ay:"Ay burcu",yuk:"Yükselen burç",bati:"Batı",vedik:"Vedik",cin:"
 
 /* ================= V0.3 yeni metinler ================= */
 const ABL=["Koç'tan","Boğa'dan","İkizler'den","Yengeç'ten","Aslan'dan","Başak'tan","Terazi'den","Akrep'ten","Yay'dan","Oğlak'tan","Kova'dan","Balık'tan"];
-const TOP={ask:"Aşk",is:"İş",para:"Para",sag:"Sağlık ve enerji"};
-const TOPS={ask:"Aşk",is:"İş",para:"Para",sag:"Sağlık"};
+const TOP={ask:"Aşk",is:"İş",para:"Para",sag:"Enerji"};
+const TOPS={ask:"Aşk",is:"İş",para:"Para",sag:"Enerji"};
 /* 5 seviye: 1 nokta … 5 nokta */
 /* 5 seviye (1–5 nokta): her biri 2–3 cümle */
 const TLVL={
@@ -1974,7 +1981,7 @@ const TLVL={
 const SAGNOT="Sağlık başlığı enerji ve dinlenme ritmini anlatır, tıbbi bir öngörü değildir. Sağlıkla ilgili kararlar için doktoruna danış.";
 /* gezegen bir evden geçerken: kısa etki cümlesi (ev 1–12) */
 const HT={
- "Güneş":["canlılık ve özgüven yüksek","para ve kazanç odakta","yazışma, kısa yollar ve öğrenme hızlı","ev ve aile öncelikli","keyif, aşk ve yaratıcılık parlıyor","iş düzeni ve sağlık alışkanlıkları odakta","ilişkiler ve ortaklıklar odakta","ortak para ve derin konular gündemde; enerji düşebilir","eğitim, yolculuk ve büyük planlar","kariyer ve görünürlük zirvede","arkadaşlar, ekip ve kazanç fırsatları","dinlenme ve iç dünya; enerji düşük"],
+ "Güneş":["canlılık ve özgüven yüksek","para ve kazanç odakta","yazışma, kısa yolculuklar ve öğrenme hızlı","ev ve aile öncelikli","keyif, aşk ve yaratıcılık parlıyor","iş düzeni ve sağlık alışkanlıkları odakta","ilişkiler ve ortaklıklar odakta","ortak para ve derin konular gündemde; enerji düşebilir","eğitim, yolculuk ve büyük planlar","kariyer ve görünürlük zirvede","arkadaşlar, ekip ve kazanç fırsatları","dinlenme ve iç dünya; enerji düşük"],
  "Venüs":["çekicilik ve uyum artıyor","para ve keyifli alışveriş destekli","tatlı sözler ve keyifli buluşmalar","evde huzur ve güzelleştirme","aşk, flört ve keyif destekleniyor","iş ortamında uyum ve küçük keyifler","ilişkilerde uyum ve yakınlaşma","yakınlık derinleşiyor; ortak paradan destek","uzak yerlerden ya da yolculukta keyif","işte sempati ve destek","arkadaş ortamında tanışma ve kazanç","gizli duygular ve sessiz romantizm"],
  "Mars":["enerji yüksek ama acele ve öfkeye dikkat","harcamalar hızlanıyor","keskin söz ve trafik; sakin konuş","evde gerginlik ya da tadilat enerjisi","tutku artıyor, rekabet de","çok çalışma; yorgunluğa dikkat","ilişkide tartışmaya dikkat","riskli işler ve yorgunluk; temkinli ol","cesur planlar ve yolculuk","kariyerde atılım ve rekabet","ekipte hareket ve ortak hedefler","enerji içe dönük; dinlenmeye zaman ayır"],
  "Jüpiter":["kişisel büyüme ve iyimserlik","kazanç ve maddi büyüme","öğrenme, yazı ve yakın çevreden fırsat","ev, aile ve mülk konularında büyüme","aşk, keyif ve yaratıcılıkta şans","iş ortamında destek, sağlıkta toparlanma","ilişki ve ortaklıklarda şans","ortak kaynaklar ve krediden destek","eğitim, yurt dışı ve büyük resim","kariyerde yükseliş","çevre, ekip ve kazanç büyüyor","içsel huzur ve görünmeyen koruma"],
@@ -2063,7 +2070,7 @@ const BRIEF={title:"Kısaca",
  flat:"Hiçbir alan öne çıkmıyor; rutinini sürdür, küçük adımlarla ilerle.",
  days:(b,w)=>`En iyi günün ${b}${w?`, en dikkatli olacağın gün ${w}`:""}.`,months:(b,w)=>`En iyi ayların ${b}${w?`; daha dikkatli olacağın aylar ${w}`:""}.`};
 const UI={kinds:{gun:"Günlük",hafta:"Haftalık",ay:"Aylık",yil:"Yıllık",dogum:"Doğum haritası"},
- yearMood:"Yılın havası",topics:"Aşk, iş, para, sağlık",why:"Neden böyle?",summary:"Özet",best:"En destekli",hard:"Temkinli",bestDays:"En destekli günler",hardDays:"Temkinli günler",bestMonths:"En destekli aylar",hardMonths:"Temkinli aylar",
+ yearMood:"Yılın havası",topics:"Aşk, iş, para, enerji",why:"Neden böyle?",summary:"Özet",best:"En destekli",hard:"Temkinli",bestDays:"En destekli günler",hardDays:"Temkinli günler",bestMonths:"En destekli aylar",hardMonths:"Temkinli aylar",
  monthly:"Ay ay",general:"Genel",showGeneral:"Genel yorumu da göster",yearFx:"Yılın ana etkileri",slow:"Yavaş gezegenler",eclipses:"Tutulmalar",retro:"Geri hareketler",sr:"Güneş dönüşü (doğum günü haritası)",prof:"Yılın evi (profeksiyon)",outer:"Büyük transitler",
  dasha:"Dasha dönemleri",goch:"Jüpiter, Satürn ve Rahu",yearPillar:"Yılın sütunu",luck:"10 yıllık şans dönemi",monthPillars:"Ay sütunları",palYear:"Yılın sarayı",palMonths:"Ayların sarayları",pYear:"Kişisel yılın",pMonths:"Kişisel aylar",
  noTimeYuk:(s)=>`Doğum saati olmadığı için yükselen yerine Güneş burcun ${s} kullanıldı.`,
@@ -2161,7 +2168,7 @@ var CESIT_TR=(function(){
 const MH=[
  ["Duyguların bugün açık ve doğrudan. Kendinle ilgilenmek, görünüşünü tazelemek ya da küçük bir başlangıç yapmak kolay; insanlar enerjini hemen fark eder.","Bugün sahne biraz sende. Ne istediğini söylemek ve ilk adımı atmak her zamankinden kolay; yalnızca sabırsızlığa kapılma."],
  ["Bugün güven duygun cebinle ve konforunla bağlantılı. Bir harcamayı ertele, bir faturayı kapat ya da sevdiğin bir şeyle kendini ödüllendir.","Neye değer verdiğini ve elindekileri düşünme günü. Paranı ve zamanını neye harcadığına bak; küçük bir düzen kurmak içini rahatlatır."],
- ["Telefon, mesaj ve kısa yollar günü. Bekleyen bir cevabı vermek, birini aramak ya da kısa bir gezinti yapmak zihnini açar.","Merakın yüksek, dilin çözülmüş. Öğrenmek, not almak ve yakın çevrenle sohbet etmek için iyi; yalnızca bir işten öbürüne atlama."],
+ ["Telefon, mesaj ve kısa yolculuklar günü. Bekleyen bir cevabı vermek, birini aramak ya da kısa bir gezinti yapmak zihnini açar.","Merakın yüksek, dilin çözülmüş. Öğrenmek, not almak ve yakın çevrenle sohbet etmek için iyi; yalnızca bir işten öbürüne atlama."],
  ["Kökler ve yuva ön planda. Evde küçük bir düzenleme yap, aileni ara ya da kendini güvende hissettiğin bir yerde dinlen.","Bugün dışarıdan çok içeriye bakmak istiyorsun. Duygularını dinlemek ve evde sakin bir akşam planlamak enerjini toplar."],
  ["Hayattan zevk alma günü. Sevdiğin biriyle vakit geçirmek, bir hobiye dalmak ya da sadece eğlenmek için iyi bir enerji var.","Yaratıcılığın ve oyun isteğin yüksek. Kalbinin sesine biraz daha kulak ver; küçük bir sürpriz ya da flört günü renklendirir."],
  ["Bugün düzen ve verim günü. Küçük işleri bitirmek, masanı toparlamak ve bedenine iyi bakmak sana kontrol hissi verir.","Faydalı olmak isteğin yüksek. Bir listeyi kısaltmak, sağlıklı bir öğün ve kısa bir yürüyüş günü dengeler."],
@@ -2463,7 +2470,7 @@ if(typeof module!=="undefined")module.exports=TAROT_TR;
 var RAPOR_TR=(function(){
 const SECS={harita:"Harita",yillar:"Önümüzdeki 3 yıl",sayilar:"Sayılar",dogu:"Doğu'nun gözüyle",uyum:"Uyum"};
 const SECD={harita:"Doğum haritası, haritanın beş imzası ve katman katman karakter",
- yillar:"Yıl yıl aşk, iş, para ve sağlık; tarihli olaylar ve takvime işaretlenecek günler",
+ yillar:"Yıl yıl aşk, iş, para ve enerji; tarihli olaylar ve takvime işaretlenecek günler",
  sayilar:"Hayat döngüsü, kişisel yıllar, çekirdek sayılar ve Kader Matrisi",
  dogu:"Dört sistemin buluştuğu yıllar, BaZi, Vedik harita ve Dokuz Yıldız",
  uyum:"Başka bir profille uyumunuz: yedi sistemin ortak puanı, Batı sinastri, Vedik 36 puan, Çin, Dokuz Yıldız ve numeroloji"};
@@ -2581,7 +2588,7 @@ return {
  /* gezegen saatleri */
  HOUR:{"Güneş":"görünür olmak, yöneticiyle konuşmak, kendini tanıtmak",
   "Venüs":"aşk, buluşma, alışveriş, güzellik ve barışmak",
-  "Merkür":"yazışma, telefon, imza, öğrenmek ve kısa yollar",
+  "Merkür":"yazışma, telefon, imza, öğrenmek ve kısa yolculuklar",
   "Ay":"ev, aile, yemek, duygular ve insanlarla ilgili işler",
   "Satürn":"disiplin, bitirmek, temizlik ve uzun vadeli plan; yeni başlangıç için ağır",
   "Jüpiter":"para, eğitim, hukuk ve büyük istekler; günün en şanslı saatlerinden",
@@ -2773,7 +2780,7 @@ const T={
  houseLun:(h,t,s)=>`Ay bu tutulmada ${s}, doğum haritanın <b>${h}. evinde</b>: ${t}. Ay tutulmaları bir şeyi olgunlaştırıp tamamlar; artık taşımadığın bir yükü bırakmak için güzel bir zaman.`,
  houseNoTime:"Doğum saatin bilinmediği için evler Güneş burcundan sayıldı.",
  conj:(p,o)=>`Tutulma doğumdaki ${p} konumuna çok yakın (${o}°): bu tutulma seni biraz daha yakından ilgilendiriyor.`,
- HT:["kendin, görünüşün ve yeni başlangıçlar","para, emek ve değer verdiğin şeyler","kardeşler, yakın çevre, yazışmalar ve kısa yollar","ev, aile ve kökler","aşk, çocuklar, yaratıcılık ve keyif","günlük işler, düzen ve bedenine gösterdiğin özen","ilişkiler, ortaklıklar ve evlilik","paylaşılan yükler, ortak para ve derin bağlar","uzak yollar, öğrenmek ve inandıkların","iş, emek verdiğin yol ve hedeflerin","arkadaşlar, topluluk ve umutların","iç dünyan, dinlenmek ve kapanan defterler"],
+ HT:["kendin, görünüşün ve yeni başlangıçlar","para, emek ve değer verdiğin şeyler","kardeşler, yakın çevre, yazışmalar ve kısa yolculuklar","ev, aile ve kökler","aşk, çocuklar, yaratıcılık ve keyif","günlük işler, düzen ve bedenine gösterdiğin özen","ilişkiler, ortaklıklar ve evlilik","paylaşılan yükler, ortak para ve derin bağlar","uzak yollar, öğrenmek ve inandıkların","iş, emek verdiğin yol ve hedeflerin","arkadaşlar, topluluk ve umutların","iç dünyan, dinlenmek ve kapanan defterler"],
  PGEN:{"Güneş":"Güneş'in","Ay":"Ay'ın","Merkür":"Merkür'ün","Venüs":"Venüs'ün","Mars":"Mars'ın","Jüpiter":"Jüpiter'in","Satürn":"Satürn'ün","Uranüs":"Uranüs'ün","Neptün":"Neptün'ün","Plüton":"Plüton'un","Kuzey Düğüm":"Kuzey Düğüm'ün","Yükselen":"yükselenin","MC":"MC'nin"},
  /* liste */
  listHead:"Önümüzdeki tutulmalar",listVis:pc=>`buradan %${pc}`,listLun:"buradan görünür",listLunP:"buradan kısmen",listNo:"buradan görünmez",
@@ -2929,7 +2936,7 @@ K.UI={
  shelfSub:{burc:"On iki burcun gökyüzüne nasıl yerleştiğini anlatan eski hikâyeler",masal:"Dünyanın dört bir yanında tutulmalar nasıl anlatılmış",marif:"1757'de yazılmış bir kitaptan gök katları, bir teselli şiiri ve Ay'ın konakları"},
  read:"okundu",
  mine:s=>`Senin burcun: ${s} · hikâyesini oku`,
- count:(n,t)=>`${t} yazıdan ${n} tanesini okudun.`,
+ count:(n,t)=>`${t} yazının ${n}${(n=>{/* V0.9.3: sayının belirtme eki (1'ini, 2'sini, 40'ını) */const B=["unu","ini","sini","ünü","ünü","ini","sını","sini","ini","unu"],O=["","unu","sini","unu","ını","sini","ını","ini","ini","ını"];n=Math.abs(Math.floor(n));if(n===0)return "'ını";if(n%1000===0)return "'ini";if(n%100===0)return "'ü"+"nü";const b=n%10,o=Math.floor(n/10)%10;return "'"+(b?B[b]:O[o])})(n)} okudun.`,
  close:"Kapat",
  gokHead:"Yedi kat gök",
  gokMore:"Adımızın hikâyesi Kütüphane'de",
@@ -3184,7 +3191,7 @@ dom:{
  tnav_sozluk:"Kart sözlüğü",
  tnav_gecmis:"Geçmiş fallar",
  tnav_album:"Kart albümü",
- step_1_tv_fal:"1 · Sorun ne?",
+ step_1_tv_fal:"1 · Kartlara ne sormak istersin?",
  tq_placeholder:"Sorunu yaz ya da boş bırak. Kartlar sorun olmadan da okunur.",
  tqs_sum:"Örnek sorular",
  step_2_tv_fal:"2 · Açılım",
@@ -3289,7 +3296,7 @@ dom:{
  topics_ask:"Aşk",
  topics_is:"İş",
  topics_para:"Para",
- topics_sag:"Sağlık",
+ topics_sag:"Enerji",
  out_empty:"Soldan kişi bilgilerini gir ve <b>Yorumu oku</b>'ya bas. Denemek için <b>Örnek: Deniz</b> düğmesini kullanabilirsin. Bir kez okuduktan sonra dönem ya da bakış açısı değiştirdiğinde yorum hemen güncellenir.",
  footer:"Astroloji ve numeroloji sembolik sistemlerdir; bu yorumlar eğlence ve kendini düşünmek içindir. Sağlık başlığı tıbbi öngörü değildir. Hesap motoru: Astronomy Engine (MIT lisansı, Don Cross). Şehir verisi: GeoNames (CC BY 4.0). Dünya haritası: Natural Earth (kamu malı). Ay menzilleri, yedi kat gök ve Tefviz-name: Erzurumlu İbrahim Hakkı, Marifetname (1757, kamu malı); açıklamalar yeniden yazıldı. Burç hikâyeleri: Aratos, Eratosthenes ve Hyginus'un aktardığı eski anlatılardan yeniden yazıldı. Tropikal zodyak, Placidus evler (kutup dairesinde Porphyry), gerçek Ay düğümü. Saat dilimi ve yaz saati geçmişi tarayıcının saat dilimi veritabanından alınır. Tarot görselleri: Rider–Waite–Smith destesi, 1909, çizim Pamela Colman Smith (kamu malı; tarama Steve P., steve-p.org). Arka planlar, kart arka yüzü ve simge: yapay zekâ ile üretildi.",
  totop_label:"Başa dön",
@@ -3449,7 +3456,7 @@ mob:{
  /* alt sekmeler */
  tab:{ana:"Ana sayfa",yorum:"Yorum",tarot:"Tarot",profil:"Profil",paylas:"Paylaş"},
  /* ekran başlıkları (sıra ekranların sırasıdır, değiştirme) */
- T:{ana:"Yedi Gök",zaman:"Ne zaman?",aci:"Hangi açıdan?",konu:"Hangi konu?",yorum:"Yorum",tmenu:"Fal · Tarot",tsoru:"Sorun ne?",tacilim:"Açılım",tkonu:"Konu",tdeste:"Kartlarını seç",tfal:"Falın",tsenin:"Senin kartların",tsozluk:"Kart sözlüğü",tgecmis:"Geçmiş fallar",profil:"Profil",paylas:"Paylaş",rapor:"Gökyüzü Raporum",gun:"Günün Çarkı",talbum:"Kart albümün",tut:"Tutulmalar",kut:"Kütüphane"},
+ T:{ana:"Yedi Gök",zaman:"Ne zaman?",aci:"Hangi açıdan?",konu:"Hangi konu?",yorum:"Yorum",tmenu:"Fal · Tarot",tsoru:"Kartlara ne sormak istersin?",tacilim:"Açılım",tkonu:"Konu",tdeste:"Kartlarını seç",tfal:"Falın",tsenin:"Senin kartların",tsozluk:"Kart sözlüğü",tgecmis:"Geçmiş fallar",profil:"Profil",paylas:"Paylaş",rapor:"Gökyüzü Raporum",gun:"Günün Çarkı",talbum:"Kart albümün",tut:"Tutulmalar",kut:"Kütüphane"},
  /* yorum adımları */
  needP:"Yorumlar için önce doğum bilgilerin gerekiyor.",
  profOlustur:"Profilini oluştur",
@@ -3793,7 +3800,7 @@ if(typeof module!=="undefined")module.exports=UIM_TR;
 <script>/* Yedi Gök V0.7.5 — "30 gün sürümü"nün yeni Türkçe metinleri (V0.7.4 tonunda: "sen" diye, kısa, sıcak, sahte vaat yok).
    Günlük yorumda "bugün ne değişti", arka plan, konu öğütleri. V0.8'de ek_en.js ve ek_ru.js aynı anahtarlarla eklenecek. */
 var EK_TR=(function(){
-const TOPN={ask:"Aşk",is:"İş",para:"Para",sag:"Sağlık",genel:"Günün"};
+const TOPN={ask:"Aşk",is:"İş",para:"Para",sag:"Enerji",genel:"Günün"};
 return {
  /* A1 · günlük yorum: önce bugün ne değişti */
  degisti:"Bugün ne değişti?",
@@ -4144,7 +4151,7 @@ var EK2_TR={
  /* listede olmayan cümlelerde "bugün" sözcüğü "yarın" olur */
  yarinMoodBase:["Yarın biraz yorucu bir gün olabilir; yavaş ve dikkatli git.","Yarın dengeli, sakin bir gün.","Yarın akış senden yana."],
  /* V0.8 (C1): \b Türkçe harfte çalışmıyordu ("Bugünün" → "Yarınün"); harf sınırı \p{L} ile, ekli biçimler de çevrilir */
- yarin:s=>String(s).replace(/(?<!\p{L})([Bb])ugün(ün|ü|kü|e|den|de|le)?(?!\p{L})/gu,(m,b,e)=>(b==="B"?"Y":"y")+"arın"+({"ün":"ın","ü":"ı","kü":"ki","e":"a","den":"dan","de":"da","le":"la"}[e]||"")).replace(/^Gün bitmeden /,"Yarın gün bitmeden ").replace(/\bbu akşam\b/g,"yarın akşam").replace(/\bBu akşam\b/g,"Yarın akşam"),
+ yarin:s=>String(s).replace(/(^|[^\p{L}])([Bb])ugün(ün|ü|kü|e|den|de|le)?(?!\p{L})/gu,(m0,_p,...a)=>_p+((m,b,e)=>(b==="B"?"Y":"y")+"arın"+({"ün":"ın","ü":"ı","kü":"ki","e":"a","den":"dan","de":"da","le":"la"}[e]||""))(m0.slice(_p.length),...a)).replace(/^Gün bitmeden /,"Yarın gün bitmeden ").replace(/\bbu akşam\b/g,"yarın akşam").replace(/\bBu akşam\b/g,"Yarın akşam"),
  gece:{not:d=>`Gece yarısını geçtin; bu yorum ${d} için.`,dun:"Dünü göster"},
  olagan:{
   baslik:"Küçük bir öneri:",
@@ -4184,7 +4191,7 @@ var EK4_TR={
   kartRol:"kart",
   kartEtiket:ad=>`Yıldız kartı: ${ad}`,
   adsiz:"Yıldız Kartın",
-  deg:{guc:"Güç",caz:"Cazibe",zek:"Zekâ",sez:"Sezgi",san:"Şans",day:"Dayanıklılık"},
+  deg:{guc:"Güç",caz:"Cazibe",zek:"İletişim",sez:"Sezgi",san:"Şans",day:"Dayanıklılık"},
   pl:{"Güneş":"Güneş","Ay":"Ay","Merkür":"Merkür","Venüs":"Venüs","Mars":"Mars","Jüpiter":"Jüpiter","Satürn":"Satürn","Uranüs":"Uranüs","Neptün":"Neptün","Plüton":"Plüton"},
   plIle:q=>({"Venüs":"Venüs","Jüpiter":"Jüpiter","Mars":"Mars","Satürn":"Satürn"})[q]||q,
   aci:{kavusum:"kavuşumda",altmislik:"altmışlık açıda",kare:"kare açıda",ucgen:"üçgen açıda",karsit:"karşıt açıda"},
@@ -4375,7 +4382,7 @@ if(typeof module!=="undefined")module.exports=EK9_TR;
    Kaynak: 12 Türkçe kişinin 30 günlük kullanımında (sim30, 20 Aralık 2026 başlangıç) en sık görülen 100 cümle (ana sayfa Kısaca, günlük, haftalık, aylık yorum)
    + sahibin verdiği örneklerden ilk 100'e girmeyen 4 cümle. Sıra sıklık sırası; sayılar ve kaynak dosyalar belgeler/V0_9_2/metin_tablosu.md'de.
    Her satır: [kimlik, eski hâl, resmi hâl (eskisiyle aynıysa null), samimi hâl, {h: haftalık yorumda samimi, a: aylık yorumda samimi, r: önceki resmi hâller (V0.9.2.2)}].
-   Değişkenler: {sistem} (Çin haritan, Ay burcu yorumun…), {konu}/{Konu} (aşk, iş, para, sağlık; küçük/büyük harf), {neden}, {eylem}.
+   Değişkenler: {sistem} (Çin haritan, Ay burcu yorumun…), {konu}/{Konu} (aşk, iş, para, enerji (V0.9.3'e kadar sağlık); küçük/büyük harf). V0.9.3: 5. öğede k = konuya özel samimi hâl, yok = bu konularda samimi hâl yok, {neden}, {eylem}.
    Resmi hâl kaynak dosyada yazılıdır (donmuş metin, ayrı commit). Uygulama ikisini de tanır: o commit geri alınırsa eski hâl yine samimiye döner.
    Dil kılavuzu: belgeler/V0_9_2/dil_kilavuzu.md. */
 var SAMIMI_TR={
@@ -4388,10 +4395,10 @@ var SAMIMI_TR={
  ["s005","Gün bitmeden {eylem}.",null,"Akşama kadar {eylem}.",{h:"Hafta bitmeden {eylem}."}],
  ["s006","Fırsatı değerlendir: {eylem}.",null,"Fırsatı kaçırma: {eylem}."],
  ["s007","Fırsat varken {eylem}.",null,"Vakit varken {eylem}."],
- ["s008","Bugün {konu} tarafı daha aydınlık.",null,"Bugün {konu} konusunda yüzün güler."],
+ ["s008","Bugün {konu} tarafı daha aydınlık.",null,"Bugün {konu} konusunda yüzün güler.",{k:{"enerji":"Bugün enerjin daha yüksek."}}],
  ["s009","En parlak alanın {konu}.","Bugünün en parlak konusu {konu}.","Bugün en çok {konu} konusunda şanslısın.",{h:"Bu hafta en çok {konu} konusunda şanslısın."}],
- ["s010","Günün en güçlü alanı {konu}.","Günün en güçlü konusu {konu}.","Bugün {konu} konusunda işin kolay."],
- ["s011","En çok {konu} parlıyor.",null,"Bugün {konu} konusunda işler yolunda."],
+ ["s010","Günün en güçlü alanı {konu}.","Günün en güçlü konusu {konu}.","Bugün {konu} konusunda işin kolay.",{k:{"iş":"Bugün işte her şey kolay.","enerji":"Bugün enerjin yerinde."}}],
+ ["s011","En çok {konu} parlıyor.",null,"Bugün {konu} konusunda işler yolunda.",{k:{"iş":"Bugün işler yolunda.","enerji":"Bugün enerjin iyi akıyor."}}],
  ["s012","Gökyüzü bugün en çok {konu} konusunda yardım ediyor.",null,"Gökyüzü bugün en çok {konu} konusunda yanında."],
  ["s013","Bugün en rahat alanın {konu}.","Bugün en rahat olduğun konu {konu}.","Bugün {konu} konusunda rahatsın."],
  ["s014","{Konu} konusunda bugün acele etme.",null,"{Konu} konusunda bugün aceleye gerek yok."],
@@ -4411,8 +4418,8 @@ var SAMIMI_TR={
  ["s028","Bugün şans senden yana; fırsatları kaçırma.",null,"Bugün şanslısın; fırsatı kaçırma."],
  ["s029","Bugün enerjin yüksek; bunu bir işe harca.",null,"Bugün enerjin yerinde; bir işe kullan."],
  ["s030","Bugün sakin ve dengeli bir gün.",null,"Bugün sakin bir gün; tadını çıkar."],
- ["s031","{Konu} konusunda küçük dalgalanmalar olabilir, ama ciddi bir şey yok.",null,"{Konu} konusunda ufak iniş çıkışlar olabilir, dert etme."],
- ["s032","{Konu} konusunda hafif iniş çıkışlar olabilir; endişelenecek bir şey yok.",null,"{Konu} konusunda biraz dalgalanma olabilir; endişelenme."],
+ ["s031","{Konu} konusunda küçük dalgalanmalar olabilir, ama ciddi bir şey yok.",null,"{Konu} konusunda ufak iniş çıkışlar olabilir, dert etme.",{yok:["sağlık","enerji"]}],
+ ["s032","{Konu} konusunda hafif iniş çıkışlar olabilir; endişelenecek bir şey yok.",null,"{Konu} konusunda biraz dalgalanma olabilir; endişelenme.",{yok:["sağlık","enerji"]}],
  ["s033","Kendini yorma, dinlenmeyi erteleme.",null,"Yorulunca dur ve dinlen."],
  ["s034","Arkasındaki işaret: {neden}.",null,"Neden mi? {neden}."],
  ["s035","Bugün sürprizsiz, olağan bir gün.",null,"Bugün sürpriz yok, her şey olağan."],
@@ -4438,7 +4445,7 @@ var SAMIMI_TR={
  ["s055","Sosyal ve umut dolu bir gün.",null,"İnsanlarla görüş; umut dolu bir gün."],
  ["s056","Sessiz, içe dönük bir gün.",null,"Biraz kendine dön; sessizlik iyi gelir."],
  ["s057","Dürtüsel harcamadan uzak dur.","Ani harcamalardan uzak dur.","Anlık alışverişe kapılma."],
- ["s058","{Konu} konusunda küçük pürüzler çıkabilir, büyük bir sorun görünmüyor.",null,"{Konu} konusunda ufak tefek pürüzler olabilir; büyütme."],
+ ["s058","{Konu} konusunda küçük pürüzler çıkabilir, büyük bir sorun görünmüyor.",null,"{Konu} konusunda ufak tefek pürüzler olabilir; büyütme.",{yok:["sağlık","enerji"]}],
  ["s059","Destek şuradan geliyor: {neden}.",null,"Arkanda bu var: {neden}."],
  ["s060","Sebebi şu: {neden}.",null,"Neden mi? {neden}."],
  ["s061","Mesajlar, kısa yollar, kardeş ve komşu konuları öne çıkıyor.","Mesajlar, kısa yolculuklar, kardeş ve komşu konuları öne çıkıyor.","Mesajlar, kısa yolculuklar, kardeşler ve komşular gündemde."],
@@ -4447,7 +4454,7 @@ var SAMIMI_TR={
  ["s064","Büyük bir ödemeyi birkaç gün sonraya bırakabiliyorsan bırak.",null,"Büyük bir ödemen varsa, mümkünse birkaç gün beklet."],
  ["s065","Bugün aklın para, konfor ve değerlerinde.",null,"Bugün aklın parada ve rahatında.",{h:"Bu hafta aklın parada ve rahatında."}],
  ["s066","Flört, hobi, oyun ve kendini ifade etmek için güzel bir hava var.","Flört, hobi, oyun ve kendini ifade etmek için güzel bir gün.","Eğlenmeye, flörte ve hobilerine vakit ayır."],
- ["s067","{Konu} tarafında ufak dalgalar var; sakin kalman yeter.",null,"{Konu} konusunda ufak dalgalar var; sakin kal, geçer."],
+ ["s067","{Konu} tarafında ufak dalgalar var; sakin kalman yeter.",null,"{Konu} konusunda ufak dalgalar var; sakin kal, geçer.",{yok:["sağlık","enerji"]}],
  ["s068","Bugün işleri azalt, kendine biraz yer aç.",null,"Bugün yükünü hafiflet, kendine vakit ayır."],
  ["s069","Bugün temkinli ol; küçük adımlar yeter.",null,"Bugün dikkatli ol; adım adım git."],
  ["s070","Büyük kararları ve imzaları aceleye getirme.",null,"Büyük kararlarda ve imzalarda acele etme."],
@@ -4511,32 +4518,43 @@ var Samimi=(function(){
  function hs(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}h^=h>>>15;h=Math.imul(h,2246822507)>>>0;h^=h>>>13;return (h>>>0)/4294967296}
  function sec(id,gunISO,g,tz){if(tz==="resmi")return false;if(tz==="samimi")return true;var p=oran(g);return p>0&&hs(gunISO+"|"+id)<p}
  /* ---- kalıplar ---- */
- var KONU={"aşk":"aşk","iş":"iş","para":"para","sağlık":"sağlık"},CAP=function(s){return s.charAt(0).toLocaleUpperCase("tr")+s.slice(1)},LOW=function(s){return s.charAt(0).toLocaleLowerCase("tr")+s.slice(1)};
+ var KONU={"aşk":"aşk","iş":"iş","para":"para","sağlık":"sağlık","enerji":"enerji"},CAP=function(s){return s.charAt(0).toLocaleUpperCase("tr")+s.slice(1)},LOW=function(s){return s.charAt(0).toLocaleLowerCase("tr")+s.slice(1)};
  var RE=function(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")};
  var C=null;
+ /* V0.9.3: cümle başı (metnin başı, ">" ve ardından boşluk, ya da . ! ? … ve boşluk) yalnız bu konumlarda denenir; eskiden geriye bakan ifadeyle
+    geriye bakan ifadeyle yapılıyordu (iOS Safari 16.4 öncesi anlamaz). rx yapışkan ("y"); sonuç eski global değiştirmeyle aynı. */
+ function baslar(h){var o=[0],re=/>\s*|[.!?…]\s+/g,m;while((m=re.exec(h))){var e=m.index+m[0].length;if(m[0].charAt(0)===">")for(var i=m.index+1;i<=e;i++)o.push(i);else o.push(e);if(!m[0].length)re.lastIndex++}
+  return o.sort(function(a,b){return a-b}).filter(function(x,i,a){return !i||x!==a[i-1]})}
+ function bas(h,rx,fn){var P=baslar(h),out="",son=0;for(var i=0;i<P.length;i++){var p=P[i];if(p<son)continue;rx.lastIndex=p;var m=rx.exec(h);if(!m)continue;
+   out+=h.slice(son,p)+fn.apply(null,m.concat([p,h]));son=p+m[0].length;if(!m[0].length)son++}return out+h.slice(son)}
  function derle(){if(C)return C;C=[];var T=typeof SAMIMI_TR!=="undefined"&&SAMIMI_TR?SAMIMI_TR.T:[];var L=typeof LANG_TR!=="undefined"?LANG_TR:null;
   var ABL=L&&L.BRIEF_ABL?Object.keys(L.BRIEF_ABL).map(function(k){return L.BRIEF_ABL[k]}).sort(function(a,b){return b.length-a.length}):[];
-  var DEG={konu:"(aşk|iş|para|sağlık)",Konu:"(Aşk|İş|Para|Sağlık)",sistem:"("+ABL.map(RE).join("|")+")",neden:"([^<]+?)",eylem:"([^<]+?)"};
+  /* V0.9.3: "Sağlık" başlığı "Enerji" oldu; eski ad da tanınır */
+  var DEG={konu:"(aşk|iş|para|sağlık|enerji)",Konu:"(Aşk|İş|Para|Sağlık|Enerji)",sistem:"("+ABL.map(RE).join("|")+")",neden:"([^<]+?)",eylem:"([^<]+?)"};
   function kalip(p){var adlar=[],rx="";var parca=p.split(/(\{[a-zA-Z]+\})/);parca.forEach(function(x){var m=x.match(/^\{([a-zA-Z]+)\}$/);if(m&&DEG[m[1]]){adlar.push(m[1]);rx+=DEG[m[1]]}else rx+=RE(x).replace(/'/g,"(?:'|&#39;)")});
    rx=rx.replace(/\\\.$/,"\\.(?=\\s+[A-ZÇĞİÖŞÜ0-9\"“(]|\\s*<|\\s*$)");return {rx:rx,adlar:adlar}}
   T.forEach(function(t){var id=t[0],kaynak=[t[1]];if(t[2]&&t[2]!==t[1])kaynak.push(t[2]);if(t[4]&&Array.isArray(t[4].r))t[4].r.forEach(function(x){if(x&&kaynak.indexOf(x)<0)kaynak.push(x)});var alt=[];/* V0.9.2.2: r = önceki resmi hâller (donmuş commit geri alınırsa da tanınır) */
    kaynak.forEach(function(k){alt.push(k);if(/^Bugün /.test(k))alt.push(CAP(k.slice(6)))});/* Kısaca'da art arda ikinci "Bugün" düşer (tekBugun) */
-   alt.forEach(function(k){var q=kalip(k);C.push({id:id,rx:new RegExp("(?<=^|>\\s*|[.!?…]\\s+)"+q.rx,"g"),adlar:q.adlar,s:t[3],o:t[4]||null})})});
+   alt.forEach(function(k){var q=kalip(k);C.push({id:id,rx:new RegExp(q.rx,"y"),adlar:q.adlar,s:t[3],o:t[4]||null})})});
   return C}
- function yaz(c,deg,kind){var s=(c.o&&kind==="hafta"&&c.o.h)||(c.o&&kind==="ay"&&c.o.a)||c.s;
+ /* V0.9.3: satırın 5. öğesi: k = konuya özel samimi hâl ({"iş": …, "enerji": …}; tuhaf birleşim olmasın), yok = bu konularda samimi hâl seçilmez (güvence cümleleri) */
+ function konuDeg(c,deg){var i=c.adlar.indexOf("konu");if(i<0)i=c.adlar.indexOf("Konu");return i<0?null:LOW(deg[i]).toLocaleLowerCase("tr")}
+ function yaz(c,deg,kind){var kd=konuDeg(c,deg);if(kd&&c.o&&c.o.k&&c.o.k[kd]&&kind==="gun")return c.o.k[kd];var s=(c.o&&kind==="hafta"&&c.o.h)||(c.o&&kind==="ay"&&c.o.a)||c.s;
   return s.replace(/\{([a-zA-Z]+)\}/g,function(m,ad){var i=c.adlar.indexOf(ad==="konu"||ad==="Konu"?(c.adlar.indexOf("konu")>=0?"konu":"Konu"):ad);if(i<0)return m;var v=deg[i];
    if(ad==="konu")return LOW(v);if(ad==="Konu")return CAP(LOW(v));return v})}
- var SPL=/(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9"“])/;
- function tekBugunHTML(h){return h.replace(/(<div class="brief"><b>[^<]*<\/b><p>)([\s\S]*?)(<\/p><\/div>)/,function(m,a,p,b){if(typeof Reading==="undefined"||!Reading._||!Reading._.tekBugun)return m;var s=p.split(SPL);Reading._.tekBugun(s);return a+s.join(" ")+b})}
+ var SPL=/([.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9"“])/g;/* V0.9.3: geriye bakan ifade yok */
+ function tekBugunHTML(h){return h.replace(/(<div class="brief"><b>[^<]*<\/b><p>)([\s\S]*?)(<\/p><\/div>)/,function(m,a,p,b){if(typeof Reading==="undefined"||!Reading._||!Reading._.tekBugun)return m;var s=p.replace(SPL,"$1\u0001").split("\u0001");Reading._.tekBugun(s);return a+s.join(" ")+b})}
  function relGun(sel){if(!sel)return 0;var t=new Date(),a=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()),b=Date.UTC(sel[0],sel[1]-1,sel[2]);return Math.round((b-a)/864e5)}
  /* o (test için): {g: gün sayısı, tz: "oto"|"resmi"|"samimi", gun: "YYYY-AA-GG"} */
  function uygula(html,kind,sel,o){o=o||{};if(!html||typeof html!=="string")return html;if(kind!=="gun"&&kind!=="hafta"&&kind!=="ay")return html;
   var tz=o.tz||tarz(),g=o.g!=null?o.g:gun();if(tz==="resmi"||(tz==="oto"&&oran(g)===0))return html;
   var bg=o.gun||iso(new Date()),yarin=kind==="gun"&&relGun(sel)===1&&typeof EK2_TR!=="undefined"&&EK2_TR.yarin,n=0;
-  derle().forEach(function(c){html=html.replace(c.rx,function(){var a=[].slice.call(arguments),m=a[0],deg=a.slice(1,1+c.adlar.length);if(!sec(c.id,bg,g,tz))return m;n++;var s=yaz(c,deg,kind);return yarin?EK2_TR.yarin(s):s})});
+  /* V0.9.3: dört konu da 1–2/5 iken (Kısaca data-dusuk) övgü sözü taşıyan samimi hâl seçilmez */
+  var dus=html.indexOf('data-dusuk="1"')>=0&&typeof EK11_TR!=="undefined"&&EK11_TR&&EK11_TR.yasak,yas=function(t){var x=String(t).toLocaleLowerCase("tr");return dus&&EK11_TR.yasak.some(function(w){return x.indexOf(w)>=0})};
+  derle().forEach(function(c){html=bas(html,c.rx,function(){var a=[].slice.call(arguments),m=a[0],deg=a.slice(1,1+c.adlar.length);if(!sec(c.id,bg,g,tz))return m;var kd=konuDeg(c,deg);if(kd&&c.o&&c.o.yok&&c.o.yok.indexOf(kd)>=0)return m;var s=yaz(c,deg,kind);if(yas(s))return m;n++;return yarin?EK2_TR.yarin(s):s})});
   return n?tekBugunHTML(html):html}
  /* bir metinde hangi cümlelerin samimi tabloda olduğunu sayar (ölçüm ve test için) */
- function eslesen(html){var o={};derle().forEach(function(c){var m=String(html).match(c.rx);if(m)o[c.id]=(o[c.id]||0)+m.length});return o}
+ function eslesen(html){var o={};derle().forEach(function(c){var k=0;bas(String(html),c.rx,function(m){k++;return m});if(k)o[c.id]=(o[c.id]||0)+k});return o}
  return {KEY:KEY,iso:iso,oku:oku,say:say,gun:gun,birles:birles,tarz:tarz,oran:oran,sec:sec,hs:hs,derle:derle,uygula:uygula,eslesen:eslesen}})();
 if(typeof module!=="undefined")module.exports=Samimi;
 </script>
@@ -4588,6 +4606,32 @@ var EK10_TR={
 /* Türkçe tamlayan eki: Can'ın, Elif'in, Ayşe'nin, Doğu'nun, Gül'ün */
 function trIn(ad){const s=String(ad||"").trim().toLocaleLowerCase("tr"),v=(s.match(/[aeıioöuü](?=[^aeıioöuü]*$)/)||[])[0]||"e",u={a:"ın",ı:"ın",e:"in",i:"in",o:"un",u:"un",ö:"ün",ü:"ün"}[v],son=/[aeıioöuü]$/.test(s);return "'"+(son?"n":"")+u}
 if(typeof module!=="undefined")module.exports=EK10_TR;
+</script>
+<script>/* Yedi Gök — V0.9.3 yeni metinler (Türkçe): yorumların tutarlılığı. TASLAK: donmuş değil; uygulamanın sahibi onaylayınca donmuş listeye girer.
+   Aynı anahtarlar ek11_en/ru/es/de.js'te. Ürün metni değil, yalnız birleştirme cümleleri ve denetim listeleri. */
+var EK11_TR={
+ /* karşı görüş: kaynağının adıyla ayrılır ("Batı yorumunda ise …"); karşı görüşün kendi eylemi yazılmaz */
+ karsi:(s,t)=>`${s} yorumunda ise ${t}.`,
+ /* dört konu da düşükken (1–2/5) ya da en iyisi 3/5 iken "en parlak" yerine */
+ enAz:{gun:t=>`Bugün seni en az zorlayan konu ${t}.`,hafta:t=>`Bu hafta seni en az zorlayan konu ${t}.`,ay:t=>`Bu ay seni en az zorlayan konu ${t}.`,yil:t=>`Bu yıl seni en az zorlayan konu ${t}.`},
+ enAzCok:{gun:t=>`Bugün seni en az zorlayan konular ${t}.`,hafta:t=>`Bu hafta seni en az zorlayan konular ${t}.`,ay:t=>`Bu ay seni en az zorlayan konular ${t}.`,yil:t=>`Bu yıl seni en az zorlayan konular ${t}.`},
+ /* en üstte ya da en altta eşit puanlı birden çok konu varsa yapay bir birinci ya da sonuncu yok */
+ ustCok:{gun:t=>`Bugün ${t} aynı ölçüde öne çıkıyor.`,hafta:t=>`Bu hafta ${t} aynı ölçüde öne çıkıyor.`,ay:t=>`Bu ay ${t} aynı ölçüde öne çıkıyor.`,yil:t=>`Bu yıl ${t} aynı ölçüde öne çıkıyor.`},
+ altCok:t=>`${t} biraz özen istiyor.`,
+ /* haftalık, aylık, yıllık Kısaca'da "Bugünün en parlak konusu" yerine (günlük zaman sözü başka döneme geçmesin) */
+ best:{hafta:t=>`Bu haftanın en destekli konusu ${t}.`,ay:t=>`Bu ayın en destekli konusu ${t}.`,yil:t=>`Bu yılın en destekli konusu ${t}.`},
+ ve:" ve ",
+ /* "Hepsi bir arada" (V0.9.3 madde 5) */
+ hepsiNot:"Bu birleşik yorum altı yorumdan oluşur: Ay burcu, Batı, Vedik, Çin, Japon ve numeroloji. Yükselen burç bu hesaba katılmaz.",
+ dom:{persps_hepsi2:"Altı yorumu birlikte gör, günleri karşılaştır"},
+ /* Fal bak: soru alanının dışında, kalıcı yardım metni (V0.9.3 madde 9; Türkçesi uygulamanın sahibi onaylı) */
+ tqYardim:"İstersen bir soru yaz. Boş bırakırsan da kartların yorumlanır.",
+ /* dört konu da 1–2/5 iken seçilmeyecek sözler (küçük harfle aranır) */
+ yasak:["en parlak","parlıyor","parlak bir gün","şanslısın","şans senden yana","yüzün güler","senin günün"],
+ /* enerji (eski sağlık) konusunda seçilmeyecek güvence sözleri; aynı havuzdaki nötr cümle seçilir */
+ guvence:["ciddi bir şey yok","endişelenecek","endişelenme","dert etme","geçer","büyütme","büyük bir sorun görünmüyor"]
+};
+if(typeof module!=="undefined")module.exports=EK11_TR;
 </script>
 <script>/* Yedi Gök V0.9.2.1 — doğum günü.
    Kullanıcının kendi saatine göre (telefonun yerel tarihi, 00:00'dan itibaren): doğum günü sabahı ana sayfada Bugün kartının yerine kutlama kartı,
@@ -4802,8 +4846,8 @@ var KAYNAK_TR={
 };
 if(typeof module!=="undefined")module.exports=KAYNAK_TR;
 </script>
-<script>var DILURL=function(d){return "dil/"+d+".js?v=0922"};if(DIL!=="tr")document.write('<script src="'+DILURL(DIL)+'" onerror="DILYOK=DIL;DIL=\'tr\'"><\/script>');</script>
-<script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),UIM=dilPaket("UIM"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT"),EK=dilPaket("EK",false),MASALL=dilPaket("MASAL",false),EK2=dilPaket("EK2",false),EK3=dilPaket("EK3",false)||EK3_TR,EK4=dilPaket("EK4",false)||EK4_TR,EK5=dilPaket("EK5",false)||EK5_TR,EK6=dilPaket("EK6",false)||EK6_TR,EK7=dilPaket("EK7",false)||EK7_TR,EK8=dilPaket("EK8",false)||EK8_TR,EK9=dilPaket("EK9",false)||EK9_TR,EK10=dilPaket("EK10",false)||EK10_TR,KAYNAK=dilPaket("KAYNAK",false)||KAYNAK_TR;uiDoldur(UI);</script>
+<script>var DILURL=function(d){return "dil/"+d+".js?v=093"};if(DIL!=="tr")document.write('<script src="'+DILURL(DIL)+'" onerror="DILYOK=DIL;DIL=\'tr\'"><\/script>');</script>
+<script>var LANG=dilPaket("LANG"),CESIT=dilPaket("CESIT",false),TAROT=dilPaket("TAROT"),RAPOR=dilPaket("RAPOR"),GUNL=dilPaket("GUN"),UI=dilPaket("UI"),UIM=dilPaket("UIM"),TUTL=dilPaket("TUT"),KUTL=dilPaket("KUT"),EK=dilPaket("EK",false),MASALL=dilPaket("MASAL",false),EK2=dilPaket("EK2",false),EK3=dilPaket("EK3",false)||EK3_TR,EK4=dilPaket("EK4",false)||EK4_TR,EK5=dilPaket("EK5",false)||EK5_TR,EK6=dilPaket("EK6",false)||EK6_TR,EK7=dilPaket("EK7",false)||EK7_TR,EK8=dilPaket("EK8",false)||EK8_TR,EK9=dilPaket("EK9",false)||EK9_TR,EK10=dilPaket("EK10",false)||EK10_TR,EK11=dilPaket("EK11",false)||EK11_TR,KAYNAK=dilPaket("KAYNAK",false)||KAYNAK_TR;/* V0.9.3: donmuş UI metinlerinin yerine geçen yeni (taslak) metinler EK11.dom'da */if(UI&&UI.dom&&EK11&&EK11.dom)Object.assign(UI.dom,EK11.dom,{tq_yardim:EK11.tqYardim});uiDoldur(UI);</script>
 <script>/* Yorum motoru V0.3 — dönem + bakış açısı + konu -> okunabilir yorum (HTML) */
 var Reading=(function(E,X,L){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -4826,6 +4870,8 @@ const dayN=(y,m,d)=>Math.floor(Date.UTC(y,m-1,d)/864e5);
 /* V0.7.5 ek metinler (ek_tr.js) ve uzun süren etkiler: etiket -> "w" (haftalarca: yavaş gezegenler, Güneş/Venüs/Mars'ın evleri, Vedik gochara) ya da "m" (ay boyu: Çin ay sütunu, Japon ay sarayı, kişisel ay/yıl) */
 const EKx=typeof EK!=="undefined"&&EK?EK:typeof EK_TR!=="undefined"?EK_TR:(typeof require!=="undefined"?(()=>{try{return require("./ek_tr.js")}catch(x){return null}})():null);
 /* V0.7.6: ek metinler (yarının Kısaca'sı, olağan günlere öneri); dil paketi çağrı anında okunur */
+/* V0.9.3: yeni birleştirme metinleri (EK11, taslak) */
+const EK11x=()=>typeof EK11!=="undefined"&&EK11?EK11:typeof EK11_TR!=="undefined"?EK11_TR:(typeof require!=="undefined"?(()=>{try{return require("./ek11_tr.js")}catch(x){return null}})():null);
 const EK2x=()=>typeof EK2!=="undefined"&&EK2?EK2:typeof EK2_TR!=="undefined"?EK2_TR:(typeof require!=="undefined"?(()=>{try{return require("./ek2_tr.js")}catch(x){return null}})():null);
 const SLOWL=new Map(),markS=(l,k)=>{SLOWL.set(l,k);return l},slowK=x=>SLOWL.get(String(x[1]).split(" · ")[0]);
 let OPT={};
@@ -4834,8 +4880,9 @@ const fullOf=sel=>OPT.full||{w:new Date(sel[0],sel[1]-1,sel[2]).getDay()===1,m:s
 const vv=(base,alts,k)=>{if(!alts||!alts.length)return base;const n=alts.length+1,i=((k%n)+n)%n;return i?alts[i-1]:base};
 const vf=(base,alts,k)=>{const a=[base,...(alts||[])],n=a.length;return a[((k%n)+n)%n]};
 /* V0.8.4: Almancada "5. Haus", "17. Dezember" gibi sıra sayılarından sonra bölünmez */
-const SPLRX=L.LC==="de"?/(?<=[.!?])(?<![0-9]\.)\s+(?=[A-ZÄÖÜ0-9"„“])/:/(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜА-ЯЁ0-9"“])/;
-const splitS=t=>String(t).split(SPLRX).map(x=>x.trim()).filter(Boolean);
+/* V0.9.3: geriye bakan düzenli ifade yok (iOS Safari 16.4 öncesi); bölme noktası \u0001 ile işaretlenip bölünür, sonuç aynı */
+const SPLRX=L.LC==="de"?/([.!?])\s+(?=[A-ZÄÖÜ0-9"„“])/g:/([.!?])\s+(?=[A-ZÇĞİÖŞÜА-ЯЁ0-9"“])/g;
+const splitS=t=>String(t).replace(SPLRX,(m,p,o,s)=>L.LC==="de"&&p==="."&&/[0-9]/.test(s[o-1]||"")?m:p+"\u0001").split("\u0001").map(x=>x.trim()).filter(Boolean);
 const ASP=[[0,"kavuşum"],[60,"altmışlık"],[-60,"altmışlık"],[90,"kare"],[-90,"kare"],[120,"üçgen"],[-120,"üçgen"],[180,"karşıt"]];
 const aspTone=(tr,type)=>type==="kavuşum"?(PLT[tr]||0):(type==="üçgen"||type==="altmışlık")?0.5:-0.5;
 const LET={A:1,B:2,C:3,Ç:3,D:4,E:5,F:6,G:7,Ğ:7,H:8,I:9,İ:9,J:1,K:2,L:3,M:4,N:5,O:6,Ö:6,P:7,Q:8,R:9,S:1,Ş:1,T:2,U:3,Ü:3,V:4,W:5,X:6,Y:7,Z:8,/* V0.8.1: Kiril (Rusçada yaygın Pisagor tablosu) */А:1,Б:2,В:3,Г:4,Д:5,Е:6,Ё:7,Ж:8,З:9,И:1,Й:2,К:3,Л:4,М:5,Н:6,О:7,П:8,Р:9,С:1,Т:2,У:3,Ф:4,Х:5,Ц:6,Ч:7,Ш:8,Щ:9,Ъ:1,Ы:2,Ь:3,Э:4,Ю:5,Я:6},VOW="AEIİOÖUÜАЕЁИОУЫЭЮЯ";
@@ -4864,7 +4911,7 @@ const HW={
  "Mars":[{sag:.3,ask:-.1},{para:-.4},{is:-.1},{sag:-.2},{ask:.3},{is:.4,sag:-.3},{ask:-.5},{sag:-.5,para:-.2},{is:.2},{is:.5},{is:.2},{sag:-.5}],
  "Jüpiter":[{sag:.4,ask:.2},{para:.8},{is:.3},{sag:.2},{ask:.7},{is:.4,sag:.3},{ask:.8,is:.2},{para:.4},{is:.3},{is:.8},{para:.6,ask:.2},{sag:.2}],
  "Satürn":[{sag:-.5},{para:-.5},{is:-.1},{sag:-.3},{ask:-.4},{sag:-.4},{ask:-.5},{para:-.4},{is:.1},{is:.3},{para:.2},{sag:-.4}]};
-const rr=q=>q.r.length?`${q.r[0][0]>0?"▲":"▼"} <b>${q.r[0][1]}</b>`:"";
+const rr=q=>{const x=secim(q).day;return x?`${x[0]>0?"▲":"▼"} <b>${x[1]}</b>`:""};/* V0.9.3: tek gerekçe seçimi */
 const TRW={"Güneş":{is:.6,sag:.5},"Merkür":{is:.7,para:.4},"Venüs":{ask:1,para:.7},"Mars":{sag:.7,is:.5,ask:.3},"Jüpiter":{para:.8,is:.6,ask:.5,sag:.4},"Satürn":{is:.7,sag:.6,ask:.4},"Uranüs":{is:.4,ask:.4},"Neptün":{sag:.4,ask:.4},"Plüton":{para:.4,is:.4}};
 const NATW={"Güneş":{is:.5,sag:.6},"Ay":{sag:.5,ask:.4},"Merkür":{is:.5},"Venüs":{ask:.9,para:.6},"Mars":{sag:.6,ask:.4,is:.3},"Jüpiter":{para:.6},"Satürn":{is:.5},"Yükselen":{sag:.6,ask:.3},"MC":{is:.9}};
 const TARATOP=[{sag:-.4,ask:-.1},{para:.9,is:.2},{is:-.6,para:-.4,sag:-.2},{sag:.8,ask:.2},{ask:-.5,is:-.4},{is:.9,para:.3},{sag:-.8,is:-.3,para:-.3},{ask:.7,is:.3},{ask:.6,is:.5,para:.4}];
@@ -4882,7 +4929,8 @@ const clamp=x=>Math.max(-1,Math.min(1,x)),avg=a=>a.length?a.reduce((x,y)=>x+y,0)
 const TA=()=>({ask:[],is:[],para:[],sag:[]});
 function add(T,w,txt,f=1,exp=""){if(!w)return;for(const k of TK){const v=(w[k]||0)*f;if(Math.abs(v)>=0.04)T[k].push([v,txt,typeof exp==="function"?exp(k,v):exp])}}
 function fin(T,scale=1){const o={};for(const k of TK){const r=T[k].slice().sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]));o[k]={s:clamp(r.reduce((a,x)=>a+x[0],0)*scale),r}}return o}
-function merge(list){const o={};for(const k of TK){const r=[];list.forEach(([nm,tp])=>{if(tp[k].r.length)r.push([tp[k].r[0][0]/list.length*2,R_.sysTop(nm,tp[k].r[0][1]),tp[k].r[0][2]])});o[k]={s:clamp(avg(list.map(x=>x[1][k].s))*1.8),r:r.sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]))}}return o}
+function merge(list){const o={};for(const k of TK){const r=[],alt=[];list.forEach(([nm,tp])=>{if(tp[k].r.length)r.push([tp[k].r[0][0]/list.length*2,R_.sysTop(nm,tp[k].r[0][1]),tp[k].r[0][2]]);
+ /* V0.9.3: her yöntemin iki yöndeki en güçlü gerekçesi (yalnız tek gerekçe seçimi için; puan ve r aynı) */[1,-1].forEach(g=>{const x=tp[k].r.find(z=>Math.sign(z[0])===g);if(x)alt.push([x[0]/list.length*2,R_.sysTop(nm,x[1]),x[2]])})});o[k]={s:clamp(avg(list.map(x=>x[1][k].s))*1.8),r:r.sort((a,b)=>Math.abs(b[0])-Math.abs(a[0])),alt:alt.sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]))}}return o}
 function aspW(tr,nat){if(nat==="Kuzey Düğüm")return {};const a=TRW[tr]||{},b=NATW[nat]||{},o={};for(const k of TK){const v=Math.min(1,(a[k]||0)*0.6+(b[k]||0)*0.6);if(v>0.15)o[k]=v}return o}
 const lvl=s=>Math.max(1,Math.min(5,Math.round(3+2*clamp(s))))-1;
 
@@ -5023,7 +5071,7 @@ function day(c,y,m,d){
  /* Numeroloji */
  const py=X.pYearAt(c.bm,c.bd,new Date(y,m-1,d)),pm=X.pMonth(py,m),pd=X.pDay(pm,d);/* V0.9.2.1: kişisel yıl doğum gününden */
  const TN=TA();add(TN,NTOP[pd],R_.num("gün",pd),1,numX(pd,CV?vv(NUM[pd][1],CV.NUM1[pd],Math.floor(dn/9)):NUM[pd][1]));add(TN,NTOP[pm],markS(R_.num("ay",pm),"m"),0.4,numX(pm,NUM[pm][2]));add(TN,NTOP[py],markS(R_.num("yıl",py),"m"),0.2,numX(py,NUMY[py]||NUM[py][3]));
- R.num={score:NUMV[pd]||0,head:TX.numHead(pd,NUM[pd][0]),body:[`${TX.numDay(pd)} ${CV?vv(NUM[pd][1],CV.NUM1[pd],Math.floor(dn/9)):NUM[pd][1]}`,...(CV&&CV.DATEN?[CV.DATEN[d]]:[]),TX.numPMY(pm,NUM[pm][0],py,NUM[py][0])],pd,tp:fin(TN)};
+ R.num={score:NUMV[pd]||0,head:TX.numHead(pd,NUM[pd][0]),body:[/* V0.9.3: başlık zaten "Kişisel gün N" diyor; "Kişisel günün N." tekrarı kalktı */`${CV?vv(NUM[pd][1],CV.NUM1[pd],Math.floor(dn/9)):NUM[pd][1]}`,...(CV&&CV.DATEN?[CV.DATEN[d]]:[]),TX.numPMY(pm,NUM[pm][0],py,NUM[py][0])],pd,tp:fin(TN)};
  /* V0.7.5 puan dengesi: her bakışın genel puanı günün kendi göstergesiyle konu puanlarının ortalamasından; sonra bakış ve konu başına ayarlanır (sıra korunur, 1→5 dağılımı dengelenir) */
  ["ay","yuk",...ORD.slice(1)].forEach(k=>{const x=R[k];x.raw=x.score;x.tp_raw_avg=avg(TK.map(t=>x.tp[t].s));x.score=cal(k,"genel",0.65*x.score+0.35*x.tp_raw_avg);TK.forEach(t=>{x.tp[t].raw=x.tp[t].s;x.tp[t].s=cal(k,t,x.tp[t].s)})});
  R.hepsi={score:ORD.reduce((a,k)=>a+R[k].score,0)/ORD.length,tp:merge(ORD.map(k=>[PERS[k],R[k].tp]))};
@@ -5036,7 +5084,7 @@ function dots(s){const n=Math.max(1,Math.min(5,Math.round(3+2*Math.max(-1,Math.m
 const P=arr=>arr.map(x=>`<p>${x}</p>`).join("");
 const sec=(t,body)=>`<section class="sec"><h3>${t}</h3>${body}</section>`;
 const list=items=>`<ul class="ev">${items.map(i=>`<li>${i}</li>`).join("")}</ul>`;
-function head(kind,persp,title,score,label){return `<div class="rhd"><div class="rk">${TX.headK(kind,PERS[persp])}</div><h2>${title}</h2>${score===null?"":`<div class="sc">${label} ${dots(score)}</div>`}</div>`}
+function head(kind,persp,title,score,label){return `<div class="rhd"><div class="rk">${persp==="hepsi"?`${kind} · ${PERS[persp]}`/* V0.9.3: "Günlük · Hepsi bir arada" */:TX.headK(kind,PERS[persp])}</div><h2>${title}</h2>${score===null?"":`<div class="sc">${label} ${dots(score)}</div>`}</div>`}
 function daysOf(sel,kind){const [y,m,d]=sel;const out=[];if(kind==="gun")out.push([y,m,d]);else if(kind==="hafta"){for(let i=0;i<7;i++){const t=new Date(y,m-1,d+i);out.push([t.getFullYear(),t.getMonth()+1,t.getDate()])}}else{const n=new Date(y,m,0).getDate();for(let i=1;i<=n;i++)out.push([y,m,i])}return out}
 
 /* ---- V0.3 konu blokları ---- */
@@ -5050,50 +5098,90 @@ function mlist(ms){const a=[...new Set(ms)].sort((x,y)=>x-y),g=[];a.forEach(m=>{
 function agg(items,fmt){const o={},n=items.length;for(const t of TK){const m=new Map();items.forEach(it=>it.tp[t].r.forEach(([w,txt,x])=>{const e=m.get(txt)||{w:0,k:[],x};e.w+=w/n;e.k.push(it.key);m.set(txt,e)}));
  const r=[...m.entries()].map(([txt,e])=>[e.w,e.k.length<n?`${txt} · ${fmt(e.k)}`:txt,e.x]).sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]));o[t]={s:avg(items.map(it=>it.tp[t].s)),r}}return o}
 const sent=(x,n)=>{if(!x)return "";const out=[];let st=0;for(let i=0;i<x.length&&out.length<n;i++){const ch=x[i];if((ch==="."||ch==="!"||ch==="?")&&(i+1===x.length||x[i+1]===" ")&&!/[0-9]/.test(x[i-1]||"")){out.push(x.slice(st,i+1).trim());st=i+1}}if(out.length<n&&st<x.length&&x.slice(st).trim())out.push(x.slice(st).trim());return out.join(" ")};
+/* V0.9.3 · tek gerekçe seçimi. Bir konunun sonucu (yön: puan 4–5 olumlu, 1–2 olumsuz, 3 nötr), dayanağı (o yöndeki en güçlü gerekçe),
+   varsa karşı görüşü (öbür yöndeki en güçlü gerekçe) bir kez seçilir. Kısaca, konu kartları, özet, "Neden böyle?", yöntemlere göre liste ve dönem satırları
+   bu seçimi kullanır; puanlar ve ağırlıklar değişmez. Karşı görüş yalnız kaynağının adıyla, kendi eylemi (açıklaması) olmadan yazılır. */
+const yonOf=s=>{const l=lvl(s);return l>=3?1:l<=1?-1:0};
+const sysOf=lab=>{const i=String(lab||"").indexOf(": ");if(i<0)return null;const n=String(lab).slice(0,i),k=Object.keys(PERS).find(z=>PERS[z]===n&&z!=="hepsi");return k?{k,n,t:String(lab).slice(i+2)}:null};
+function secim(q,o){if(!q||!q.r)return {d:0,day:null,kar:null,id:"",kid:""};const d=yonOf(q.s),F=o&&o.F,r=q.r,sg=x=>Math.sign(x[0]),geri=x=>!!(F&&slowK(x)&&!F[slowK(x)]),
+  ord=F?r.filter(x=>!geri(x)).concat(r.filter(geri)):r;
+ let day=d?ord.find(x=>sg(x)===d)||null:ord[0]||null,kar=null;
+ const ky=day?sg(day):-d;if(ky)kar=ord.find(x=>x!==day&&sg(x)===-ky&&!geri(x))||null;
+ if(!day&&d&&q.alt){const ks=kar&&sysOf(kar[1]);day=q.alt.find(x=>sg(x)===d&&!(ks&&sysOf(x[1])&&sysOf(x[1]).k===ks.k))||q.alt.find(x=>sg(x)===d)||null}
+ const S={d,day,kar,id:day?String(day[1]).split(" · ")[0]:"",kid:kar?String(kar[1]).split(" · ")[0]:""};
+ if(OPT&&OPT.iz&&o&&o.konu)OPT.iz.push({yer:o.yer||"",konu:o.konu,puan:lvl(q.s)+1,yon:d,gerekce:S.id,gyon:day?sg(day):0,karsi:S.kid});
+ return S}
+/* karşı görüş satırı: yalnız birleşik yorumda (gerekçe bir yöntemin adını taşıyorsa) ve puan 3 değilse */
+function karsiHTML(S,etiket){const E=EK11x();if(!S||!S.kar||!S.d||!E||!E.karsi)return "";const y=sysOf(S.kar[1]);if(!y)return "";const t=String(y.t).split(" · ")[0];
+ return etiket?`<small class="karsi">${E.karsi(y.n,t)}</small>`:E.karsi(y.n,t)}
+/* listeyi dilin "ve"siyle birleştir: aşk, iş ve para */
+const liste=a=>{const E=EK11x(),ve=E&&E.ve||" & ";return a.length<2?a.join(""):a.slice(0,-1).join(", ")+ve+a[a.length-1]};
+/* çeşit seçimi, izinsiz sözler süzülerek (süzgeç yoksa vv/vf ile aynı seçim) */
+const vvS=(base,alts,k,bad)=>{if(!bad)return vv(base,alts,k);const a=[base,...(alts||[])].filter(x=>!bad(x));if(!a.length)return base;return a[((k%a.length)+a.length)%a.length]};
+const vfS=(base,alts,k,bad,arg)=>{if(!bad)return vf(base,alts,k);const a=[base,...(alts||[])].filter(f=>!bad(f(arg)));if(!a.length)return vf(base,alts,k);return a[((k%a.length)+a.length)%a.length]};
+const icerir=(W,t)=>{const x=String(t).toLocaleLowerCase(L.LC||"tr");return W.some(w=>x.includes(w))};
+/* V0.9.3: profil başına sabit bir sayı; Kısaca'nın eşanlamlı çeşitleri aynı gün herkese aynı gelmesin (puan ve gerekçe değişmez) */
+const profTohum=c=>{const p=c&&c.p||{},s=[p.ad||"",p.date||"",p.time||"",p.lat||"",p.lon||""].join("|");let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h%997};
 /* V0.7.5: günlükte (o.F verilince) uzun süren etki yerine o günün etkisi öne çıkar; son 6 günde açıklanan gerekçe yeniden açıklanmaz */
-function tpGrid(tp,extra,o){const seen=new Set(),F=o&&o.F,pick=k=>{const r=tp[k].r;if(!F||!r.length)return r[0];const sk=slowK(r[0]);return sk&&!F[sk]?(r.find(x=>!slowK(x))||r[0]):r[0]},
+function tpGrid(tp,extra,o){const seen=new Set(),F=o&&o.F,
  same=(k,x)=>{const l=x[1];if(o&&seen.has(l))return true;seen.add(l);if(F){const sk=slowK(x);if(sk&&!F[sk])return true}return o&&(o.hist||[o.prev]).some(p=>p&&p[k].r.some(y=>y[1]===l&&(y===p[k].r[0]||!F)))};
- return `<div class="tps">${TK.map((k,i)=>{const l=lvl(tp[k].s),tx=o&&CV?vv(TLVL[k][l],CV.TLD[k][l],o.dn+i*2):TLVL[k][l],x=pick(k),ch=!o||!o.prev||!o.prev[k]||lvl(o.prev[k].s)!==l;/* V0.7.5: puanı dünle aynı konunun uzun metni tekrar edilmez */return `<div class="tpc"><div class="tph"><b>${TOPS[k]}${o&&!ch&&EKx?` <span class="eq" title="${o.rel!=null&&EKx.ayniSeviyeR?EKx.ayniSeviyeR(o.rel):EKx.ayniSeviye}">＝</span>`:""}</b>${dots(tp[k].s)}</div>${ch?`<p>${tx}</p>`:""}${x?`<small>${x[0]>0?"▲":"▼"} <b>${x[1]}</b>${x[2]&&!same(k,x)?": "+sent(x[2],2):""}</small>`:""}${extra&&extra[k]?`<small>${extra[k]}</small>`:""}</div>`}).join("")}</div>${o?"":`<p class="note">${TX.healthNote}</p>`}`}
-function brief(tp,score,scope,extra,seed,pt,rl){const B=BRIEF,ks=TK.slice().sort((a,b)=>tp[b].s-tp[a].s),bt=ks[0],wt=ks[3],lb=lvl(tp[bt].s),lw=lvl(tp[wt].s),mi=score<=-0.25?0:score>=0.25?2:1,V=seed!=null&&CV?CV.BRIEF:null,z=seed||0;
- const a=[V?vv(B.mood[scope][mi],V.mood[mi],z):B.mood[scope][mi]];
+ return `<div class="tps">${TK.map((k,i)=>{const l=lvl(tp[k].s),tx=o&&CV?vv(TLVL[k][l],CV.TLD[k][l],o.dn+i*2):TLVL[k][l],S=secim(tp[k],{F,konu:k,yer:"kart"}),x=S.day,ch=!o||!o.prev||!o.prev[k]||lvl(o.prev[k].s)!==l;/* V0.7.5: puanı dünle aynı konunun uzun metni tekrar edilmez; V0.9.3: gerekçe puanın yönünde, karşı görüş kaynağıyla ayrı */return `<div class="tpc"><div class="tph"><b>${TOPS[k]}${o&&!ch&&EKx?` <span class="eq" title="${o.rel!=null&&EKx.ayniSeviyeR?EKx.ayniSeviyeR(o.rel):EKx.ayniSeviye}">＝</span>`:""}</b>${dots(tp[k].s)}</div>${ch?`<p>${tx}</p>`:""}${x?`<small>${x[0]>0?"▲":"▼"} <b>${x[1]}</b>${x[2]&&!same(k,x)?": "+sent(x[2],2):""}</small>`:""}${karsiHTML(S,1)}${extra&&extra[k]?`<small>${extra[k]}</small>`:""}</div>`}).join("")}</div>${o?"":`<p class="note">${TX.healthNote}</p>`}`}
+function brief(tp,score,scope,extra,seed,pt,rl){const B=BRIEF,E11=EK11x(),ks=TK.slice().sort((a,b)=>tp[b].s-tp[a].s),bt=ks[0],wt=ks[3],lb=lvl(tp[bt].s),lw=lvl(tp[wt].s),mi=score<=-0.25?0:score>=0.25?2:1,V=seed!=null&&CV?CV.BRIEF:null,z=seed||0;
+ /* V0.9.3: dört konu da 1–2/5 ise övgü sözleri seçilmez; en üstte ya da en altta aynı puanda birden çok konu varsa yapay birinci/sonuncu yok;
+    enerji (eski sağlık) konusunda güvence cümlesi seçilmez; konuların gerekçesi kartlarla aynı seçimden (secim) gelir */
+ const LC=L.LC||"tr",lv=k=>lvl(tp[k].s),dusuk=TK.every(k=>lv(k)<=1),ust=TK.filter(k=>lv(k)===lb),alt_=TK.filter(k=>lv(k)===lw),
+  yas=dusuk&&E11&&E11.yasak?t=>icerir(E11.yasak,t):null,gv=E11&&E11.guvence?t=>icerir(E11.guvence,t):null,
+  tl=k=>TOPS[k].toLocaleLowerCase(LC),tn=k=>LC==="de"?TOPS[k]:tl(k),capF=t=>t.charAt(0).toLocaleUpperCase(LC)+t.slice(1);
+ const a=[V?vvS(B.mood[scope][mi],V.mood[mi],z,yas):B.mood[scope][mi]];
  /* etken: bakış açısı adıysa ("hepsi" modunda) ayrılma hâliyle cümle kurulur, değilse kısa etiket "Başlıca sebep:" ile verilir */
  const pk=f=>Object.keys(PERS).find(k=>PERS[k]===f),fac=x=>{if(!x||!x[1])return null;const f=String(x[1]).split(/[:;·]/)[0].trim();if(!f)return null;const k=pk(f);return k&&BRIEF_ABL[k]?{p:k}:{t:f}};
- const pr=tp[bt].r.find(x=>x[0]>0),nr=tp[wt].r.find(x=>x[0]<0),fp0=fac(pr);let fp=fp0,fn=fac(nr);if(fn&&fp&&(fn.p||fn.t)===(fp.p||fp.t))fn=null;
+ const Sb=secim(tp[bt],{konu:bt,yer:"kisaca"}),Sw=bt!==wt?secim(tp[wt],{konu:wt,yer:"kisaca"}):Sb,pr=Sb.day&&Sb.day[0]>0?Sb.day:null,nr=Sw.day&&Sw.day[0]<0?Sw.day:null,fp0=fac(pr);let fp=fp0,fn=fac(nr);if(fn&&fp&&(fn.p||fn.t)===(fp.p||fp.t))fn=null;
  /* V0.7.1: dünkü özetle aynı konu aynı nedene dayanıyorsa neden cümlesi tekrar edilmez */
- if(pt){const k0=TK.slice().sort((a,b)=>pt[b].s-pt[a].s),p0=fac(pt[k0[0]].r.find(x=>x[0]>0)),n0=fac(pt[k0[3]].r.find(x=>x[0]<0)),eq=(a,b)=>a&&b&&(a.p||a.t)===(b.p||b.t);if(k0[0]===bt&&eq(p0,fp))fp=null;if(k0[3]===wt&&eq(n0,fn))fn=null}
- if(lb<=1&&lw>=1||tp[bt].s-tp[wt].s<0.12)a.push(V?vv(B.flat,V.flat,z):B.flat);
- else{a.push((V?vf(B.best,V.best,z+1):B.best)(TOPS[bt].toLocaleLowerCase(L.LC||"tr")));if(fp)a.push(fp.p?B.whyP(fp.p):(V?vf(B.why,V.why,z):B.why)(fp.t));a.push((V?vf(B.use,V.use,z+2):B.use)(V?vv(B.bestAct[bt],V.bestAct[bt],Math.floor(z/3)):B.bestAct[bt]))}
- if(wt!==bt&&lw<=1){a.push((V?vf(B.worst,V.worst,z):B.worst)(TOPS[wt]));if(fn)a.push(fn.p?B.whyNP(fn.p):(V&&V.whyN?vf(B.whyN,V.whyN,z):B.whyN)(fn.t));a.push(V?vv(B.worstAct[wt],V.worstAct[wt],z+1):B.worstAct[wt])}
- else if(wt!==bt&&tp[wt].s<-0.1)a.push((V?vf(B.mild,V.mild,z+1):B.mild)(TOPS[wt]));else a.push(V?vv(B.calm[scope],V.calm,z):B.calm[scope]);
+ if(pt){const k0=TK.slice().sort((a,b)=>pt[b].s-pt[a].s),s0=secim(pt[k0[0]]),s3=secim(pt[k0[3]]),p0=fac(s0.day&&s0.day[0]>0?s0.day:null),n0=fac(s3.day&&s3.day[0]<0?s3.day:null),eq=(a,b)=>a&&b&&(a.p||a.t)===(b.p||b.t);if(k0[0]===bt&&eq(p0,fp))fp=null;if(k0[3]===wt&&eq(n0,fn))fn=null}
+ const esit=ust.length===TK.length||(lb<=1&&lw>=1),duz=esit||tp[bt].s-tp[wt].s<0.12;
+ if(duz)a.push(V?vvS(B.flat,V.flat,z,yas):B.flat);
+ else if(lb<=2&&E11&&E11.enAz){/* en iyisi bile 3/5 ya da altı: "en parlak" değil, "en az zorlayan" */a.push(ust.length>1?E11.enAzCok[scope](liste(ust.map(tn))):E11.enAz[scope](tn(bt)))}
+ else if(ust.length>1&&E11&&E11.ustCok){a.push(E11.ustCok[scope](liste(ust.map(tn))))}
+ else{const bf=scope!=="gun"&&E11&&E11.best&&E11.best[scope];a.push(bf?bf(tl(bt)):(V?vfS(B.best,V.best,z+1,yas,tl(bt)):B.best)(tl(bt)));if(fp)a.push(fp.p?B.whyP(fp.p):(V?vf(B.why,V.why,z):B.why)(fp.t));a.push((V?vf(B.use,V.use,z+2):B.use)(V?vv(B.bestAct[bt],V.bestAct[bt],Math.floor(z/3)):B.bestAct[bt]))}
+ if(esit){if(lw>=2)a.push(V?vv(B.calm[scope],V.calm,z):B.calm[scope])}
+ else if(lw<=1){if(alt_.length>1&&E11&&E11.altCok&&!alt_.includes(bt))a.push(E11.altCok(capF(liste(alt_.map(tn)))));
+  else{a.push((V?vfS(B.worst,V.worst,z,yas,TOPS[wt]):B.worst)(TOPS[wt]));if(fn)a.push(fn.p?B.whyNP(fn.p):(V&&V.whyN?vf(B.whyN,V.whyN,z):B.whyN)(fn.t));a.push(V?vv(B.worstAct[wt],V.worstAct[wt],z+1):B.worstAct[wt])}}
+ else if(tp[wt].s<-0.1){const bad=wt==="sag"?gv:null;a.push((V?vfS(B.mild,V.mild,z+1,bad,TOPS[wt]):(bad&&bad(B.mild(TOPS[wt]))&&CV&&CV.BRIEF?vfS(B.mild,CV.BRIEF.mild,z+1,bad,TOPS[wt]):B.mild))(TOPS[wt]))}
+ else a.push(V?vv(B.calm[scope],V.calm,z):B.calm[scope]);
  if(extra)a.push(extra);
  /* V0.7.6: yarın seçiliyken Kısaca "Yarın …" diye başlar; ilk cümle aynı çeşidin yarın hâli, diğerlerinde "bugün" → "yarın" */
- const E2=rl===1&&scope==="gun"?EK2x():null;if(E2&&E2.yarinMood){const n=(V?V.mood[mi].length:0)+1,i=((z%n)+n)%n;a[0]=i?E2.yarinMood[mi][i-1]:E2.yarinMoodBase[mi];for(let k=1;k<a.length;k++)a[k]=E2.yarin(a[k])}
+ const E2=rl===1&&scope==="gun"?EK2x():null;if(E2&&E2.yarinMood){const n=(V?V.mood[mi].length:0)+1,i=((z%n)+n)%n;a[0]=yas?vvS(E2.yarinMoodBase[mi],E2.yarinMood[mi],z,yas):i?E2.yarinMood[mi][i-1]:E2.yarinMoodBase[mi];for(let k=1;k<a.length;k++)a[k]=E2.yarin(a[k])}
  tekBugun(a);
- return `<div class="brief"><b>${B.title}</b><p>${a.join(" ")}</p></div>`}
+ return `<div class="brief"${dusuk?' data-dusuk="1"':""}><b>${B.title}</b><p>${a.join(" ")}</p></div>`}
 /* V0.9.1: Kısaca'da art arda iki cümle "Bugün" (yarın seçiliyken "Yarın") ile başlamaz; ikincisinde söz düşer, ilk harf büyür.
    Donmuş metinlere dokunulmaz, yalnız birleştirirken uygulanır. Almancada fiil ikinci kalsın diye "Dabei" konur. */
 const TEK_GUN={tr:["Bugün","Yarın"],en:["Today","Tomorrow"],ru:["Сегодня","Завтра"],es:["Hoy","Mañana"],de:["Heute","Morgen"]};
 function gunSozu(s,lc){const W=TEK_GUN[lc];if(!W)return null;s=String(s||"").trimStart();return W.find(w=>s.startsWith(w)&&(s.length===w.length||/[\s,]/.test(s[w.length])))||null}
 function tekBugun(a){const lc=L.LC||"tr";if(!TEK_GUN[lc])return a;
- for(let k=1;k<a.length;k++){if(typeof a[k]!=="string")continue;const once=String(a[k-1]||"").trim().split(/(?<=[.!?…])\s+/).pop(),w=gunSozu(a[k],lc);
+ for(let k=1;k<a.length;k++){if(typeof a[k]!=="string")continue;const once=String(a[k-1]||"").trim().replace(/([.!?…])\s+/g,"$1\u0001").split("\u0001").pop(),w=gunSozu(a[k],lc);
   if(!w||gunSozu(once,lc)!==w)continue;let r=a[k].trimStart().slice(w.length).replace(/^,?\s+/,"");if(!r)continue;
   if(lc==="de")r="Dabei "+r;else if(lc==="en"&&/^is\b/.test(r))r="It "+r;
   a[k]=r.charAt(0).toLocaleUpperCase(lc)+r.slice(1)}
  return a}
 /* V0.7.6: puanı 3/5 (olağan) olan konuya küçük, olumlu bir öneri; çeşitler sırayla döner, art arda iki gün aynısı gelmez */
 function olg(topic,s,dn){const E2=EK2x();if(!E2||!E2.olagan||lvl(s)!==2)return "";const A=E2.olagan[topic];if(!A||!A.length)return "";const off={genel:0,ask:2,is:5,para:7,sag:3}[topic]||0;return `<p class="olg"><b>${E2.olagan.baslik}</b> ${A[(((dn*4+off)%A.length)+A.length)%A.length]}</p>`}
-function why(r,n=6){const top=r.slice(0,n);return top.length?`<ul class="ev rs">${top.map(([w,t,x])=>`<li class="${w>0?"up":"dn"}"><b>${t}</b>${x?`<span class="x">${x}</span>`:""}</li>`).join("")}</ul>`:`<p>${TX.noMove}</p>`}
-function summ(topic,tp,days){const pos=tp.r.find(x=>x[0]>0),neg=tp.r.find(x=>x[0]<0),a=[];
- if(pos)a.push(SUM.pos(TOPS[topic],`<b>${pos[1]}</b>`)+(pos[2]?" "+sent(pos[2],2):""));if(neg)a.push(SUM.neg(`<b>${neg[1]}</b>`)+(neg[2]?" "+sent(neg[2],2):""));if(!pos&&!neg)a.push(SUM.none);
+function why(r,n=6,dir){const top=r.slice(0,n),d=dir||(top.length?Math.sign(top[0][0]):0),ayni=top.filter(x=>Math.sign(x[0])===d),zit=top.filter(x=>Math.sign(x[0])!==d);/* V0.9.3: puanın yönündeki gerekçeler açıklamasıyla önce; karşı yöndekiler yalnız adıyla sonra (iki zıt öğüt yan yana durmasın) */
+ return top.length?`<ul class="ev rs">${[...ayni.map(x=>[x,1]),...zit.map(x=>[x,0])].map(([[w,t,x],a])=>`<li class="${w>0?"up":"dn"}"><b>${t}</b>${x&&a?`<span class="x">${x}</span>`:""}</li>`).join("")}</ul>`:`<p>${TX.noMove}</p>`}
+function summ(topic,tp,days){const S=secim(tp,{konu:topic,yer:"ozet"}),a=[];
+ /* V0.9.3: özet tek gerekçe seçiminden: dayanak açıklamasıyla, karşı görüş yalnız adıyla (birleşik yorumda kaynağının adıyla) */
+ a.push(...ozetSatir(topic,S.day,S.kar,S.d));if(!S.day&&!S.kar)a.push(SUM.none);
  if(days)a.push(days);a.push(SUM.tip[topic]);return `<p>${a.join(" ")}</p>`}
-const rowX=(q,prev)=>q.r.length&&q.r[0][2]&&(!prev||!prev.r.length||prev.r[0][1]!==q.r[0][1])?`<p>${sent(q.r[0][2],2)}</p>`:"";
+const rowX=(q,prev)=>{const x=secim(q).day,x0=prev&&secim(prev).day;return x&&x[2]&&(!x0||x0[1]!==x[1])?`<p>${sent(x[2],2)}</p>`:""};/* V0.9.3: tek gerekçe seçimi */
+/* V0.9.3: özetteki gerekçe satırları: dayanak (açıklamasıyla) + karşı görüş (yalnız adıyla; birleşik yorumda "X yorumunda ise …") */
+function ozetSatir(topic,day,kar,d){const o=[],sat=(x,ac)=>(x[0]>0?SUM.pos(TOPS[topic],`<b>${x[1]}</b>`):SUM.neg(`<b>${x[1]}</b>`))+(ac&&x[2]?" "+sent(x[2],2):"");
+ if(day)o.push(sat(day,1));if(kar){const k=karsiHTML({kar,d:d||(day?Math.sign(day[0]):-Math.sign(kar[0]))});o.push(k||sat(kar,0))}return o}
 const tBest=(items,k,n)=>[...items].sort((a,b)=>b.tp[k].s-a.tp[k].s).slice(0,n).map(x=>x.key).sort((a,b)=>a-b),tWorst=(items,k,n)=>[...items].sort((a,b)=>a.tp[k].s-b.tp[k].s).slice(0,n).filter(x=>x.tp[k].s<0).map(x=>x.key).sort((a,b)=>a-b);
 
 /* ---------------- dönem yorumları ---------------- */
 function daily(c,sel,persp){
  const R=day(c,...sel),dt=R.date,dn=dayN(...sel),pv=new Date(sel[0],sel[1]-1,sel[2]-1),R0=day(c,pv.getFullYear(),pv.getMonth()+1,pv.getDate());
  if(persp==="hepsi"){const nx=[1,2,3].map(i=>{const t=new Date(sel[0],sel[1]-1,sel[2]+i);return day(c,t.getFullYear(),t.getMonth()+1,t.getDate())});
-  return head(TX.kGun,"hepsi",fdw(dt),R.hepsi.score,TX.dayMoodAll)+brief(R.hepsi.tp,R.hepsi.score,"gun",null,dn,R0.hepsi.tp,relD(sel))+olg("genel",R.hepsi.score,dn)+ORD.map(k=>`<div class="pr"><div class="prh"><b>${PERS[k]}</b> ${dots(R[k].score)}</div><p><b>${R[k].head}.</b> ${first(R[k].body[0])}</p></div>`).join("")
+  return head(TX.kGun,"hepsi",fdw(dt),R.hepsi.score,TX.dayMoodAll)+brief(R.hepsi.tp,R.hepsi.score,"gun",null,dn+profTohum(c),R0.hepsi.tp,relD(sel))+olg("genel",R.hepsi.score,dn)+(EK11x()&&EK11x().hepsiNot?`<p class="note hepsinot">${EK11x().hepsiNot}</p>`:"")/* V0.9.3: birleşimin altı yorumu tek tek */+ORD.map(k=>`<div class="pr"><div class="prh"><b>${PERS[k]}</b> ${dots(R[k].score)}</div><p><b>${R[k].head}.</b> ${first(R[k].body[0])}</p></div>`).join("")
   +sec(UI.topics,tpGrid(R.hepsi.tp,null,{dn,prev:R0.hepsi.tp,rel:relD(sel)}))
   +sec(TX.nextDays,nx.map(r=>{const top=ORD.reduce((a,k)=>Math.abs(r[k].score)>Math.abs(r[a].score)?k:a,"ay");return `<div class="dr"><div class="dd"><b>${fd(r.date)}</b><span>${WD[r.date.getDay()]}</span></div><div>${dots(r.hepsi.score)} <b>${TX.strongest(PERS[top])}</b> ${r[top].head}</div></div>`}).join(""))}
  const F=fullOf(sel),H=[1,2,3,4,5,6,7,8,9,10,11,12,13].map(j=>{const t=new Date(sel[0],sel[1]-1,sel[2]-j);return day(c,t.getFullYear(),t.getMonth()+1,t.getDate())});
@@ -5104,7 +5192,7 @@ function daily(c,sel,persp){
  if(fnB){const lb=persp==="ay"?TX.lblMoon:persp==="yuk"?yukLbl(c):"",pv2=new Date(sel[0],sel[1]-1,sel[2]-2,12);
   ["Güneş","Merkür","Venüs","Mars"].forEach(p=>{const l=E.lon(p,dt),hh=fnB(c,l),h2=fnB(c,E.lon(p,pv2));rows.push(TX.bgRow(p,LOC[sgn(l)],hh));if(hh!==h2)chg.push(relD(sel)>0&&EKx&&EKx.gelecek?EKx.gelecek(TX.bgChg(p,persp==="bati"?"":lb,hh,DOM[hh-1],PL[p].pv)):TX.bgChg(p,persp==="bati"?"":lb,hh,DOM[hh-1],PL[p].pv))})}
  const rl=relD(sel),dg=EKx?`<div class="degisti"><b>${ekR("degisti",rl)}</b>${list([ekR("fark",rl,"genel",lvl(x0.score)+1,lvl(x.score)+1),...chg])}</div>`:"";
- let h=head(TX.kGun,persp,fdw(dt),x.score,TX.dayMood)+dg+(lvl(x.score)!==lvl(x0.score)||dn%3===0?brief(x.tp,x.score,"gun",null,dn,x0.tp,rl):"")+olg("genel",x.score,dn)+(persp==="yuk"&&!c.has?`<p class="note">${UI.noTimeYuk(SIGNS[c.ascSign])}</p>`:"")+`<p class="lead">${x.head}.</p>`+P(fresh)
+ let h=head(TX.kGun,persp,fdw(dt),x.score,TX.dayMood)+dg+(lvl(x.score)!==lvl(x0.score)||dn%3===0||(()=>{const F0=fullOf([pv.getFullYear(),pv.getMonth()+1,pv.getDate()]);return TK.some(k=>secim(x.tp[k],{F}).id!==secim(x0.tp[k],{F:F0}).id)})()/* V0.9.3: puan aynı ama gerekçe farklıysa Kısaca boş kalmaz */?brief(x.tp,x.score,"gun",null,dn+profTohum(c),x0.tp,rl):"")+olg("genel",x.score,dn)+(persp==="yuk"&&!c.has?`<p class="note">${UI.noTimeYuk(SIGNS[c.ascSign])}</p>`:"")+`<p class="lead">${x.head}.</p>`+P(fresh)
   +(old.length&&CV?`<details class="old"><summary>${CV.UI.old(old.length)}</summary>${P(old)}</details>`:old.length?P(old):"");
  h+=sec(UI.topics,tpGrid(x.tp,null,{dn,prev:x0.tp,hist:H.map(r=>r[persp].tp),F,rel:rl}));
  /* V0.7.5: gezegenlerin yerleri haftada bir açık, diğer günler katlı (yeni geçişler yukarıda, "Bugün ne değişti?" içinde) */
@@ -5297,9 +5385,9 @@ function focus(c,kind,persp,sel,topic){const nm=TOP[topic],gen=render0(c,kind,pe
  if(kind==="gun"){const R=day(c,...sel);tp=R[persp].tp[topic];title=fdw(R.date);lab=TX.kGun;
   /* V0.7.5: o günün etkisi öne; uzun süren etkiler haftada (ay boyu olanlar ayda) bir tam, diğer günler katlı; sonraki günlerde aynı gerekçe üst üste gelmez */
   const F=fullOf(sel),dn=dayN(...sel),pv=new Date(sel[0],sel[1]-1,sel[2]-1),R0=day(c,pv.getFullYear(),pv.getMonth()+1,pv.getDate());G={F,dn,R,R0};
-  const ok=x=>{const k=slowK(x);return !k||F[k]},pickR=(q,last)=>q.r.filter(x=>!slowK(x)).concat(q.r.filter(x=>slowK(x)&&F[slowK(x)])).find(x=>x[1]!==last),
+  const ok=x=>{const k=slowK(x);return !k||F[k]},pickR=(q,last)=>{/* V0.9.3: yalnız puanın yönündeki gerekçeler arasından (puan 3 ise hepsi) */const d=yonOf(q.s),c=q.r.filter(x=>!slowK(x)).concat(q.r.filter(x=>slowK(x)&&F[slowK(x)])).filter(x=>!d||Math.sign(x[0])===d);return c.find(x=>x[1]!==last)||c[0]},
    rq=x=>x?`${x[0]>0?"▲":"▼"} <b>${x[1]}</b>`:"",rx=(x,last)=>x&&x[2]&&x[1]!==last&&!slowK(x)?`<p>${sent(x[2],2)}</p>`:"";
-  if(sys)extra+=sec(TX.bySys,sys.map(k=>{const x=pickR(R[k].tp[topic],R0[k].tp[topic].r.length&&pickR(R0[k].tp[topic])?pickR(R0[k].tp[topic])[1]:null);return `<div class="pr"><div class="prh"><b>${PERS[k]}</b> ${dots(R[k].tp[topic].s)}</div><p>${rq(x)||TX.noEff}</p>${rx(x)}</div>`}).join(""));
+  if(sys)extra+=sec(TX.bySys,sys.map(k=>{/* V0.9.3: her yöntemin satırı o yöntemin kartıyla aynı seçimden; dünkü gerekçe aynıysa açıklama tekrar edilmez */const x=secim(R[k].tp[topic],{F,konu:topic,yer:"yontem:"+k}).day,x0=secim(R0[k].tp[topic],{F}).day;return `<div class="pr"><div class="prh"><b>${PERS[k]}</b> ${dots(R[k].tp[topic].s)}</div><p>${rq(x)||TX.noEff}</p>${rx(x,x0&&x0[1])}</div>`}).join(""));
   const nx=[1,2,3,4,5,6].map(i=>{const t=new Date(sel[0],sel[1]-1,sel[2]+i);return day(c,t.getFullYear(),t.getMonth()+1,t.getDate())});{const bs=a=>[...a].sort((a,b)=>b[persp].tp[topic].s-a[persp].tp[topic].s)[0],bn=bs(nx),b0=bs([R,...nx.slice(0,5)]);/* V0.7.5: dünkü "en iyi gün" aynıysa tekrar söylenmez */if(b0!==bn||b0===R)dtx=SUM.next(fdw(bn.date))}
   let last=(pickR(tp)||[])[1];extra+=sec(TX.nextDays,nx.slice(0,3).map((r,ri)=>{/* V0.7.5: açıklama yalnız yarın için; sonraki günler kısa */const q=r[persp].tp[topic],x=pickR(q,last),dq=dayN(r.date.getFullYear(),r.date.getMonth()+1,r.date.getDate()),o=`<div class="dr"><div class="dd"><b>${fd(r.date)}</b><span>${WD[r.date.getDay()]}</span></div><div>${dots(q.s)} ${ri&&EKx?`<span class="tsm">${EKx.kisa[lvl(q.s)]}</span>`:x?rq(x):sent(CV?vv(TLVL[topic][lvl(q.s)],CV.TLD[topic][lvl(q.s)],dq):TLVL[topic][lvl(q.s)],1)}${ri?"":rx(x,last)}</div></div>`;if(x)last=x[1];return o}).join(""))}
  else if(kind==="hafta"||kind==="ay"){const days=daysOf(sel,kind).map(d=>day(c,...d)),it=days.map(r=>({key:r.date,tp:r[persp].tp}));lab=kind==="hafta"?TX.kHafta:TX.kAy;
@@ -5318,7 +5406,7 @@ function focus(c,kind,persp,sel,topic){const nm=TOP[topic],gen=render0(c,kind,pe
   const dir=lvl(tp.s)>2?1:lvl(tp.s)<2?-1:0,until=x=>{let n=0;for(let i=1;i<=14;i++){const t=new Date(sel[0],sel[1]-1,sel[2]+i),q=day(c,t.getFullYear(),t.getMonth()+1,t.getDate())[persp].tp[topic];if(q.r.some(z=>z[1]===x[1]&&Math.sign(z[0])===Math.sign(x[0])))n++;else break}return n},sur={dir,until,asp:(persp==="ay"||persp==="yuk")&&aspectEvents(c,new Date(R.date.getTime()-0.75*DAY),new Date(R.date.getTime()+0.75*DAY),["Güneş","Merkür","Venüs","Mars"],3).length>0};
   return head(lab,persp,title,tp.s,UI.tpMood(nm))+degisti(c,sel,persp,topic,R,R0)+olg(topic,tp.s,dn)+(yeni?`<p class="lead">${l1}</p><p>${L0.slice(l1.length).trim()}</p>`:"")+sec(UI.summary,summG(topic,tp,dtx,F,dn,ayK,sur))+sec(UI.why,whyG(tp.r,F,dn,ayK,sur))+extra+tail}
  const L0=TLVL[topic][lvl(tp.s)],l1=sent(L0,1);
- return head(lab,persp,title,tp.s,UI.tpMood(nm))+`<p class="lead">${l1}</p><p>${L0.slice(l1.length).trim()}</p>`+sec(UI.summary,summ(topic,tp,dtx))+sec(UI.why,why(tp.r))+extra+tail}
+ return head(lab,persp,title,tp.s,UI.tpMood(nm))+`<p class="lead">${l1}</p><p>${L0.slice(l1.length).trim()}</p>`+sec(UI.summary,summ(topic,tp,dtx))+sec(UI.why,why(tp.r,6,yonOf(tp.s)))+extra+tail}
 /* V0.7.5 günlük konu okuması: bugün ne değişti, gerekçeler (o günün etkisi önce, uzun sürenler katlı), öğüt çeşitleri */
 /* V0.7.5 (düzeltme): seçilen günün bugüne uzaklığı (0 bugün, 1 yarın, -1 dün) */
 const relD=sel=>{const t=new Date();return dayN(sel[0],sel[1],sel[2])-dayN(t.getFullYear(),t.getMonth()+1,t.getDate())};
@@ -5332,7 +5420,10 @@ function degisti(c,sel,persp,topic,R,R0){const it=[],n=R.date,q=topic==="genel"?
  else if(R[persp].head)it.push(`${EKx.gunun}: ${R[persp].head}.`);
  return `<div class="degisti"><b>${ekR("degisti",rl)}</b>${list(it)}</div>`}
 function summG(topic,tp,days,F,dn,ayK,sur){const ok=x=>{const k=slowK(x);return (!k||F[k])&&!(ayK&&x[2]&&MH.includes(x[2]))},pos=tp.r.find(x=>x[0]>0&&ok(x)&&!slowK(x))||tp.r.find(x=>x[0]>0&&ok(x)),neg=tp.r.find(x=>x[0]<0&&ok(x)&&!slowK(x))||tp.r.find(x=>x[0]<0&&ok(x)),a=[];
- if(pos)a.push(SUM.pos(TOPS[topic],`<b>${pos[1]}</b>`)+(pos[2]?" "+sent(pos[2],2):""));if(neg)a.push(SUM.neg(`<b>${neg[1]}</b>`)+(neg[2]?" "+sent(neg[2],2):""));const dir=sur?sur.dir:0,fb=dir>0&&!pos?tp.r.find(x=>x[0]>0):dir<0&&!neg?tp.r.find(x=>x[0]<0):null;
+ /* V0.9.3: puanın yönündeki gerekçe (dayanak) önce ve açıklamasıyla; öbür yöndeki yalnız adıyla (birleşik yorumda kaynağının adıyla). Puan 3 ise güçlü olan dayanak. */
+ const dir=sur?sur.dir:0,ilk=dir>0?pos:dir<0?neg:(pos&&neg?(Math.abs(pos[0])>=Math.abs(neg[0])?pos:neg):pos||neg),ikinci=ilk===pos?neg:ilk===neg?pos:(dir>0?neg:pos);
+ if(OPT&&OPT.iz)OPT.iz.push({yer:"ozet",konu:topic,puan:lvl(tp.s)+1,yon:dir,gerekce:ilk?String(ilk[1]).split(" · ")[0]:"",gyon:ilk?Math.sign(ilk[0]):0,karsi:ikinci?String(ikinci[1]).split(" · ")[0]:""});
+ a.push(...ozetSatir(topic,ilk,ikinci,dir));const fb=dir>0&&!pos?tp.r.find(x=>x[0]>0):dir<0&&!neg?tp.r.find(x=>x[0]<0):null;
  if(fb&&EKx.surenP)a.push((dir>0?vf(EKx.surenP[0],EKx.surenP.slice(1),dn)(TOPS[topic],`<b>${fb[1]}</b>`):vf(EKx.surenN[0],EKx.surenN.slice(1),dn)(`<b>${fb[1]}</b>`))+" "+EKx.surGun(sur.until(fb)));
  else if(!pos&&!neg&&!dir)a.push(sur&&sur.asp&&EKx.aciPuansizS?EKx.aciPuansizS:vf(SUM.none,EKx.sakin,dn));
  if(days)a.push(days);const TP=EKx.tip&&EKx.tip[topic];/* V0.7.5: öğüt üç günde bir, sırayla (aynı öğüt ay içinde dönmez) */if(TP&&TP.length){if(dn%3===0)a.push(vf(TP[0],TP.slice(1),Math.floor(dn/3)))}else a.push(SUM.tip[topic]);return `<p>${a.join(" ")}</p>`}
@@ -5341,16 +5432,18 @@ const mhV=(x,dn)=>{if(!CV||!x[2])return x;const i=MH.indexOf(x[2]);return i<0?x:
 function whyG(r0,F,dn,ayK,sur){const r=r0.map(x=>ayK&&x[2]&&MH.includes(x[2])?[x[0],x[1],"",...x.slice(3)]:mhV(x,dn)),fast=r.filter(x=>!slowK(x)),full=r.filter(x=>slowK(x)&&F[slowK(x)]);
  /* V0.7.5 (düzeltme): puan 3 değilse ve açıkta o yönde bir sebep yoksa, süren sebep açık yazılır; "gök sessiz" yalnızca puan 3 iken */
  const dir=sur?sur.dir:0,fb=dir&&![...fast,...full].some(x=>Math.sign(x[0])===dir)?r.find(x=>Math.sign(x[0])===dir):null,kat=r.filter(x=>slowK(x)&&!F[slowK(x)]&&x!==fb);
- return (fast.length?why(fast,4):full.length||kat.length||fb||dir?"":`<p>${sur&&sur.asp&&EKx.aciPuansizW?EKx.aciPuansizW:vf(TX.noMove,EKx.sakin,dn+1)}</p>`)
-  +(fb&&!fast.includes(fb)?`<div class="arka-tam"><b>${EKx.surenBas}</b>${why([fb],1)}</div>`:"")
-  +(full.length?`<div class="arka-tam"><b>${full.some(x=>slowK(x)==="w")?EKx.arkaTam:EKx.ayArka}</b>${why(full,4)}</div>`:"")
-  +(kat.length?`<details class="arka"><summary>${EKx.arka(kat.length)}</summary>${why(kat,6)}</details>`:"")}
+ /* V0.9.3: puan 3 ise sayfanın dayanağı en güçlü günlük gerekçe; bütün listelerde yalnız o yöndekiler açıklamalı */
+ const yd=dir||Math.sign(((fast[0]||full[0]||kat[0]||[0])[0])||0);
+ return (fast.length?why(fast,4,yd):full.length||kat.length||fb||dir?"":`<p>${sur&&sur.asp&&EKx.aciPuansizW?EKx.aciPuansizW:vf(TX.noMove,EKx.sakin,dn+1)}</p>`)
+  +(fb&&!fast.includes(fb)?`<div class="arka-tam"><b>${EKx.surenBas}</b>${why([fb],1,yd)}</div>`:"")
+  +(full.length?`<div class="arka-tam"><b>${full.some(x=>slowK(x)==="w")?EKx.arkaTam:EKx.ayArka}</b>${why(full,4,yd)}</div>`:"")
+  +(kat.length?`<details class="arka"><summary>${EKx.arka(kat.length)}</summary>${why(kat,6,yd)}</details>`:"")}
 /* V0.9.2: Türkçede sık cümlelerin samimi hâli (samimi.js; uygulamanın açıldığı gün sayısına ve Ayarlar'daki "Konuşma tarzı"na göre). Öbür dillerde değişiklik yok. */
 function render(c,kind,persp,sel,topic,o){OPT=o||{};try{const h=render0(c,kind,persp,sel,topic);return (L.LC||"tr")==="tr"&&typeof Samimi!=="undefined"&&Samimi&&Samimi.uygula&&!OPT.resmi?Samimi.uygula(h,kind,sel,OPT.samimi):h}finally{OPT={}}}
 function render0(c,kind,persp,sel,topic){if(topic&&topic!=="genel")return focus(c,kind,persp,sel,topic);if(kind==="dogum")return natal(c,persp);if(kind==="gun")return daily(c,sel,persp);if(kind==="hafta")return weekly(c,sel,persp);if(kind==="yil")return yearly(c,sel,persp);return monthly(c,sel,persp)}
 return {context,render,day,lvl,period,months,PERS,MON,WD,TOP,UI,TK,_profection:profection,
  /* Gökyüzü Raporum (report.js) için iç yardımcılar */
- _:{dgGun,plX,olg,tekBugun,aspectEvents,ingresses,retros,segs,months,yearTp,period,natTopics,profection,sadeSati,satH,batiHouse,fromMoon,aspW,aspTone,lvl,clamp,avg,LET,VOW,fd,fdy,esc,cap,sgn,mod,DAY,ASP,rng}};
+ _:{brief,secim,yonOf,profTohum,dgGun,plX,olg,tekBugun,aspectEvents,ingresses,retros,segs,months,yearTp,period,natTopics,profection,sadeSati,satH,batiHouse,fromMoon,aspW,aspTone,lvl,clamp,avg,LET,VOW,fd,fdy,esc,cap,sgn,mod,DAY,ASP,rng}};
 })(Engine,East,typeof LANG!=="undefined"?LANG:LANG_TR);
 if(typeof module!=="undefined")module.exports=Reading;
 </script>
@@ -5448,7 +5541,7 @@ function positions(key,iso){const S=T.SPREADS[key];if(!S.dyn)return S.pos;const 
 const count=(key)=>positions(key).length;
 /* ---------- okuma ---------- */
 function topicLine(c,rev,topic){if(!topic||topic==="genel")return "";return rev?T.REVT[c.suit][topic]:c.d[{ask:4,is:5,para:6}[topic]]}
-const lc=s=>s.charAt(0).toLocaleLowerCase(LC())+s.slice(1),uc=s=>s.replace(/^./,ch=>ch.toLocaleUpperCase(LC())),first=s=>s.split(/(?<=[.!?])\s/)[0];
+const lc=s=>s.charAt(0).toLocaleLowerCase(LC())+s.slice(1),uc=s=>s.replace(/^./,ch=>ch.toLocaleUpperCase(LC())),first=s=>s.replace(/([.!?])\s/,"$1\u0001").split("\u0001")[0];/* V0.9.3: geriye bakan ifade yok */
 function opener(c,topic){const role=T.ROLE[c.pos[0]]||(c.dyn?"time":"pos"),t=T.ROLET[role][c.rev?1:0],K=kwOf(c,topic||"genel");return t.replace("{C}",`<b>${esc(c.name)}</b>`).replace("{K}",K).replace("{P}",esc(c.pos[0]))}
 /* V0.7.5: ters kart önerisi her kartta aynı cümle olmasın: kartın numarası ve günün tarihiyle seçilen yumuşak çeşitler (ek_tr.js tarot.revAdv; ilki V0.7.4 cümlesinin yerine) */
 let RSALT=0;const advOf=c=>{if(!c.rev)return c.adv;const L=TK&&TK.revAdv&&TK.revAdv[c.suit];return L&&L.length?L[(c.id*7+RSALT)%L.length]:T.REVADV[c.suit]};
@@ -5458,7 +5551,7 @@ const EKT=(typeof EK!=="undefined"&&EK?EK:typeof EK_TR!=="undefined"?EK_TR:(type
 const ISW={test:x=>TT().ISW.test(x)};
 const isHealth=q=>!!q&&TT().SAGQ.test(String(q));
 const kwOf=(c,topic)=>{const k=c.rev?c.d[1]:c.d[0];if(topic!=="ask")return k;const f=k.split(/,\s*/).filter(x=>!ISW.test(x));return f.length?f.join(", "):(TK?TK.askKw:k)};
-const tmean=(c,topic)=>{if(!topic||topic==="genel")return c.rev?c.d[3]:c.d[2];if(!c.rev)return c.d[{ask:4,is:5,para:6}[topic]];const f=c.d[3].split(/(?<=[.!?])\s/)[0];return `${T.REVT[c.suit][topic]} ${topic==="ask"&&ISW.test(f)?(TK?TK.revKw(kwOf(c,topic)):""):f}`.trim()};
+const tmean=(c,topic)=>{if(!topic||topic==="genel")return c.rev?c.d[3]:c.d[2];if(!c.rev)return c.d[{ask:4,is:5,para:6}[topic]];const f=c.d[3].replace(/([.!?])\s/,"$1\u0001").split("\u0001")[0];return `${T.REVT[c.suit][topic]} ${topic==="ask"&&ISW.test(f)?(TK?TK.revKw(kwOf(c,topic)):""):f}`.trim()};
 const tadv=(c,topic)=>{const a=advOf(c);return topic==="ask"&&TK&&ISW.test(a)?TK.askAdv[c.suit]:a};
 function read(o){RSALT=hashStr(String(o.date||""))%997;const S=T.SPREADS[o.spread],topic=o.topic||"genel",P=positions(o.spread,o.date),n=P.length,U=T.UI,Y=T.SYN,open=!!o.open;
  const cs=o.picks.slice(0,n).map((p,i)=>({...card(p.id),rev:!!p.rev,pos:P[i],dyn:!!S.dyn})),nm=c=>`${c.name}${c.rev?TT().revTag:""}`,MC=new Map(),B=c=>{MC.set(c.id,(MC.get(c.id)||0)+1);return `<b>${esc(nm(c))}</b>`},B2=c=>(MC.get(c.id)||0)<2,mean=c=>tmean(c,topic),saglik=isHealth(o.question),lock=open?"":" lock";
@@ -5670,7 +5763,7 @@ function secSayilar(c){
  const a1=36-lp1,ages=[[0,a1],[a1,a1+9],[a1+9,a1+18],[a1+18,null]],cur=ages.findIndex(([a,b])=>age>=a&&(b===null||age<b));
  const span=a1+18+27,wid=ages.map(([a,b])=>((b===null?span:b)-a)/span*100);const col=["lilac","coral","water","earth"];
  let h=`<h2>${T().pinH(cur)}</h2><p class="mute lead2">${T().pinLead(Pn[cur],RT.PIN[Pn[cur]]||nt(Pn[cur],0))}</p>
- <div class="bandwrap"><div class="seg">${ages.map(([a,b],i)=>`<div style="width:${wid[i].toFixed(2)}%;background:color-mix(in srgb,var(--${col[i]}) ${i===cur?50:28}%,var(--panel))"><div class="big">${Pn[i]}</div><span>${b===null?T().ageFrom(a):T().ageRng(a,b)}</span></div>`).join("")}</div><div class="mark" style="left:${Math.min(99,age/span*100).toFixed(1)}%"><span>${T().todayAge(Math.floor(age))}</span></div></div>
+ <div class="bandwrap"><div class="seg">${ages.map(([a,b],i)=>`<div style="width:${wid[i].toFixed(2)}%;background:var(--panel);background:color-mix(in srgb,var(--${col[i]}) ${i===cur?50:28}%,var(--panel))"><div class="big">${Pn[i]}</div><span>${b===null?T().ageFrom(a):T().ageRng(a,b)}</span></div>`).join("")}</div><div class="mark" style="left:${Math.min(99,age/span*100).toFixed(1)}%"><span>${T().todayAge(Math.floor(age))}</span></div></div>
  <div class="scroll" style="margin-top:18px"><table><thead><tr><th>${T().thPin}</th><th>${T().thYears}</th><th class="n">${T().thNum}</th><th class="n">${T().thChl}</th><th>${T().thRead}</th></tr></thead><tbody>${ages.map(([a,b],i)=>`<tr${i===cur?' class="cur"':""}><td>${i+1}.</td><td>${b===null?T().yrAfter(c.by+a):`${c.by+a}–${c.by+b}`}</td><td class="n">${Pn[i]}</td><td class="n">${Cn[i]}</td><td>${cap(RT.PIN[Pn[i]]||nt(Pn[i],0))}. ${T().chl(RT.CHL[Cn[i]])}${i===cur?` <b>${T().hereNow}</b>`:""}</td></tr>`).join("")}</tbody></table></div>`;
  /* V0.9.2.1: kişisel yıl doğum gününden doğum gününe; "şu an" işareti bugün süren kişisel yılda, etiket "2026–27" */
  const Y=X.pYearBas(c.bm,c.bd,now),pys=[],E10x=typeof EK10!=="undefined"&&EK10?EK10:typeof EK10_TR!=="undefined"?EK10_TR:null;for(let y=Y-1;y<=Y+7;y++)pys.push([y,X.pYear(c.bm,c.bd,y)]);
@@ -5788,7 +5881,7 @@ function bazi(c,Y){
  ${card(T().spouseK(X.BR[c.dayB],ani(c.dayB)),T().spouseH,`<p>${T().spouseTx(ani(c.dayB),tgn(sp),RT.TGN[sp])}</p>`)}
  ${card(T().starsK,T().starsH,st)}</div>`;
  if(c.sex){const Lk=X.luck(c.b,c.bz,c.sex),now=new Date(),ci=Lk.pillars.findIndex(q=>now>=q.start&&now<q.end),show=Lk.pillars.slice(0,8);
-  h+=`<h3 class="h3b">${T().luckH}</h3><p class="mute">${T().luckP(MON[Lk.pillars[0].start.getMonth()])}</p><div class="bandwrap"><div class="seg lp">${show.map((q,i)=>`<div style="width:${(100/show.length).toFixed(2)}%${i===ci?";background:color-mix(in srgb,var(--coral) 45%,var(--panel))":""}"><div class="cj">${X.ST[q.s]}${X.BR[q.b]}</div><span>${q.start.getFullYear()}–${q.end.getFullYear()}</span></div>`).join("")}</div></div>`;
+  h+=`<h3 class="h3b">${T().luckH}</h3><p class="mute">${T().luckP(MON[Lk.pillars[0].start.getMonth()])}</p><div class="bandwrap"><div class="seg lp">${show.map((q,i)=>`<div style="width:${(100/show.length).toFixed(2)}%${i===ci?";background:var(--panel);background:color-mix(in srgb,var(--coral) 45%,var(--panel))":""}"><div class="cj">${X.ST[q.s]}${X.BR[q.b]}</div><span>${q.start.getFullYear()}–${q.end.getFullYear()}</span></div>`).join("")}</div></div>`;
   const cc=[ci,ci+1].filter(i=>i>=0&&Lk.pillars[i]).map(i=>{const q=Lk.pillars[i],t=X.tenGod(c.dm,q.s);return card(`${i===ci?T().luckNow:T().luckNext} · ${q.start.getFullYear()}–${q.end.getFullYear()}`,`${X.ST[q.s]}${X.BR[q.b]} ${eln(Math.floor(q.s/2))} ${ani(q.b)}`,`<p>${T().luckCard(tgn(t),TGT[t])}</p>`)});
   h+=`<div class="cards" style="margin-top:18px">${cc.join("")}</div>`}
  else h+=`<p class="note">${T().luckNeedSex}</p>`;
@@ -5804,7 +5897,7 @@ function vedic(c){
  let h=`<h2>${T().vedH2(c.has?SIGNS[c.lagnaSid]:null,nkn(c.nk))}</h2><p class="mute">${T().vedLead}</p>
  <div class="two"><div class="scroll"><table><thead><tr><th>${T().thBody}</th><th>${T().thSign}</th><th>${T().thNak}</th><th class="n">${c.has?T().thHouse:T().thHouseMoon}</th></tr></thead><tbody>${c.has?row("Yükselen",c.ch.asc):""}${pls.join("")}${row("Rahu",ra)}${row("Ketu",ra+180)}</tbody></table></div>
  <div><p><b>${T().nakB(nkn(c.nk),c.nk.pada)}</b> ${NAKT[c.nk.i]}. ${T().nakLord(pn(c.nk.lord))}</p><p><b>${T().dashaNowB(pn(cur.maha.lord))}</b> (${my(cur.maha.start)} – ${my(cur.maha.end)}): ${DTH[cur.maha.lord]}. ${T().subNow(pn(cur.antar.lord),DTH[cur.antar.lord])}</p></div></div>
- <h3 class="h3b">${T().dashaH}</h3><div class="bandwrap"><div class="seg">${D.map(M=>{const a=Math.max(M.start.getTime(),t0),b=Math.min(M.end.getTime(),t1);return `<div style="width:${((b-a)/(t1-t0)*100).toFixed(2)}%${M===curM?";background:color-mix(in srgb,var(--coral) 45%,var(--panel))":""}" title="${pn(M.lord)} ${M.start.getFullYear()}–${M.end.getFullYear()}"><b>${pn(M.lord)}</b><span>${Math.max(M.start.getFullYear(),c.by)}–${M.end.getFullYear()}</span></div>`}).join("")}</div><div class="mark" style="left:${Math.min(99,(now-t0)/(t1-t0)*100).toFixed(1)}%"><span>${T().today}</span></div></div>
+ <h3 class="h3b">${T().dashaH}</h3><div class="bandwrap"><div class="seg">${D.map(M=>{const a=Math.max(M.start.getTime(),t0),b=Math.min(M.end.getTime(),t1);return `<div style="width:${((b-a)/(t1-t0)*100).toFixed(2)}%${M===curM?";background:var(--panel);background:color-mix(in srgb,var(--coral) 45%,var(--panel))":""}" title="${pn(M.lord)} ${M.start.getFullYear()}–${M.end.getFullYear()}"><b>${pn(M.lord)}</b><span>${Math.max(M.start.getFullYear(),c.by)}–${M.end.getFullYear()}</span></div>`}).join("")}</div><div class="mark" style="left:${Math.min(99,(now-t0)/(t1-t0)*100).toFixed(1)}%"><span>${T().today}</span></div></div>
  <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>${T().thSub}</th><th>${T().thDate}</th><th>${T().thRead}</th></tr></thead><tbody>${curM.sub.filter(A=>A.end>new Date(now.getTime()-2*YR)).map(A=>`<tr${A===cur.antar?' class="cur"':""}><td>${pn(curM.lord)} / ${pn(A.lord)}</td><td>${my(A.start)} – ${my(A.end)}</td><td>${cap(DTH[A.lord])}.</td></tr>`).join("")}</tbody></table></div>`;
  /* Sade Sati döngüleri: Satürn'ün Ay burcunun bir öncesinden, kendisinden ve bir sonrasından geçtiği yedi buçuk yıl */
  const runs=[];let r=null;for(let t=c.b.getTime();t<c.b.getTime()+95*YR;t+=10*DAY){const d=new Date(t),hh=mod(Math.floor(X.sid(E.lon("Satürn",d),d)/30)-c.sidMoonSign,12)+1,on=!!RT.SSP[hh];
@@ -5813,7 +5906,7 @@ function vedic(c){
  const nx=runs.find(x=>(x.end||new Date(8e15))>now);
  if(nx){const inNow=now>=nx.start,ph=nx.ph.filter((p,i,a)=>i===0||p.h!==a[i-1].h),tot=(nx.end||ph[ph.length-1].end)-nx.start,curP=ph.find(p=>now>=p.start&&now<=p.end);
   h+=`<h3 class="h3b">${T().ssH(inNow,curP?RT.SSP[curP.h]:null,nx.start.getFullYear())}</h3>
-  <div class="bandwrap"><div class="seg">${ph.map(p=>`<div style="width:${((p.end-p.start)/tot*100).toFixed(2)}%;background:color-mix(in srgb,var(--${p.h===1?"coral":"lilac"}) ${p.h===1?45:28}%,var(--panel))"><b>${cap(RT.SSP[p.h])}</b><span>${my(p.start)} – ${my(p.end)}</span></div>`).join("")}</div>${inNow?`<div class="mark" style="left:${Math.min(99,(now-nx.start)/tot*100).toFixed(1)}%"><span>${T().today}</span></div>`:""}</div>
+  <div class="bandwrap"><div class="seg">${ph.map(p=>`<div style="width:${((p.end-p.start)/tot*100).toFixed(2)}%;background:var(--panel);background:color-mix(in srgb,var(--${p.h===1?"coral":"lilac"}) ${p.h===1?45:28}%,var(--panel))"><b>${cap(RT.SSP[p.h])}</b><span>${my(p.start)} – ${my(p.end)}</span></div>`).join("")}</div>${inNow?`<div class="mark" style="left:${Math.min(99,(now-nx.start)/tot*100).toFixed(1)}%"><span>${T().today}</span></div>`:""}</div>
   <p style="margin-top:14px">${T().ssP(inNow&&curP?I.sadeSati(curP.h):T().ssGen,runs.length>1?runs.map(x=>`${x.start.getFullYear()}–${(x.end||x.ph[x.ph.length-1].end).getFullYear()}`).join(", "):null)}</p>`}
  return h}
 function kigaku(c,Y){const rows=[0,1,2,3,4,5,6].map(i=>{const y=Y+i,p=X.palace(c.honmei,X.yearStar(y));return `<tr><td>${y}</td><td>${pal(p)}</td><td>${PALT[p].split(":").slice(1).join(":").trim()||PALT[p]}</td></tr>`});
@@ -6165,7 +6258,7 @@ if(typeof module!=="undefined")module.exports=Share;
    Amblem için ileride görsel takılabilir: YK_AMBLEM = {0:"img/amblem/koc.webp", ...} tanımlanırsa SVG yerine o resim gösterilir.
 
    KURALLAR
-   - Altı değer: Güç ♂ Mars, Cazibe ♀ Venüs, Zekâ ☿ Merkür, Sezgi ☽ Ay, Şans ♃ Jüpiter, Dayanıklılık ♄ Satürn.
+   - Altı değer: Güç ♂ Mars, Cazibe ♀ Venüs, İletişim ☿ Merkür (V0.9.3: eski adı Zekâ), Sezgi ☽ Ay, Şans ♃ Jüpiter, Dayanıklılık ♄ Satürn.
      Ham güç = burçtaki durum (kendi burcu +4, yücelim +3, zarar −3, düşüş −3) + ev (köşe +2, ardıl +0,5, düşen −1, sevinç evi +1,5; saat bilinmiyorsa ev yok)
              + açılar (Venüs/Jüpiter ile uyumlu açı ya da kavuşum +1,2; Mars/Satürn ile kare/karşıt −1,2, kavuşum −0,6, uyumlu açı +0,4)
              + Güneş'e yakınlık (cazimi 17′ içinde +2,5; yanık 8,5° içinde −1,5; Ay hariç) + geri gidiş −1 + Ay'da evre (dolunaya yakın +, yeni aya yakın −).
@@ -7244,7 +7337,7 @@ const ftm=d=>pad(d.getHours())+":"+pad(d.getMinutes()),capT=s=>s.charAt(0).toLoc
 function skData(type,arg,showN){const p=active&&Profiles.get(db,active),nm=showN&&p?p.ad:"",t=new Date(),[y,m,d]=[t.getFullYear(),t.getMonth()+1,t.getDate()],seed=y*1e4+m*100+d+(p?p.date.length*7:0);
  const dstr=UA.gunAy(d,Reading.MON[m-1]);
  if(type==="tarot"){const pk=arg||Tarot.dailyPick(p?p.id:"misafir",t,true),c=Tarot.card(pk.id),src=(Tarot.img(pk.id).match(/src="([^"]+)"/)||[])[1];
-  return {seed,img:src,rev:!!pk.rev,title:c.name+(pk.rev?SH.rev:""),roman:c.roman||"",key:capT(c.d[pk.rev?1:0]),text:String(c.d[pk.rev?3:2]||"").split(/(?<=[.!?])\s/)[0],kicker:SH.tarotK(dstr,nm)}}
+  return {seed,img:src,rev:!!pk.rev,title:c.name+(pk.rev?SH.rev:""),roman:c.roman||"",key:capT(c.d[pk.rev?1:0]),text:String(c.d[pk.rev?3:2]||"").replace(/([.!?])\s/,"$1\u0001").split("\u0001")[0],kicker:SH.tarotK(dstr,nm)}}
  /* V0.9.2.1: kutlama resmi: sahibin (yoksa açık profilin) verisi; doğum tarihi, saati ve yaş yok */
  if(type==="dg"){const sp=sahipP()||p;if(!sp)return null;return DG.resimVeri(Reading.context(sp),sp,t,!!showN)}
  if(!ctx)return null;
@@ -7420,7 +7513,7 @@ if(MOBIL){
 
  /* tarot: menü → soru → açılım → konu → deste → fal */
  S.tmenu.insertAdjacentHTML("beforeend",tiles([[ikon("kartlar"),'data-mgo="tsoru"'],[ikon("gunes"),'data-mact="daily"'],[ikon("yildiz"),'data-mgo="tsenin"'],[ikon("kitap"),'data-mgo="tsozluk"'],[ikon("katman"),'data-mgo="talbum"'],[ikon("saat"),'data-mgo="tgecmis"']].map(([ic,a],i)=>[ic,UM.tmenu[i][0],UM.tmenu[i][1],a])));
- box("tsoru",$("tq"),$("tqs").closest("details"));nextBtn("tsoru",UM.ileri,"tacilim");
+ box("tsoru",$("tq"),$("tqyard"),$("tqs").closest("details"));nextBtn("tsoru",UM.ileri,"tacilim");
  box("tacilim",$("tcat"),$("tsp"));nextBtn("tacilim",UM.ileri,"tkonu");
  box("tkonu",$("ttop"),$("trev").closest("label"),$("tshuf").closest(".btns"));
  S.tdeste.appendChild($("tdeckp"));const dmode=mk("div","chips mdmode",`<button type="button" class="chip" data-dm="buyuk">${UM.dmBuyuk}</button><button type="button" class="chip" data-dm="tum">${UM.dmTum}</button>`),dhint=mk("p","mhint",UM.dhint);
@@ -7484,7 +7577,7 @@ if(MOBIL){
  /* V0.9.1: konu kartında o konunun bugünkü yorumunun ilk cümlesi (kartta en çok 2 satır, CSS line-clamp; uzunsa sonu …).
     Kaynak: dokununca açılan yorumun kendisi (ILGI[il]: bakış + konu). Sıra: giriş cümlesi (.lead) → Kısaca → ilk paragraf. Aynı gün/profil/dil için bir kez hesaplanır. */
  let konuC={k:"",v:""};
- function ilkCumle(x){const s=String(x||"").replace(/\s+/g," ").trim();if(!s)return "";const m=s.match(/^.+?(?<!\d)[.!?…](?=\s+["«“„(¿¡]?\p{Lu}|\s*$)/u);let c=(m?m[0]:s).trim();
+ function ilkCumle(x){const s=String(x||"").replace(/\s+/g," ").trim();if(!s)return "";const m=s.match(/^.*?[^\d\n\r\u2028\u2029][.!?…](?=\s+["«“„(¿¡]?\p{Lu}|\s*$)/u);/* V0.9.3: geriye bakan ifade yok (aynı anlam) */let c=(m?m[0]:s).trim();
   if(c.length>140){const k=c.slice(0,138),b=k.lastIndexOf(" ");c=(b>60?k.slice(0,b):k).replace(/[\s,;:.\u2013\u2014-]+$/,"")+"…"}return c}
  function konuIlk(il,t){const I=ILGI[il];if(!I||!ctx)return "";const y=t.getFullYear(),mo=t.getMonth()+1,d=t.getDate(),key=[active||"ornek",y,mo,d,il,DIL,typeof Samimi!=="undefined"?Samimi.tarz()+Samimi.gun():""].join("|")/* V0.9.2: konuşma tarzı değişince yeniden */;if(konuC.k===key)return konuC.v;let v="";
   try{const dv=document.createElement("div");dv.innerHTML=Reading.render(ctx,"gun",I.p||"hepsi",[y,mo,d],I.t);

@@ -2,8 +2,9 @@
    - İlk açılışta uygulama (index.html) bir kez cihaza kaydedilir; sonraki açılışlar internet beklemeden cihazdan açılır.
    - Yeni sürüm: tarayıcı bu dosyanın değiştiğini görünce yenisini arka planda indirir; bir sonraki açılışta yeni sürüm açılır.
    - Dil paketleri (dil/xx.js) ve tarot kartları (img/t/) yalnızca gerektiğinde iner ve saklanır; telefon başka dilleri indirmez.
-   - Sürüm değişince önceden inmiş dil ve kartlar yeni önbelleğe taşınır (internet yoksa eskisi silinmez). */
-const SV = "0922", C = "gokyuzu-v" + SV;
+   - Sürüm değişince önceden inmiş dil ve kartlar yeni önbelleğe taşınır (internet yoksa eskisi silinmez).
+   - V0.9.3: yeni dil paketi inemezse eski paket yeni adla kopyalanır; o da olmazsa eski önbellek silinmez ve dil isteği eski sürümün paketiyle karşılanır. */
+const SV = "093", C = "gokyuzu-v" + SV;
 const CEKIRDEK = ["./manifest.webmanifest", "./manifest_en.webmanifest", "./manifest_ru.webmanifest", "./manifest_es.webmanifest", "./manifest_de.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 const dilUrl = d => new URL("dil/" + d + ".js?v=" + SV, self.registration.scope).href;
 self.addEventListener("install", e => {
@@ -16,23 +17,46 @@ self.addEventListener("install", e => {
     if (!n.ok) throw new Error("index " + n.status);
     await c.put("./index.html", n);
     await c.addAll(CEKIRDEK);
-    // önceki sürümden: hangi diller inmişse yenisini indir, kart görsellerini kopyala
+    // önceki sürümden: hangi diller inmişse yenisini indir, kart görsellerini kopyala.
+    // V0.9.3: yeni dil paketi inemezse (internet yok, yarıda kesildi) eski paket yeni adla bu önbelleğe kopyalanır; kopya da olmazsa
+    // eski önbellek activate'te silinmez (aşağıda). Hata artık sessizce kaybolmuyor: eksik kalan dosya eski önbellekte durur.
     for (const k of await caches.keys()) {
       if (k === C || !k.startsWith("gokyuzu-")) continue;
       const e2 = await caches.open(k);
       for (const r of await e2.keys()) {
         const u = new URL(r.url), m = /\/dil\/(en|ru|es|de)\.js$/.exec(u.pathname);
-        try {
-          if (m) await c.add(dilUrl(m[1]));
-          else if (u.pathname.includes("/img/t/")) { const v = await e2.match(r); if (v) await c.put(r, v); }
-        } catch (x) {}
+        if (m) {
+          const yeni = dilUrl(m[1]);
+          if (await c.match(yeni)) continue;
+          try { await c.add(yeni); }
+          catch (x) { try { const v = await e2.match(r); if (v) await c.put(yeni, v); } catch (y) {} }
+        } else if (u.pathname.includes("/img/t/")) {
+          if (await c.match(r)) continue;
+          try { const v = await e2.match(r); if (v) await c.put(r, v); } catch (x) {}
+        }
       }
     }
     await self.skipWaiting();
   })());
 });
+// V0.9.3: eski önbellek yalnız içindeki dil paketlerinin ve kart görsellerinin hepsi yeni önbellekte varsa silinir (internet yoksa eskisi silinmez).
+const eksikYok = async (yeni, eski) => {
+  for (const r of await eski.keys()) {
+    const u = new URL(r.url), m = /\/dil\/(en|ru|es|de)\.js$/.exec(u.pathname);
+    const key = m ? dilUrl(m[1]) : u.pathname.includes("/img/t/") ? r : null;
+    if (key && !(await yeni.match(key))) return false;
+  }
+  return true;
+};
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k.startsWith("gokyuzu-")).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil((async () => {
+    const yeni = await caches.open(C);
+    for (const k of await caches.keys()) {
+      if (k === C || !k.startsWith("gokyuzu-")) continue;
+      try { if (await eksikYok(yeni, await caches.open(k))) await caches.delete(k); } catch (x) {}
+    }
+    await self.clients.claim();
+  })());
 });
 async function sakla(r) {
   const n = await fetch(r);
@@ -54,7 +78,12 @@ self.addEventListener("fetch", e => {
     })());
     return;
   }
-  e.respondWith(caches.match(r).then(m => m || sakla(r)));
+  // V0.9.3: dil paketi ağdan da inemezse, eski bir sürümün aynı dildeki paketi (adres sonu ?v= farklı) kullanılır
+  const dilMi = /\/dil\/(en|ru|es|de)\.js$/.test(u.pathname);
+  e.respondWith(caches.match(r).then(m => m || sakla(r).catch(async x => {
+    if (dilMi) { const y = await caches.match(r, { ignoreSearch: true }); if (y) return y; }
+    throw x;
+  })));
 });
 self.addEventListener("message", e => {
   const d = e.data || {};
