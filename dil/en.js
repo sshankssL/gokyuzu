@@ -1,4 +1,4 @@
-/* Yedi Gök 0.9.3.5 · en dil paketi (dil.js DILURL ile yüklenir) */
+/* Yedi Gök 0.9.3.6 · en dil paketi (dil.js DILURL ile yüklenir) */
 /* Yedi Gök V0.8 — daily reading variants (English). Second and third phrasings of texts that come round in cycles
    (Moon's house, Moon phase, tara, personal day, Nine Star Ki, BaZi day character, weekday, topic summaries, "In short").
    The main text is in lang_en.js; here there are two more options for each. Same keys and order as cesit_tr.js. */
@@ -184,6 +184,8 @@ var EK11_EN={
  dom:{persps_hepsi2:"See six readings together, compare the days"},
  tqYardim:"Write a question if you like. If you leave it empty, your cards are still read.",
  yasak:["brightest","shines","bright day","luck is on your side","lucky","your day"],
+ /* V0.9.3.6: small home card after a long break (10+ days); no day count, no reproach */
+ donus:{b:"While you were away",h:a=>a?`Welcome back, ${a}`:"Welcome back",son:"Let's pick up from today."},
  guvence:["nothing to worry about","no big problem","nothing serious"]
 };
 if(typeof module!=="undefined")module.exports=EK11_EN;
@@ -1147,7 +1149,7 @@ const TLVL={
   "Your energy is at its usual level. Keeping to your current routine is enough; no big rise or dip is in sight. Short walks and regular sleep keep you balanced.",
   "Your energy is good right now; moving, exercising and spending time outdoors come easily. A good time to strengthen healthy habits. You can also use this energy to finish things you've been putting off.",
   "Your energy is running very high: your vitality and enthusiasm are strong. An ideal time to start a new sport or health routine. Just take care not to overdo it."]};
-const SAGNOT="The health heading describes your rhythm of energy and rest; it isn't a medical prediction. For any health decisions, talk to your doctor.";
+const SAGNOT="The Energy heading describes your rhythm of rest and movement; it isn't a medical prediction. For any health decisions, talk to your doctor.";
 /* a planet passing through a house: short effect phrase (houses 1–12); report.js adds the full stop */
 const HT={
  "Güneş":["your vitality and self-confidence are high","money and income are in focus","messages, short trips and learning move quickly","home and family come first","pleasure, love and creativity shine","your work routine and health habits are in focus","relationships and partnerships are in focus","shared money and deeper matters are on your mind; your energy may dip","learning, travel and big plans","your career and visibility are at their peak","friends, teams and chances to earn","rest and your inner world; your energy is low"],
@@ -1316,7 +1318,7 @@ const TX={
  nhW:(a,b,c)=>`Western: Sun in ${a}, Moon in ${b}${c?`, ${c} rising`:""}.`,nhV:(nk,a,b)=>`Vedic: Moon in ${nk} nakshatra; now in the ${a}/${b} period.`,nhC:(st,stn,e,a)=>`Chinese: your Day Master is ${st} ${stn}; your sign is the ${e} ${a}.`,nhJ:(ks,kn)=>`Japanese: your main star is ${ks} ${kn}.`,nhN:n=>`Numerology: your life path is ${n}.`,nhHead:"All systems at a glance",
  kNatal:"Birth chart",bySys:"By system",noEff:"No clear influence.",dayByDay:"Day by day",noCare:"This month there's no clear day to be careful about for this topic.",
  goch:(p,h,g,t)=>`${pn(p)} in the ${H(h)} house from your Moon sign, ${g?"supportive":"challenging"}: ${t}`,gochR:(h,g,t)=>`Rahu in the ${H(h)} house, ${g?"supportive":"challenging"}: ${t}`,
- ss12:"You're in the rising phase of Sade Sati: spending may grow, and your sleep and energy may dip; let go of burdens you don't need.",ss1:"You're at the peak of Sade Sati: responsibility and pressure are growing; a time of emotional maturing. Take care to rest.",ss2:"You're in the setting phase of Sade Sati: final adjustments to money and family life; the weight is lifting.",ss4:"Saturn is in the 4th house from your Moon sign (the small Saturn period): home and inner peace carry more weight.",ss8:"Saturn is in the 8th house from your Moon sign (Ashtama Shani): watch out for unexpected obstacles, and don't rush.",ssNo:h=>`Saturn is in the ${H(h)} house from your Moon sign; you are not in Sade Sati.`,healthNote:"The health heading describes your rhythm of energy and rest; it isn't a medical prediction."
+ ss12:"You're in the rising phase of Sade Sati: spending may grow, and your sleep and energy may dip; let go of burdens you don't need.",ss1:"You're at the peak of Sade Sati: responsibility and pressure are growing; a time of emotional maturing. Take care to rest.",ss2:"You're in the setting phase of Sade Sati: final adjustments to money and family life; the weight is lifting.",ss4:"Saturn is in the 4th house from your Moon sign (the small Saturn period): home and inner peace carry more weight.",ss8:"Saturn is in the 8th house from your Moon sign (Ashtama Shani): watch out for unexpected obstacles, and don't rush.",ssNo:h=>`Saturn is in the ${H(h)} house from your Moon sign; you are not in Sade Sati.`,healthNote:"The Energy heading describes your rhythm of rest and movement; it isn't a medical prediction."
 };
 return {MON,WD,SIGNS,LOC,DAT,ABL,DOM,MH,MHS,PH,PHT,QN,PL,SIGNT,TARAT,TARATR,CHANDRA,VARA,GOCH,DTH,NAKT,TGT,RELT,STAR,DMT,ANIT,KT,PALT,KRT,NUM,PERS,aspSentence,
  TOP,TOPS,TLVL,SAGNOT,HT,R_,NUMY,TAISUI,YRELT,ECL,ETYPE,UI,PNAT,PTOP,DSTX,VARAX,LOVEX,GOCHX,SUM,NUMT,BRIEF,BRIEF_ABL,TX,NM,PN,ASPN,ord,LC:"en"};
@@ -1577,7 +1579,7 @@ const TGTOP=[["para"],["para"],["is"],["is"],["para"],["para"],["is"],["is"],["s
 const TGN=["independence, peers and standing together","rivalry, courage and sharing","pleasure, making things and expressing yourself freely","talent, new ideas and questioning the rules","opportunity, enterprise and money on the move","steady money earned through effort, and loyalty","strength under pressure, courage and discipline","duty, order, reputation and responsibility","intuition, unusual knowledge and teaching yourself","support, learning, documents and mentors"];
 const PTOP={"Güneş":["is","sag"],"Ay":["ask","sag"],"Merkür":["is"],"Venüs":["ask","para"],"Mars":["sag","is"],"Jüpiter":["para"],"Satürn":["is"],"Yükselen":["sag","ask"],"MC":["is"],"Uranüs":["is"],"Neptün":["sag"],"Plüton":["para"]};
 const SSP={12:"rising",1:"peak",2:"setting"};
-const NOTE={para:"These are symbolic tendencies; base money decisions on your own calculations.",sag:"The health heading is not a medical forecast; it's a symbolic reading of your energy and your need for rest. If something is troubling you, talk to your doctor."};
+const NOTE={para:"These are symbolic tendencies; base money decisions on your own calculations.",sag:"The Energy heading is not a medical forecast; it's a symbolic reading of your need for rest and movement. If something is troubling you, talk to your doctor."};
 /* numbers */
 const PIN={1:"standing on your own feet, leading the way, building from scratch",2:"partnership, patience and diplomacy",3:"expression, creativity and social life",4:"work, order and a solid foundation",5:"freedom, change and experience",6:"home, family, responsibility and community",7:"research, turning inward and becoming an expert",8:"power, authority and the harvest of your effort",9:"completing, letting go and the big picture",11:"inspiration, intuition and showing the way",22:"building on a grand scale, mastery",33:"teaching, healing and protecting"};
 const CHL={0:"freedom of choice: there's no set lesson, it's all in your hands",1:"putting yourself forward, not staying in someone else's shadow",2:"over-sensitivity, depending on other people's approval",3:"holding back from expressing yourself, or scattering your energy",4:"rigidity, overworking or disorder",5:"impatience, and the balance between freedom and responsibility",6:"carrying everyone else's responsibilities",7:"doubt and feeling alone",8:"building a healthy relationship with money and power"};
@@ -2147,7 +2149,7 @@ dom:{
  topics_para:"Money",
  topics_sag:"Energy",
  out_empty:"Enter your details on the left and press <b>Show my reading</b>. To try it out, use the <b>Example: Deniz</b> button. Once you have read it, the reading updates straight away when you change the period or the angle.",
- footer:"Astrology and numerology are symbolic systems; these readings are for fun and for thinking about yourself. The Health topic is not a medical forecast. Calculation engine: Astronomy Engine (MIT licence, Don Cross). City data: GeoNames (CC BY 4.0). World map: Natural Earth (public domain). Lunar mansions, the seven heavens and the Tefviz-name: Erzurumlu İbrahim Hakkı, Marifetname (1757, public domain); the explanations are rewritten. Sign stories: retold from the old tales handed down by Aratus, Eratosthenes and Hyginus. Tropical zodiac, Placidus houses (Porphyry inside the polar circle), true lunar node. Time zone and daylight saving history come from the browser's time zone database. Tarot images: the Rider–Waite–Smith deck, 1909, drawn by Pamela Colman Smith (public domain; scans by Steve P., steve-p.org). Backgrounds, card back and icon: made with AI.",
+ footer:"Astrology and numerology are symbolic systems; these readings are for fun and for thinking about yourself. The Energy topic is not a medical forecast. Calculation engine: Astronomy Engine (MIT licence, Don Cross). City data: GeoNames (CC BY 4.0). World map: Natural Earth (public domain). Lunar mansions, the seven heavens and the Tefviz-name: Erzurumlu İbrahim Hakkı, Marifetname (1757, public domain); the explanations are rewritten. Sign stories: retold from the old tales handed down by Aratus, Eratosthenes and Hyginus. Tropical zodiac, Placidus houses (Porphyry inside the polar circle), true lunar node. Time zone and daylight saving history come from the browser's time zone database. Tarot images: the Rider–Waite–Smith deck, 1909, drawn by Pamela Colman Smith (public domain; scans by Steve P., steve-p.org). Backgrounds, card back and icon: made with AI.",
  totop_label:"Back to top",
  totop_title:"Back to top"
 },
